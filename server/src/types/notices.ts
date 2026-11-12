@@ -22,6 +22,7 @@ export enum Warning {
   ENTER_FAILED = "enter_failed",
   STORE_FULL = "store_full",
   NOT_NEEDED = "not_needed",
+  NEEDS_TOOL = "needs_tool",
 }
 
 export type Notice =
@@ -51,4 +52,5 @@ export type Notice =
       kind: NoticeKind.WARN;
       warning: Warning.CANNOT_ENTER | Warning.CANNOT_USE;
       entity?: EntityName;
-    };
+    }
+  | { kind: NoticeKind.WARN; warning: Warning.NEEDS_TOOL; entity: EntityName };

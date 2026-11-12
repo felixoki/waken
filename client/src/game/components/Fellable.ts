@@ -1,4 +1,12 @@
-import { ComponentName, EntityName, Event, SlotType, StateName } from "@server/types";
+import {
+  ComponentName,
+  EntityName,
+  Event,
+  NoticeKind,
+  SlotType,
+  StateName,
+  Warning,
+} from "@server/types";
 import { RANGE_FELLING } from "@server/globals";
 import { Component } from "./Component";
 import { Entity } from "../Entity";
@@ -35,12 +43,25 @@ export class FellableComponent extends Component {
   };
 
   private _sync(): void {
-    if (this._isAxeEquipped()) {
+    if (this._isAxeEquipped() || !this._isAiming()) {
       this.entity.setInteractive();
       return;
     }
 
     this.entity.disableInteractive();
+  }
+
+  private _isAiming(): boolean {
+    const player = this.entity.scene.managers.players.player;
+    const slot = player
+      ?.getComponent<HotbarComponent>(ComponentName.HOTBAR)
+      ?.get();
+
+    return (
+      !!slot &&
+      (slot.type === SlotType.SPELL ||
+        slot.item.name === EntityName.FISHING_ROD)
+    );
   }
 
   private _isAxeEquipped(): boolean {
@@ -59,11 +80,20 @@ export class FellableComponent extends Component {
 
   private _fell(): void {
     const player = this.entity.scene.managers.players.player;
-    if (!player || player.isLocked || !this._isAxeEquipped()) return;
+    if (!player || player.isLocked) return;
 
     const dx = this.entity.x - player.x;
     const dy = this.entity.y - player.y;
     if (Math.hypot(dx, dy) > RANGE_FELLING) return;
+
+    if (!this._isAxeEquipped()) {
+      EventBus.emit(Event.NOTIFY, {
+        kind: NoticeKind.WARN,
+        warning: Warning.NEEDS_TOOL,
+        entity: EntityName.AXE,
+      });
+      return;
+    }
 
     const direction = handlers.direction.getDirectionToPoint(player, {
       x: this.entity.x,

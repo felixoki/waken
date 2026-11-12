@@ -40,6 +40,10 @@ const warning = (notice: Extract<Notice, { kind: NoticeKind.WARN }>) => {
       return "The store is full";
     case Warning.NOT_NEEDED:
       return "The village has no use for that";
+    case Warning.NEEDS_TOOL: {
+      const tool = label(notice.entity).toLowerCase();
+      return `Needs ${/^[aeiou]/.test(tool) ? "an" : "a"} ${tool}`;
+    }
   }
 };
 
@@ -51,6 +55,10 @@ function mergeKey(notice: Notice): string | null {
       return `taken:${notice.name}`;
     case NoticeKind.LEDGER:
       return NoticeKind.LEDGER;
+    case NoticeKind.WARN:
+      return notice.warning === Warning.NEEDS_TOOL
+        ? `tool:${notice.entity}`
+        : null;
     default:
       return null;
   }

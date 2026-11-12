@@ -2,8 +2,10 @@ import {
   ComponentName,
   EntityName,
   Event,
+  NoticeKind,
   SlotType,
   StateName,
+  Warning,
 } from "@server/types";
 import { RANGE_MINING } from "@server/globals";
 import { Component } from "./Component";
@@ -41,12 +43,25 @@ export class MineableComponent extends Component {
   };
 
   private _sync(): void {
-    if (this._isToolEquipped()) {
+    if (this._isToolEquipped() || !this._isAiming()) {
       this.entity.setInteractive();
       return;
     }
 
     this.entity.disableInteractive();
+  }
+
+  private _isAiming(): boolean {
+    const player = this.entity.scene.managers.players.player;
+    const slot = player
+      ?.getComponent<HotbarComponent>(ComponentName.HOTBAR)
+      ?.get();
+
+    return (
+      !!slot &&
+      (slot.type === SlotType.SPELL ||
+        slot.item.name === EntityName.FISHING_ROD)
+    );
   }
 
   private _isToolEquipped(): boolean {
@@ -65,11 +80,20 @@ export class MineableComponent extends Component {
 
   private _mine(): void {
     const player = this.entity.scene.managers.players.player;
-    if (!player || player.isLocked || !this._isToolEquipped()) return;
+    if (!player || player.isLocked) return;
 
     const dx = this.entity.x - player.x;
     const dy = this.entity.y - player.y;
     if (Math.hypot(dx, dy) > RANGE_MINING) return;
+
+    if (!this._isToolEquipped()) {
+      EventBus.emit(Event.NOTIFY, {
+        kind: NoticeKind.WARN,
+        warning: Warning.NEEDS_TOOL,
+        entity: EntityName.PICKAXE,
+      });
+      return;
+    }
 
     const direction = handlers.direction.getDirectionToPoint(player, {
       x: this.entity.x,
