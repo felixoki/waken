@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Lock } from "lucide-react";
+import { Lock, X } from "lucide-react";
 import {
   ComponentName,
   EntityName,
@@ -118,7 +118,19 @@ export function Crafter() {
 
   return (
     <div className="bg-black/25 rounded-lg p-4 self-start min-w-72">
-      <h3 className="text-white mb-3">{displayName}</h3>
+      <div className="mb-3 flex items-center justify-between">
+        <h3 className="text-white">{displayName}</h3>
+        <button
+          className="text-white/40 hover:text-white transition-colors"
+          onClick={() => {
+            dataRef.current = null;
+            setData(null);
+            setPicking(null);
+          }}
+        >
+          <X size={16} />
+        </button>
+      </div>
 
       <div className="flex mb-3 bg-black/20 rounded-lg p-0.5 gap-0.5">
         {tabs.map((t) => {

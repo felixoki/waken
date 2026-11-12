@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Check, Lock } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Lock, X } from "lucide-react";
 import { EconomySnapshot, Event, ImprovementName } from "@server/types";
 import { configs } from "@server/configs";
 import EventBus from "../game/EventBus";
@@ -11,9 +11,17 @@ export function Improvements() {
   const [tier, setTier] = useState(1);
   const [owned, setOwned] = useState<ImprovementName[]>([]);
 
+  const ref = useRef<string | undefined>(undefined);
+
   useEffect(() => {
-    const open = () => setIsOpen(true);
+    const open = (entityId?: string) => {
+      ref.current = entityId;
+      setIsOpen(true);
+    };
     const close = () => setIsOpen(false);
+    const end = (entityId: string) => {
+      if (ref.current && ref.current === entityId) setIsOpen(false);
+    };
     const sync = (snapshot: Record<string, number>) => setStore(snapshot);
     const update = (snapshot: EconomySnapshot) => {
       setTier(snapshot.tier);
@@ -21,12 +29,14 @@ export function Improvements() {
     };
 
     EventBus.on(Event.IMPROVEMENTS_OPEN, open);
+    EventBus.on(Event.ENTITY_DIALOGUE_END, end);
     EventBus.on(Event.UI_TOGGLE, close);
     EventBus.on(Event.STORE_SYNC, sync);
     EventBus.on(Event.ECONOMY_UPDATE, update);
 
     return () => {
       EventBus.off(Event.IMPROVEMENTS_OPEN, open);
+      EventBus.off(Event.ENTITY_DIALOGUE_END, end);
       EventBus.off(Event.UI_TOGGLE, close);
       EventBus.off(Event.STORE_SYNC, sync);
       EventBus.off(Event.ECONOMY_UPDATE, update);
@@ -42,7 +52,12 @@ export function Improvements() {
 
   return (
     <div className="bg-black/25 rounded-lg p-4 self-start w-80">
-      <h3 className="text-white mb-3">Improvements</h3>
+      <div className="mb-3 flex items-center justify-between">
+        <h3 className="text-white">Improvements</h3>
+        <button className="text-white/40 hover:text-white transition-colors" onClick={() => setIsOpen(false)}>
+          <X size={16} />
+        </button>
+      </div>
 
       <ul className="flex flex-col gap-3">
         {entries.map(([name, improvement]) => {

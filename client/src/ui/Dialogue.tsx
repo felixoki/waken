@@ -33,7 +33,7 @@ export const Dialogue = () => {
       [DialogueEffectName.IMPROVEMENTS_OPEN]: () => {
         if (data?.entityId)
           EventBus.emit(Event.ENTITY_DIALOGUE_END, data.entityId);
-        EventBus.emit(Event.IMPROVEMENTS_OPEN);
+        EventBus.emit(Event.IMPROVEMENTS_OPEN, data?.entityId);
       },
       [DialogueEffectName.FISH_WEIGH]: (effect: DialogueEffect) => {
         if (data?.entityId)

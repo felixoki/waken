@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Event, Item as ItemType, SlotType, SlotZone } from "@server/types";
 import EventBus from "../game/EventBus";
 import { Item } from "./Item";
+import { X } from "lucide-react";
 import type { DragData } from "./Provider";
 
 export function Storage() {
@@ -55,15 +56,23 @@ export function Storage() {
     <div className="bg-black/25 rounded-lg p-4 self-start">
       <div className="mb-2 flex items-center justify-between">
         <h3 className="text-white">Chest</h3>
-        <button
-          className="rounded-md bg-black/25 px-2.5 py-1 text-sm text-white/80 hover:bg-white/10 hover:text-white disabled:opacity-40 disabled:hover:bg-black/25"
-          disabled={!slots.some(Boolean)}
-          onClick={() =>
-            id && EventBus.emit(Event.STORAGE_TAKE_ALL, { entityId: id })
-          }
-        >
-          Take all
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            className="rounded-md bg-black/25 px-2.5 py-1 text-sm text-white/80 hover:bg-white/10 hover:text-white disabled:opacity-40 disabled:hover:bg-black/25"
+            disabled={!slots.some(Boolean)}
+            onClick={() =>
+              id && EventBus.emit(Event.STORAGE_TAKE_ALL, { entityId: id })
+            }
+          >
+            Take all
+          </button>
+          <button
+            className="text-white/40 hover:text-white transition-colors"
+            onClick={() => id && EventBus.emit(Event.STORAGE_CLOSE, id)}
+          >
+            <X size={16} />
+          </button>
+        </div>
       </div>
       <ul className="flex flex-wrap gap-1 max-w-135">
         {slots.map((item, i) => {
