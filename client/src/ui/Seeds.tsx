@@ -2,27 +2,20 @@ import { useEffect, useState } from "react";
 import { EntityName, Event, Item as ItemInterface, seeds } from "@server/types";
 import EventBus from "../game/EventBus";
 import { Item } from "./Item";
+import { usePanelsOpen } from "./panels";
 
 export function Seeds() {
   const [items, setItems] = useState<(ItemInterface | null)[]>([]);
   const [active, setActive] = useState<EntityName | null>(null);
-  const [isOpen, setIsOpen] = useState(false);
+  const isOpen = usePanelsOpen();
 
   useEffect(() => {
     const sync = (next: (ItemInterface | null)[]) => setItems(next);
-    const toggle = () => setIsOpen((prev) => !prev);
-    const transform = (active: boolean) => {
-      if (active) setIsOpen(false);
-    };
 
     EventBus.on(Event.INVENTORY_UPDATE, sync);
-    EventBus.on(Event.UI_TOGGLE, toggle);
-    EventBus.on(Event.TRANSFORM_TOGGLE, transform);
 
     return () => {
       EventBus.off(Event.INVENTORY_UPDATE, sync);
-      EventBus.off(Event.UI_TOGGLE, toggle);
-      EventBus.off(Event.TRANSFORM_TOGGLE, transform);
     };
   }, []);
 

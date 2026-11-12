@@ -19,6 +19,7 @@ import { INVENTORY_MAX_SIZE } from "@server/globals";
 import { ContextMenu, ContextMenuAction } from "./ContextMenu";
 import { useParty } from "./useParty";
 import { useEscape } from "./escape";
+import { panels, usePanelsOpen } from "./panels";
 import { Item } from "./Item";
 import type { DragData } from "./Provider";
 
@@ -26,10 +27,9 @@ export function Inventory() {
   const [items, setItems] = useState<(ItemInterface | null)[]>(
     Array(24).fill(null),
   );
-  const [isOpen, setIsOpen] = useState(false);
+  const isOpen = usePanelsOpen();
   const [storageEntityId, setStorageEntityId] = useState<string | null>(null);
-  const isOpenRef = useRef(false);
-  const transformedRef = useRef(false);
+  const shownRef = useRef(false);
   const quietRef = useRef(false);
   const [menu, setMenu] = useState<{
     index: number;
@@ -47,35 +47,10 @@ export function Inventory() {
     const learn = (spell: SpellName) =>
       setKnown((prev) => (prev.includes(spell) ? prev : [...prev, spell]));
 
-    const toggle = () => {
-      if (transformedRef.current) return;
-      isOpenRef.current = !isOpenRef.current;
-      setIsOpen(isOpenRef.current);
-      setMenu(null);
-
-      if (!quietRef.current)
-        EventBus.emit(
-          Event.SOUND_PLAY,
-          isOpenRef.current
-            ? SoundName.INVENTORY_OPEN
-            : SoundName.INVENTORY_CLOSE,
-        );
-    };
-
-    const transform = (active: boolean) => {
-      transformedRef.current = active;
-
-      if (active && isOpenRef.current) {
-        isOpenRef.current = false;
-        setIsOpen(false);
-        setMenu(null);
-      }
-    };
-
     const onStorageOpen = (data: { entityId: string; quiet?: boolean }) => {
       quietRef.current = !!data.quiet;
       setStorageEntityId(data.entityId);
-      if (!isOpenRef.current) EventBus.emit(Event.UI_TOGGLE);
+      if (!panels.isOpen()) EventBus.emit(Event.UI_TOGGLE);
     };
 
     const onStorageClose = () => {
@@ -84,33 +59,41 @@ export function Inventory() {
     };
 
     const onCrafterOpen = () => {
-      if (!isOpenRef.current) EventBus.emit(Event.UI_TOGGLE);
+      if (!panels.isOpen()) EventBus.emit(Event.UI_TOGGLE);
     };
 
     EventBus.on(Event.INVENTORY_UPDATE, add);
-    EventBus.on(Event.UI_TOGGLE, toggle);
     EventBus.on(Event.STORAGE_OPEN, onStorageOpen);
     EventBus.on(Event.STORAGE_CLOSE, onStorageClose);
     EventBus.on(Event.CRAFTER_OPEN, onCrafterOpen);
     EventBus.on(Event.IMPROVEMENTS_OPEN, onCrafterOpen);
-    EventBus.on(Event.TRANSFORM_TOGGLE, transform);
     EventBus.on(Event.SPELLS_SYNC, sync);
     EventBus.on(Event.SPELLBOOK_SYNC, sync);
     EventBus.on(Event.SPELL_LEARN_CONFIRM, learn);
 
     return () => {
       EventBus.off(Event.INVENTORY_UPDATE, add);
-      EventBus.off(Event.UI_TOGGLE, toggle);
       EventBus.off(Event.STORAGE_OPEN, onStorageOpen);
       EventBus.off(Event.STORAGE_CLOSE, onStorageClose);
       EventBus.off(Event.CRAFTER_OPEN, onCrafterOpen);
       EventBus.off(Event.IMPROVEMENTS_OPEN, onCrafterOpen);
-      EventBus.off(Event.TRANSFORM_TOGGLE, transform);
       EventBus.off(Event.SPELLS_SYNC, sync);
       EventBus.off(Event.SPELLBOOK_SYNC, sync);
       EventBus.off(Event.SPELL_LEARN_CONFIRM, learn);
     };
   }, []);
+
+  useEffect(() => {
+    if (isOpen === shownRef.current) return;
+    shownRef.current = isOpen;
+    setMenu(null);
+
+    if (!quietRef.current && !panels.isTransformed())
+      EventBus.emit(
+        Event.SOUND_PLAY,
+        isOpen ? SoundName.INVENTORY_OPEN : SoundName.INVENTORY_CLOSE,
+      );
+  }, [isOpen]);
 
   useEscape(isOpen, () => EventBus.emit(Event.UI_TOGGLE));
 

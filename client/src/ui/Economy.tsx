@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDroppable } from "@dnd-kit/core";
 import EventBus from "../game/EventBus";
+import { usePanelsOpen } from "./panels";
 import {
   ComponentName,
   EconomySnapshot,
@@ -57,22 +58,19 @@ const crafters = (Object.keys(configs.entities) as EntityName[]).filter(
 export function Economy() {
   const [snapshot, setSnapshot] = useState<EconomySnapshot | null>(null);
   const [store, setStore] = useState<Record<string, number>>({});
-  const [isOpen, setIsOpen] = useState(false);
+  const isOpen = usePanelsOpen();
   const [activeTab, setActiveTab] = useState<NeedName | null>(null);
 
   useEffect(() => {
     const handler = (data: EconomySnapshot) => setSnapshot(data);
     const sync = (data: Record<string, number>) => setStore(data);
-    const toggle = () => setIsOpen((prev) => !prev);
 
     EventBus.on(Event.ECONOMY_UPDATE, handler);
     EventBus.on(Event.STORE_SYNC, sync);
-    EventBus.on(Event.UI_TOGGLE, toggle);
 
     return () => {
       EventBus.off(Event.ECONOMY_UPDATE, handler);
       EventBus.off(Event.STORE_SYNC, sync);
-      EventBus.off(Event.UI_TOGGLE, toggle);
     };
   }, []);
 
