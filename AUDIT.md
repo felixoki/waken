@@ -500,7 +500,7 @@ Legal and meta:
   - `S7.14a` ✖ not needed: crediting each author is enough, no per-file provenance. Sound provenance: every shipped sound traced to pack, original and changes in CREDITS.md.
   - `S7.14b` ✖ not needed: CraftPix and Ngan Nguyen are credited, no per-sheet mapping. Art records: CraftPix packs mapped to shipped sheets and tilesets, Fiverr art, `tiled/_gc`, the dragon.
   - `S7.14c` ✅ d37a172 Check that each credited pack's licence allows commercial use in a game, and that the attribution wording matches what it asks for. Gravity Sound added in 841be9c.
-  - `S7.14d` ☐ LICENSE (proprietary, third-party excluded) and EULA decision.
+  - `S7.14d` ✅ 6e54f00 LICENSE (proprietary, third-party excluded) and EULA decision.
   - `S7.14e` ☐ Written rights transfer for the Fiverr art.
 - `S7.15` ☐ 🟨 No privacy policy (player IDs and IPs are stored).
 
