@@ -1,4 +1,4 @@
-import { ComponentName, Event } from "@server/types";
+import { ComponentName, Event, NoticeKind, Warning } from "@server/types";
 import { Entity } from "../Entity";
 import { Component } from "./Component";
 import EventBus from "../EventBus";
@@ -45,8 +45,6 @@ export class InteractableComponent extends Component {
   }
 
   private _interact(): void {
-    if (this.entity.isLocked) return;
-
     const player = this.entity.scene.managers.players.player;
     if (!player) return;
 
@@ -56,6 +54,17 @@ export class InteractableComponent extends Component {
       player.x,
       player.y,
     );
+
+    if (this.entity.isLocked) {
+      const { lockedBy } = this.entity;
+      if (distance <= this.range && lockedBy && lockedBy !== player.id)
+        EventBus.emit(Event.NOTIFY, {
+          kind: NoticeKind.WARN,
+          warning: Warning.BUSY,
+          entity: this.entity.name,
+        });
+      return;
+    }
 
     if (distance <= this.range) {
       const dx = player.x - this.entity.x;

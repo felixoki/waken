@@ -688,8 +688,8 @@ export class MainScene extends Phaser.Scene {
 
     this.managers.socket.on(
       Event.ENTITY_LOCK,
-      (data: { entityId: string; facing?: Direction }) => {
-        this.managers.entities.lock(data.entityId, true);
+      (data: { entityId: string; facing?: Direction; by?: string }) => {
+        this.managers.entities.lock(data.entityId, true, data.by);
         this.game.events.emit(Event.ENTITY_LOCK, data);
 
         const entity = this.managers.entities.get(data.entityId);

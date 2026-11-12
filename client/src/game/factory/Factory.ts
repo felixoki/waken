@@ -37,6 +37,7 @@ export class Factory {
     entity.maxHealth = definition.maxHealth;
     entity.speed = definition.speed ?? SPEED_DEFAULT;
     entity.isLocked = definition.isLocked;
+    entity.lockedBy = definition.lockedBy;
     entity.tame = definition.tame ? { ...definition.tame } : {};
 
     if (definition.scale) entity.setScale(definition.scale);

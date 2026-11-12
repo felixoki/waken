@@ -6,10 +6,12 @@ import {
   EntityName,
   Event,
   MapName,
+  NoticeKind,
   Party,
   PartyStatus,
   SleepableConfig,
   PlayerConfig,
+  Warning,
 } from "../types/index.js";
 import { configs } from "../configs/index.js";
 import { SLEEP_RANGE } from "../globals.js";
@@ -46,6 +48,11 @@ export const sleep = {
 
     if (bed.isLocked && bed.lockedBy !== player.id) {
       socket.emit(Event.PLAYER_SLEEP_DENIED, { entityId: bed.id });
+      handlers.broadcast.notice(socket, {
+        kind: NoticeKind.WARN,
+        warning: Warning.IN_USE,
+        entity: bed.name,
+      });
       return;
     }
 
@@ -192,7 +199,9 @@ export const sleep = {
 
   occupancy: (io: Server, world: World, bed: EntityConfig) => {
     const event = bed.isLocked ? Event.ENTITY_LOCK : Event.ENTITY_UNLOCK;
-    const data = bed.isLocked ? { entityId: bed.id } : bed.id;
+    const data = bed.isLocked
+      ? { entityId: bed.id, by: bed.lockedBy }
+      : bed.id;
 
     sleep.emit(io, world, event, bed.map, bed.x, bed.y, data);
   },

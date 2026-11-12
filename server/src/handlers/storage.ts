@@ -125,7 +125,17 @@ export const storage = {
     const player = world.players.getBySocketId(socket.id);
     const entity = world.entities.get(data.entityId);
 
-    if (!entity || entity.isLocked || !player) return;
+    if (!entity || !player) return;
+
+    if (entity.isLocked) {
+      if (entity.lockedBy && entity.lockedBy !== player.id)
+        handlers.broadcast.notice(socket, {
+          kind: NoticeKind.WARN,
+          warning: Warning.IN_USE,
+          entity: entity.name,
+        });
+      return;
+    }
 
     const recipe = storage.converter(entity.name);
     if (recipe?.requires && !world.story.has(recipe.requires)) {

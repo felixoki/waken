@@ -18,6 +18,8 @@ import {
   DialogueText,
   Mood,
   NodeId,
+  NoticeKind,
+  Warning,
 } from "../types";
 
 export const dialogue = {
@@ -163,7 +165,14 @@ export const dialogue = {
         player.locked = undefined;
       }
 
-      if (entity.isLocked && player.locked !== entityId) return;
+      if (entity.isLocked && player.locked !== entityId) {
+        handlers.broadcast.notice(socket, {
+          kind: NoticeKind.WARN,
+          warning: Warning.BUSY,
+          entity: entity.name,
+        });
+        return;
+      }
 
       entity.isLocked = true;
       player.locked = entityId;
@@ -178,7 +187,7 @@ export const dialogue = {
         socket,
         world,
         Event.ENTITY_LOCK,
-        { entityId, facing: entity.facing },
+        { entityId, facing: entity.facing, by: player.id },
         entity.map,
         entity.x,
         entity.y,

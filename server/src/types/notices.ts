@@ -20,6 +20,9 @@ export enum Warning {
   CANNOT_USE = "cannot_use",
   TOO_SHALLOW = "too_shallow",
   ENTER_FAILED = "enter_failed",
+  IN_USE = "in_use",
+  BUSY = "busy",
+  PARTY_CLOSED = "party_closed",
   STORE_FULL = "store_full",
   NOT_NEEDED = "not_needed",
   NEEDS_TOOL = "needs_tool",
@@ -45,12 +48,17 @@ export type Notice =
         | Warning.INVENTORY_FULL
         | Warning.TOO_SHALLOW
         | Warning.ENTER_FAILED
+        | Warning.PARTY_CLOSED
         | Warning.STORE_FULL
         | Warning.NOT_NEEDED;
     }
   | {
       kind: NoticeKind.WARN;
-      warning: Warning.CANNOT_ENTER | Warning.CANNOT_USE;
+      warning:
+        | Warning.CANNOT_ENTER
+        | Warning.CANNOT_USE
+        | Warning.IN_USE
+        | Warning.BUSY;
       entity?: EntityName;
     }
   | { kind: NoticeKind.WARN; warning: Warning.NEEDS_TOOL; entity: EntityName };

@@ -29,6 +29,7 @@ export class Entity extends Phaser.GameObjects.Sprite {
   public facing: Direction;
   public moving: Direction[];
   public isLocked: boolean = false;
+  public lockedBy?: string;
   public isStatic: boolean = false;
   public health: number = 100;
   public maxHealth: number = 100;

@@ -36,6 +36,14 @@ const warning = (notice: Extract<Notice, { kind: NoticeKind.WARN }>) => {
       return "The dream isn't deep enough yet";
     case Warning.ENTER_FAILED:
       return "Couldn't get through. Try again";
+    case Warning.IN_USE:
+      return notice.entity
+        ? `Someone is using the ${label(notice.entity).toLowerCase()}`
+        : "Someone is using that";
+    case Warning.BUSY:
+      return notice.entity ? `${speaker(notice.entity)} is busy` : "They're busy";
+    case Warning.PARTY_CLOSED:
+      return "That party has already left";
     case Warning.STORE_FULL:
       return "The store is full";
     case Warning.NOT_NEEDED:

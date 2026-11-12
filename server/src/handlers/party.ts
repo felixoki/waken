@@ -179,7 +179,13 @@ export const party = {
 
     const data = world.parties.get(id);
 
-    if (!data || data.status !== PartyStatus.LOBBY) return;
+    if (!data || data.status !== PartyStatus.LOBBY) {
+      handlers.broadcast.notice(socket, {
+        kind: NoticeKind.WARN,
+        warning: Warning.PARTY_CLOSED,
+      });
+      return;
+    }
     world.parties.addMember(id, player.id);
     handlers.sleep.roster(data, world);
 

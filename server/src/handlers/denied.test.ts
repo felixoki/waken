@@ -18,13 +18,19 @@ import {
 import { redis } from "../db/redis";
 import { pg } from "../db/postgres";
 
-const setup = (entity?: EntityConfig, party?: Party) => {
+const setup = (entity?: EntityConfig, party?: Party, lobby?: Party) => {
   const events: Event[] = [];
   const notices: Notice[] = [];
-  const player = { id: "p", map: MapName.VILLAGE } as PlayerConfig;
+  const player = {
+    id: "p",
+    map: MapName.VILLAGE,
+    x: 0,
+    y: 0,
+    sleep: { bed: "b", isAsleep: true },
+  } as PlayerConfig;
   const world = {
     players: { getBySocketId: () => player },
-    parties: { getByPlayerId: () => party },
+    parties: { getByPlayerId: () => party, get: () => lobby },
     entities: { get: () => entity },
     story: { has: () => false },
   } as unknown as World;
@@ -107,6 +113,76 @@ describe("denied actions warn", () => {
     assert.equal(party.depth, 0);
     assert.deepEqual(ctx.notices, [
       { kind: NoticeKind.WARN, warning: Warning.TOO_SHALLOW },
+    ]);
+  });
+
+  test("chest held by someone else is in use", () => {
+    const chest = {
+      id: "c",
+      name: EntityName.CHEST1,
+      isLocked: true,
+      lockedBy: "other",
+    } as EntityConfig;
+    const ctx = setup(chest);
+
+    handlers.storage.open({ entityId: "c" }, ctx.socket, ctx.world);
+
+    assert.ok(!ctx.events.includes(Event.STORAGE_OPEN));
+    assert.deepEqual(ctx.notices, [
+      {
+        kind: NoticeKind.WARN,
+        warning: Warning.IN_USE,
+        entity: EntityName.CHEST1,
+      },
+    ]);
+  });
+
+  test("own open chest stays silent", () => {
+    const chest = {
+      id: "c",
+      name: EntityName.CHEST1,
+      isLocked: true,
+      lockedBy: "p",
+    } as EntityConfig;
+    const ctx = setup(chest);
+
+    handlers.storage.open({ entityId: "c" }, ctx.socket, ctx.world);
+
+    assert.deepEqual(ctx.notices, []);
+  });
+
+  test("occupied bed is in use", async () => {
+    const bed = {
+      id: "b2",
+      name: EntityName.BED,
+      map: MapName.VILLAGE,
+      x: 0,
+      y: 0,
+      isLocked: true,
+      lockedBy: "other",
+    } as EntityConfig;
+    const ctx = setup(bed);
+
+    await handlers.sleep.enter({ entityId: "b2" }, ctx.socket, ctx.io, ctx.world);
+
+    assert.ok(ctx.events.includes(Event.PLAYER_SLEEP_DENIED));
+    assert.deepEqual(ctx.notices, [
+      { kind: NoticeKind.WARN, warning: Warning.IN_USE, entity: EntityName.BED },
+    ]);
+  });
+
+  test("joining a party that already started says it left", () => {
+    const started = {
+      id: "x",
+      status: PartyStatus.IN_GAME,
+      members: ["q"],
+    } as unknown as Party;
+    const ctx = setup(undefined, undefined, started);
+
+    handlers.party.join("x", ctx.socket, ctx.world);
+
+    assert.deepEqual(ctx.notices, [
+      { kind: NoticeKind.WARN, warning: Warning.PARTY_CLOSED },
     ]);
   });
 });

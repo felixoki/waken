@@ -3,7 +3,9 @@ import {
   Direction,
   EntityName,
   Event,
+  NoticeKind,
   SleepableConfig,
+  Warning,
 } from "@server/types";
 import {
   SLEEP_FRAMES,
@@ -13,6 +15,7 @@ import {
 import { Entity } from "../Entity";
 import { Component } from "./Component";
 import { handlers } from "../handlers";
+import EventBus from "../EventBus";
 
 const TEXTURE = "player-sleeping";
 
@@ -116,8 +119,6 @@ export class SleepableComponent extends Component {
   }
 
   private _sleep(): void {
-    if (this.entity.isLocked) return;
-
     const player = this.entity.scene.managers.players.player;
     if (!player || player.isLocked || handlers.sleep.is(player)) return;
 
@@ -129,6 +130,17 @@ export class SleepableComponent extends Component {
     );
 
     if (distance > SLEEP_RANGE) return;
+
+    if (this.entity.isLocked) {
+      const { lockedBy } = this.entity;
+      if (lockedBy && lockedBy !== player.id)
+        EventBus.emit(Event.NOTIFY, {
+          kind: NoticeKind.WARN,
+          warning: Warning.IN_USE,
+          entity: this.entity.name,
+        });
+      return;
+    }
 
     player.bed = this.entity.id;
 
