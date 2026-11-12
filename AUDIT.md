@@ -50,7 +50,7 @@ Silent failures (no feedback today):
 - `S1.6` ✅ f5e42c2 🟧 No death or wipe screen. The inventory is cleared with no message (`Main.ts:1212-1233, 1302-1321`).
 - `S1.7` ✅ 506c6a9 🟧 Party "Leave" inside the realm wipes the inventory with no confirmation (`Party.tsx:56`, `party.ts:206`).
 - `S1.8` ✅ cb76a58 🟨 Pickup removes the item before the server confirms. If the server rejects it, it vanishes locally but stays on the server (`Pickable.ts:58`).
-- `S1.9` ☐ 🟨 Craft overflow spills on the ground silently. The COLLECT sound plays before the server confirms (`crafter.ts:54`, `Main.ts:926`).
+- `S1.9` ✅ d3d2a23 🟨 Craft overflow spills on the ground silently. The COLLECT sound plays before the server confirms (`crafter.ts:54`, `Main.ts:926`).
 - `S1.10` ☐ 🟨 Upgrade or improve can't afford, or lost a race (`economy.ts:11-33`). The handler isn't passed the `socket`.
 - `S1.11` ☐ 🟨 `PLAYER_TRANSITION_DENIED` carries no reason, e.g. locked area or dream too shallow (`player.ts:387,403`, `party.ts:513`).
 - `S1.12` ☐ 🟨 Bed occupied (`sleep.ts:47`), chest in use (`storage.ts:115`), NPC busy (`dialogue.ts:166`), party join refused (`party.ts:164-171`).
@@ -179,7 +179,7 @@ Silent actions:
   - `S2.27b` ✅ 6ccafdc Tab inventory close plays Inventory Open 00 and stops the open sound (`SfxConfig.stops`).
   - `S2.27d` ☐ Chest, crafter and improvements panels open and close.
   - `S2.27c` ☐ Hotbar switch, dialogue advance, menu clicks, location banner.
-- `S2.28` ☐ ⬜ DRINK and COLLECT play before the server confirms, so they play even when the action is rejected. (PICKUP waits for `ENTITY_PICKED` since S1.5.)
+- `S2.28` ☐ ⬜ DRINK and the courier COLLECT play before the server confirms, so they play even when the action is rejected. (PICKUP waits for `ENTITY_PICKED` since S1.5; the craft COLLECT waits for the `CRAFTER_CRAFT` echo since S1.9.)
 
 Maps:
 - `S2.29` ◐ 2026-11-08 🟧 Isles, Nether and Cave have no music and no ambience. `CAVE_DRIP` and `DUNGEON_DRONE` from `plans/sound.md` were never added. Dungeon and temple share `CANALS`.
