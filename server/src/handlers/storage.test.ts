@@ -206,3 +206,49 @@ describe("storage deposit", () => {
     assert.deepEqual(ctx.player.inventory, [wood(5)]);
   });
 });
+
+const withdraw = (ctx: ReturnType<typeof setup>) =>
+  handlers.storage.move(
+    {
+      source: { zone: SlotZone.STORAGE, index: 0, entityId: "c" },
+      target: { zone: SlotZone.INVENTORY, index: -1 },
+      type: SlotType.ENTITY,
+    },
+    ctx.socket,
+    ctx.world,
+  );
+
+describe("storage withdraw", () => {
+  test("merges into a partial stack before an empty slot", () => {
+    const ctx = setup([null, wood(20)], [wood(10), null]);
+    withdraw(ctx);
+
+    assert.deepEqual(ctx.player.inventory, [null, wood(30)]);
+    assert.deepEqual(ctx.chest.storing, [null, null]);
+  });
+
+  test("leaves what does not fit in the chest", () => {
+    const ctx = setup([stone(1), wood(MAX_STACK - 10)], [wood(30)]);
+    withdraw(ctx);
+
+    assert.deepEqual(ctx.player.inventory, [stone(1), wood(MAX_STACK)]);
+    assert.deepEqual(ctx.chest.storing, [wood(20)]);
+  });
+
+  test("moves nothing into a full inventory", () => {
+    const ctx = setup([stone(1)], [wood(5)]);
+    withdraw(ctx);
+
+    assert.deepEqual(ctx.player.inventory, [stone(1)]);
+    assert.deepEqual(ctx.chest.storing, [wood(5)]);
+  });
+
+  test("refuses a chest the player has not opened", () => {
+    const ctx = setup([null], [wood(5)]);
+    ctx.chest.lockedBy = "other";
+    withdraw(ctx);
+
+    assert.deepEqual(ctx.player.inventory, [null]);
+    assert.deepEqual(ctx.chest.storing, [wood(5)]);
+  });
+});

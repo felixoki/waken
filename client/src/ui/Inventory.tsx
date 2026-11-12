@@ -8,6 +8,7 @@ import {
   Event,
   Item as ItemInterface,
   PartyStatus,
+  SlotType,
   SlotZone,
   SoundName,
   SpellName,
@@ -198,6 +199,19 @@ export function Inventory() {
               dragId={item ? `inventory-${i}` : undefined}
               dropId={`inventory-${i}`}
               dragData={data}
+              onDoubleClick={() => {
+                if (!item || !storageEntityId) return;
+
+                EventBus.emit(Event.SLOT_MOVE, {
+                  source: { zone: SlotZone.INVENTORY, index: i },
+                  target: {
+                    zone: SlotZone.STORAGE,
+                    index: -1,
+                    entityId: storageEntityId,
+                  },
+                  type: SlotType.ENTITY,
+                });
+              }}
               onContextMenu={(e) => {
                 e.preventDefault();
                 if (!item) return;

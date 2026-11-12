@@ -28,6 +28,7 @@ interface Props {
   dragData?: DragData;
   onClick?: (e: React.MouseEvent) => void;
   onContextMenu?: (e: React.MouseEvent) => void;
+  onDoubleClick?: () => void;
 }
 
 export function Item({
@@ -51,6 +52,7 @@ export function Item({
   dragData,
   onClick,
   onContextMenu,
+  onDoubleClick,
 }: Props) {
   const [hovered, setHovered] = useState(false);
   const [above, setAbove] = useState(true);
@@ -72,6 +74,12 @@ export function Item({
     }
 
     onClick?.(e);
+  };
+
+  const doubleClick = (e: React.MouseEvent) => {
+    if (slot.holding || e.shiftKey) return;
+
+    onDoubleClick?.();
   };
 
   const contextMenu = (e: React.MouseEvent) => {
@@ -150,6 +158,7 @@ export function Item({
         className={`${baseClass} ${stateClass}`}
         disabled={disabled && !interactive}
         onClick={disabled ? undefined : click}
+        onDoubleClick={disabled ? undefined : doubleClick}
         onContextMenu={contextMenu}
       >
         {config?.metadata?.icon ? (

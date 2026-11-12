@@ -426,6 +426,30 @@ export const storage = {
     return true;
   },
 
+  withdraw: (
+    player: PlayerConfig,
+    entity: EntityConfig,
+    index: number,
+  ): boolean => {
+    const item = entity.storing?.[index];
+    if (!item || !entity.storing) return false;
+
+    const fit = Math.min(item.quantity, storage.room(player.inventory, item));
+    if (fit <= 0) return false;
+
+    const storing = storage.clone(entity.storing);
+    storing[index] =
+      fit < item.quantity ? { ...item, quantity: item.quantity - fit } : null;
+
+    player.inventory = storage.add(player.inventory, {
+      ...item,
+      quantity: fit,
+    });
+    entity.storing = storing;
+
+    return true;
+  },
+
   move: (
     data: {
       source: SlotReference;
@@ -459,6 +483,24 @@ export const storage = {
       if (!entity || entity.lockedBy !== player.id) return;
 
       if (storage.deposit(player, entity, source.index)) {
+        storage.zone[source.zone].sync(socket, player, source, world);
+        storage.zone[target.zone].sync(socket, player, target, world);
+      }
+
+      return;
+    }
+
+    if (
+      source.zone === SlotZone.STORAGE &&
+      target.zone === SlotZone.INVENTORY &&
+      target.index === -1
+    ) {
+      const entity = source.entityId
+        ? world.entities.get(source.entityId)
+        : undefined;
+      if (!entity || entity.lockedBy !== player.id) return;
+
+      if (storage.withdraw(player, entity, source.index)) {
         storage.zone[source.zone].sync(socket, player, source, world);
         storage.zone[target.zone].sync(socket, player, target, world);
       }

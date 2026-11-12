@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Event, Item as ItemType, SlotZone } from "@server/types";
+import { Event, Item as ItemType, SlotType, SlotZone } from "@server/types";
 import EventBus from "../game/EventBus";
 import { Item } from "./Item";
 import type { DragData } from "./Provider";
@@ -85,6 +85,15 @@ export function Storage() {
               dragId={item && id ? `storage-${i}` : undefined}
               dropId={id ? `storage-${i}` : undefined}
               dragData={data}
+              onDoubleClick={() => {
+                if (!item || !id) return;
+
+                EventBus.emit(Event.SLOT_MOVE, {
+                  source: { zone: SlotZone.STORAGE, index: i, entityId: id },
+                  target: { zone: SlotZone.INVENTORY, index: -1 },
+                  type: SlotType.ENTITY,
+                });
+              }}
             />
           );
         })}

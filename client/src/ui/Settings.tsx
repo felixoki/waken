@@ -31,6 +31,7 @@ const fixed = (current: Bindings) => [
   { action: "Attack / interact", key: "Left mouse" },
   { action: "Demolish", key: "Right mouse" },
   { action: "Aim", key: "Mouse" },
+  { action: "Move stack to or from a chest", key: "Double-click" },
   { action: "Menu", key: "Esc" },
 ];
 
