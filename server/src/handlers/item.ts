@@ -8,6 +8,7 @@ import {
   ImprovementName,
   Item,
   NoticeKind,
+  Warning,
   PartyStatus,
   PlayerConfig,
   LooseKind,
@@ -178,6 +179,8 @@ export const item = {
     world: World,
     from?: EntityName,
   ) => {
+    let spilled = false;
+
     for (const entry of entries) {
       const fit = Math.min(
         entry.quantity,
@@ -198,7 +201,8 @@ export const item = {
         });
       }
 
-      if (entry.quantity > fit)
+      if (entry.quantity > fit) {
+        spilled = true;
         item.spill(
           player,
           { ...entry, quantity: entry.quantity - fit },
@@ -206,7 +210,14 @@ export const item = {
           world,
           6,
         );
+      }
     }
+
+    if (spilled)
+      handlers.broadcast.notice(socket, {
+        kind: NoticeKind.WARN,
+        warning: Warning.INVENTORY_FULL,
+      });
 
     socket.emit(Event.INVENTORY_SYNC, player.inventory);
   },

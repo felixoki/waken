@@ -13,6 +13,7 @@ import {
   Notice,
   NoticeKind,
   PlayerConfig,
+  Warning,
 } from "../types";
 import { INVENTORY_SIZE } from "../globals";
 import { configs } from "../configs";
@@ -43,7 +44,7 @@ describe("item notices", () => {
     void pg.end();
   });
 
-  test("give notices only the amount that fit", () => {
+  test("give warns once when entries spilled", () => {
     const { notices, socket } = capture();
     const player = { inventory: filled(1) } as PlayerConfig;
     const spill = handlers.item.spill;
@@ -67,10 +68,36 @@ describe("item notices", () => {
         soul: undefined,
         from: EntityName.CITIZEN11,
       },
+      { kind: NoticeKind.WARN, warning: Warning.INVENTORY_FULL },
     ]);
   });
 
-  test("give notices nothing when nothing fit", () => {
+  test("give does not warn when everything fit", () => {
+    const { notices, socket } = capture();
+    const player = { inventory: filled(2) } as PlayerConfig;
+    const spill = handlers.item.spill;
+    let spills = 0;
+    handlers.item.spill = () => {
+      spills++;
+    };
+
+    handlers.item.give(
+      player,
+      [{ name: EntityName.SOULSTONE, quantity: 2, stackable: false }],
+      socket,
+      {} as World,
+    );
+
+    handlers.item.spill = spill;
+
+    assert.equal(spills, 0);
+    assert.deepEqual(
+      notices.map((n) => n.kind),
+      [NoticeKind.ITEM],
+    );
+  });
+
+  test("give only warns when nothing fit", () => {
     const { notices, socket } = capture();
     const player = { inventory: filled(0) } as PlayerConfig;
     const spill = handlers.item.spill;
@@ -78,14 +105,19 @@ describe("item notices", () => {
 
     handlers.item.give(
       player,
-      [{ name: EntityName.SOULSTONE, quantity: 1, stackable: false }],
+      [
+        { name: EntityName.SOULSTONE, quantity: 1, stackable: false },
+        { name: EntityName.SOULSTONE, quantity: 1, stackable: false },
+      ],
       socket,
       {} as World,
     );
 
     handlers.item.spill = spill;
 
-    assert.deepEqual(notices, []);
+    assert.deepEqual(notices, [
+      { kind: NoticeKind.WARN, warning: Warning.INVENTORY_FULL },
+    ]);
   });
 
   test("deposit notices the ledger total", () => {

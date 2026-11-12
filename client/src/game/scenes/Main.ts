@@ -1010,7 +1010,6 @@ export class MainScene extends Phaser.Scene {
       Event.CRAFTER_CRAFT,
       (data: { crafter: string; output: string; entityId?: string }) => {
         this.managers.socket.emit(Event.CRAFTER_CRAFT, data);
-        this.managers.sound.play.sfx(SoundName.COLLECT);
       },
     );
 
@@ -1043,6 +1042,10 @@ export class MainScene extends Phaser.Scene {
      */
     this.managers.socket.on(Event.ECONOMY_UPDATE, (data: EconomySnapshot) => {
       EventBus.emit(Event.ECONOMY_UPDATE, data);
+    });
+
+    this.managers.socket.on(Event.CRAFTER_CRAFT, () => {
+      this.managers.sound.play.sfx(SoundName.COLLECT);
     });
 
     this.managers.socket.on(Event.NOTIFY, (notice: Notice) => {

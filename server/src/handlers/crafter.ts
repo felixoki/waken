@@ -1,5 +1,10 @@
 import { Server, Socket } from "socket.io";
-import { ComponentName, EntityName, ImprovementName } from "../types/index.js";
+import {
+  ComponentName,
+  EntityName,
+  Event,
+  ImprovementName,
+} from "../types/index.js";
 import { RANGE_INTERACTING } from "../globals.js";
 import { World } from "../World.js";
 import { configs } from "../configs/index.js";
@@ -58,6 +63,7 @@ export const crafter = {
       world,
       data.crafter,
     );
+    socket.emit(Event.CRAFTER_CRAFT);
     handlers.broadcast.store(io, world);
     handlers.broadcast.economy(io, world);
   },
