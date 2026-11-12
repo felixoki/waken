@@ -54,7 +54,7 @@ Silent failures (no feedback today):
 - `S1.10` ✖ not reachable: buttons disable when unaffordable, race losers get the broadcast toast 🟨 Upgrade or improve can't afford, or lost a race (`economy.ts:11-33`). The handler isn't passed the `socket`.
 - `S1.11` ✅ 7a214c1 🟨 `PLAYER_TRANSITION_DENIED` carries no reason, e.g. locked area or dream too shallow (`player.ts:387,403`, `party.ts:513`).
 - `S1.12` ☐ 🟨 Bed occupied (`sleep.ts:47`), chest in use (`storage.ts:115`), NPC busy (`dialogue.ts:166`), party join refused (`party.ts:164-171`).
-- `S1.13` ☐ 🟨 Wrong tool: the rock or tree just becomes non-interactive. It should show "Needs a pickaxe" (`Mineable.ts:43`, `Fellable.ts:37`).
+- `S1.13` ✅ 5dee3d2 🟨 Wrong tool: the rock or tree just becomes non-interactive. It should show "Needs a pickaxe" (`Mineable.ts:43`, `Fellable.ts:37`).
 - `S1.14` ☐ 🟨 No mana, or casting in a sacred map (`Casting.ts:98`, `combat.ts:38`).
 - `S1.15` ✅ df325ab 🟨 Courier deposit into a full store plays COLLECT anyway (`item.ts:61`, `Main.ts:849`).
 - `S1.16` ☐ ⬜ Food plays DRINK. Health potions can be drunk at full health (`item.ts:236`, `Main.ts:836`).
