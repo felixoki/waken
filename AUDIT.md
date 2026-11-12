@@ -56,7 +56,7 @@ Silent failures (no feedback today):
 - `S1.12` ☐ 🟨 Bed occupied (`sleep.ts:47`), chest in use (`storage.ts:115`), NPC busy (`dialogue.ts:166`), party join refused (`party.ts:164-171`).
 - `S1.13` ☐ 🟨 Wrong tool: the rock or tree just becomes non-interactive. It should show "Needs a pickaxe" (`Mineable.ts:43`, `Fellable.ts:37`).
 - `S1.14` ☐ 🟨 No mana, or casting in a sacred map (`Casting.ts:98`, `combat.ts:38`).
-- `S1.15` ☐ 🟨 Courier deposit into a full store plays COLLECT anyway (`item.ts:61`, `Main.ts:849`).
+- `S1.15` ✅ df325ab 🟨 Courier deposit into a full store plays COLLECT anyway (`item.ts:61`, `Main.ts:849`).
 - `S1.16` ☐ ⬜ Food plays DRINK. Health potions can be drunk at full health (`item.ts:236`, `Main.ts:836`).
 - `S1.17` ☐ ⬜ Build panel with no hammer, or on a non-build map: no hint (`Build.ts:41`).
 
@@ -179,7 +179,7 @@ Silent actions:
   - `S2.27b` ✅ 6ccafdc Tab inventory close plays Inventory Open 00 and stops the open sound (`SfxConfig.stops`).
   - `S2.27d` ☐ Chest, crafter and improvements panels open and close.
   - `S2.27c` ☐ Hotbar switch, dialogue advance, menu clicks, location banner.
-- `S2.28` ☐ ⬜ DRINK and the courier COLLECT play before the server confirms, so they play even when the action is rejected. (PICKUP waits for `ENTITY_PICKED` since S1.5; the craft COLLECT waits for the `CRAFTER_CRAFT` echo since S1.9.)
+- `S2.28` ☐ ⬜ DRINK plays before the server confirms, so it plays even when the action is rejected. (PICKUP waits for `ENTITY_PICKED` since S1.5; COLLECT waits for the `CRAFTER_CRAFT` and `ITEM_COURIER` echoes since S1.9 and S1.15.)
 
 Maps:
 - `S2.29` ◐ 2026-11-08 🟧 Isles, Nether and Cave have no music and no ambience. `CAVE_DRIP` and `DUNGEON_DRONE` from `plans/sound.md` were never added. Dungeon and temple share `CANALS`.
