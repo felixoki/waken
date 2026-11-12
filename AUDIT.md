@@ -72,7 +72,7 @@ Inventory, chest and crafter:
 Panels and input:
 - `S1.25` ✅ 226ba91 🟧 Esc only toggles pause. It never closes a chest, crafter, dialogue, party screen or context menu (`Input.ts:60`).
 - `S1.26` ✖ worlds should not pause, menu stays a non-pausing overlay 🟧 Input leaks under the pause menu (WASD, Space, Q/E, Tab). Solo worlds don't pause (`Settings.tsx:117`). Reuse `InputManager.mute`.
-- `S1.27` ☐ 🟨 Dragon form desyncs Tab: some panels ignore it and some don't, and the desync is permanent (`Economy.tsx:66`, `Seeds.tsx:13`, `Build.tsx:15` vs `Inventory.tsx:46`). Use one shared `uiOpen` state.
+- `S1.27` ✅ f7e4b9f 🟨 Dragon form desyncs Tab: some panels ignore it and some don't, and the desync is permanent (`Economy.tsx:66`, `Seeds.tsx:13`, `Build.tsx:15` vs `Inventory.tsx:46`). Use one shared `uiOpen` state.
 - `S1.28` ☐ 🟨 Improvements never closes when you walk away (`Improvements.tsx:15`). Storage, Crafter and Improvements have no close button.
 - `S1.29` ☐ 🟨 No number keys or mouse wheel for hotbar slots (`Input.ts:106`).
 - `S1.30` ☐ ⬜ Opening Crafter or Improvements depends on listener registration order (`Inventory.tsx:70`). Chart overlaps Economy (`Chart.tsx:78`). The seed or build ghost stays after the panel closes.
