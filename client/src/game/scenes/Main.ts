@@ -927,7 +927,6 @@ export class MainScene extends Phaser.Scene {
 
     EventBus.on(Event.ITEM_COURIER, (data: { index: number }) => {
       this.managers.socket.emit(Event.ITEM_COURIER, data);
-      this.managers.sound.play.sfx(SoundName.COLLECT);
     });
 
     EventBus.on(
@@ -1045,6 +1044,10 @@ export class MainScene extends Phaser.Scene {
     });
 
     this.managers.socket.on(Event.CRAFTER_CRAFT, () => {
+      this.managers.sound.play.sfx(SoundName.COLLECT);
+    });
+
+    this.managers.socket.on(Event.ITEM_COURIER, () => {
       this.managers.sound.play.sfx(SoundName.COLLECT);
     });
 

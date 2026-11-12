@@ -81,7 +81,26 @@ export const item = {
     const player = world.players.getBySocketId(socket.id);
     if (!player || !world.economy.has(ImprovementName.COURIER)) return;
 
-    item.deposit(player, [data.index], socket, io, world);
+    const slot = player.inventory[data.index];
+    if (!slot || slot.quantity <= 0) return;
+
+    if (!item.collectable(slot)) {
+      handlers.broadcast.notice(socket, {
+        kind: NoticeKind.WARN,
+        warning: Warning.NOT_NEEDED,
+      });
+      return;
+    }
+
+    if (item.deposit(player, [data.index], socket, io, world)) {
+      socket.emit(Event.ITEM_COURIER);
+      return;
+    }
+
+    handlers.broadcast.notice(socket, {
+      kind: NoticeKind.WARN,
+      warning: Warning.STORE_FULL,
+    });
   },
 
   handOver: (

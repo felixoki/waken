@@ -144,6 +144,71 @@ describe("item notices", () => {
     assert.deepEqual(notices, [{ kind: NoticeKind.LEDGER, total: 3 }]);
   });
 
+  const courier = (slot: Item, room: number) => {
+    const events: Event[] = [];
+    const notices: Notice[] = [];
+    const socket = {
+      id: "s1",
+      emit: (event: Event, data: unknown) => {
+        events.push(event);
+        if (event === Event.NOTIFY) notices.push(data as Notice);
+      },
+    } as unknown as Socket;
+    const player = { inventory: [slot, null] } as PlayerConfig;
+    const world = {
+      players: { getBySocketId: () => player },
+      economy: { has: () => true, room: () => room },
+      items: { add: () => {} },
+    } as unknown as World;
+    const { economy, store } = handlers.broadcast;
+    handlers.broadcast.economy = () => {};
+    handlers.broadcast.store = () => {};
+
+    handlers.item.courier({ index: 0 }, socket, {} as Server, world);
+
+    handlers.broadcast.economy = economy;
+    handlers.broadcast.store = store;
+
+    return { events, notices, player };
+  };
+
+  test("courier confirms a deposit", () => {
+    const { events, notices, player } = courier(
+      { name: EntityName.WOOD, quantity: 4, stackable: true },
+      10,
+    );
+
+    assert.ok(events.includes(Event.ITEM_COURIER));
+    assert.deepEqual(notices, [{ kind: NoticeKind.LEDGER, total: 4 }]);
+    assert.equal(player.inventory[0], null);
+  });
+
+  test("courier warns when the store is full", () => {
+    const { events, notices, player } = courier(
+      { name: EntityName.WOOD, quantity: 4, stackable: true },
+      0,
+    );
+
+    assert.ok(!events.includes(Event.ITEM_COURIER));
+    assert.deepEqual(notices, [
+      { kind: NoticeKind.WARN, warning: Warning.STORE_FULL },
+    ]);
+    assert.equal(player.inventory[0]?.quantity, 4);
+  });
+
+  test("courier warns when the village has no use for the item", () => {
+    assert.ok(!configs.collectables.has(EntityName.SOULSTONE));
+    const { events, notices } = courier(
+      { name: EntityName.SOULSTONE, quantity: 1, stackable: false },
+      10,
+    );
+
+    assert.ok(!events.includes(Event.ITEM_COURIER));
+    assert.deepEqual(notices, [
+      { kind: NoticeKind.WARN, warning: Warning.NOT_NEEDED },
+    ]);
+  });
+
   test("spill marks the item as a loose drop", () => {
     const created: Omit<EntityConfig, "id" | "createdAt">[] = [];
     const create = handlers.entity.create;

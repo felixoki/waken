@@ -36,6 +36,10 @@ const warning = (notice: Extract<Notice, { kind: NoticeKind.WARN }>) => {
       return "The dream isn't deep enough yet";
     case Warning.ENTER_FAILED:
       return "Couldn't get through. Try again";
+    case Warning.STORE_FULL:
+      return "The store is full";
+    case Warning.NOT_NEEDED:
+      return "The village has no use for that";
   }
 };
 

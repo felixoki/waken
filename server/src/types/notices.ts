@@ -20,6 +20,8 @@ export enum Warning {
   CANNOT_USE = "cannot_use",
   TOO_SHALLOW = "too_shallow",
   ENTER_FAILED = "enter_failed",
+  STORE_FULL = "store_full",
+  NOT_NEEDED = "not_needed",
 }
 
 export type Notice =
@@ -41,7 +43,9 @@ export type Notice =
       warning:
         | Warning.INVENTORY_FULL
         | Warning.TOO_SHALLOW
-        | Warning.ENTER_FAILED;
+        | Warning.ENTER_FAILED
+        | Warning.STORE_FULL
+        | Warning.NOT_NEEDED;
     }
   | {
       kind: NoticeKind.WARN;
