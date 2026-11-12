@@ -152,3 +152,57 @@ describe("storage drive", () => {
     assert.deepEqual(animated, [true, false]);
   });
 });
+
+const deposit = (ctx: ReturnType<typeof setup>) =>
+  handlers.storage.move(
+    {
+      source: { zone: SlotZone.INVENTORY, index: 0 },
+      target: { zone: SlotZone.STORAGE, index: -1, entityId: "c" },
+      type: undefined as unknown as SlotType,
+    },
+    ctx.socket,
+    ctx.world,
+  );
+
+describe("storage deposit", () => {
+  test("merges into a partial stack when no slot is empty", () => {
+    const ctx = setup([wood(10)], [stone(1), wood(20)]);
+    deposit(ctx);
+
+    assert.deepEqual(ctx.chest.storing, [stone(1), wood(30)]);
+    assert.deepEqual(ctx.player.inventory, [null]);
+  });
+
+  test("tops up a stack and puts the rest in an empty slot", () => {
+    const ctx = setup([wood(30)], [wood(MAX_STACK - 10), null]);
+    deposit(ctx);
+
+    assert.deepEqual(ctx.chest.storing, [wood(MAX_STACK), wood(20)]);
+    assert.deepEqual(ctx.player.inventory, [null]);
+  });
+
+  test("leaves what does not fit in the inventory", () => {
+    const ctx = setup([wood(30)], [wood(MAX_STACK - 10), stone(1)]);
+    deposit(ctx);
+
+    assert.deepEqual(ctx.chest.storing, [wood(MAX_STACK), stone(1)]);
+    assert.deepEqual(ctx.player.inventory, [wood(20)]);
+  });
+
+  test("moves nothing into a full chest", () => {
+    const ctx = setup([wood(5)], [wood(MAX_STACK), stone(1)]);
+    deposit(ctx);
+
+    assert.deepEqual(ctx.chest.storing, [wood(MAX_STACK), stone(1)]);
+    assert.deepEqual(ctx.player.inventory, [wood(5)]);
+  });
+
+  test("refuses a chest the player has not opened", () => {
+    const ctx = setup([wood(5)], [null]);
+    ctx.chest.lockedBy = "other";
+    deposit(ctx);
+
+    assert.deepEqual(ctx.chest.storing, [null]);
+    assert.deepEqual(ctx.player.inventory, [wood(5)]);
+  });
+});

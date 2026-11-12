@@ -5,6 +5,7 @@ import {
   ConverterConfig,
   NoticeKind,
   Warning,
+  EntityConfig,
   EntityName,
   Item,
   Event,
@@ -404,6 +405,27 @@ export const storage = {
     });
   },
 
+  deposit: (
+    player: PlayerConfig,
+    entity: EntityConfig,
+    index: number,
+  ): boolean => {
+    const item = player.inventory[index];
+    if (!item || !entity.storing) return false;
+
+    const fit = Math.min(item.quantity, storage.room(entity.storing, item));
+    if (fit <= 0) return false;
+
+    const inventory = storage.clone(player.inventory);
+    inventory[index] =
+      fit < item.quantity ? { ...item, quantity: item.quantity - fit } : null;
+
+    entity.storing = storage.add(entity.storing, { ...item, quantity: fit });
+    player.inventory = inventory;
+
+    return true;
+  },
+
   move: (
     data: {
       source: SlotReference;
@@ -425,6 +447,24 @@ export const storage = {
       source.entityId === target.entityId
     )
       return;
+
+    if (
+      source.zone === SlotZone.INVENTORY &&
+      target.zone === SlotZone.STORAGE &&
+      target.index === -1
+    ) {
+      const entity = target.entityId
+        ? world.entities.get(target.entityId)
+        : undefined;
+      if (!entity || entity.lockedBy !== player.id) return;
+
+      if (storage.deposit(player, entity, source.index)) {
+        storage.zone[source.zone].sync(socket, player, source, world);
+        storage.zone[target.zone].sync(socket, player, target, world);
+      }
+
+      return;
+    }
 
     const zone = {
       source: storage.zone[source.zone],
