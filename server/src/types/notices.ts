@@ -16,6 +16,10 @@ export enum NoticeKind {
 
 export enum Warning {
   INVENTORY_FULL = "inventory_full",
+  CANNOT_ENTER = "cannot_enter",
+  CANNOT_USE = "cannot_use",
+  TOO_SHALLOW = "too_shallow",
+  ENTER_FAILED = "enter_failed",
 }
 
 export type Notice =
@@ -32,4 +36,15 @@ export type Notice =
   | { kind: NoticeKind.PLAYER | NoticeKind.PARTY; id: string; joined: boolean }
   | { kind: NoticeKind.TIER; tier: number }
   | { kind: NoticeKind.IMPROVEMENT; name: ImprovementName }
-  | { kind: NoticeKind.WARN; warning: Warning };
+  | {
+      kind: NoticeKind.WARN;
+      warning:
+        | Warning.INVENTORY_FULL
+        | Warning.TOO_SHALLOW
+        | Warning.ENTER_FAILED;
+    }
+  | {
+      kind: NoticeKind.WARN;
+      warning: Warning.CANNOT_ENTER | Warning.CANNOT_USE;
+      entity?: EntityName;
+    };

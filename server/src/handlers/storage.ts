@@ -3,6 +3,8 @@ import { MAX_STACK } from "../globals";
 import {
   ComponentName,
   ConverterConfig,
+  NoticeKind,
+  Warning,
   EntityName,
   Item,
   Event,
@@ -126,7 +128,14 @@ export const storage = {
     if (!entity || entity.isLocked || !player) return;
 
     const recipe = storage.converter(entity.name);
-    if (recipe?.requires && !world.story.has(recipe.requires)) return;
+    if (recipe?.requires && !world.story.has(recipe.requires)) {
+      handlers.broadcast.notice(socket, {
+        kind: NoticeKind.WARN,
+        warning: Warning.CANNOT_USE,
+        entity: entity.name,
+      });
+      return;
+    }
 
     if (!entity.storing) {
       const def = configs.entities[entity.name];

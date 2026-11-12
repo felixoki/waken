@@ -20,8 +20,23 @@ interface Row {
   leaving: boolean;
 }
 
-const WARNINGS: Record<Warning, string> = {
-  [Warning.INVENTORY_FULL]: "Inventory full",
+const warning = (notice: Extract<Notice, { kind: NoticeKind.WARN }>) => {
+  switch (notice.warning) {
+    case Warning.INVENTORY_FULL:
+      return "Inventory full";
+    case Warning.CANNOT_ENTER:
+      return notice.entity
+        ? `Can't enter the ${label(notice.entity).toLowerCase()} yet`
+        : "Can't go in there yet";
+    case Warning.CANNOT_USE:
+      return notice.entity
+        ? `Can't use the ${label(notice.entity).toLowerCase()} yet`
+        : "Can't use that yet";
+    case Warning.TOO_SHALLOW:
+      return "The dream isn't deep enough yet";
+    case Warning.ENTER_FAILED:
+      return "Couldn't get through. Try again";
+  }
 };
 
 function mergeKey(notice: Notice): string | null {
@@ -172,7 +187,7 @@ function content(row: Row): {
 
     case NoticeKind.WARN:
       return {
-        text: WARNINGS[notice.warning],
+        text: warning(notice),
         accent: "shadow-[inset_3px_0_0_var(--color-amber-500)]",
       };
   }

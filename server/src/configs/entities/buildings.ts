@@ -244,6 +244,9 @@ export const buildings: Partial<Record<EntityName, EntityDefinition>> = {
     ],
     states: [],
     behaviors: [],
+    metadata: {
+      displayName: "Mill",
+    },
   },
   [EntityName.BARN]: {
     facing: Direction.DOWN,

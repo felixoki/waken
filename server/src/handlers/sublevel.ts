@@ -4,8 +4,10 @@ import {
   Event,
   EntityConfig,
   EntityName,
+  NoticeKind,
   PlayerConfig,
   TiledMap,
+  Warning,
 } from "../types";
 import { Landmark } from "../types/generation.js";
 import { World } from "../World";
@@ -61,6 +63,10 @@ export const sublevel = {
         world.sublevels.removeInstance(entranceId);
 
       socket.emit(Event.PLAYER_TRANSITION_DENIED);
+      handlers.broadcast.notice(socket, {
+        kind: NoticeKind.WARN,
+        warning: Warning.ENTER_FAILED,
+      });
       return;
     }
 

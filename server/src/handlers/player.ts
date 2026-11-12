@@ -10,6 +10,7 @@ import {
   Item,
   Modifier,
   NoticeKind,
+  Warning,
   Slot,
   SlotType,
   Input,
@@ -399,6 +400,11 @@ export const player = {
 
     if (to.requires && !world.story.has(to.requires)) {
       socket.emit(Event.PLAYER_TRANSITION_DENIED);
+      handlers.broadcast.notice(socket, {
+        kind: NoticeKind.WARN,
+        warning: Warning.CANNOT_ENTER,
+        entity: data.from ? world.entities.get(data.from)?.name : undefined,
+      });
       return;
     }
 

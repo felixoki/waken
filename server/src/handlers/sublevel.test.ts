@@ -65,8 +65,10 @@ describe("sublevel.enter", () => {
     assert.deepEqual(events, [
       Event.SUBLEVEL_START_LOADING,
       Event.PLAYER_TRANSITION_DENIED,
+      Event.NOTIFY,
       Event.SUBLEVEL_START_LOADING,
       Event.PLAYER_TRANSITION_DENIED,
+      Event.NOTIFY,
     ]);
   });
 });

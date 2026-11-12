@@ -12,6 +12,7 @@ import {
   PlayerConfig,
   TiledMap,
   Transition,
+  Warning,
   Wipe,
 } from "../types";
 import { Landmark } from "../types/generation.js";
@@ -501,6 +502,10 @@ export const party = {
     if (!ok) {
       data.status = PartyStatus.LOBBY;
       io.to(`party:${data.id}`).emit(Event.PLAYER_TRANSITION_DENIED);
+      handlers.broadcast.notice(io.to(`party:${data.id}`), {
+        kind: NoticeKind.WARN,
+        warning: Warning.ENTER_FAILED,
+      });
 
       for (const memberId of data.members)
         handlers.sleep.wake(memberId, io, world);
@@ -531,7 +536,13 @@ export const party = {
         level.map === transition.to &&
         (level.requires ?? 0) <= data.unlocked,
     );
-    if (!next) return false;
+    if (!next) {
+      handlers.broadcast.notice(socket, {
+        kind: NoticeKind.WARN,
+        warning: Warning.TOO_SHALLOW,
+      });
+      return false;
+    }
 
     const prevDepth = data.depth;
     const prevMap = levels[prevDepth].map;
@@ -546,6 +557,10 @@ export const party = {
     if (!ok) {
       data.depth = prevDepth;
       socket.to(`party:${data.id}`).emit(Event.PLAYER_TRANSITION_DENIED);
+      handlers.broadcast.notice(io.to(`party:${data.id}`), {
+        kind: NoticeKind.WARN,
+        warning: Warning.ENTER_FAILED,
+      });
       return false;
     }
 
