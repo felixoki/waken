@@ -577,6 +577,7 @@ export const DELAY_ATTACK = 150;
 export const DURATION_COMBO_LOCK = 400;
 export const DURATION_FINISHER_LOCK = 600;
 export const DURATION_COMBO_WINDOW = 400;
+export const DURATION_FIZZLE = 300;
 export const DELAY_FLURRY_WINDOW = 70;
 
 /** Combat */

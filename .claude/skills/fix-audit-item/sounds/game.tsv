@@ -236,6 +236,7 @@ spells/breath_fire2.ogg	spells	ogg	opus	1.57	1	48000	-2.2	-21.1	1785097811
 spells/breath_fire3.ogg	spells	ogg	opus	1.57	1	48000	-4.3	-20.8	1785097811
 spells/catch_soul.ogg	spells	ogg	vorbis	2.36	2	44100	-1.7	-18.4	1790797467
 spells/fire_wave.ogg	spells	ogg	vorbis	3.66	2	48000	-5.5	-25.5	1790797763
+spells/fizzle.ogg	spells	ogg	opus	0.71	1	48000	-11.5	-27.7	1794483265
 spells/gain_momentum.ogg	spells	ogg	vorbis	4.37	2	48000	-7.3	-23.9	1790796101
 spells/grasp.ogg	spells	ogg	vorbis	4.71	2	48000	-6.5	-26.3	1790796051
 spells/grease.ogg	spells	ogg	vorbis	2.04	2	44100	-1.1	-12.3	1790797930

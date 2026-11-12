@@ -23,6 +23,8 @@ export enum Warning {
   IN_USE = "in_use",
   BUSY = "busy",
   PARTY_CLOSED = "party_closed",
+  NO_MANA = "no_mana",
+  SACRED = "sacred",
   STORE_FULL = "store_full",
   NOT_NEEDED = "not_needed",
   NEEDS_TOOL = "needs_tool",
@@ -49,6 +51,8 @@ export type Notice =
         | Warning.TOO_SHALLOW
         | Warning.ENTER_FAILED
         | Warning.PARTY_CLOSED
+        | Warning.NO_MANA
+        | Warning.SACRED
         | Warning.STORE_FULL
         | Warning.NOT_NEEDED;
     }

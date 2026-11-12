@@ -44,6 +44,10 @@ const warning = (notice: Extract<Notice, { kind: NoticeKind.WARN }>) => {
       return notice.entity ? `${speaker(notice.entity)} is busy` : "They're busy";
     case Warning.PARTY_CLOSED:
       return "That party has already left";
+    case Warning.NO_MANA:
+      return "Not enough mana";
+    case Warning.SACRED:
+      return "Magic doesn't work here";
     case Warning.STORE_FULL:
       return "The store is full";
     case Warning.NOT_NEEDED:
@@ -64,9 +68,10 @@ function mergeKey(notice: Notice): string | null {
     case NoticeKind.LEDGER:
       return NoticeKind.LEDGER;
     case NoticeKind.WARN:
-      return notice.warning === Warning.NEEDS_TOOL
-        ? `tool:${notice.entity}`
-        : null;
+      if (notice.warning === Warning.NEEDS_TOOL) return `tool:${notice.entity}`;
+      if (notice.warning === Warning.NO_MANA || notice.warning === Warning.SACRED)
+        return `warn:${notice.warning}`;
+      return null;
     default:
       return null;
   }

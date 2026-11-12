@@ -6,10 +6,13 @@ import {
   EffectName,
   EntityName,
   Event,
+  NoticeKind,
   SlotType,
+  SoundName,
   SpellConfig,
   SpellName,
   StateName,
+  Warning,
 } from "@server/types";
 import { Entity } from "../Entity";
 import { Hitbox } from "../Hitbox";
@@ -27,6 +30,20 @@ import { vfx } from "../vfx";
 import type { Scene } from "../scenes/Scene";
 
 export const combat = {
+  blocked: (entity: Entity): Warning.SACRED | undefined => {
+    const player = entity.scene.managers.players.get(entity.id);
+    if (!player?.isControllable || player.isFreecast) return;
+    if (!configs.maps[player.map]?.isSacred) return;
+
+    const hotbar = player.getComponent<HotbarComponent>(ComponentName.HOTBAR);
+    return hotbar?.get()?.type === SlotType.SPELL ? Warning.SACRED : undefined;
+  },
+
+  fizzle: (entity: Entity, warning: Warning.NO_MANA | Warning.SACRED) => {
+    EventBus.emit(Event.NOTIFY, { kind: NoticeKind.WARN, warning });
+    entity.scene.managers.sound.play.sfx(SoundName.FIZZLE);
+  },
+
   resolve: (entity: Entity): SpellConfig | null => {
     const player = entity.scene.managers.players.get(entity.id);
 

@@ -125,6 +125,156 @@ packs/100-CC0-wood-metal-SFX/wood_slam_03.ogg	100-CC0-wood-metal-SFX	ogg	vorbis	
 packs/100-CC0-wood-metal-SFX/wood_slam_04.ogg	100-CC0-wood-metal-SFX	ogg	vorbis	0.39	2	48000	-3.9	-22.9	1530645461
 packs/100-CC0-wood-metal-SFX/wood_squeak_01.ogg	100-CC0-wood-metal-SFX	ogg	vorbis	0.48	2	48000	-0.7	-26.9	1530560294
 packs/100-CC0-wood-metal-SFX/wood_squeak_02.ogg	100-CC0-wood-metal-SFX	ogg	vorbis	0.39	2	48000	-0.0	-26.6	1530560330
+packs/150gameeffectsounds/01_combat_melee/Impact_01_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.24	1	44100	-0.0	-16.5	1793117599
+packs/150gameeffectsounds/01_combat_melee/Impact_02_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.24	1	44100	-0.0	-17.6	1793117599
+packs/150gameeffectsounds/01_combat_melee/Retro Impact 20_s05.wav	150gameeffectsounds	wav	pcm_s16le	2.21	2	44100	-0.0	-17.3	1793117599
+packs/150gameeffectsounds/01_combat_melee/SmallImpact_01_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.27	1	44100	-5.6	-27.0	1793117599
+packs/150gameeffectsounds/01_combat_melee/SmallImpact_02_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.17	1	44100	-5.6	-25.1	1793117599
+packs/150gameeffectsounds/01_combat_melee/SmallImpact_03_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.24	1	44100	-5.6	-26.1	1793117599
+packs/150gameeffectsounds/01_combat_melee/draw_knife1_48kHz_16bit_0.4s_12000eb6_s03.wav	150gameeffectsounds	wav	pcm_s16le	0.40	2	48000	-24.3	-44.7	1792955913
+packs/150gameeffectsounds/01_combat_melee/draw_knife2_48kHz_16bit_0.45s_51d1db1d_s03.wav	150gameeffectsounds	wav	pcm_s16le	0.45	2	48000	-22.9	-41.3	1792955913
+packs/150gameeffectsounds/01_combat_melee/draw_knife3_48kHz_16bit_0.48s_4353b697_s03.wav	150gameeffectsounds	wav	pcm_s16le	0.48	2	48000	-11.4	-38.6	1792955913
+packs/150gameeffectsounds/01_combat_melee/impact_punch_heavy_000_48kHz_16bit_0.65s_8fb58ba7_s02.wav	150gameeffectsounds	wav	pcm_s16le	0.65	2	48000	-1.0	-18.0	1792955911
+packs/150gameeffectsounds/01_combat_melee/impact_punch_heavy_001_48kHz_16bit_0.54s_fb104b0a_s02.wav	150gameeffectsounds	wav	pcm_s16le	0.54	2	48000	-1.2	-17.5	1792955911
+packs/150gameeffectsounds/01_combat_melee/impact_punch_heavy_002_48kHz_16bit_0.46s_565485a1_s02.wav	150gameeffectsounds	wav	pcm_s16le	0.46	2	48000	-1.0	-16.6	1792955911
+packs/150gameeffectsounds/01_combat_melee/impact_punch_heavy_003_48kHz_16bit_0.47s_2546df80_s02.wav	150gameeffectsounds	wav	pcm_s16le	0.47	2	48000	-0.9	-17.2	1792955911
+packs/150gameeffectsounds/01_combat_melee/impact_punch_heavy_004_48kHz_16bit_0.54s_b437d453_s02.wav	150gameeffectsounds	wav	pcm_s16le	0.54	2	48000	-1.0	-17.4	1792955911
+packs/150gameeffectsounds/01_combat_melee/impact_punch_medium_000_48kHz_16bit_0.36s_bd322da3_s02.wav	150gameeffectsounds	wav	pcm_s16le	0.36	2	48000	-1.1	-16.4	1792955911
+packs/150gameeffectsounds/01_combat_melee/impact_punch_medium_001_48kHz_16bit_0.35s_bfeb7339_s02.wav	150gameeffectsounds	wav	pcm_s16le	0.35	2	48000	-1.1	-16.2	1792955911
+packs/150gameeffectsounds/01_combat_melee/impact_punch_medium_002_48kHz_16bit_0.42s_212c5895_s02.wav	150gameeffectsounds	wav	pcm_s16le	0.42	2	48000	-0.8	-17.6	1792955911
+packs/150gameeffectsounds/01_combat_melee/impact_punch_medium_003_48kHz_16bit_0.36s_a434f34d_s02.wav	150gameeffectsounds	wav	pcm_s16le	0.36	2	48000	-0.9	-17.2	1792955911
+packs/150gameeffectsounds/01_combat_melee/impact_punch_medium_004_48kHz_16bit_0.44s_0fa50bbe_s02.wav	150gameeffectsounds	wav	pcm_s16le	0.44	2	48000	-1.0	-17.7	1792955911
+packs/150gameeffectsounds/01_combat_melee/knife_slice2_48kHz_16bit_0.56s_d1b73212_s03.wav	150gameeffectsounds	wav	pcm_s16le	0.56	2	48000	-0.4	-20.1	1792955913
+packs/150gameeffectsounds/01_combat_melee/knife_slice_48kHz_16bit_0.51s_9438a1db_s03.wav	150gameeffectsounds	wav	pcm_s16le	0.51	2	48000	-1.3	-20.8	1792955913
+packs/150gameeffectsounds/01_combat_melee/slime_000_48kHz_16bit_0.5s_691d3d6e_s04.wav	150gameeffectsounds	wav	pcm_s16le	0.50	2	48000	-0.9	-26.4	1792955914
+packs/150gameeffectsounds/01_combat_melee/slime_001_48kHz_16bit_4.71s_56e4987f_s04.wav	150gameeffectsounds	wav	pcm_s16le	4.71	2	48000	-0.9	-23.7	1792955914
+packs/150gameeffectsounds/02_combat_ranged/HeavyShot_01_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.65	1	44100	-0.0	-19.5	1793117599
+packs/150gameeffectsounds/02_combat_ranged/HeavyShot_02_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.56	1	44100	-0.0	-18.7	1793117599
+packs/150gameeffectsounds/02_combat_ranged/HeavyShot_03_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.65	1	44100	-0.0	-19.5	1793117599
+packs/150gameeffectsounds/02_combat_ranged/Laser Beam 1_s09.wav	150gameeffectsounds	wav	pcm_s16le	4.06	2	48000	-0.5	-16.6	1793118461
+packs/150gameeffectsounds/02_combat_ranged/Laser Beam 2_s09.wav	150gameeffectsounds	wav	pcm_s16le	7.06	2	48000	-0.5	-19.7	1793118461
+packs/150gameeffectsounds/02_combat_ranged/Laser Beam 3_s09.wav	150gameeffectsounds	wav	pcm_s16le	11.82	2	48000	-0.5	-15.3	1793118461
+packs/150gameeffectsounds/02_combat_ranged/Laser Beam 4_s09.wav	150gameeffectsounds	wav	pcm_s16le	13.12	2	48000	-0.5	-11.8	1793118461
+packs/150gameeffectsounds/02_combat_ranged/Laser Beam 5_s09.wav	150gameeffectsounds	wav	pcm_s16le	10.71	2	48000	-0.5	-15.0	1793118461
+packs/150gameeffectsounds/02_combat_ranged/Laser Pistol 1_s09.wav	150gameeffectsounds	wav	pcm_s16le	1.59	2	48000	-0.5	-20.7	1793118461
+packs/150gameeffectsounds/02_combat_ranged/Laser Pistol 2_s09.wav	150gameeffectsounds	wav	pcm_s16le	1.41	2	48000	-0.5	-20.2	1793118461
+packs/150gameeffectsounds/02_combat_ranged/Laser Pistol 3_s09.wav	150gameeffectsounds	wav	pcm_s16le	1.30	2	48000	-0.5	-17.7	1793118461
+packs/150gameeffectsounds/02_combat_ranged/Laser Pistol 4_s09.wav	150gameeffectsounds	wav	pcm_s16le	1.23	2	48000	-0.5	-16.4	1793118461
+packs/150gameeffectsounds/02_combat_ranged/Laser Pistol 5_s09.wav	150gameeffectsounds	wav	pcm_s16le	1.47	2	48000	-0.5	-17.4	1793118461
+packs/150gameeffectsounds/02_combat_ranged/Laser Rifle 1_s09.wav	150gameeffectsounds	wav	pcm_s16le	2.55	2	48000	-0.5	-16.8	1793118461
+packs/150gameeffectsounds/02_combat_ranged/Laser Rifle 2_s09.wav	150gameeffectsounds	wav	pcm_s16le	2.34	2	48000	-0.5	-18.7	1793118461
+packs/150gameeffectsounds/02_combat_ranged/Laser Rifle 3_s09.wav	150gameeffectsounds	wav	pcm_s16le	1.90	2	48000	-0.5	-17.8	1793118461
+packs/150gameeffectsounds/02_combat_ranged/Laser Rifle 4_s09.wav	150gameeffectsounds	wav	pcm_s16le	1.95	2	48000	-0.5	-16.6	1793118461
+packs/150gameeffectsounds/02_combat_ranged/Laser Rifle 5_s09.wav	150gameeffectsounds	wav	pcm_s16le	1.88	2	48000	-0.5	-20.0	1793118462
+packs/150gameeffectsounds/02_combat_ranged/ShootShort_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.31	1	44100	-5.6	-23.7	1793117599
+packs/150gameeffectsounds/02_combat_ranged/Shoot_01_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.86	1	44100	-6.2	-25.3	1793117599
+packs/150gameeffectsounds/02_combat_ranged/Shoot_02_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.86	1	44100	-6.2	-25.6	1793117599
+packs/150gameeffectsounds/02_combat_ranged/Shoot_03_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.86	1	44100	-5.8	-26.4	1793117599
+packs/150gameeffectsounds/02_combat_ranged/Shoot_04_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.97	1	44100	-5.7	-23.4	1793117599
+packs/150gameeffectsounds/02_combat_ranged/ZapLauncher_01_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.91	1	44100	-0.0	-18.3	1793117599
+packs/150gameeffectsounds/02_combat_ranged/ZapLauncher_02_s01.wav	150gameeffectsounds	wav	pcm_s16le	1.14	1	44100	-0.0	-18.3	1793117599
+packs/150gameeffectsounds/02_combat_ranged/ZapLauncher_03_s01.wav	150gameeffectsounds	wav	pcm_s16le	1.27	1	44100	-0.0	-19.2	1793117599
+packs/150gameeffectsounds/03_explosions_destruction/BlastImpact_01_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.61	1	44100	-5.6	-20.3	1793117598
+packs/150gameeffectsounds/03_explosions_destruction/BlastImpact_02_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.72	1	44100	-5.8	-20.5	1793117598
+packs/150gameeffectsounds/03_explosions_destruction/BlastImpact_03_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.61	1	44100	-5.6	-20.3	1793117598
+packs/150gameeffectsounds/03_explosions_destruction/BreakGlass_01_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.36	1	44100	-5.6	-22.2	1793117599
+packs/150gameeffectsounds/03_explosions_destruction/BreakGlass_02_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.36	1	44100	-5.6	-21.5	1793117599
+packs/150gameeffectsounds/03_explosions_destruction/BreakGlass_03_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.33	1	44100	-5.6	-20.3	1793117599
+packs/150gameeffectsounds/03_explosions_destruction/Break_01_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.15	1	44100	-5.6	-15.7	1793117599
+packs/150gameeffectsounds/03_explosions_destruction/Break_02_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.22	1	44100	-5.6	-15.8	1793117599
+packs/150gameeffectsounds/03_explosions_destruction/ElectricExplosion_s01.wav	150gameeffectsounds	wav	pcm_s16le	1.77	1	44100	-0.0	-15.8	1793117599
+packs/150gameeffectsounds/03_explosions_destruction/GravityBomb_01_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.77	1	44100	-5.8	-20.5	1793117599
+packs/150gameeffectsounds/03_explosions_destruction/GravityBomb_02_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.77	1	44100	-5.9	-21.4	1793117599
+packs/150gameeffectsounds/03_explosions_destruction/GravityBomb_03_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.97	1	44100	-5.9	-21.2	1793117599
+packs/150gameeffectsounds/03_explosions_destruction/Retro Explosion Long 02_s05.wav	150gameeffectsounds	wav	pcm_s16le	4.76	2	44100	0.0	-15.0	1793117599
+packs/150gameeffectsounds/03_explosions_destruction/Retro Explosion Short 01_s05.wav	150gameeffectsounds	wav	pcm_s16le	0.93	2	44100	-13.6	-17.5	1793117599
+packs/150gameeffectsounds/03_explosions_destruction/Retro Explosion Short 15_s05.wav	150gameeffectsounds	wav	pcm_s16le	0.91	2	44100	-0.3	-13.8	1793117599
+packs/150gameeffectsounds/03_explosions_destruction/Retro Explosion Swoshes 04_s05.wav	150gameeffectsounds	wav	pcm_s16le	2.96	2	44100	0.0	-14.8	1793117599
+packs/150gameeffectsounds/03_explosions_destruction/explosion_crunch_000_48kHz_16bit_0.78s_e875be4e_s04.wav	150gameeffectsounds	wav	pcm_s16le	0.78	2	48000	-1.6	-13.8	1792955913
+packs/150gameeffectsounds/03_explosions_destruction/explosion_crunch_001_48kHz_16bit_1.36s_5803a7f0_s04.wav	150gameeffectsounds	wav	pcm_s16le	1.36	2	48000	-0.6	-12.0	1792955913
+packs/150gameeffectsounds/03_explosions_destruction/explosion_crunch_002_48kHz_16bit_1.26s_e0852ce0_s04.wav	150gameeffectsounds	wav	pcm_s16le	1.26	2	48000	-1.7	-16.4	1792955913
+packs/150gameeffectsounds/03_explosions_destruction/explosion_crunch_003_48kHz_16bit_1.55s_4b973e9c_s04.wav	150gameeffectsounds	wav	pcm_s16le	1.55	2	48000	-0.9	-13.9	1792955914
+packs/150gameeffectsounds/03_explosions_destruction/explosion_crunch_004_48kHz_16bit_1.98s_b6838d5c_s04.wav	150gameeffectsounds	wav	pcm_s16le	1.98	2	48000	-0.9	-14.7	1792955914
+packs/150gameeffectsounds/03_explosions_destruction/low_frequency_explosion_000_48kHz_16bit_2s_84586419_s04.wav	150gameeffectsounds	wav	pcm_s16le	2.00	2	48000	-0.9	-18.0	1792955914
+packs/150gameeffectsounds/03_explosions_destruction/low_frequency_explosion_001_48kHz_16bit_1s_a63b8c61_s04.wav	150gameeffectsounds	wav	pcm_s16le	1.00	2	48000	-0.8	-15.6	1792955914
+packs/150gameeffectsounds/04_magic_spells/EMP_01_s01.wav	150gameeffectsounds	wav	pcm_s16le	1.56	1	44100	-5.6	-20.4	1793117599
+packs/150gameeffectsounds/04_magic_spells/EMP_02_s01.wav	150gameeffectsounds	wav	pcm_s16le	1.56	1	44100	-5.6	-21.5	1793117599
+packs/150gameeffectsounds/04_magic_spells/EMP_03_s01.wav	150gameeffectsounds	wav	pcm_s16le	1.48	1	44100	-5.6	-20.0	1793117599
+packs/150gameeffectsounds/04_magic_spells/Earth Spell Impact 1_s07.wav	150gameeffectsounds	wav	pcm_s16le	2.98	2	48000	0.0	-15.1	1793118461
+packs/150gameeffectsounds/04_magic_spells/Earth Spell Impact 2_s07.wav	150gameeffectsounds	wav	pcm_s16le	1.88	2	48000	0.0	-14.9	1793118461
+packs/150gameeffectsounds/04_magic_spells/Earth Spell Impact 3_s07.wav	150gameeffectsounds	wav	pcm_s16le	2.39	2	48000	0.0	-15.0	1793118461
+packs/150gameeffectsounds/04_magic_spells/Earth Spell Impact 4_s07.wav	150gameeffectsounds	wav	pcm_s16le	1.88	2	48000	0.0	-13.2	1793118461
+packs/150gameeffectsounds/04_magic_spells/Earth Spell Impact 5_s07.wav	150gameeffectsounds	wav	pcm_s16le	3.24	2	48000	0.0	-13.0	1793118461
+packs/150gameeffectsounds/04_magic_spells/ElectroZap_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.34	1	44100	-5.6	-15.2	1793117599
+packs/150gameeffectsounds/04_magic_spells/EnergyZap_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.37	1	44100	-6.2	-22.2	1793117599
+packs/150gameeffectsounds/04_magic_spells/Fire Spell Impact 1_s06.wav	150gameeffectsounds	wav	pcm_s16le	3.00	2	48000	-0.4	-16.2	1793118461
+packs/150gameeffectsounds/04_magic_spells/Fire Spell Impact 2_s06.wav	150gameeffectsounds	wav	pcm_s16le	3.01	2	48000	-0.4	-17.8	1793118461
+packs/150gameeffectsounds/04_magic_spells/Fire Spell Impact 3_s06.wav	150gameeffectsounds	wav	pcm_s16le	1.88	2	48000	-0.4	-16.0	1793118461
+packs/150gameeffectsounds/04_magic_spells/Fire Spell Impact 4_s06.wav	150gameeffectsounds	wav	pcm_s16le	1.88	2	48000	-0.4	-13.4	1793118461
+packs/150gameeffectsounds/04_magic_spells/Fire Spell Impact 5_s06.wav	150gameeffectsounds	wav	pcm_s16le	1.88	2	48000	-0.5	-18.4	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell Impact 10_s08.wav	150gameeffectsounds	wav	pcm_s16le	2.00	2	48000	-0.4	-20.3	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell Impact 11_s08.wav	150gameeffectsounds	wav	pcm_s16le	3.34	2	48000	-0.5	-14.7	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell Impact 12_s08.wav	150gameeffectsounds	wav	pcm_s16le	1.98	2	48000	-0.6	-21.8	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell Impact 13_s08.wav	150gameeffectsounds	wav	pcm_s16le	2.39	2	48000	-0.5	-20.7	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell Impact 14_s08.wav	150gameeffectsounds	wav	pcm_s16le	2.00	2	48000	-0.4	-18.7	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell Impact 15_s08.wav	150gameeffectsounds	wav	pcm_s16le	2.00	2	48000	-0.5	-23.6	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell Impact 1_s08.wav	150gameeffectsounds	wav	pcm_s16le	3.27	2	48000	-0.5	-20.2	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell Impact 2_s08.wav	150gameeffectsounds	wav	pcm_s16le	2.47	2	48000	-0.5	-20.8	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell Impact 3_s08.wav	150gameeffectsounds	wav	pcm_s16le	2.50	2	48000	-0.5	-18.8	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell Impact 4_s08.wav	150gameeffectsounds	wav	pcm_s16le	2.00	2	48000	-0.5	-22.7	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell Impact 5_s08.wav	150gameeffectsounds	wav	pcm_s16le	2.62	2	48000	-0.5	-22.5	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell Impact 6_s08.wav	150gameeffectsounds	wav	pcm_s16le	3.06	2	48000	-0.5	-20.6	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell Impact 7_s08.wav	150gameeffectsounds	wav	pcm_s16le	2.46	2	48000	-0.5	-20.1	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell Impact 9_s08.wav	150gameeffectsounds	wav	pcm_s16le	1.83	2	48000	-0.5	-25.1	1793118461
+packs/150gameeffectsounds/04_magic_spells/Healing Spell impact 8_s08.wav	150gameeffectsounds	wav	pcm_s16le	2.27	2	48000	-0.5	-20.3	1793118461
+packs/150gameeffectsounds/04_magic_spells/HeavyZap_s01.wav	150gameeffectsounds	wav	pcm_s16le	0.74	1	44100	-5.6	-15.2	1793117599
+packs/150gameeffectsounds/04_magic_spells/Ice Spell Impact 1_s06.wav	150gameeffectsounds	wav	pcm_s16le	2.43	2	48000	-0.5	-20.0	1793118461
+packs/150gameeffectsounds/04_magic_spells/Ice Spell Impact 2_s06.wav	150gameeffectsounds	wav	pcm_s16le	2.58	2	48000	-0.5	-18.7	1793118461
+packs/150gameeffectsounds/04_magic_spells/Ice Spell Impact 3_s06.wav	150gameeffectsounds	wav	pcm_s16le	1.95	2	48000	-0.4	-18.9	1793118461
+packs/150gameeffectsounds/04_magic_spells/Ice Spell Impact 4_s06.wav	150gameeffectsounds	wav	pcm_s16le	1.88	2	48000	-0.5	-19.6	1793118461
+packs/150gameeffectsounds/04_magic_spells/Ice Spell Impact 5_s06.wav	150gameeffectsounds	wav	pcm_s16le	1.80	2	48000	-0.6	-20.9	1793118461
+packs/150gameeffectsounds/04_magic_spells/Lightning Spell Impact 1_s06.wav	150gameeffectsounds	wav	pcm_s16le	3.68	2	48000	-0.5	-19.2	1793118461
+packs/150gameeffectsounds/04_magic_spells/Lightning Spell Impact 2_s06.wav	150gameeffectsounds	wav	pcm_s16le	4.69	2	48000	-0.5	-24.1	1793118461
+packs/150gameeffectsounds/04_magic_spells/Lightning Spell Impact 3_s06.wav	150gameeffectsounds	wav	pcm_s16le	3.75	2	48000	-0.5	-18.3	1793118461
+packs/150gameeffectsounds/04_magic_spells/Lightning Spell Impact 4_s06.wav	150gameeffectsounds	wav	pcm_s16le	3.73	2	48000	-0.5	-19.1	1793118461
+packs/150gameeffectsounds/04_magic_spells/Lightning Spell Impact 5_s06.wav	150gameeffectsounds	wav	pcm_s16le	3.75	2	48000	-0.4	-17.9	1793118461
+packs/150gameeffectsounds/04_magic_spells/Plant Spell Impact 1_s07.wav	150gameeffectsounds	wav	pcm_s16le	1.88	2	48000	0.0	-13.9	1793118461
+packs/150gameeffectsounds/04_magic_spells/Plant Spell Impact 2_s07.wav	150gameeffectsounds	wav	pcm_s16le	3.40	2	48000	0.0	-16.5	1793118461
+packs/150gameeffectsounds/04_magic_spells/Plant Spell Impact 3_s07.wav	150gameeffectsounds	wav	pcm_s16le	2.34	2	48000	0.0	-13.9	1793118461
+packs/150gameeffectsounds/04_magic_spells/Plant Spell Impact 4_s07.wav	150gameeffectsounds	wav	pcm_s16le	3.75	2	48000	0.0	-13.5	1793118461
+packs/150gameeffectsounds/04_magic_spells/Plant Spell Impact 5_s07.wav	150gameeffectsounds	wav	pcm_s16le	2.36	2	48000	0.0	-12.4	1793118461
+packs/150gameeffectsounds/04_magic_spells/PowerZap_01_s01.wav	150gameeffectsounds	wav	pcm_s16le	2.57	1	44100	-6.2	-25.5	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Charge 07_s05.wav	150gameeffectsounds	wav	pcm_s16le	3.88	2	44100	-0.5	-18.4	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Charge 13_s05.wav	150gameeffectsounds	wav	pcm_s16le	4.10	2	44100	-3.2	-11.6	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Charge Electric Off 07_s05.wav	150gameeffectsounds	wav	pcm_s16le	2.84	2	44100	-3.0	-11.1	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Charge Electric Off StereoUP 03_s05.wav	150gameeffectsounds	wav	pcm_s16le	3.62	2	44100	-2.9	-17.7	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Charge Magic 11_s05.wav	150gameeffectsounds	wav	pcm_s16le	1.28	2	44100	-3.0	-16.3	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Charge Off 11_s05.wav	150gameeffectsounds	wav	pcm_s16le	3.32	2	44100	0.0	-10.9	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Charge Off StereoUP 02_s05.wav	150gameeffectsounds	wav	pcm_s16le	2.92	2	44100	-1.0	-15.1	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Charge Off StereoUP 05_s05.wav	150gameeffectsounds	wav	pcm_s16le	2.63	2	44100	-0.0	-16.7	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Charge StereoUP 01_s05.wav	150gameeffectsounds	wav	pcm_s16le	2.05	2	48000	-4.1	-22.0	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Charge StereoUP 12_s05.wav	150gameeffectsounds	wav	pcm_s16le	1.43	2	44100	-1.0	-15.0	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Electric 02_s05.wav	150gameeffectsounds	wav	pcm_s16le	3.62	2	44100	0.0	-18.9	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Electric 21_s05.wav	150gameeffectsounds	wav	pcm_s16le	2.84	2	44100	0.0	-6.5	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Electric 32_s05.wav	150gameeffectsounds	wav	pcm_s16le	5.26	2	44100	0.0	-2.4	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Electric LoFi 01_s05.wav	150gameeffectsounds	wav	pcm_s16le	3.61	2	44100	-4.2	-22.1	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Electric Long 09_s05.wav	150gameeffectsounds	wav	pcm_s16le	9.17	2	44100	0.0	-3.2	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Electric Short 03_s05.wav	150gameeffectsounds	wav	pcm_s16le	0.57	2	44100	0.0	-2.0	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Electric Short 17_s05.wav	150gameeffectsounds	wav	pcm_s16le	0.77	2	44100	0.0	-2.0	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Electric Sparks 01_s05.wav	150gameeffectsounds	wav	pcm_s16le	1.87	2	44100	-3.0	-33.8	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Electric Sparks 22_s05.wav	150gameeffectsounds	wav	pcm_s16le	3.63	2	44100	-1.5	-29.1	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Electronic Burst 05_s05.wav	150gameeffectsounds	wav	pcm_s16le	2.56	2	44100	0.0	-12.0	1793117599
+packs/150gameeffectsounds/04_magic_spells/Retro Electronic Burst StereoUP 04_s05.wav	150gameeffectsounds	wav	pcm_s16le	2.44	2	44100	-1.0	-19.6	1793117599
+packs/150gameeffectsounds/04_magic_spells/Water Spell Impact 1_s06.wav	150gameeffectsounds	wav	pcm_s16le	2.11	2	48000	-0.5	-17.7	1793118461
+packs/150gameeffectsounds/04_magic_spells/Water Spell Impact 2_s06.wav	150gameeffectsounds	wav	pcm_s16le	2.57	2	48000	-0.5	-18.2	1793118461
+packs/150gameeffectsounds/04_magic_spells/Water Spell Impact 3_s06.wav	150gameeffectsounds	wav	pcm_s16le	3.06	2	48000	-0.7	-20.6	1793118461
+packs/150gameeffectsounds/04_magic_spells/Water Spell Impact 4_s06.wav	150gameeffectsounds	wav	pcm_s16le	1.88	2	48000	-0.4	-18.2	1793118461
+packs/150gameeffectsounds/04_magic_spells/Water Spell Impact 5_s06.wav	150gameeffectsounds	wav	pcm_s16le	2.58	2	48000	-0.5	-25.1	1793118461
+packs/150gameeffectsounds/04_magic_spells/Wind Spell Impact 1_s07.wav	150gameeffectsounds	wav	pcm_s16le	3.57	2	48000	0.0	-16.2	1793118461
+packs/150gameeffectsounds/04_magic_spells/Wind Spell Impact 2_s07.wav	150gameeffectsounds	wav	pcm_s16le	3.32	2	48000	0.0	-15.0	1793118461
+packs/150gameeffectsounds/04_magic_spells/Wind Spell Impact 3_s07.wav	150gameeffectsounds	wav	pcm_s16le	3.25	2	48000	0.0	-16.2	1793118461
+packs/150gameeffectsounds/04_magic_spells/Wind Spell Impact 4_s07.wav	150gameeffectsounds	wav	pcm_s16le	3.72	2	48000	0.0	-19.5	1793118461
+packs/150gameeffectsounds/04_magic_spells/Wind Spell Impact 5_s07.wav	150gameeffectsounds	wav	pcm_s16le	3.30	2	48000	0.0	-16.2	1793118461
 packs/Animals Sound Effects Audio Package/Bear/bear_1.wav	Animals Sound Effects Audio Package	wav	pcm_s16le	1.10	2	44100	-2.2	-13.7	1576244392
 packs/Animals Sound Effects Audio Package/Bear/bear_2.wav	Animals Sound Effects Audio Package	wav	pcm_s16le	0.71	2	44100	-6.8	-22.0	1576244408
 packs/Animals Sound Effects Audio Package/Bear/bear_3.wav	Animals Sound Effects Audio Package	wav	pcm_s16le	1.68	2	44100	-5.6	-17.6	1576244432

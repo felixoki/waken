@@ -294,6 +294,10 @@ export const sounds = {
       volume: 0.7,
       folder: "spells",
     },
+    [SoundName.FIZZLE]: {
+      volume: 0.6,
+      folder: "spells",
+    },
     [SoundName.LIGHTNING_STRIKE]: {
       volume: 0.7,
       folder: "spells",

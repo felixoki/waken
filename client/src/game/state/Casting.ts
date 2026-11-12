@@ -3,6 +3,7 @@ import {
   SpellConfig,
   SpellName,
   StateName,
+  Warning,
 } from "@server/types";
 import { State } from "./State";
 import { Entity } from "../Entity";
@@ -13,6 +14,7 @@ import {
   DELAY_ATTACK,
   DELAY_FLURRY_WINDOW,
   DURATION_COMBO_WINDOW,
+  DURATION_FIZZLE,
 } from "@server/globals";
 
 export class Casting implements State {
@@ -25,6 +27,7 @@ export class Casting implements State {
   private charging: boolean = false;
   private channeling: boolean = false;
   private config: SpellConfig | null = null;
+  private fizzled: number = 0;
   private hidden: boolean = false;
   private armed: boolean = false;
   private released: boolean = false;
@@ -36,12 +39,17 @@ export class Casting implements State {
     const config = handlers.combat.resolve(entity);
 
     if (!config) {
+      const blocked = handlers.combat.blocked(entity);
+      if (blocked) this._fizzle(entity, blocked);
+
       const reset = entity.states?.get(StateName.IDLE);
       if (reset) reset.enter(entity);
       return;
     }
 
     if (!handlers.combat.consume(entity, config)) {
+      this._fizzle(entity, Warning.NO_MANA);
+
       const reset = entity.states?.get(StateName.IDLE);
       if (reset) reset.enter(entity);
       return;
@@ -98,8 +106,10 @@ export class Casting implements State {
       if (!entity.pointerdown) return this.exit(entity);
 
       const player = entity.scene.managers.players.get(entity.id);
-      if (player?.isControllable && !player.isFreecast && player.mana < (this.config?.mana ?? 0))
+      if (player?.isControllable && !player.isFreecast && player.mana < (this.config?.mana ?? 0)) {
+        this._fizzle(entity, Warning.NO_MANA);
         this.exit(entity);
+      }
 
       return;
     }
@@ -112,6 +122,14 @@ export class Casting implements State {
     if (!this.charging) return;
 
     if (!entity.pointerdown) this._releaseCharge(entity);
+  }
+
+  private _fizzle(entity: Entity, warning: Warning.NO_MANA | Warning.SACRED): void {
+    const now = entity.scene.time.now;
+    if (now - this.fizzled < DURATION_FIZZLE) return;
+
+    this.fizzled = now;
+    handlers.combat.fizzle(entity, warning);
   }
 
   private _releaseCharge(entity: Entity): void {
