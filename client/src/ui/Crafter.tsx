@@ -10,10 +10,19 @@ import {
 import { configs } from "@server/configs";
 import EventBus from "../game/EventBus";
 import { Item } from "./Item";
+import { Split } from "./Split";
+import { MAX_CRAFT } from "@server/globals";
 
 interface CrafterData {
   entityId?: string;
   entityName: EntityName;
+}
+
+interface Picking {
+  recipe: Recipe;
+  total: number;
+  x: number;
+  y: number;
 }
 
 export function Crafter() {
@@ -21,6 +30,7 @@ export function Crafter() {
   const [store, setStore] = useState<Record<string, number>>({});
   const [tier, setTier] = useState(1);
   const [activeTab, setActiveTab] = useState(1);
+  const [picking, setPicking] = useState<Picking | null>(null);
   const dataRef = useRef<CrafterData | null>(null);
 
   useEffect(() => {
@@ -28,6 +38,7 @@ export function Crafter() {
       dataRef.current = payload;
       setData(payload);
       setActiveTab(1);
+      setPicking(null);
     };
 
     const sync = (snapshot: Record<string, number>) => {
@@ -42,12 +53,14 @@ export function Crafter() {
       if (dataRef.current?.entityId && dataRef.current.entityId === entityId) {
         dataRef.current = null;
         setData(null);
+        setPicking(null);
       }
     };
 
     const toggle = () => {
       dataRef.current = null;
       setData(null);
+      setPicking(null);
     };
 
     EventBus.on(Event.CRAFTER_OPEN, open);
@@ -81,18 +94,20 @@ export function Crafter() {
     ...recipes.map((r) => r.tier),
   );
 
-  const canAffordIngredients = (ingredients: Recipe["ingredients"]): boolean =>
-    ingredients.every(
-      (ing) => (store[ing.item] ?? 0) >= ing.quantity,
+  const affordable = (ingredients: Recipe["ingredients"]): number =>
+    ingredients.reduce(
+      (n, ing) => Math.min(n, Math.floor((store[ing.item] ?? 0) / ing.quantity)),
+      MAX_CRAFT,
     );
 
-  const craft = (recipe: Recipe) => {
+  const craft = (recipe: Recipe, count: number) => {
     if (!data) return;
 
     EventBus.emit(Event.CRAFTER_CRAFT, {
       crafter: data.entityName,
       output: recipe.output,
       entityId: data.entityId,
+      count,
     });
   };
 
@@ -131,15 +146,25 @@ export function Crafter() {
           .filter((r) => r.tier === activeTab)
           .map((recipe, i) => {
             const locked = recipe.tier > tier;
-            const affordable = !locked && canAffordIngredients(recipe.ingredients);
+            const max = locked ? 0 : affordable(recipe.ingredients);
             return (
               <Item
                 key={i}
                 name={recipe.output}
                 quantity={recipe.quantity}
                 recipe={recipe.ingredients}
-                disabled={locked || !affordable}
-                onClick={!locked && affordable ? () => craft(recipe) : undefined}
+                stock={store}
+                interactive={max > 0}
+                disabled={max < 1}
+                onClick={
+                  max > 0
+                    ? (e) => craft(recipe, e.shiftKey ? max : 1)
+                    : undefined
+                }
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  setPicking({ recipe, total: max, x: e.clientX, y: e.clientY });
+                }}
               />
             );
           })}
@@ -147,6 +172,19 @@ export function Crafter() {
           <p className="text-white/50 text-sm">No recipes at this tier</p>
         )}
       </ul>
+      {picking && (
+        <Split
+          name={picking.recipe.output}
+          total={picking.total}
+          x={picking.x}
+          y={picking.y}
+          onConfirm={(count) => {
+            craft(picking.recipe, count);
+            setPicking(null);
+          }}
+          onCancel={() => setPicking(null)}
+        />
+      )}
     </div>
   );
 }

@@ -5,14 +5,19 @@ import {
   Event,
   ImprovementName,
 } from "../types/index.js";
-import { RANGE_INTERACTING } from "../globals.js";
+import { MAX_CRAFT, RANGE_INTERACTING } from "../globals.js";
 import { World } from "../World.js";
 import { configs } from "../configs/index.js";
 import { handlers } from "./index.js";
 
 export const crafter = {
   craft: (
-    data: { crafter: EntityName; output: EntityName; entityId?: string },
+    data: {
+      crafter: EntityName;
+      output: EntityName;
+      entityId?: string;
+      count?: number;
+    },
     socket: Socket,
     io: Server,
     world: World,
@@ -45,24 +50,30 @@ export const crafter = {
     );
     if (!recipe) return;
 
-    const canAfford = recipe.ingredients.every((ing) =>
-      world.items.has(ing.item, ing.quantity),
+    const wanted = Math.min(
+      MAX_CRAFT,
+      Math.max(1, Math.floor(Number(data.count) || 1)),
     );
-    if (!canAfford) return;
+    const count = recipe.ingredients.reduce(
+      (n, ing) => Math.min(n, Math.floor(world.items.get(ing.item) / ing.quantity)),
+      wanted,
+    );
+    if (count < 1) return;
 
     for (const ing of recipe.ingredients)
-      world.items.remove(ing.item, ing.quantity);
+      world.items.remove(ing.item, ing.quantity * count);
 
     const outputDef = configs.entities[data.output];
     const stackable = outputDef?.metadata?.stackable ?? false;
+    const entries = stackable
+      ? [{ name: data.output, quantity: recipe.quantity * count, stackable }]
+      : Array.from({ length: count * recipe.quantity }, () => ({
+          name: data.output,
+          quantity: 1,
+          stackable,
+        }));
 
-    handlers.item.give(
-      player,
-      [{ name: data.output, quantity: recipe.quantity, stackable }],
-      socket,
-      world,
-      data.crafter,
-    );
+    handlers.item.give(player, entries, socket, world, data.crafter);
     socket.emit(Event.CRAFTER_CRAFT);
     handlers.broadcast.store(io, world);
     handlers.broadcast.economy(io, world);

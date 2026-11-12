@@ -1007,7 +1007,12 @@ export class MainScene extends Phaser.Scene {
      */
     EventBus.on(
       Event.CRAFTER_CRAFT,
-      (data: { crafter: string; output: string; entityId?: string }) => {
+      (data: {
+        crafter: string;
+        output: string;
+        entityId?: string;
+        count?: number;
+      }) => {
         this.managers.socket.emit(Event.CRAFTER_CRAFT, data);
       },
     );

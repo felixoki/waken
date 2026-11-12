@@ -22,10 +22,11 @@ interface Props {
   active?: boolean;
   hint?: string;
   recipe?: Ingredient[];
+  stock?: Record<string, number>;
   dragId?: string;
   dropId?: string;
   dragData?: DragData;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent) => void;
   onContextMenu?: (e: React.MouseEvent) => void;
 }
 
@@ -44,6 +45,7 @@ export function Item({
   active = false,
   hint,
   recipe,
+  stock,
   dragId,
   dropId,
   dragData,
@@ -69,7 +71,7 @@ export function Item({
       return;
     }
 
-    onClick?.();
+    onClick?.(e);
   };
 
   const contextMenu = (e: React.MouseEvent) => {
@@ -422,6 +424,20 @@ export function Item({
                       </div>
                     )}
                     <span className="text-gray-300">{ingName}</span>
+                    {stock && (
+                      <span className="ml-auto pl-3 tabular-nums text-xs">
+                        <span
+                          className={
+                            (stock[ing.item] ?? 0) < ing.quantity
+                              ? "text-red-400"
+                              : "text-white"
+                          }
+                        >
+                          {stock[ing.item] ?? 0}
+                        </span>
+                        <span className="text-white/50"> / {ing.quantity}</span>
+                      </span>
+                    )}
                   </div>
                 );
               })}

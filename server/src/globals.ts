@@ -658,6 +658,7 @@ export const REGEN_MANA_PER_SECOND = 3;
 export const REGEN_INTERVAL = 1000;
 
 export const MAX_STACK = 50;
+export const MAX_CRAFT = 99;
 export const STORE_CAPACITY = 50;
 export const STORE_CAPACITY_EXPANDED = 150;
 export const DROP_LIFETIME = 10 * 60 * 1000;
