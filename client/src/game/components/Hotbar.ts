@@ -34,6 +34,9 @@ export class HotbarComponent extends Component {
 
     const nav = this.entity.inputManager.getNavigation();
     if (nav) this.navigate(nav);
+
+    const slot = this.entity.inputManager.getSlot();
+    if (slot !== null && slot < this.slots.length) this.setActive(slot);
   }
 
   detach(): void {

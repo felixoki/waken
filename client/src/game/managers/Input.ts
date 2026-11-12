@@ -4,12 +4,15 @@ import { handlers } from "../handlers";
 import { Binding, Bindings, bindings } from "../handlers/bindings";
 import EventBus from "../EventBus";
 import { escape } from "../../ui/escape";
+import { HOTBAR_SIZE, HOTBAR_WHEEL_STEP } from "@server/globals";
 
 type Key = Phaser.Input.Keyboard.Key;
 
 export class InputManager {
   private scene: Scene;
   private keys: Record<Binding, Key>;
+  private digits: (Key | null)[] = [];
+  private wheel: number = 0;
   private esc: Key;
   private pointer: { x: number; y: number } = { x: 0, y: 0 };
   private target?: { x: number; y: number };
@@ -21,7 +24,9 @@ export class InputManager {
   constructor(scene: Scene) {
     this.scene = scene;
     this.esc = scene.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.ESC);
-    this.keys = this.bind(bindings.load());
+    const initial = bindings.load();
+    this.keys = this.bind(initial);
+    this.digits = this.number(initial);
 
     this.registerPointerEvents();
     EventBus.on(Event.DEV_CONSOLE, this.mute, this);
@@ -39,13 +44,25 @@ export class InputManager {
     return keys;
   }
 
+  private number(next: Bindings): (Key | null)[] {
+    const keyboard = this.scene.input.keyboard!;
+    const bound = new Set(Object.values(next));
+
+    return Array.from({ length: HOTBAR_SIZE }, (_, i) => {
+      const code = Phaser.Input.Keyboard.KeyCodes.ONE + i;
+      return bound.has(code) ? null : keyboard.addKey(code);
+    });
+  }
+
   private rebind(next: Bindings): void {
     const keyboard = this.scene.input.keyboard!;
 
+    for (const key of this.digits) if (key) keyboard.removeKey(key, true, true);
     for (const key of Object.values(this.keys))
       keyboard.removeKey(key, true, true);
 
     this.keys = this.bind(next);
+    this.digits = this.number(next);
   }
 
   private mute(open: boolean): void {
@@ -110,12 +127,29 @@ export class InputManager {
   getNavigation(): HotbarDirection.PREV | HotbarDirection.NEXT | null {
     const prev = Phaser.Input.Keyboard.JustDown(this.keys[Binding.PREV]);
     const next = Phaser.Input.Keyboard.JustDown(this.keys[Binding.NEXT]);
+    const wheel = this.wheel;
 
-    if (this.captured) return null;
-    if (prev) return HotbarDirection.PREV;
-    if (next) return HotbarDirection.NEXT;
+    if (Math.abs(wheel) >= HOTBAR_WHEEL_STEP) this.wheel = 0;
+
+    if (this.captured) {
+      this.wheel = 0;
+      return null;
+    }
+    if (prev || wheel <= -HOTBAR_WHEEL_STEP) return HotbarDirection.PREV;
+    if (next || wheel >= HOTBAR_WHEEL_STEP) return HotbarDirection.NEXT;
 
     return null;
+  }
+
+  getSlot(): number | null {
+    let slot: number | null = null;
+
+    for (let i = 0; i < this.digits.length; i++) {
+      const key = this.digits[i];
+      if (key && Phaser.Input.Keyboard.JustDown(key)) slot = i;
+    }
+
+    return this.captured ? null : slot;
   }
 
   isRunning(): boolean {
@@ -187,11 +221,19 @@ export class InputManager {
     this.scene.input.on("pointerup", () => {
       this.pointerdown = false;
     });
+
+    this.scene.input.on(
+      "wheel",
+      (_p: Phaser.Input.Pointer, _o: unknown, _dx: number, dy: number) => {
+        this.wheel += dy;
+      },
+    );
   }
 
   destroy(): void {
     this.scene.input.off("pointerdown");
     this.scene.input.off("pointerup");
+    this.scene.input.off("wheel");
     EventBus.off(Event.DEV_CONSOLE, this.mute, this);
     EventBus.off(Event.BINDINGS_SET, this.rebind, this);
     EventBus.off(Event.INPUT_MUTE, this.mute, this);

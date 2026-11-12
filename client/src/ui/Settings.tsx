@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Phaser from "phaser";
 import { ChannelName, Event } from "@server/types";
+import { HOTBAR_SIZE } from "@server/globals";
 import { ArrowLeft } from "lucide-react";
 import EventBus from "../game/EventBus";
 import { loadVolume } from "../game/managers/Sound";
@@ -28,6 +29,8 @@ const fixed = (current: Bindings) => [
     action: "Reel in fish",
     key: `${bindings.label(current[Binding.LEFT])} / ${bindings.label(current[Binding.RIGHT])}`,
   },
+  { action: "Select slot", key: `1–${HOTBAR_SIZE}` },
+  { action: "Cycle slots", key: "Mouse wheel" },
   { action: "Attack / interact", key: "Left mouse" },
   { action: "Demolish", key: "Right mouse" },
   { action: "Aim", key: "Mouse" },

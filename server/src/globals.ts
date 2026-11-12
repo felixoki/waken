@@ -663,6 +663,7 @@ export const STORE_CAPACITY = 50;
 export const STORE_CAPACITY_EXPANDED = 150;
 export const DROP_LIFETIME = 10 * 60 * 1000;
 export const HOTBAR_SIZE = 7;
+export const HOTBAR_WHEEL_STEP = 50;
 export const INVENTORY_SIZE = 20;
 export const INVENTORY_MAX_SIZE = 30;
 
