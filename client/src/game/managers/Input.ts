@@ -4,7 +4,6 @@ import { handlers } from "../handlers";
 import { Binding, Bindings, bindings } from "../handlers/bindings";
 import EventBus from "../EventBus";
 import { escape } from "../../ui/escape";
-import { replies } from "../../ui/replies";
 import { HOTBAR_SIZE, HOTBAR_WHEEL_STEP } from "@server/globals";
 
 type Key = Phaser.Input.Keyboard.Key;
@@ -147,12 +146,7 @@ export class InputManager {
 
     for (let i = 0; i < this.digits.length; i++) {
       const key = this.digits[i];
-      if (
-        key &&
-        Phaser.Input.Keyboard.JustDown(key) &&
-        !replies.handled(key.timeDown)
-      )
-        slot = i;
+      if (key && Phaser.Input.Keyboard.JustDown(key)) slot = i;
     }
 
     return this.captured ? null : slot;
