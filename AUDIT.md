@@ -76,7 +76,9 @@ Panels and input:
 - `S1.28` ✅ c952230 🟨 Improvements never closes when you walk away (`Improvements.tsx:15`). Storage, Crafter and Improvements have no close button.
 - `S1.29` ✅ 179c842 🟨 No number keys or mouse wheel for hotbar slots (`Input.ts:106`).
 - `S1.30` ☐ ⬜ Opening Crafter or Improvements depends on listener registration order (`Inventory.tsx:70`). Chart overlaps Economy (`Chart.tsx:78`). The seed or build ghost stays after the panel closes.
-- `S1.31` ☐ 🟨 The Tab layout has no overflow handling in the fixed 1280×720 window (`App.tsx:82`).
+- `S1.31` ◐ 2026-11-12 🟨 The Tab layout has no overflow handling in the fixed 1280×720 window (`App.tsx:82`).
+  - `S1.31a` ✅ 8ce9b9a Layout: Economy top right and hidden behind chest, crafter and Improvements; tier upgrade in Improvements; Spellbook, Seeds and Build as one tabbed card; crafter tabs no longer wrap. Economy still covers the Party button in party maps.
+  - `S1.31b` ☐ The UI doesn't scale with the screen: it's sized for 1280×720 and shrinks to a third at 4K. Scale it by min(width / 1280, height / 720) through the root font size.
 
 Dialogue and party:
 - `S1.32` ✖ click-only by design: numbered replies and Enter felt wrong 🟨 Dialogue is mouse-only: no number keys or Enter. Esc closes it since S1.25 (`Dialogue.tsx:110`).
