@@ -12,13 +12,15 @@ export function Tools() {
 
   return (
     <div className={`bg-black/25 rounded-lg p-4 ${isOpen ? "" : "hidden"}`}>
-      <div className="flex gap-4 mb-2">
+      <div className="flex mb-3 bg-black/20 rounded-lg p-0.5 gap-0.5">
         {tabs.map((name, i) => (
           <button
             key={name}
             onClick={() => setActive(i)}
-            className={`transition-colors ${
-              i === active ? "text-white" : "text-white/40 hover:text-white/70"
+            className={`flex-1 px-3 py-1.5 rounded-md text-sm transition-colors ${
+              i === active
+                ? "bg-white/20 text-white"
+                : "text-white/40 hover:text-white/60"
             }`}
           >
             {name}
