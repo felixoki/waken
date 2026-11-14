@@ -79,7 +79,7 @@ Panels and input:
 - `S1.31` ☐ 🟨 The Tab layout has no overflow handling in the fixed 1280×720 window (`App.tsx:82`).
 
 Dialogue and party:
-- `S1.32` ✅ 74551ce 🟨 Dialogue is mouse-only: no number keys or Enter. Esc closes it since S1.25 (`Dialogue.tsx:110`).
+- `S1.32` ✖ click-only by design: numbered replies and Enter felt wrong 🟨 Dialogue is mouse-only: no number keys or Enter. Esc closes it since S1.25 (`Dialogue.tsx:110`).
 - `S1.33` ☐ ⬜ A choice with no `next` and no END keeps the panel open (`Dialogue.tsx:46`). Add a verifier rule.
 - `S1.34` ☐ 🟨 The party list shows UUID prefixes because there are no display names. Start is disabled with no reason given, and there's no ready indicator (`Party.tsx:45,132`).
 
