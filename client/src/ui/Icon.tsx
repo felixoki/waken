@@ -1,9 +1,9 @@
 import { TILE_SIZE } from "@server/globals";
 import { type Icon } from "@server/types";
-import { useScale } from "./scale";
+import { scale, useScale } from "./scale";
 
 export function Icon({ icon, zoom = 4 }: { icon: Icon; zoom?: number }) {
-  const scale = useScale();
+  useScale();
 
   return (
     <div
@@ -14,7 +14,7 @@ export function Icon({ icon, zoom = 4 }: { icon: Icon; zoom?: number }) {
         backgroundPosition: `-${(icon.col - 1) * TILE_SIZE}px -${(icon.row - 1) * TILE_SIZE}px`,
         backgroundRepeat: "no-repeat",
         imageRendering: "pixelated",
-        zoom: Math.max(1, Math.round(zoom * scale)),
+        zoom: scale.pixels(zoom),
         flexShrink: 0,
       }}
     />
