@@ -6,6 +6,7 @@ import { Ingredient } from "@server/types/crafter";
 import { configs } from "@server/configs";
 import { Icon } from "./Icon";
 import { useIsDragging, useSlotActions, type DragData } from "./Provider";
+import { scale } from "./scale";
 
 interface Props {
   name: EntityName | SpellName | null;
@@ -133,8 +134,8 @@ export function Item({
   const handleMouseEnter = () => {
     if (ref.current) {
       const rect = ref.current.getBoundingClientRect();
-      setAbove(rect.top > 150);
-      setAlignRight(rect.left + 240 > window.innerWidth);
+      setAbove(rect.top > scale.rem(9.375));
+      setAlignRight(rect.left + scale.rem(15) > window.innerWidth);
     }
     setHovered(true);
   };
@@ -427,7 +428,7 @@ export function Item({
                     {ingIcon && (
                       <div className="relative shrink-0">
                         <Icon icon={ingIcon} zoom={1.5} />
-                        <span className="absolute -bottom-1 -right-1 bg-black/80 text-white leading-none rounded px-0.5 text-[10px]">
+                        <span className="absolute -bottom-1 -right-1 bg-black/80 text-white leading-none rounded px-0.5 text-[0.625rem]">
                           {ing.quantity}
                         </span>
                       </div>

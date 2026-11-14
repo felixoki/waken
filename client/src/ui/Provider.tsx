@@ -32,6 +32,7 @@ import { Icon } from "./Icon";
 import { Split } from "./Split";
 import { configs } from "@server/configs";
 import { EntityName, SpellName } from "@server/types";
+import { scale } from "./scale";
 
 export interface DragData {
   zone: SlotZone;
@@ -132,7 +133,7 @@ export function Provider({ children }: { children: ReactNode }) {
 
     const move = (e: MouseEvent) => {
       if (follower.current)
-        follower.current.style.transform = `translate(${e.clientX - 32}px, ${e.clientY - 32}px)`;
+        follower.current.style.transform = `translate(${e.clientX - scale.rem(2)}px, ${e.clientY - scale.rem(2)}px)`;
     };
 
     const key = (e: KeyboardEvent) => {
