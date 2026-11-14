@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import EventBus from "../game/EventBus";
 import { Event } from "@server/types";
 import { useEscape } from "./escape";
+import { replies } from "./replies";
 
 export const Dialogue = () => {
   const [data, setData] = useState<DialogueResponse | null>(null);
@@ -86,6 +87,32 @@ export const Dialogue = () => {
     };
   }, [data]);
 
+  useEffect(() => {
+    if (!isOpen || !data) return;
+
+    const handler = (e: KeyboardEvent) => {
+      const digit = /^Digit([1-9])$/.exec(e.code);
+      if (!digit && e.code !== "Enter" && e.code !== "NumpadEnter") return;
+      if (e.target instanceof HTMLInputElement) return;
+      if (e.target instanceof HTMLTextAreaElement) return;
+
+      if (digit) replies.handle(e);
+      if (e.repeat || data.canChoose === false) return;
+
+      const choice = data.choices[digit ? Number(digit[1]) - 1 : 0];
+      if (!choice) return;
+
+      e.preventDefault();
+      choose(choice);
+    };
+
+    window.addEventListener("keydown", handler);
+
+    return () => {
+      window.removeEventListener("keydown", handler);
+    };
+  }, [isOpen, data]);
+
   useEscape(isOpen && !!data, () => {
     if (data?.entityId) EventBus.emit(Event.ENTITY_DIALOGUE_END, data.entityId);
     setIsOpen(false);
@@ -115,6 +142,7 @@ export const Dialogue = () => {
               disabled={data.canChoose === false}
               onClick={() => choose(choice)}
             >
+              <span className="text-white/40 mr-2">{i + 1}.</span>
               {choice.text as string}
             </button>
           </li>
