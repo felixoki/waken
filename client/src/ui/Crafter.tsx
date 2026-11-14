@@ -12,6 +12,7 @@ import EventBus from "../game/EventBus";
 import { Item } from "./Item";
 import { Split } from "./Split";
 import { MAX_CRAFT } from "@server/globals";
+import { useCover } from "./panels";
 
 interface CrafterData {
   entityId?: string;
@@ -32,6 +33,8 @@ export function Crafter() {
   const [activeTab, setActiveTab] = useState(1);
   const [picking, setPicking] = useState<Picking | null>(null);
   const dataRef = useRef<CrafterData | null>(null);
+
+  useCover("crafter", !!data);
 
   useEffect(() => {
     const open = (payload: CrafterData) => {
@@ -140,7 +143,7 @@ export function Crafter() {
             <button
               key={t}
               onClick={() => setActiveTab(t)}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-md text-sm transition-colors ${
+              className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md text-sm whitespace-nowrap transition-colors ${
                 active
                   ? "bg-white/20 text-white"
                   : "text-white/40 hover:text-white/60"

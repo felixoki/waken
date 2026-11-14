@@ -44,22 +44,19 @@ export function Seeds() {
   };
 
   return (
-    <div className="flex flex-col gap-2 bg-black/25 rounded-lg p-4">
-      <h3 className="text-white">Seeds</h3>
-      <ul className="flex gap-1">
-        {available.map(([seed, quantity]) => (
-          <Item
-            key={seed}
-            name={seed}
-            quantity={quantity}
-            onClick={() => pick(seed)}
-            active={seed === active}
-          />
-        ))}
-        {!available.length && (
-          <li className="text-white text-sm">No seeds available</li>
-        )}
-      </ul>
-    </div>
+    <ul className="flex flex-wrap gap-1 max-w-135">
+      {available.map(([seed, quantity]) => (
+        <Item
+          key={seed}
+          name={seed}
+          quantity={quantity}
+          onClick={() => pick(seed)}
+          active={seed === active}
+        />
+      ))}
+      {!available.length && (
+        <li className="text-white text-sm">No seeds available</li>
+      )}
+    </ul>
   );
 }

@@ -37,23 +37,20 @@ export function Build() {
   };
 
   return (
-    <div className="flex flex-col gap-2 bg-black/25 rounded-lg p-4">
-      <h3 className="text-white">Build</h3>
-      <ul className="flex gap-1">
-        {entries.map(([name, config]) => (
-          <Item
-            key={name}
-            name={name}
-            recipe={config.cost}
-            onClick={() => pick(name)}
-            active={name === active}
-            disabled={!handlers.build.affordable(name, store)}
-          />
-        ))}
-        {!entries.length && (
-          <li className="text-white text-sm">No pieces available</li>
-        )}
-      </ul>
-    </div>
+    <ul className="flex flex-wrap gap-1 max-w-135">
+      {entries.map(([name, config]) => (
+        <Item
+          key={name}
+          name={name}
+          recipe={config.cost}
+          onClick={() => pick(name)}
+          active={name === active}
+          disabled={!handlers.build.affordable(name, store)}
+        />
+      ))}
+      {!entries.length && (
+        <li className="text-white text-sm">No pieces available</li>
+      )}
+    </ul>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDroppable } from "@dnd-kit/core";
 import EventBus from "../game/EventBus";
-import { usePanelsOpen } from "./panels";
+import { usePanelsCovered, usePanelsOpen } from "./panels";
 import {
   ComponentName,
   EconomySnapshot,
@@ -12,7 +12,6 @@ import {
   Mood,
   NeedName,
 } from "@server/types";
-import { TierUpgrade } from "@server/configs/tiers";
 import { configs } from "@server/configs";
 import { Item } from "./Item";
 import { ECONOMY_DROP_ID } from "./Provider";
@@ -57,20 +56,17 @@ const crafters = (Object.keys(configs.entities) as EntityName[]).filter(
 
 export function Economy() {
   const [snapshot, setSnapshot] = useState<EconomySnapshot | null>(null);
-  const [store, setStore] = useState<Record<string, number>>({});
   const isOpen = usePanelsOpen();
+  const isCovered = usePanelsCovered();
   const [activeTab, setActiveTab] = useState<NeedName | null>(null);
 
   useEffect(() => {
     const handler = (data: EconomySnapshot) => setSnapshot(data);
-    const sync = (data: Record<string, number>) => setStore(data);
 
     EventBus.on(Event.ECONOMY_UPDATE, handler);
-    EventBus.on(Event.STORE_SYNC, sync);
 
     return () => {
       EventBus.off(Event.ECONOMY_UPDATE, handler);
-      EventBus.off(Event.STORE_SYNC, sync);
     };
   }, []);
 
@@ -79,30 +75,16 @@ export function Economy() {
 
   const { setNodeRef, isOver } = useDroppable({
     id: ECONOMY_DROP_ID,
-    disabled: !isOpen || !courier,
+    disabled: !isOpen || isCovered || !courier,
   });
 
-  if (!isOpen || !snapshot?.needs.length) return null;
+  if (!isOpen || isCovered || !snapshot?.needs.length) return null;
 
   const categories = snapshot.needs.map((need) => need.name);
   const active =
     activeTab && categories.includes(activeTab) ? activeTab : categories[0];
   const need = snapshot.needs.find((need) => need.name === active);
   const isContent = snapshot.mood === Mood.HAPPY;
-  const nextTier = snapshot.tier + 1;
-  const upgradeConfig: TierUpgrade | undefined = configs.tiers.find(
-    (tier) => tier.tier === nextTier,
-  );
-  const canAffordUpgrade =
-    !!upgradeConfig &&
-    snapshot.canUpgrade &&
-    upgradeConfig.requirements.every(
-      (req) => (store[req.item] ?? 0) >= req.quantity,
-    );
-
-  const upgradeEconomy = () => {
-    EventBus.emit(Event.ECONOMY_UPGRADE);
-  };
 
   const renderItem = (entry: Entry, i: number) => {
     const locked = entry.tier > snapshot.tier;
@@ -134,12 +116,17 @@ export function Economy() {
   return (
     <div
       ref={setNodeRef}
-      className={`fixed bottom-4 right-4 p-4 rounded-lg transition-colors ${
+      className={`fixed top-4 right-4 w-160 p-4 rounded-lg transition-colors ${
         isOver ? "bg-white/15" : "bg-black/10"
       }`}
     >
       <div className="flex items-center justify-between mb-2">
         <h3 className="text-white">Economy</h3>
+        {courier && (
+          <span className="text-white/40 text-xs ml-3 mr-auto">
+            Drop goods here to send them to the store
+          </span>
+        )}
         <span className="flex items-center gap-1.5 text-sm text-white/70">
           <span
             className={`w-2 h-2 rounded-full ${isContent ? "bg-green-400" : "bg-amber-400"}`}
@@ -188,7 +175,7 @@ export function Economy() {
                   </span>
                 )}
               </p>
-              <ul className="grid grid-cols-[repeat(7,4rem)] gap-1">
+              <ul className="grid grid-cols-[repeat(9,4rem)] gap-1">
                 {group.items.map((entry, i) => renderItem(entry, i))}
               </ul>
             </div>
@@ -201,15 +188,10 @@ export function Economy() {
         </p>
       )}
 
-      {courier && (
-        <p className="text-white/50 text-xs mt-2">
-          Drop goods here to send them to the store
-        </p>
-      )}
 
       {orders && (
-        <div className="mt-4">
-          <p className="text-white/70 text-sm mb-2">Orders</p>
+        <div className="mt-4 flex items-start gap-3">
+          <p className="text-white/70 text-sm py-1.5">Orders</p>
           <div className="flex flex-wrap gap-1">
             {crafters.map((name) => (
               <button
@@ -226,34 +208,6 @@ export function Economy() {
         </div>
       )}
 
-      {upgradeConfig && (
-        <div className="mt-4 pt-3">
-          <p className="text-white/70 text-sm mb-2">Unlock tier {nextTier}:</p>
-          <ul className="flex flex-wrap gap-1 mb-3">
-            {upgradeConfig.requirements.map((req, i) => (
-              <Item
-                key={i}
-                name={req.item}
-                quantity={req.quantity}
-                disabled={(store[req.item] ?? 0) < req.quantity}
-                hideWeight
-              />
-            ))}
-          </ul>
-          {!snapshot.canUpgrade && (
-            <p className="text-white/50 text-xs mb-2">
-              Every villager need must be stocked first
-            </p>
-          )}
-          <button
-            disabled={!canAffordUpgrade}
-            onClick={upgradeEconomy}
-            className="px-4 py-2 rounded bg-blue-600 text-white text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-blue-500"
-          >
-            Upgrade to Tier {nextTier}
-          </button>
-        </div>
-      )}
     </div>
   );
 }

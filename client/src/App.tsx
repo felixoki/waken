@@ -14,9 +14,7 @@ import { Economy } from "./ui/Economy";
 import { Loading } from "./ui/Loading";
 import { Location } from "./ui/Location";
 import { Chart } from "./ui/Chart";
-import { Seeds } from "./ui/Seeds";
-import { Build } from "./ui/Build";
-import { SpellBook } from "./ui/SpellBook";
+import { Tools } from "./ui/Tools";
 import { Storage } from "./ui/Storage";
 import { Crafter } from "./ui/Crafter";
 import { Improvements } from "./ui/Improvements";
@@ -95,9 +93,7 @@ function App() {
             <Inventory />
           </div>
           <Dialogue />
-          <SpellBook />
-          <Seeds />
-          <Build />
+          <Tools />
         </div>
         <Storage />
         <Crafter />

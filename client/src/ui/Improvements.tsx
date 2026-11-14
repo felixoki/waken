@@ -2,16 +2,21 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Lock, X } from "lucide-react";
 import { EconomySnapshot, Event, ImprovementName } from "@server/types";
 import { configs } from "@server/configs";
+import { TierUpgrade } from "@server/configs/tiers";
 import EventBus from "../game/EventBus";
 import { Item } from "./Item";
+import { useCover } from "./panels";
 
 export function Improvements() {
   const [isOpen, setIsOpen] = useState(false);
   const [store, setStore] = useState<Record<string, number>>({});
   const [tier, setTier] = useState(1);
   const [owned, setOwned] = useState<ImprovementName[]>([]);
+  const [canUpgrade, setCanUpgrade] = useState(false);
 
   const ref = useRef<string | undefined>(undefined);
+
+  useCover("improvements", isOpen);
 
   useEffect(() => {
     const open = (entityId?: string) => {
@@ -26,6 +31,7 @@ export function Improvements() {
     const update = (snapshot: EconomySnapshot) => {
       setTier(snapshot.tier);
       setOwned(snapshot.improvements);
+      setCanUpgrade(snapshot.canUpgrade);
     };
 
     EventBus.on(Event.IMPROVEMENTS_OPEN, open);
@@ -50,6 +56,16 @@ export function Improvements() {
     (typeof configs.improvements)[ImprovementName],
   ][];
 
+  const upgrade: TierUpgrade | undefined = configs.tiers.find(
+    (next) => next.tier === tier + 1,
+  );
+  const upgradeAffordable =
+    !!upgrade &&
+    canUpgrade &&
+    upgrade.requirements.every(
+      (req) => (store[req.item] ?? 0) >= req.quantity,
+    );
+
   return (
     <div className="bg-black/25 rounded-lg p-4 self-start w-80">
       <div className="mb-3 flex items-center justify-between">
@@ -58,6 +74,39 @@ export function Improvements() {
           <X size={16} />
         </button>
       </div>
+
+      {upgrade && (
+        <div className="flex flex-col gap-1.5 pb-3 mb-3 border-b border-white/10">
+          <div className="flex items-center justify-between">
+            <span className="text-white text-sm">
+              Village tier {upgrade.tier}
+            </span>
+            <button
+              disabled={!upgradeAffordable}
+              onClick={() => EventBus.emit(Event.ECONOMY_UPGRADE)}
+              className="px-3 py-1 rounded bg-blue-600 text-white text-xs disabled:opacity-40 disabled:cursor-not-allowed hover:bg-blue-500"
+            >
+              Upgrade
+            </button>
+          </div>
+          {!canUpgrade && (
+            <p className="text-white/50 text-xs">
+              Every villager need must be stocked first
+            </p>
+          )}
+          <ul className="flex flex-wrap gap-1">
+            {upgrade.requirements.map((req, i) => (
+              <Item
+                key={i}
+                name={req.item}
+                quantity={req.quantity}
+                disabled={(store[req.item] ?? 0) < req.quantity}
+                hideWeight
+              />
+            ))}
+          </ul>
+        </div>
+      )}
 
       <ul className="flex flex-col gap-3">
         {entries.map(([name, improvement]) => {

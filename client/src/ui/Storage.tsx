@@ -4,12 +4,15 @@ import EventBus from "../game/EventBus";
 import { Item } from "./Item";
 import { X } from "lucide-react";
 import type { DragData } from "./Provider";
+import { useCover } from "./panels";
 
 export function Storage() {
   const [isOpen, setIsOpen] = useState(false);
   const [id, setId] = useState<string | null>(null);
   const [slots, setSlots] = useState<(ItemType | null)[]>([]);
   const ref = useRef<string | null>(null);
+
+  useCover("storage", isOpen);
 
   useEffect(() => {
     const open = (data: { entityId: string; slots: number }) => {
