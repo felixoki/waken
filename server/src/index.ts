@@ -13,6 +13,7 @@ import {
 import { World } from "./World.js";
 import { handlers } from "./handlers/index.js";
 import { tryCatch } from "./utils/tryCatch.js";
+import { Event } from "./types/index.js";
 
 const app = express();
 const server = createServer(app);
@@ -71,6 +72,7 @@ if (WORLD_ID)
     setInterval(async () => {
       const { error } = await tryCatch(handlers.world.save(WORLD_ID, world));
       if (error) console.error("Autosave failed:", error);
+      else io.emit(Event.WORLD_SAVED);
     }, AUTOSAVE_INTERVAL),
   );
 

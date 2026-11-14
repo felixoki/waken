@@ -215,6 +215,10 @@ export class MainScene extends Phaser.Scene {
     /**
      * World
      */
+    this.managers.socket.on(Event.WORLD_SAVED, () => {
+      EventBus.emit(Event.WORLD_SAVED);
+    });
+
     this.managers.socket.on(Event.WORLD_TIME, (data: TimeState) => {
       this.managers.daycycle.setClock(data.current);
       this.managers.daycycle.setPhase(data.phase, false);

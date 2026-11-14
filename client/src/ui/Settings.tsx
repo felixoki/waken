@@ -7,6 +7,7 @@ import EventBus from "../game/EventBus";
 import { loadVolume } from "../game/managers/Sound";
 import { MenuOverlay } from "./MenuOverlay";
 import { useEscape } from "./escape";
+import { useSaved } from "./saved";
 import { Binding, Bindings, bindings } from "../game/handlers/bindings";
 
 type View = "menu" | "controls" | "settings" | "credits";
@@ -137,6 +138,22 @@ function Keycap({ label, dim }: { label: string; dim?: boolean }) {
   );
 }
 
+const Saved = () => {
+  const ago = useSaved();
+
+  return (
+    <span className="mt-4 text-white/30 text-base">
+      {ago === null
+        ? "Saves automatically"
+        : ago < 5
+          ? "Saved just now"
+          : ago < 60
+            ? `Saved ${ago} s ago`
+            : `Saved ${Math.floor(ago / 60)} min ago`}
+    </span>
+  );
+};
+
 export function Settings() {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -217,12 +234,6 @@ export function Settings() {
             Resume
           </button>
           <button
-            disabled
-            className="text-white/20 text-xl py-2 cursor-not-allowed"
-          >
-            Save
-          </button>
-          <button
             onClick={() => setView("controls")}
             className="text-white/60 text-xl hover:text-white transition-colors py-2"
           >
@@ -246,6 +257,7 @@ export function Settings() {
           >
             Quit
           </button>
+          <Saved />
         </div>
       )}
 
