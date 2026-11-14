@@ -32,10 +32,12 @@ const Members = ({
   party,
   playerId,
   dead,
+  ready,
 }: {
   party: PartyData;
   playerId: string | null;
   dead: Set<string>;
+  ready?: string[];
 }) => (
   <ul className="flex flex-col gap-2 overflow-y-auto">
     {party.members.map((id) => (
@@ -43,9 +45,17 @@ const Members = ({
         key={id}
         className="flex items-center justify-between rounded-lg bg-white/5 px-4 py-3 text-lg text-white"
       >
-        <span>
+        <span className="flex items-center gap-3">
+          {ready && (
+            <span
+              className={`size-2.5 rounded-full ${ready.includes(id) ? "bg-green-500" : "border border-white/40"}`}
+            />
+          )}
           {dead.has(id) ? <s>{id.slice(0, 8)}</s> : id.slice(0, 8)}
           {id === playerId && " (you)"}
+          {ready && !ready.includes(id) && (
+            <span className="text-sm text-white/50">awake</span>
+          )}
         </span>
         {id === party.leader && (
           <span className="text-sm text-white/50">leader</span>
@@ -171,19 +181,20 @@ export const Party = () => {
 
   if (!asleep) return null;
 
-  if (party)
+  if (party) {
+    const ready = party.ready ?? [];
+    const leads = party.leader === playerId;
+    const waiting = !party.members.length || ready.length < party.members.length;
+
     return (
       <Screen>
         <Header party={party} />
-        <Members party={party} playerId={playerId} dead={dead} />
+        <Members party={party} playerId={playerId} dead={dead} ready={ready} />
         <div className="flex gap-3">
-          {party.leader === playerId ? (
+          {leads ? (
             <button
               className="flex-1 rounded-lg bg-blue-600 px-6 py-3 text-lg font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-black/25 disabled:text-white/40"
-              disabled={
-                !party.members.length ||
-                (party.ready?.length ?? 0) < party.members.length
-              }
+              disabled={waiting}
               onClick={() => EventBus.emit(Event.PARTY_START_REQUEST)}
             >
               Start
@@ -195,8 +206,14 @@ export const Party = () => {
           )}
           <Leave event={Event.PLAYER_WAKE_REQUEST} />
         </div>
+        {leads && waiting && (
+          <span className="text-base text-white/50">
+            Waiting for everyone to fall asleep
+          </span>
+        )}
       </Screen>
     );
+  }
 
   return (
     <Screen>
