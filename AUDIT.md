@@ -81,7 +81,9 @@ Panels and input:
 Dialogue and party:
 - `S1.32` ✖ click-only by design: numbered replies and Enter felt wrong 🟨 Dialogue is mouse-only: no number keys or Enter. Esc closes it since S1.25 (`Dialogue.tsx:110`).
 - `S1.33` ✅ 2e5bc23 ⬜ A choice with no `next` and no END keeps the panel open (`Dialogue.tsx:46`). Add a verifier rule.
-- `S1.34` ☐ 🟨 The party list shows UUID prefixes because there are no display names. Start is disabled with no reason given, and there's no ready indicator (`Party.tsx:45,132`).
+- `S1.34` ◐ 2026-11-14 🟨 The party list shows UUID prefixes because there are no display names. Start is disabled with no reason given, and there's no ready indicator (`Party.tsx:45,132`).
+  - `S1.34a` ✅ e160838 Ready dot per member and a reason under a disabled Start.
+  - `S1.34b` ☐ Display names instead of UUID prefixes (party list, lobby list, join and leave toasts). Names come later.
 
 Settings, menus and connection:
 - `S1.35` ✖ the game is always 1280×720 by design 🟧 The window is fixed 1280×720 with `resizable:false`. No fullscreen and no saved size (`app/main.ts:9`).
