@@ -162,6 +162,17 @@ const SERVICES = new Set<DialogueEffectName>([
   DialogueEffectName.FISH_WEIGH,
 ]);
 
+const CLOSES = new Set<DialogueEffectName>([
+  DialogueEffectName.CONVERSATION_END,
+  DialogueEffectName.CRAFTER_OPEN,
+  DialogueEffectName.IMPROVEMENTS_OPEN,
+  DialogueEffectName.ITEM_HAND_OVER,
+  DialogueEffectName.FISH_WEIGH,
+]);
+
+const stuck = (choice: DialogueChoice): boolean =>
+  !choice.next && !choice.effects?.some((effect) => CLOSES.has(effect.name));
+
 const ERRANDS = new Set<StoryEffectName>([
   StoryEffectName.ERRAND_START,
   StoryEffectName.ERRAND_FINISH,
@@ -212,6 +223,11 @@ for (const [name, definition] of Object.entries(configs.entities)) {
 
     if (choice.next && !dialogue[choice.next])
       problems.push(`${name}: choice points to missing node "${choice.next}"`);
+
+    if (stuck(choice))
+      problems.push(
+        `${name}: reply "${label(choice.text)}" has no next and nothing that closes the dialogue`,
+      );
   }
 
   const topics = definition.topics ?? [];
@@ -298,6 +314,13 @@ for (const [name, definition] of Object.entries(configs.entities)) {
       if (effect.name === StoryEffectName.FLAG_SET) written.add(effect.flag);
   }
 }
+
+for (const [id, entry] of Object.entries(configs.dialogue.choices))
+  for (const choice of Array.isArray(entry) ? entry : [entry])
+    if (stuck(choice))
+      problems.push(
+        `shared reply ${id} "${label(choice.text)}" has no next and nothing that closes the dialogue`,
+      );
 
 const SET_BY_CODE = new Set<StoryFlag>([
   StoryFlag.ED_TAR_KNOWN,
