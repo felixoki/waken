@@ -8,7 +8,7 @@ import { Boss } from "./ui/Boss";
 import { Hotbar } from "./ui/Hotbar";
 import { Menu } from "./ui/Menu";
 import { Dialogue } from "./ui/Dialogue";
-import { Party } from "./ui/Party";
+import { Party, PartyButton } from "./ui/Party";
 import { Stats } from "./ui/Stats";
 import { Economy } from "./ui/Economy";
 import { Loading } from "./ui/Loading";
@@ -79,6 +79,7 @@ function App() {
       <Tooltip />
       <Fishing />
       <Party />
+      <PartyButton />
       <Wake />
       <div className="fixed bottom-0 left-0 p-4 flex flex-col gap-4">
         <Toasts />

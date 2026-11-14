@@ -1,10 +1,47 @@
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useState, useSyncExternalStore } from "react";
 import EventBus from "../game/EventBus";
 import { useEscape } from "./escape";
 import { Event, Party as PartyData, Death, Item } from "@server/types";
 import { configs } from "@server/configs";
 import { levels } from "@server/configs/levels";
 import { useParty } from "./useParty";
+import { panels } from "./panels";
+
+let screenOpen = false;
+const screenListeners = new Set<() => void>();
+
+const setScreen = (next: boolean) => {
+  if (next === screenOpen) return;
+  screenOpen = next;
+  for (const listener of screenListeners) listener();
+};
+
+const subscribeScreen = (listener: () => void) => {
+  screenListeners.add(listener);
+  return () => {
+    screenListeners.delete(listener);
+  };
+};
+
+const useScreenOpen = () =>
+  useSyncExternalStore(subscribeScreen, () => screenOpen);
+
+export const PartyButton = () => {
+  const { party, inRealm } = useParty();
+  const open = useScreenOpen();
+
+  if (!party || !inRealm) return null;
+
+  return (
+    <button
+      className="fixed bottom-4 right-4 flex items-center gap-2 rounded-lg bg-black/40 px-4 py-2 text-base text-white hover:bg-black/60"
+      onClick={() => setScreen(!open)}
+    >
+      <span className="size-2.5 rounded-full bg-green-500" />
+      Party
+    </button>
+  );
+};
 
 const Screen = ({ children }: { children: ReactNode }) => (
   <div className="fixed inset-0 flex items-center justify-center pointer-events-none">
@@ -119,7 +156,7 @@ const RealmLeave = ({ items }: { items: (Item | null)[] }) => {
 export const Party = () => {
   const [playerId, setPlayerId] = useState<string | null>(null);
   const [dead, setDead] = useState<Set<string>>(new Set());
-  const [open, setOpen] = useState(false);
+  const open = useScreenOpen();
   const [items, setItems] = useState<(Item | null)[]>([]);
   const { party, lobbies, inRealm, asleep } = useParty();
 
@@ -154,30 +191,27 @@ export const Party = () => {
   }, []);
 
   useEffect(() => {
-    if (!inRealm) setOpen(false);
+    if (!inRealm) setScreen(false);
   }, [inRealm]);
 
-  useEscape(open && !!party && inRealm, () => setOpen(false));
+  const realm = !!party && inRealm;
+  const showing = realm ? open : asleep;
+
+  useEffect(() => {
+    panels.block(showing);
+    return () => panels.block(false);
+  }, [showing]);
+
+  useEscape(open && realm, () => setScreen(false));
 
   if (party && inRealm)
-    return (
-      <>
-        <button
-          className="fixed top-6 right-4 flex items-center gap-2 rounded-lg bg-black/40 px-4 py-2 text-base text-white hover:bg-black/60"
-          onClick={() => setOpen((prev) => !prev)}
-        >
-          <span className="size-2.5 rounded-full bg-green-500" />
-          Party
-        </button>
-        {open && (
-          <Screen>
-            <Header party={party} />
-            <Members party={party} playerId={playerId} dead={dead} />
-            <RealmLeave items={items} />
-          </Screen>
-        )}
-      </>
-    );
+    return open ? (
+      <Screen>
+        <Header party={party} />
+        <Members party={party} playerId={playerId} dead={dead} />
+        <RealmLeave items={items} />
+      </Screen>
+    ) : null;
 
   if (!asleep) return null;
 

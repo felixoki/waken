@@ -4,6 +4,7 @@ import EventBus from "../game/EventBus";
 
 let open = false;
 let transformed = false;
+let blocked = false;
 const listeners = new Set<() => void>();
 const covering = new Set<string>();
 const coverListeners = new Set<() => void>();
@@ -15,7 +16,7 @@ const set = (next: boolean) => {
 };
 
 EventBus.on(Event.UI_TOGGLE, () => {
-  if (!transformed) set(!open);
+  if (!transformed && !blocked) set(!open);
 });
 
 EventBus.on(Event.TRANSFORM_TOGGLE, (active: boolean) => {
@@ -34,6 +35,10 @@ export const panels = {
   isOpen: () => open,
   isTransformed: () => transformed,
   isCovered: () => covering.size > 0,
+  block(active: boolean) {
+    if (active && open) EventBus.emit(Event.UI_TOGGLE);
+    blocked = active;
+  },
   cover(name: string, active: boolean) {
     const had = covering.size > 0;
     if (active) covering.add(name);
