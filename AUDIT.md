@@ -87,7 +87,7 @@ Dialogue and party:
 
 Settings, menus and connection:
 - `S1.35` ✖ the game is always 1280×720 by design 🟧 The window is fixed 1280×720 with `resizable:false`. No fullscreen and no saved size (`app/main.ts:9`).
-- `S1.36` ☐ 🟨 No UI scale or colourblind support. Bars rely on red and green alone.
+- `S1.36` ✖ not needed for early access 🟨 No UI scale or colourblind support. Bars rely on red and green alone.
 - `S1.37` ☐ 🟨 The disabled Save button is misleading while autosave runs. Show a "saved" indicator.
 - `S1.38` ✅ 771028e 🟧 Loading screen: if `PLAYER_CREATE_LOCAL` never arrives, the player is stuck grey with no way out (`Loading.tsx:36`, `ui.ts:11`).
 - `S1.39` ☐ 🟨 `connect_error` isn't handled, so a refused connection waits 10 s before "timed out" (`Menu.tsx:182`). All errors read "Failed to …".
