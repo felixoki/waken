@@ -77,7 +77,7 @@ Panels and input:
 - `S1.29` ✅ 179c842 🟨 No number keys or mouse wheel for hotbar slots (`Input.ts:106`).
 - `S1.30` ☐ ⬜ Opening Crafter or Improvements depends on listener registration order (`Inventory.tsx:70`). Chart overlaps Economy (`Chart.tsx:78`). The seed or build ghost stays after the panel closes.
 - `S1.31` ✅ 332ebed 🟨 The Tab layout has no overflow handling in the fixed 1280×720 window (`App.tsx:82`).
-  - `S1.31a` ✅ 8ce9b9a Layout: Economy top right and hidden behind chest, crafter and Improvements; tier upgrade in Improvements; Spellbook, Seeds and Build as one tabbed card; crafter tabs no longer wrap. Economy still covers the Party button in party maps.
+  - `S1.31a` ✅ 8ce9b9a Layout: Economy top right and hidden behind chest, crafter and Improvements; tier upgrade in Improvements; Spellbook, Seeds and Build as one tabbed card; crafter tabs no longer wrap. Party button bottom right, party menus close the panels (c0040c7).
   - `S1.31b` ✅ 332ebed The UI doesn't scale with the screen: it's sized for 1280×720 and shrinks to a third at 4K. Scale it by min(width / 1280, height / 720) through the root font size.
 
 Dialogue and party:
