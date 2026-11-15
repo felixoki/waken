@@ -68,6 +68,12 @@ export class CameraManager {
     this.scene.scale.on("resize", this.resize);
   }
 
+  toScreen(x: number, y: number, out: { x: number; y: number }): void {
+    const { worldView, zoom } = this.camera;
+    out.x = (x - worldView.x) * zoom;
+    out.y = (y - worldView.y) * zoom;
+  }
+
   getWorldPoint(x: number, y: number): Phaser.Math.Vector2 {
     return this.camera.getWorldPoint(x, y);
   }

@@ -113,6 +113,7 @@ export enum Event {
 
   /** Entities (UI) */
   ENTITIES_UPDATE = "entities_update",
+  ENTITIES_MOVE = "entities_move",
   BOSS_UPDATE = "boss_update",
   DAMAGE_NUMBER = "damage_number",
 

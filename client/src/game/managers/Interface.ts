@@ -5,41 +5,55 @@ import EventBus from "../EventBus";
 import { ComponentName, EntityName, Event } from "@server/types";
 import { configs } from "@server/configs";
 
+export type Bar = { id: string; health: number; maxHealth: number };
+export type BarPosition = { id: string; x: number; y: number };
+
 export class InterfaceManager {
   private scene: Scene;
-  private last: string = "";
+  private shown = new Map<string, Bar>();
+  private damaged: Entity[] = [];
+  private positions: BarPosition[] = [];
   private boss = { visible: false, health: -1, maxHealth: -1 };
 
   constructor(scene: Scene) {
     this.scene = scene;
     scene.events.on(Phaser.Scenes.Events.SLEEP, this._hide, this);
+    scene.game.events.on(Phaser.Core.Events.POST_RENDER, this._place, this);
   }
 
   destroy(): void {
     this.scene.events.off(Phaser.Scenes.Events.SLEEP, this._hide, this);
+    this.scene.game.events.off(
+      Phaser.Core.Events.POST_RENDER,
+      this._place,
+      this,
+    );
   }
 
   private _hide(): void {
     this._boss(null);
-    if (this.last !== "[]") EventBus.emit(Event.ENTITIES_UPDATE, []);
-    this.last = "";
+    this._clear();
+  }
+
+  private _clear(): void {
+    this.damaged.length = 0;
+    if (!this.shown.size) return;
+    this.shown.clear();
+    EventBus.emit(Event.ENTITIES_UPDATE, []);
   }
 
   update(): void {
     const player = this.scene.managers.players.player;
+    const key = this.scene.scene.key;
 
-    if (!player || player.map !== this.scene.scene.key) {
-      if (this.last !== "[]") {
-        this.last = "[]";
-        EventBus.emit(Event.ENTITIES_UPDATE, []);
-      }
-
+    if (!player || player.map !== key) {
+      this._clear();
       this._boss(null);
       return;
     }
 
-    const key = this.scene.scene.key;
-    const entities: Entity[] = [];
+    const damaged = this.damaged;
+    damaged.length = 0;
     let villain: Villain | null = null;
 
     this.scene.managers.entities.entities.forEach((entity) => {
@@ -48,23 +62,63 @@ export class InterfaceManager {
 
       if (entity.name === EntityName.VILLAIN && entity instanceof Villain)
         villain = entity;
-      else entities.push(entity);
+      else if (entity.active && entity.health < entity.maxHealth)
+        damaged.push(entity);
     });
 
     this.scene.managers.players.others.forEach((entity) => {
-      if (entity.map === key && entity.hasComponent(ComponentName.DAMAGEABLE))
-        entities.push(entity);
+      if (
+        entity.map === key &&
+        entity.active &&
+        entity.health < entity.maxHealth &&
+        entity.hasComponent(ComponentName.DAMAGEABLE)
+      )
+        damaged.push(entity);
     });
 
     this._boss(villain);
 
-    const data = this._getScreenData(entities, player);
-    const key2 = JSON.stringify(data);
+    if (!this._changed()) return;
 
-    if (key2 === this.last) return;
-    this.last = key2;
+    const shown = this.shown;
+    shown.clear();
+    for (const e of damaged)
+      shown.set(e.id, { id: e.id, health: e.health, maxHealth: e.maxHealth });
 
-    EventBus.emit(Event.ENTITIES_UPDATE, data);
+    EventBus.emit(Event.ENTITIES_UPDATE, [...shown.values()]);
+  }
+
+  private _changed(): boolean {
+    if (this.damaged.length !== this.shown.size) return true;
+
+    for (const e of this.damaged) {
+      const bar = this.shown.get(e.id);
+      if (!bar || bar.health !== e.health || bar.maxHealth !== e.maxHealth)
+        return true;
+    }
+
+    return false;
+  }
+
+  private _place(): void {
+    const damaged = this.damaged;
+    if (!damaged.length || !this.scene.sys.isActive()) return;
+
+    const positions = this.positions;
+    const camera = this.scene.cameraManager;
+
+    while (positions.length < damaged.length)
+      positions.push({ id: "", x: 0, y: 0 });
+    positions.length = damaged.length;
+
+    for (let i = 0; i < damaged.length; i++) {
+      const e = damaged[i];
+      const p = positions[i];
+      p.id = e.id;
+      camera.toScreen(e.x, e.y, p);
+    }
+
+    EventBus.emit(Event.ENTITIES_MOVE, positions);
   }
 
   private _boss(villain: Villain | null): void {
@@ -93,34 +147,11 @@ export class InterfaceManager {
       Event.BOSS_UPDATE,
       visible
         ? {
-            name:
-              configs.entities[EntityName.VILLAIN]?.metadata?.name ?? "",
+            name: configs.entities[EntityName.VILLAIN]?.metadata?.name ?? "",
             health,
             maxHealth,
           }
         : null,
     );
-  }
-
-  private _getScreenData(
-    entities: Entity[],
-    center: Entity,
-  ): Array<{
-    id: string;
-    health: number;
-    maxHealth: number;
-    x: number;
-    y: number;
-  }> {
-    const camera = this.scene.cameraManager;
-
-    return entities
-      .filter((e) => e.active && e.health < e.maxHealth)
-      .map((e) => ({
-        id: e.id,
-        health: e.health,
-        maxHealth: e.maxHealth,
-        ...camera.getScreenPosition(e.x, e.y, center),
-      }));
   }
 }
