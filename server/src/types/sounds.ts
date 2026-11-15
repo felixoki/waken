@@ -49,6 +49,7 @@ export enum SoundName {
   ACHIEVEMENT = "achievement",
   COLLECT = "collect",
   LOSE = "lose",
+  DEATH = "death",
   INVENTORY_OPEN = "inventory_open",
   INVENTORY_CLOSE = "inventory_close",
   TRAP = "trap",
