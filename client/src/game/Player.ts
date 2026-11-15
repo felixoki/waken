@@ -121,10 +121,8 @@ export class Player extends Entity {
   update(remoteInput?: Input): void {
     this.inputManager?.update();
 
-    if (this.isControllable) {
-      this._footsteps();
-      handlers.player.footing(this);
-    }
+    this._footsteps();
+    if (this.isControllable) handlers.player.footing(this);
 
     const input = remoteInput || this._getInput();
 
@@ -232,8 +230,14 @@ export class Player extends Entity {
       const wading = this.scene.water?.sinks.get(this.id);
       if (wading?.swimming) return;
 
+      const position = this.isControllable
+        ? undefined
+        : { x: this.x, y: this.y };
+
       if (wading && wading.depth > WADE_STEP_DEPTH) {
-        this.scene.managers.sound.play.sfx(SoundName.FOOTSTEP_WATER);
+        this.scene.managers.sound.play.sfx(SoundName.FOOTSTEP_WATER, {
+          position,
+        });
         return;
       }
 
@@ -244,6 +248,7 @@ export class Player extends Entity {
 
       this.scene.managers.sound.play.sfx(
         (surface && FOOTSTEPS[surface]) ?? SoundName.FOOTSTEP,
+        { position },
       );
     }
   }
