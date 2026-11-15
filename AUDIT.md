@@ -119,7 +119,7 @@ System:
 - `S2.3` ✅ e4980be 🟧 Hitting a non-player entity is silent (`Main.ts:572`). Entity death is silent (`Main.ts:384`).
   - `S2.3a` ✅ e8d5106 Hit sound on entity hurt and on the killing blow (generic `HIT`).
   - `S2.3b` ✅ e4980be Dissolve sound: 4 generated "sand" variants (`DISSOLVE`, volume 0.3) played with the dissolve VFX. Enemies dissolve rather than die (dream), so no death cries.
-- `S2.4` ☐ 🟨 Remote players' footsteps are silent (`Player.ts:124`).
+- `S2.4` ✅ 004b9bf 🟨 Remote players' footsteps are silent (`Player.ts:124`).
 - `S2.5` ☐ 🟨 No per-name concurrency cap or cooldown, so herds, goblin packs and meteor tails stack (`Sound.ts:48`).
 - `S2.6` ☐ 🟨 Variants are picked purely at random, so 2-variant sets repeat 50% of the time. Use no-immediate-repeat.
 - `S2.7` ☐ 🟨 Looping fires all start at seek 0, so the 6 village torches comb-filter. Randomise seek and detune.
