@@ -187,10 +187,10 @@ Silent actions:
 - `S2.28` ☐ ⬜ DRINK plays before the server confirms, so it plays even when the action is rejected. (PICKUP waits for `ENTITY_PICKED` since S1.5; COLLECT waits for the `CRAFTER_CRAFT` and `ITEM_COURIER` echoes since S1.9 and S1.15.)
 
 Maps:
-- `S2.29` ◐ 2026-11-08 🟧 Isles, Nether and Cave have no music and no ambience. `CAVE_DRIP` and `DUNGEON_DRONE` from `plans/sound.md` were never added. Dungeon and temple share `CANALS`.
+- `S2.29` ✅ 3cfbf5a 🟧 Isles, Nether and Cave have no music and no ambience. `CAVE_DRIP` and `DUNGEON_DRONE` from `plans/sound.md` were never added. Dungeon and temple share `CANALS`.
   - `S2.29a` ✅ 3cfbf5a Cave ambience: Fog from the Nature Ambient Pack.
-  - `S2.29b` ☐ Isles and Nether ambience (the Nature pack has Waterfall). Dungeon and temple still share `CANALS`.
-  - `S2.29c` ☐ Music for Isles, Nether and Cave.
+  - `S2.29b` ✖ Felix is making the Isles and Nether ambience himself.
+  - `S2.29c` ✖ Felix is making the Isles, Nether and Cave music himself.
 - `S2.30` ☐ 🟨 All 9 interiors are silent: music stops on entry. The tavern has no crowd, fire or music.
 - `S2.31` ◐ 2026-11-08 🟨 Swamp and mountain bands inherit forest music and birds (birds over snow). `location.ts:38` already detects bands, so it could carry a sound override.
   - `S2.31a` ✅ c1b986b Ambience per band: swamp plays Swamp, mountain plays Mountain Peak (`BiomeConfig.ambience`, carried on the band).
