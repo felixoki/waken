@@ -121,7 +121,7 @@ System:
   - `S2.3b` ✅ e4980be Dissolve sound: 4 generated "sand" variants (`DISSOLVE`, volume 0.3) played with the dissolve VFX. Enemies dissolve rather than die (dream), so no death cries.
 - `S2.4` ✅ 004b9bf 🟨 Remote players' footsteps are silent (`Player.ts:124`).
 - `S2.5` ✅ a0ffaf4 🟨 No per-name concurrency cap or cooldown, so herds, goblin packs and meteor tails stack (`Sound.ts:48`).
-- `S2.6` ☐ 🟨 Variants are picked purely at random, so 2-variant sets repeat 50% of the time. Use no-immediate-repeat.
+- `S2.6` ✅ 70f8aed 🟨 Variants are picked purely at random, so 2-variant sets repeat 50% of the time. Use no-immediate-repeat.
 - `S2.7` ☐ 🟨 Looping fires all start at seek 0, so the 6 village torches comb-filter. Randomise seek and detune.
 - `S2.8` ☐ 🟨 `setVolume` doesn't update live loops (reel, charge). There's no master channel. `_load` JSON.parse is unguarded.
 - `S2.9` ☐ 🟨 Music queues loop with no gap, so the 58 s `drums_in_the_deep` repeats endlessly (`Sound.ts:188`).
