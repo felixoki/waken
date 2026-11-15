@@ -65,6 +65,7 @@ export class SoundManager {
   private domains: Map<AmbienceName, AmbienceDomain> = new Map();
   private voices: Map<SoundName, number> = new Map();
   private played: Map<SoundName, number> = new Map();
+  private variants: Map<SoundName | AmbienceName, number> = new Map();
   private volume: Record<ChannelName, number>;
   private queue: { music: MusicName[]; index: number } = {
     music: [],
@@ -120,9 +121,7 @@ export class SoundManager {
       const voices = this.voices.get(name) ?? 0;
       if (voices >= (config.voices ?? SFX_MAX_VOICES)) return;
 
-      const key = config.variants
-        ? config.variants[Math.floor(Math.random() * config.variants.length)]
-        : name;
+      const key = config.variants ? this._variant(name, config.variants) : name;
 
       if (config.exclusive) this.manager.stopByKey(key);
 
@@ -187,9 +186,7 @@ export class SoundManager {
         pan = spatial.pan;
       }
 
-      const key = config.variants
-        ? config.variants[Math.floor(Math.random() * config.variants.length)]
-        : name;
+      const key = config.variants ? this._variant(name, config.variants) : name;
 
       const sound = this._routed(
         () =>
@@ -225,9 +222,7 @@ export class SoundManager {
       const config = configs.sounds.ambience[name] as AudioConfig;
       if (!config) return;
 
-      const key = config.variants
-        ? config.variants[Math.floor(Math.random() * config.variants.length)]
-        : name;
+      const key = config.variants ? this._variant(name, config.variants) : name;
       const layer: Layer = { key, sound: null };
       this.layers.set(name, layer);
       this.domains.set(name, domain);
@@ -531,6 +526,21 @@ export class SoundManager {
   private _evict(key: string) {
     for (const layer of this.layers.values()) if (layer.key === key) return;
     this.scene.cache.audio.remove(key);
+  }
+
+  private _variant(
+    name: SoundName | AmbienceName,
+    variants: string[],
+  ): string {
+    const n = variants.length;
+    if (n < 2) return variants[0];
+
+    const last = this.variants.get(name) ?? -1;
+    let i = Math.floor(Math.random() * (last < 0 ? n : n - 1));
+    if (last >= 0 && i >= last) i++;
+
+    this.variants.set(name, i);
+    return variants[i];
   }
 
   private _routed<T>(create: () => T): T {
