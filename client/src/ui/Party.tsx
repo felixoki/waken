@@ -1,11 +1,19 @@
 import { ReactNode, useEffect, useState, useSyncExternalStore } from "react";
 import EventBus from "../game/EventBus";
 import { useEscape } from "./escape";
-import { Event, Party as PartyData, Death, Item } from "@server/types";
+import {
+  ComponentName,
+  Death,
+  EntityName,
+  Event,
+  Item,
+  Party as PartyData,
+} from "@server/types";
 import { configs } from "@server/configs";
 import { levels } from "@server/configs/levels";
 import { useParty } from "./useParty";
 import { panels } from "./panels";
+import { Item as Slot } from "./Item";
 
 let screenOpen = false;
 const screenListeners = new Set<() => void>();
@@ -50,6 +58,58 @@ const Screen = ({ children }: { children: ReactNode }) => (
     </div>
   </div>
 );
+
+const unlocks = (name: EntityName): number | undefined => {
+  const component = configs.entities[name]?.components.find(
+    (c) => c.name === ComponentName.CONSUMABLE,
+  );
+
+  return component?.name === ComponentName.CONSUMABLE
+    ? component.config.unlock
+    : undefined;
+};
+
+const Potions = ({
+  party,
+  items,
+}: {
+  party: PartyData;
+  items: (Item | null)[];
+}) => {
+  const counts = new Map<EntityName, number>();
+
+  for (const item of items)
+    if (item && unlocks(item.name) !== undefined)
+      counts.set(item.name, (counts.get(item.name) ?? 0) + item.quantity);
+
+  if (!counts.size) return null;
+
+  return (
+    <div className="flex flex-col gap-2">
+      <span className="text-base text-white/70">Potions</span>
+      <ul className="flex flex-wrap gap-1">
+        {[...counts].map(([name, quantity]) => {
+          const deeper = (unlocks(name) ?? 0) > party.unlocked;
+
+          return (
+            <Slot
+              key={name}
+              name={name}
+              quantity={quantity}
+              disabled={!deeper}
+              hint={deeper ? undefined : "Depth already reached"}
+              onClick={
+                deeper
+                  ? () => EventBus.emit(Event.ITEM_CONSUME, { name })
+                  : undefined
+              }
+            />
+          );
+        })}
+      </ul>
+    </div>
+  );
+};
 
 const Header = ({ party }: { party: PartyData }) => (
   <div className="flex items-center justify-between">
@@ -224,6 +284,7 @@ export const Party = () => {
       <Screen>
         <Header party={party} />
         <Members party={party} playerId={playerId} dead={dead} ready={ready} />
+        <Potions party={party} items={items} />
         <div className="flex gap-3">
           {leads ? (
             <button
