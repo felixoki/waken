@@ -528,10 +528,7 @@ export class SoundManager {
     this.scene.cache.audio.remove(key);
   }
 
-  private _variant(
-    name: SoundName | AmbienceName,
-    variants: string[],
-  ): string {
+  private _variant(name: SoundName | AmbienceName, variants: string[]): string {
     const n = variants.length;
     if (n < 2) return variants[0];
 
