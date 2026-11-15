@@ -1332,10 +1332,7 @@ export class MainScene extends Phaser.Scene {
       if (player && data.fell) handlers.player.land(player, data.x, data.y);
       else if (player) player.transitionTo(StateName.DEAD);
 
-      if (isLocal) {
-        EventBus.emit(Event.PLAYER_HEALTH, 0);
-        this.managers.sound.play.sfx(SoundName.DEATH, { direct: true });
-      }
+      if (isLocal) EventBus.emit(Event.PLAYER_HEALTH, 0);
 
       EventBus.emit(Event.PLAYER_DEATH, data);
     });

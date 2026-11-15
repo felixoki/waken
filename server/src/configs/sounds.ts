@@ -444,12 +444,7 @@ export const sounds = {
     },
     [SoundName.ACHIEVEMENT]: { volume: 0.6, folder: "misc" },
     [SoundName.COLLECT]: { volume: 0.6, folder: "misc" },
-    [SoundName.LOSE]: {
-      volume: 0.35,
-      folder: "misc",
-      stops: [SoundName.DEATH],
-    },
-    [SoundName.DEATH]: { volume: 0.5, folder: "misc" },
+    [SoundName.LOSE]: { volume: 0.35, folder: "misc" },
     [SoundName.RIVER]: { volume: 0.8, folder: "water" },
     [SoundName.LAKE]: { volume: 0.8, folder: "water" },
     [SoundName.WATERFALL]: { volume: 0.8, folder: "water" },
