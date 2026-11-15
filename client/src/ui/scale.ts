@@ -4,6 +4,7 @@ const BASE_WIDTH = 1280;
 const BASE_HEIGHT = 720;
 const BASE_FONT = 16;
 const MIN_SCALE = 0.5;
+const UI_SIZE = 0.8;
 
 let current = 1;
 const listeners = new Set<() => void>();
@@ -11,7 +12,8 @@ const listeners = new Set<() => void>();
 const measure = () =>
   Math.max(
     MIN_SCALE,
-    Math.min(window.innerWidth / BASE_WIDTH, window.innerHeight / BASE_HEIGHT),
+    UI_SIZE *
+      Math.min(window.innerWidth / BASE_WIDTH, window.innerHeight / BASE_HEIGHT),
   );
 
 const apply = () => {
