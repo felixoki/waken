@@ -156,7 +156,11 @@ export const waterSound = {
       field.gain += (target - field.gain) * ease;
 
       if (!field.sound && target > 0)
-        field.sound = sound.play.loop(field.name, { volume: 0, persist: true });
+        field.sound = sound.play.loop(field.name, {
+          volume: 0,
+          persist: true,
+          scatter: true,
+        });
 
       field.sound?.setVolume(field.gain);
       field.sound?.setPan(pan);

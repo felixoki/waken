@@ -25,6 +25,7 @@ export class AmbientSoundComponent extends Component {
         {
           position: { x: this.entity.x, y: this.entity.y },
           persist: true,
+          scatter: true,
         },
       );
 

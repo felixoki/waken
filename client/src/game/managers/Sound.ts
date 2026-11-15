@@ -22,6 +22,7 @@ import {
   SFX_MAX_PAN,
   SFX_MAX_VOICES,
   SFX_COOLDOWN,
+  LOOP_DETUNE,
 } from "@server/globals";
 import { AMBIENCE_PATH, MUSIC_PATH } from "../loaders/Sound";
 
@@ -170,6 +171,7 @@ export class SoundManager {
         volume?: number;
         position?: { x: number; y: number };
         persist?: boolean;
+        scatter?: boolean;
       },
     ): Sound | null => {
       const config: SfxConfig =
@@ -196,7 +198,13 @@ export class SoundManager {
             loop: true,
           }) as Sound,
       );
-      sound.play();
+
+      if (opts?.scatter)
+        sound.play({
+          seek: Math.random() * sound.duration,
+          detune: (Math.random() * 2 - 1) * LOOP_DETUNE,
+        });
+      else sound.play();
 
       return sound;
     },
