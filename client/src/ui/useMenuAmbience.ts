@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { configs } from "@server/configs";
-import { AmbienceName } from "@server/types";
+import { AmbienceName, ChannelName, Event } from "@server/types";
+import EventBus from "../game/EventBus";
 
 const FADE_IN = 4;
 const FADE_OUT = 1;
@@ -21,6 +22,12 @@ const ramp = (ambience: Ambience, volume: number, duration: number) => {
   gain.gain.linearRampToValueAtTime(volume, now + duration);
 };
 
+const level = (volume: number) =>
+  Math.min(
+    1,
+    configs.sounds.ambience[AmbienceName.RAIN].volume * volume * GAIN,
+  );
+
 export function useMenuAmbience(stopping: boolean) {
   const ref = useRef<Ambience | null>(null);
   const stoppingRef = useRef(stopping);
@@ -36,15 +43,25 @@ export function useMenuAmbience(stopping: boolean) {
     const ambience: Ambience = {
       context,
       gain,
-      target: Math.min(
-        1,
-        configs.sounds.ambience[AmbienceName.RAIN].volume *
-          (stored.ambience ?? 0.5) *
-          GAIN,
-      ),
+      target: level(stored.ambience ?? 0.5),
       started: false,
     };
     ref.current = ambience;
+
+    const onVolume = ({
+      channel,
+      value,
+    }: {
+      channel: ChannelName;
+      value: number;
+    }) => {
+      if (channel !== ChannelName.AMBIENCE) return;
+      ambience.target = level(value);
+      if (ambience.started && !stoppingRef.current)
+        ramp(ambience, ambience.target, 0.1);
+    };
+
+    EventBus.on(Event.VOLUME_SET, onVolume);
 
     let source: AudioBufferSourceNode | null = null;
     let closed = false;
@@ -80,6 +97,7 @@ export function useMenuAmbience(stopping: boolean) {
 
     return () => {
       closed = true;
+      EventBus.off(Event.VOLUME_SET, onVolume);
       window.removeEventListener("pointerdown", unlock);
       window.removeEventListener("keydown", unlock);
       source?.stop();

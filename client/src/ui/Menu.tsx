@@ -6,6 +6,9 @@ import { MenuOverlay } from "./MenuOverlay";
 import { useMenuAmbience } from "./useMenuAmbience";
 import { GlassTitle } from "./GlassTitle";
 import { disconnect } from "./disconnect";
+import { escape, useEscape } from "./escape";
+import { MenuViews, View } from "./Settings";
+import { quit } from "./quit";
 
 const LOBBY_URL = (
   import.meta.env.VITE_LOBBY_URL || "http://localhost:3100"
@@ -63,6 +66,8 @@ export function Menu({ ready }: { ready: () => void }) {
   const [faded, setFaded] = useState(false);
   const [connected, setConnected] = useState(false);
   const [notice, setNotice] = useState(disconnect.hint);
+  const [panel, setPanel] = useState<View | null>(null);
+  const [panelClosing, setPanelClosing] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useMenuAmbience(played);
@@ -70,6 +75,16 @@ export function Menu({ ready }: { ready: () => void }) {
   useEffect(() => {
     if (faded && connected) ready();
   }, [faded, connected]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") escape.close();
+    };
+
+    window.addEventListener("keydown", onKey);
+
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const fail = (message: string) => {
     setError(message);
@@ -93,6 +108,19 @@ export function Menu({ ready }: { ready: () => void }) {
   const closeWorlds = () => {
     setClosing("worlds");
   };
+
+  const openPanel = (view: View) => {
+    setNotice("");
+    setPanel(view);
+  };
+
+  const closePanel = () => setPanelClosing(true);
+
+  useEscape(!!modal && !closing && !starting, closeModal);
+  useEscape(showWorlds && !closing && !starting, closeWorlds);
+  useEscape(!!panel && !panelClosing, closePanel);
+
+  const overlay = !!modal || showWorlds || !!panel;
 
   const create = async () => {
     if (!world.trim()) {
@@ -274,11 +302,11 @@ export function Menu({ ready }: { ready: () => void }) {
       >
         <div className="absolute inset-0 bg-black/30" />
         <div
-          className={`absolute inset-0 flex flex-col items-center justify-center transition-opacity duration-200 ${modal || showWorlds ? "opacity-0!" : ""}`}
+          className={`absolute inset-0 flex flex-col items-center justify-center transition-opacity duration-200 ${overlay ? "opacity-0!" : ""}`}
         >
           <GlassTitle
             video={videoRef}
-            active={!modal && !showWorlds && !starting}
+            active={!overlay && !starting}
             className="animate-[fade-in-dream_3s_ease-out_forwards] opacity-0"
           />
           <p className="text-white/50 text-lg tracking-widest mt-4 animate-[fade-in_2.5s_ease-out_2.25s_forwards] opacity-0">
@@ -286,13 +314,43 @@ export function Menu({ ready }: { ready: () => void }) {
           </p>
         </div>
         <div className="opacity-0 animate-[fade-in_1.5s_ease-out_3s_forwards]">
-          {notice && !modal && !showWorlds && (
+          {notice && !overlay && (
             <p className="absolute bottom-32 inset-x-0 text-center text-white/50 text-sm tracking-wide">
               {notice}
             </p>
           )}
           <div
-            className={`absolute bottom-0 inset-x-0 flex gap-4 px-8 pb-8 transition-opacity duration-200 ${modal || showWorlds ? "opacity-0 pointer-events-none" : "opacity-100"}`}
+            className={`absolute top-6 right-8 flex gap-6 transition-opacity duration-200 ${overlay ? "opacity-0 pointer-events-none" : "opacity-100"}`}
+          >
+            <button
+              onClick={() => openPanel("controls")}
+              className="text-white/50 text-lg hover:text-white transition-colors"
+            >
+              Controls
+            </button>
+            <button
+              onClick={() => openPanel("settings")}
+              className="text-white/50 text-lg hover:text-white transition-colors"
+            >
+              Settings
+            </button>
+            <button
+              onClick={() => openPanel("credits")}
+              className="text-white/50 text-lg hover:text-white transition-colors"
+            >
+              Credits
+            </button>
+            {quit.available && (
+              <button
+                onClick={quit.desktop}
+                className="text-white/50 text-lg hover:text-white transition-colors"
+              >
+                Quit
+              </button>
+            )}
+          </div>
+          <div
+            className={`absolute bottom-0 inset-x-0 flex gap-4 px-8 pb-8 transition-opacity duration-200 ${overlay ? "opacity-0 pointer-events-none" : "opacity-100"}`}
           >
             <button
               onClick={() => openModal("new")}
@@ -315,6 +373,19 @@ export function Menu({ ready }: { ready: () => void }) {
             </button>
           </div>
         </div>
+
+        {panel && (
+          <MenuOverlay
+            closing={panelClosing}
+            onClose={closePanel}
+            onExited={() => {
+              setPanel(null);
+              setPanelClosing(false);
+            }}
+          >
+            <MenuViews view={panel} />
+          </MenuOverlay>
+        )}
 
         {showWorlds && (
           <MenuOverlay

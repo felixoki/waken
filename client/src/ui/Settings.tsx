@@ -8,9 +8,8 @@ import { loadVolume } from "../game/managers/Sound";
 import { MenuOverlay } from "./MenuOverlay";
 import { useEscape } from "./escape";
 import { useSaved } from "./saved";
+import { quit } from "./quit";
 import { Binding, Bindings, bindings } from "../game/handlers/bindings";
-
-type View = "menu" | "controls" | "settings" | "credits";
 
 const rebindable = [
   { action: "Forward", binding: Binding.UP },
@@ -154,10 +153,9 @@ const Saved = () => {
   );
 };
 
-export function Settings() {
-  const [open, setOpen] = useState(false);
-  const [closing, setClosing] = useState(false);
-  const [view, setView] = useState<View>("menu");
+export type View = "controls" | "settings" | "credits";
+
+export function MenuViews({ view }: { view: View }) {
   const [volume, setVolume] = useState(loadVolume);
   const [keys, setKeys] = useState(bindings.load);
   const [capturing, setCapturing] = useState<Binding | null>(null);
@@ -167,16 +165,6 @@ export function Settings() {
     setKeys(next);
     EventBus.emit(Event.BINDINGS_SET, next);
   };
-
-  useEffect(() => {
-    const toggle = () => setOpen((prev) => !prev);
-
-    EventBus.on(Event.MENU_TOGGLE, toggle);
-
-    return () => {
-      EventBus.off(Event.MENU_TOGGLE, toggle);
-    };
-  }, []);
 
   useEffect(() => {
     if (!capturing) return;
@@ -198,69 +186,8 @@ export function Settings() {
     return () => window.removeEventListener("keydown", onKey, true);
   }, [capturing, keys]);
 
-  const close = () => setClosing(true);
-
-  useEscape(open && !closing, close);
-
-  if (!open) return null;
-
   return (
-    <MenuOverlay
-      closing={closing}
-      onClose={close}
-      onExited={() => {
-        setOpen(false);
-        setClosing(false);
-        setView("menu");
-        setCapturing(null);
-      }}
-    >
-      {view !== "menu" && (
-        <button
-          onClick={() => setView("menu")}
-          className="absolute top-4 left-4 flex items-center gap-1.5 px-4 py-2 bg-white/10 rounded-md text-white/60 hover:text-white hover:bg-white/15 transition-colors text-base"
-        >
-          <ArrowLeft size={16} />
-          Back
-        </button>
-      )}
-
-      {view === "menu" && (
-        <div className="flex flex-col items-center justify-center h-full gap-2">
-          <button
-            onClick={close}
-            className="text-white/60 text-xl hover:text-white transition-colors py-2"
-          >
-            Resume
-          </button>
-          <button
-            onClick={() => setView("controls")}
-            className="text-white/60 text-xl hover:text-white transition-colors py-2"
-          >
-            Controls
-          </button>
-          <button
-            onClick={() => setView("settings")}
-            className="text-white/60 text-xl hover:text-white transition-colors py-2"
-          >
-            Settings
-          </button>
-          <button
-            onClick={() => setView("credits")}
-            className="text-white/60 text-xl hover:text-white transition-colors py-2"
-          >
-            Credits
-          </button>
-          <button
-            onClick={() => window.location.reload()}
-            className="text-white/60 text-xl hover:text-white transition-colors py-2"
-          >
-            Quit
-          </button>
-          <Saved />
-        </div>
-      )}
-
+    <>
       {view === "controls" && (
         <div className="flex flex-col items-center justify-center h-full gap-2">
           {rebindable.map(({ action, binding }) => (
@@ -319,7 +246,9 @@ export function Settings() {
                 value={Math.round(volume[channel] * 100)}
                 onChange={(e) => {
                   const value = Number(e.target.value) / 100;
-                  setVolume((prev) => ({ ...prev, [channel]: value }));
+                  const next = { ...volume, [channel]: value };
+                  localStorage.setItem("volume", JSON.stringify(next));
+                  setVolume(next);
                   EventBus.emit(Event.VOLUME_SET, { channel, value });
                 }}
                 className="w-40 accent-white/60"
@@ -357,6 +286,96 @@ export function Settings() {
           ))}
         </div>
       )}
+    </>
+  );
+}
+
+export function Settings() {
+  const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const [view, setView] = useState<View | null>(null);
+
+  useEffect(() => {
+    const toggle = () => setOpen((prev) => !prev);
+
+    EventBus.on(Event.MENU_TOGGLE, toggle);
+
+    return () => {
+      EventBus.off(Event.MENU_TOGGLE, toggle);
+    };
+  }, []);
+
+  const close = () => setClosing(true);
+
+  useEscape(open && !closing, close);
+
+  if (!open) return null;
+
+  return (
+    <MenuOverlay
+      closing={closing}
+      onClose={close}
+      onExited={() => {
+        setOpen(false);
+        setClosing(false);
+        setView(null);
+      }}
+    >
+      {view && (
+        <button
+          onClick={() => setView(null)}
+          className="absolute top-4 left-4 flex items-center gap-1.5 px-4 py-2 bg-white/10 rounded-md text-white/60 hover:text-white hover:bg-white/15 transition-colors text-base"
+        >
+          <ArrowLeft size={16} />
+          Back
+        </button>
+      )}
+
+      {!view && (
+        <div className="flex flex-col items-center justify-center h-full gap-2">
+          <button
+            onClick={close}
+            className="text-white/60 text-xl hover:text-white transition-colors py-2"
+          >
+            Resume
+          </button>
+          <button
+            onClick={() => setView("controls")}
+            className="text-white/60 text-xl hover:text-white transition-colors py-2"
+          >
+            Controls
+          </button>
+          <button
+            onClick={() => setView("settings")}
+            className="text-white/60 text-xl hover:text-white transition-colors py-2"
+          >
+            Settings
+          </button>
+          <button
+            onClick={() => setView("credits")}
+            className="text-white/60 text-xl hover:text-white transition-colors py-2"
+          >
+            Credits
+          </button>
+          <button
+            onClick={() => window.location.reload()}
+            className="text-white/60 text-xl hover:text-white transition-colors py-2"
+          >
+            Main menu
+          </button>
+          {quit.available && (
+            <button
+              onClick={quit.desktop}
+              className="text-white/60 text-xl hover:text-white transition-colors py-2"
+            >
+              Quit to desktop
+            </button>
+          )}
+          <Saved />
+        </div>
+      )}
+
+      {view && <MenuViews view={view} />}
     </MenuOverlay>
   );
 }
