@@ -95,7 +95,8 @@ Settings, menus and connection:
 - `S1.39` ☐ 🟨 `connect_error` isn't handled, so a refused connection waits 10 s before "timed out" (`Menu.tsx:182`). All errors read "Failed to …".
 - `S1.40` ✅ b520a8a 🟨 "Quit" is `location.reload()`. There's no quit to desktop, and the main menu has no Quit, Settings or Credits (`Settings.tsx:184`, `Menu.tsx:263`).
 - `S1.41` ☐ ⬜ Worlds can't be deleted or renamed. The shared `loading` flag shows "Starting…" on every row.
-- `S1.42` ☐ ⬜ The Controls list leaves out hotbar click. (Attack / interact and Demolish rows added in S1.4.)
+- `S1.42` ✅ 9e6010e ⬜ The Controls list leaves out hotbar click. (Attack / interact and Demolish rows added in S1.4.)
+- `S1.49` ✅ 9e6010e 🟧 The Controls screen needs a redesign. It's too crowded, and at times it breaks (`Settings.tsx`). Found in play. 18 rows in one column filled the screen up to the Back button, and "Move stack to or from a chest" wrapped. Now three grouped columns.
 
 HUD:
 - `S1.43` ☐ 🟨 `Interface.ts:50` runs `JSON.stringify` on damaged entities in every scene, every frame. React re-renders at 60 fps while any damaged entity is on screen. Health-bar position is relative to the player, not the camera.
