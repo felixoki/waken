@@ -11,31 +11,45 @@ import { useSaved } from "./saved";
 import { quit } from "./quit";
 import { Binding, Bindings, bindings } from "../game/handlers/bindings";
 
-const rebindable = [
-  { action: "Forward", binding: Binding.UP },
-  { action: "Backward", binding: Binding.DOWN },
-  { action: "Left", binding: Binding.LEFT },
-  { action: "Right", binding: Binding.RIGHT },
-  { action: "Run", binding: Binding.RUN },
-  { action: "Jump", binding: Binding.JUMP },
-  { action: "Roll", binding: Binding.ROLL },
-  { action: "Prev slot", binding: Binding.PREV },
-  { action: "Next slot", binding: Binding.NEXT },
-  { action: "Inventory", binding: Binding.INVENTORY },
-];
+type Row = { action: string } & ({ binding: Binding } | { key: string });
 
-const fixed = (current: Bindings) => [
+const groups = (current: Bindings): { title: string; rows: Row[] }[] => [
   {
-    action: "Reel in fish",
-    key: `${bindings.label(current[Binding.LEFT])} / ${bindings.label(current[Binding.RIGHT])}`,
+    title: "Movement",
+    rows: [
+      { action: "Forward", binding: Binding.UP },
+      { action: "Backward", binding: Binding.DOWN },
+      { action: "Left", binding: Binding.LEFT },
+      { action: "Right", binding: Binding.RIGHT },
+      { action: "Run", binding: Binding.RUN },
+      { action: "Jump", binding: Binding.JUMP },
+      { action: "Roll", binding: Binding.ROLL },
+    ],
   },
-  { action: "Select slot", key: `1–${HOTBAR_SIZE}` },
-  { action: "Cycle slots", key: "Mouse wheel" },
-  { action: "Attack / interact", key: "Left mouse" },
-  { action: "Demolish", key: "Right mouse" },
-  { action: "Aim", key: "Mouse" },
-  { action: "Move stack to or from a chest", key: "Double-click" },
-  { action: "Menu", key: "Esc" },
+  {
+    title: "Hotbar",
+    rows: [
+      { action: "Previous slot", binding: Binding.PREV },
+      { action: "Next slot", binding: Binding.NEXT },
+      { action: "Select slot", key: `1–${HOTBAR_SIZE} / Click` },
+      { action: "Cycle slots", key: "Wheel" },
+    ],
+  },
+  {
+    title: "Actions",
+    rows: [
+      { action: "Attack / interact", key: "LMB" },
+      { action: "Demolish", key: "RMB" },
+      { action: "Aim", key: "Mouse" },
+      { action: "Inventory", binding: Binding.INVENTORY },
+      { action: "Move stack to chest", key: "Double-click" },
+      {
+        action: "Reel in fish",
+        key: `${bindings.label(current[Binding.LEFT])} / ${bindings.label(current[Binding.RIGHT])}`,
+      },
+      { action: "Menu", key: "Esc" },
+    ],
+  },
 ];
 
 const channels = [
@@ -190,41 +204,49 @@ export function MenuViews({ view }: { view: View }) {
     <>
       {view === "controls" && (
         <div className="flex flex-col items-center justify-center h-full gap-2">
-          {rebindable.map(({ action, binding }) => (
-            <div
-              key={action}
-              className="flex items-center justify-between w-72"
-            >
-              <span className="text-white/50 text-base">{action}</span>
-              <button
-                onClick={(e) => {
-                  e.currentTarget.blur();
-                  setCapturing(binding);
-                }}
-              >
-                <Keycap
-                  label={
-                    capturing === binding ? "…" : bindings.label(keys[binding])
-                  }
-                />
-              </button>
-            </div>
-          ))}
-          {fixed(keys).map(({ action, key }) => (
-            <div
-              key={action}
-              className="flex items-center justify-between w-72"
-            >
-              <span className="text-white/30 text-base">{action}</span>
-              <Keycap label={key} dim />
-            </div>
-          ))}
+          <div className="flex gap-12">
+            {groups(keys).map(({ title, rows }) => (
+              <div key={title} className="flex flex-col gap-2 w-72">
+                <h2 className="text-white/40 text-base mb-1">{title}</h2>
+                {rows.map((row) => (
+                  <div
+                    key={row.action}
+                    className="flex items-center justify-between gap-4"
+                  >
+                    <span
+                      className={`text-base whitespace-nowrap ${"binding" in row ? "text-white/50" : "text-white/30"}`}
+                    >
+                      {row.action}
+                    </span>
+                    {"binding" in row ? (
+                      <button
+                        onClick={(e) => {
+                          e.currentTarget.blur();
+                          setCapturing(row.binding);
+                        }}
+                      >
+                        <Keycap
+                          label={
+                            capturing === row.binding
+                              ? "…"
+                              : bindings.label(keys[row.binding])
+                          }
+                        />
+                      </button>
+                    ) : (
+                      <Keycap label={row.key} dim />
+                    )}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
           <button
             onClick={() => {
               setCapturing(null);
               apply(bindings.defaults());
             }}
-            className="mt-4 px-4 py-2 bg-white/10 rounded-md text-white/60 hover:text-white hover:bg-white/15 transition-colors text-base"
+            className="mt-8 px-4 py-2 bg-white/10 rounded-md text-white/60 hover:text-white hover:bg-white/15 transition-colors text-base"
           >
             Reset to defaults
           </button>
