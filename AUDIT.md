@@ -163,7 +163,7 @@ Entities that borrow another's sound:
 Silent actions:
 - `S2.19` ◐ 2026-11-08 🟧 Player death, inventory loss, revive.
   - `S2.19a` ✅ 026d551 Party wipe plays Jingle Lose, outside the master fade so the transition doesn't cut it.
-  - `S2.19b` ✅ 39c571c Own death plays Player Death 1 (Universal Sound Effects); Jingle Lose stops it on a wipe (`LOSE.stops`).
+  - `S2.19b` ✖ players wake up, they don't die; no sound on going down (the Player Death sting was removed in 3530151).
   - `S2.19c` ☐ Being revived. Needs a sound pick.
 - `S2.20` ☐ 🟨 Roll; swim strokes and water entry, including landing in water from a jump; falling into a hole; a missed fish.
 - `S2.21` ☐ 🟨 Pacify, resist, capture, feed, milk, lay, butcher.
