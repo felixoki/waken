@@ -143,6 +143,8 @@ export interface SfxConfig {
   variants?: string[];
   exclusive?: boolean;
   stops?: SoundName[];
+  voices?: number;
+  cooldown?: number;
 }
 
 export interface AmbientSoundConfig {

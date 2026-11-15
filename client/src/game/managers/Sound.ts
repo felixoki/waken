@@ -20,6 +20,8 @@ import {
   SFX_FALLOFF_NEAR,
   SFX_FALLOFF_FAR,
   SFX_MAX_PAN,
+  SFX_MAX_VOICES,
+  SFX_COOLDOWN,
 } from "@server/globals";
 import { AMBIENCE_PATH, MUSIC_PATH } from "../loaders/Sound";
 
@@ -61,6 +63,8 @@ export class SoundManager {
   private track: BossTrack | null = null;
   private layers: Map<AmbienceName, Layer> = new Map();
   private domains: Map<AmbienceName, AmbienceDomain> = new Map();
+  private voices: Map<SoundName, number> = new Map();
+  private played: Map<SoundName, number> = new Map();
   private volume: Record<ChannelName, number>;
   private queue: { music: MusicName[]; index: number } = {
     music: [],
@@ -106,6 +110,16 @@ export class SoundManager {
         pan = spatial.pan;
       }
 
+      const now = performance.now();
+      if (
+        now - (this.played.get(name) ?? -Infinity) <
+        (config.cooldown ?? SFX_COOLDOWN)
+      )
+        return;
+
+      const voices = this.voices.get(name) ?? 0;
+      if (voices >= (config.voices ?? SFX_MAX_VOICES)) return;
+
       const key = config.variants
         ? config.variants[Math.floor(Math.random() * config.variants.length)]
         : name;
@@ -119,13 +133,33 @@ export class SoundManager {
           this.manager.stopByKey(variant);
       }
 
-      const play = () =>
-        this.manager.play(key, {
-          volume,
-          pan,
-          rate: opts?.rate ?? 0.95 + Math.random() * 0.1,
-          seek: opts?.seek ?? 0,
-        });
+      const play = () => {
+        const sound = this.manager.add(key);
+
+        const release = () => {
+          sound.off(Phaser.Sound.Events.COMPLETE, release);
+          sound.off(Phaser.Sound.Events.STOP, release);
+          this.voices.set(name, (this.voices.get(name) ?? 1) - 1);
+          sound.destroy();
+        };
+
+        if (
+          !sound.play({
+            volume,
+            pan,
+            rate: opts?.rate ?? 0.95 + Math.random() * 0.1,
+            seek: opts?.seek ?? 0,
+          })
+        ) {
+          sound.destroy();
+          return;
+        }
+
+        sound.once(Phaser.Sound.Events.COMPLETE, release);
+        sound.once(Phaser.Sound.Events.STOP, release);
+        this.voices.set(name, (this.voices.get(name) ?? 0) + 1);
+        this.played.set(name, now);
+      };
 
       if (opts?.direct) play();
       else this._routed(play);
