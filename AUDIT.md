@@ -161,10 +161,10 @@ Entities that borrow another's sound:
   - `S2.18f` ✅ 26e1b6c bowls break with `WOOD_BREAK`; the bowl is a clay planter, so it now plays `VASES_BREAK`
 
 Silent actions:
-- `S2.19` ◐ 2026-11-08 🟧 Player death, inventory loss, revive.
+- `S2.19` ✅ 026d551 🟧 Player death, inventory loss, revive.
   - `S2.19a` ✅ 026d551 Party wipe plays Jingle Lose, outside the master fade so the transition doesn't cut it.
   - `S2.19b` ✖ players wake up, they don't die; no sound on going down (the Player Death sting was removed in 3530151).
-  - `S2.19c` ☐ Being revived. Needs a sound pick.
+  - `S2.19c` ✖ the revived player needs no sound of their own; the Revive spell sound covers it.
 - `S2.20` ☐ 🟨 Roll; swim strokes and water entry, including landing in water from a jump; falling into a hole; a missed fish.
 - `S2.21` ☐ 🟨 Pacify, resist, capture, feed, milk, lay, butcher.
 - `S2.22` ◐ 2026-11-09 🟨 Sleep, wake, Sleepwander enter and exit, villain cutscene. No boss music.
