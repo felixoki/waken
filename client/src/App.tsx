@@ -27,28 +27,7 @@ import { Tooltip } from "./ui/Tooltip";
 import { Fishing } from "./ui/Fishing";
 import { Console } from "./ui/Console";
 import { Wake } from "./ui/Wake";
-
-function FPS({ game }: { game: React.RefObject<Phaser.Game | null> }) {
-  const [fps, setFps] = useState(0);
-
-  useEffect(() => {
-    let id: number;
-    
-    const loop = () => {
-      if (game.current) setFps(Math.round(game.current.loop.actualFps));
-      id = requestAnimationFrame(loop);
-    };
-
-    id = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(id);
-  }, []);
-
-  return (
-    <div className="fixed top-1 right-1 text-white/60 text-xs font-mono pointer-events-none select-none">
-      {fps}
-    </div>
-  );
-}
+import { Performance } from "./ui/Performance";
 
 function App() {
   const game = useRef<Phaser.Game | null>(null);
@@ -103,7 +82,7 @@ function App() {
         </Provider>
       </div>
       <Settings />
-      <FPS game={game} />
+      <Performance game={game} />
       {import.meta.env.DEV && <Console />}
     </div>
   );

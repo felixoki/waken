@@ -9,6 +9,7 @@ import { MenuOverlay } from "./MenuOverlay";
 import { useEscape } from "./escape";
 import { useSaved } from "./saved";
 import { quit } from "./quit";
+import { perf, usePerf } from "./perf";
 import { Binding, Bindings, bindings } from "../game/handlers/bindings";
 
 type Row = { action: string } & ({ binding: Binding } | { key: string });
@@ -173,6 +174,7 @@ export function MenuViews({ view }: { view: View }) {
   const [volume, setVolume] = useState(loadVolume);
   const [keys, setKeys] = useState(bindings.load);
   const [capturing, setCapturing] = useState<Binding | null>(null);
+  const showPerf = usePerf();
 
   const apply = (next: Bindings) => {
     bindings.save(next);
@@ -277,6 +279,17 @@ export function MenuViews({ view }: { view: View }) {
               />
             </label>
           ))}
+          <label className="flex items-center justify-between w-72 mt-4">
+            <span className="text-white/50 text-base">
+              Show performance stats
+            </span>
+            <input
+              type="checkbox"
+              checked={showPerf}
+              onChange={(e) => perf.set(e.target.checked)}
+              className="w-4 h-4 accent-white/60"
+            />
+          </label>
         </div>
       )}
 

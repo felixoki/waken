@@ -5,6 +5,7 @@ export enum Event {
   WORLD_WEATHER = "world_weather",
   WORLD_LIGHTNING = "world_lightning",
   WORLD_SAVED = "world_saved",
+  PING = "ping",
 
   /** Player */
   PLAYER_CREATE = "player_create",

@@ -328,6 +328,12 @@ export function registerHandlers(io: Server, socket: Socket, world: World) {
       handler: (data: { name: ImprovementName }) =>
         handlers.economy.improve(data, io, world),
     },
+    {
+      event: Event.PING,
+      handler: (ack: unknown) => {
+        if (typeof ack === "function") ack();
+      },
+    },
     /**
      * Dev
      */
