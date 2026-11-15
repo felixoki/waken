@@ -100,7 +100,7 @@ Settings, menus and connection:
 
 HUD:
 - `S1.43` ✅ c144a6b 🟨 `Interface.ts:50` runs `JSON.stringify` on damaged entities in every scene, every frame. React re-renders at 60 fps while any damaged entity is on screen. Health-bar position is relative to the player, not the camera.
-- `S1.44` ☐ 🟨 The FPS counter always shows, and it calls setState every rAF (`App.tsx:31-51`).
+- `S1.44` ✅ acb577f 🟨 The FPS counter always shows, and it calls setState every rAF (`App.tsx:31-51`).
 - `S1.45` ☐ ⬜ Damage numbers are fixed to the screen and slide when the camera moves (`combat.ts:221`, `DamageNumbers.tsx:54`). Growable and Feedable tooltips don't follow their target.
 - `S1.46` ☐ ⬜ The boss bar vanishes instantly at its last value: the killing blow sends no `ENTITY_HURT`, only `ENTITY_DESTROY` (`combat.ts:490`), so the bar never drains to 0 (the missing boss outro this caused is fixed in a6edc0b). Effect timers use the client clock against the server's `expiresAt`. Stats show no numbers.
 - `S1.47` ✅ a6edc0b 🟧 ✔ The villain's health bar stays on screen after a party wipe, and after any map change during the fight. Found in play. Since S0.10, `handlers.player.transition` puts the old scene to sleep at once (`player.ts:117`), so its `InterfaceManager` never runs the update that clears the bar. The new scene has `visible: false` cached and never emits `null` either (`Interface.ts:59`). Each scene keeps its own `boss` cache, but they all drive one shared `Boss.tsx`.
