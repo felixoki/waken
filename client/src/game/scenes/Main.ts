@@ -40,7 +40,10 @@ import {
 import EventBus from "../EventBus";
 import { handlers } from "../handlers";
 import { configs } from "@server/configs";
-import { DURATION_EXTRACTION_BOUNCE } from "@server/globals";
+import {
+  DURATION_EXTRACTION_BOUNCE,
+  VOICE_RESIST_RATE,
+} from "@server/globals";
 import { InventoryComponent } from "../components/Inventory";
 import { HotbarComponent } from "../components/Hotbar";
 import { PickableComponent } from "../components/Pickable";
@@ -552,6 +555,7 @@ export class MainScene extends Phaser.Scene {
 
         entity.tame.fedAt = data.fedAt;
         vfx.emitters.hearts(entity.scene, entity.x, entity.y);
+        handlers.sound.voice(entity);
       },
     );
 
@@ -581,6 +585,7 @@ export class MainScene extends Phaser.Scene {
         if (!entity) return;
 
         entity.tame.bredAt = data.bredAt;
+        handlers.sound.voice(entity);
       },
     );
 
@@ -633,7 +638,9 @@ export class MainScene extends Phaser.Scene {
 
     this.managers.socket.on(Event.ENTITY_RESISTED, (data: { id: string }) => {
       const entity = this.managers.entities.entities.get(data.id);
-      if (entity) handlers.combat.resist(entity);
+      if (!entity) return;
+      handlers.combat.resist(entity);
+      handlers.sound.voice(entity, VOICE_RESIST_RATE);
     });
 
     this.managers.socket.on(Event.ENTITY_INPUT, (data: Partial<Input>) => {

@@ -1354,6 +1354,10 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
           pushable: false,
         },
       },
+      {
+        name: ComponentName.AMBIENT_SOUND,
+        config: { name: SoundName.GOAT_IDLE, interval: [5000, 12000] },
+      },
     ],
     states: [StateName.IDLE, StateName.WALKING],
     behaviors: [
@@ -1386,6 +1390,10 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
           offsetY: 14,
           pushable: false,
         },
+      },
+      {
+        name: ComponentName.AMBIENT_SOUND,
+        config: { name: SoundName.GOAT_IDLE, interval: [5000, 12000] },
       },
     ],
     states: [StateName.IDLE, StateName.WALKING],

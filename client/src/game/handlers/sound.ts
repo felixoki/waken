@@ -1,7 +1,8 @@
-import { AmbienceDomain, MapName } from "@server/types";
+import { AmbienceDomain, ComponentName, MapName } from "@server/types";
 import type { LocationBand } from "@server/types/generation";
 import { configs } from "@server/configs";
 import type { MainScene } from "../scenes/Main";
+import type { Entity } from "../Entity";
 
 export const sound = {
   sync: (main: MainScene, map: MapName, band?: LocationBand): void => {
@@ -36,5 +37,17 @@ export const sound = {
     });
 
     main.managers.weather.syncAmbience(map);
+  },
+
+  voice: (entity: Entity, rate?: number): void => {
+    const component = configs.entities[entity.name]?.components.find(
+      (c) => c.name === ComponentName.AMBIENT_SOUND,
+    );
+    if (component?.name !== ComponentName.AMBIENT_SOUND) return;
+
+    entity.scene.managers.sound.play.sfx(component.config.name, {
+      position: { x: entity.x, y: entity.y },
+      rate,
+    });
   },
 };
