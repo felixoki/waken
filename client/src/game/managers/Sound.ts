@@ -15,6 +15,7 @@ import {
   BOSS_LOOKAHEAD,
   CROSSFADE_DURATION,
   MASTER_FADE_OUT,
+  MUSIC_GAP,
 } from "@server/globals";
 import {
   SFX_FALLOFF_NEAR,
@@ -90,6 +91,7 @@ export class SoundManager {
   private variants: Map<SoundName | AmbienceName, number> = new Map();
   private volume: Record<ChannelName, number>;
   private loops: Map<Sound, number> = new Map();
+  private gap: Phaser.Time.TimerEvent | null = null;
   private queue: { music: MusicName[]; index: number } = {
     music: [],
     index: 0,
@@ -302,7 +304,10 @@ export class SoundManager {
         this._release(stream);
         this.current = null;
         this.queue.index = (index + 1) % this.queue.music.length;
-        this.play.queue(this.queue.index);
+        this.gap = this.scene.time.delayedCall(MUSIC_GAP, () => {
+          this.gap = null;
+          this.play.queue(this.queue.index);
+        });
       };
 
       this.current = stream;
@@ -405,6 +410,8 @@ export class SoundManager {
 
   stop = {
     music: () => {
+      this.gap?.remove();
+      this.gap = null;
       if (!this.current) return;
       const stream = this.current;
       this.current = null;
