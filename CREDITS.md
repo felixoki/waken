@@ -58,6 +58,14 @@ Source: https://gravity-sound.itch.io/crowd-ambience (purchased on itch.io)
 |---|---|---|
 | `client/public/assets/sounds/ambience/people1.ogg` | `Crowd_1.wav` | Re-encoded |
 
+**Healing Spell Impacts** by lentikula.
+Source: https://lentikula.itch.io/healing-spell-impacts
+License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+
+**RPG Audio** by Kenney.
+Source: https://kenney.nl/assets/rpg-audio
+License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+
 ## Music
 
 **Village Music** ("Sweet Village") by 16Pixel (https://16pixel.itch.io/).

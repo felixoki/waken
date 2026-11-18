@@ -120,6 +120,11 @@ const credits = [
       },
       { name: "RPGSounds", source: "Kenney.nl", href: "https://kenney.nl" },
       {
+        name: "lentikula",
+        source: "Healing Spell Impacts, CC0",
+        href: "https://lentikula.itch.io/healing-spell-impacts",
+      },
+      {
         name: "Little Robot Sound Factory",
         source: "Fantasy Sound Effects Library, CC BY 3.0",
         href: "https://opengameart.org/content/fantasy-sound-effects-library",

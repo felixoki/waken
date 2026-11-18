@@ -99,6 +99,16 @@ export const sounds = {
       folder: "misc",
       variants: ["fall"],
     },
+    [SoundName.PACIFY]: {
+      volume: 0.5,
+      folder: "misc",
+      variants: ["pacify"],
+    },
+    [SoundName.BUTCHER]: {
+      volume: 0.4,
+      folder: "misc",
+      variants: ["butcher"],
+    },
     [SoundName.MINE]: {
       volume: 0.5,
       folder: "misc",

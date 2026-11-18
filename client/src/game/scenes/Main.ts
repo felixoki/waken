@@ -600,6 +600,10 @@ export class MainScene extends Phaser.Scene {
         const entity = this.managers.entities.entities.get(data.id);
         if (!entity) return;
 
+        this.managers.sound.play.sfx(SoundName.CATCH_SOUL, {
+          position: { x: entity.x, y: entity.y },
+        });
+
         this.tweens.add({
           targets: entity,
           x: data.x,
@@ -616,6 +620,10 @@ export class MainScene extends Phaser.Scene {
     this.managers.socket.on(Event.ENTITY_PACIFIED, (data: { id: string }) => {
       const entity = this.managers.entities.entities.get(data.id);
       if (!entity) return;
+
+      this.managers.sound.play.sfx(SoundName.PACIFY, {
+        position: { x: entity.x, y: entity.y },
+      });
 
       const capturable = entity.getComponent<CapturableComponent>(
         ComponentName.CAPTURABLE,
@@ -809,6 +817,11 @@ export class MainScene extends Phaser.Scene {
     });
 
     this.game.events.on(Event.ENTITY_BUTCHER, (data: { id: string }) => {
+      const entity = this.managers.entities.entities.get(data.id);
+      if (entity)
+        this.managers.sound.play.sfx(SoundName.BUTCHER, {
+          position: { x: entity.x, y: entity.y },
+        });
       this.managers.socket.emit(Event.ENTITY_BUTCHER, data);
     });
 

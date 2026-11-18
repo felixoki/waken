@@ -135,6 +135,7 @@ misc/bite1.ogg	misc	ogg	opus	0.86	1	48000	-0.8	-31.4	1794250868
 misc/bite2.ogg	misc	ogg	opus	0.54	1	48000	-1.4	-28.8	1794250869
 misc/bite3.ogg	misc	ogg	opus	0.65	1	48000	-2.2	-25.6	1794250869
 misc/bite4.ogg	misc	ogg	opus	0.86	1	48000	-1.8	-29.8	1794250869
+misc/butcher.ogg	misc	ogg	opus	0.52	1	48000	-10.4	-28.5	1795032110
 misc/cast.ogg	misc	ogg	vorbis	2.57	2	44100	-1.8	-27.9	1790795043
 misc/chest_close.ogg	misc	ogg	opus	1.08	1	48000	-2.4	-22.0	1794209560
 misc/chest_open.ogg	misc	ogg	opus	1.05	1	48000	-3.3	-27.3	1794209560
@@ -179,6 +180,7 @@ misc/mine4.ogg	misc	ogg	vorbis	1.18	2	44100	0.0	-28.8	1790839519
 misc/mine5.ogg	misc	ogg	vorbis	1.18	2	44100	-0.5	-29.1	1790839519
 misc/mine6.ogg	misc	ogg	vorbis	0.37	2	44100	0.0	-25.6	1790839519
 misc/mine7.ogg	misc	ogg	vorbis	0.75	2	44100	-8.4	-36.0	1790839519
+misc/pacify.ogg	misc	ogg	opus	1.61	1	48000	-7.1	-30.6	1795032110
 misc/plop.ogg	misc	ogg	opus	0.76	1	48000	-4.6	-32.9	1795029641
 misc/pop.ogg	misc	ogg	opus	0.06	1	48000	-6.1	-15.5	1794250855
 misc/reel1.ogg	misc	ogg	vorbis	2.14	2	44100	-5.8	-29.8	1790795145
