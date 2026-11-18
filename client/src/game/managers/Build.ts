@@ -1,4 +1,10 @@
-import { ComponentName, EntityName, Event, SlotType } from "@server/types";
+import {
+  ComponentName,
+  EntityName,
+  Event,
+  SlotType,
+  SoundName,
+} from "@server/types";
 import { BUILD_MAPS } from "@server/globals";
 import { handlers } from "../handlers";
 import EventBus from "../EventBus";
@@ -99,7 +105,7 @@ export class BuildManager {
       return;
     }
 
-    if (input?.useLeftClick() && this.valid)
+    if (input?.useLeftClick() && this.valid) {
       this.main.managers.socket.emit(Event.BUILD_PLACE, {
         name: this.active,
         map: player.map,
@@ -107,6 +113,10 @@ export class BuildManager {
         y,
         clears: handlers.build.clears(this.active, x, y, player, this.main),
       });
+      this.main.managers.sound.play.sfx(SoundName.BUILD_PLACE, {
+        position: { x, y },
+      });
+    }
   }
 
   private _hammerEquipped(player: Entity): boolean {

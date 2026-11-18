@@ -114,6 +114,11 @@ export const sounds = {
       folder: "misc",
       variants: ["errand"],
     },
+    [SoundName.BUILD_PLACE]: {
+      volume: 0.4,
+      folder: "misc",
+      variants: ["build_place"],
+    },
     [SoundName.MINE]: {
       volume: 0.5,
       folder: "misc",
