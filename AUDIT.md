@@ -167,6 +167,10 @@ Silent actions:
   - `S2.19b` ✖ players wake up, they don't die; no sound on going down (the Player Death sting was removed in 3530151).
   - `S2.19c` ✖ the revived player needs no sound of their own; the Revive spell sound covers it.
 - `S2.20` ☐ 🟨 Roll; swim strokes and water entry, including landing in water from a jump; falling into a hole; a missed fish.
+  - `S2.20a` ☐ Roll. Candidates so far rejected (dagger swing, GS2 and UI swish).
+  - `S2.20b` ☐ Swim strokes and water entry, including landing in water from a jump (skip `LAND` there). Candidates so far rejected (UI2 splash, slowed water footsteps).
+  - `S2.20c` ✅ 9b4e6e0 Falling into a hole plays a wind gust (`FALL`, Magic and Spells 2 `Spell_Wind_1`, trimmed).
+  - `S2.20d` ✅ 9b4e6e0 An escaped fish plays Line Break (`FISHING_ESCAPE`); a missed bite plays a plop (`FISHING_MISS`). Clicking before a bite stays silent.
 - `S2.21` ☐ 🟨 Pacify, resist, capture, feed, milk, lay, butcher.
 - `S2.22` ◐ 2026-11-09 🟨 Sleep, wake, Sleepwander enter and exit, villain cutscene. No boss music.
   - `S2.22a` ✅ f952ed7 Boss music: Woodland Music boss theme, intro loops through the conversation, main loop from the fight, outro after the kill.
