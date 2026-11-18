@@ -185,7 +185,7 @@ Silent actions:
 - `S2.23` ◐ 2026-11-18 🟨 Errand hand-in, spell learn, build place and destroy. (Tier up and improvement play `ACHIEVEMENT` since S1.2.)
   - `S2.23a` ✅ 89295c6 Errand hand-in: Achievement - Trophy 18 (Universal Sound Effects), trimmed, on a new `ERRAND_FINISH` event.
   - `S2.23b` ☐ Spell learn. Rejected: Skill 1, Spell Buff 3 and 4, Buff Spell 3 (on the source list).
-  - `S2.23c` ☐ Build place. Wood hammer 2 (100-CC0-wood-metal-SFX) is acceptable; comparing wood slams and set-down sounds. That pack has no licence file yet.
+  - `S2.23c` ✅ b8d0676 Build place: wood_slam_01 from `100-CC0-wood-metal-SFX`. That pack has no licence file and isn't credited yet: confirm its author and source (believed rubberduck's "100 CC0 metal and wood SFX" on OpenGameArt).
   - `S2.23d` ✅ 89295c6 Build destroy reuses `WOOD_BREAK`.
 - `S2.24` ◐ 2026-11-08 🟨 Chest open and close; lever, door and temple door; spike trap; forge and mill working loop.
   - `S2.24a` ✅ f226f4d Spike trap plays one of three Trap variants at its position when tripped (`TrapConfig.sound`).
