@@ -50,11 +50,32 @@ type BossTrack = {
   ready: boolean;
 };
 
-export const loadVolume = (): Record<ChannelName, number> =>
-  JSON.parse(
-    localStorage.getItem("volume") ??
-      JSON.stringify({ music: 0.5, ambience: 0.5, sfx: 0.5 }),
-  );
+const VOLUME_DEFAULTS: Record<ChannelName, number> = {
+  [ChannelName.MASTER]: 1,
+  [ChannelName.MUSIC]: 0.5,
+  [ChannelName.AMBIENCE]: 0.5,
+  [ChannelName.SFX]: 0.5,
+};
+
+export const loadVolume = (): Record<ChannelName, number> => {
+  const volume = { ...VOLUME_DEFAULTS };
+
+  let stored: unknown = null;
+  try {
+    stored = JSON.parse(localStorage.getItem("volume") ?? "null");
+  } catch {
+    return volume;
+  }
+  if (!stored || typeof stored !== "object") return volume;
+
+  for (const channel of Object.values(ChannelName)) {
+    const value = (stored as Record<string, unknown>)[channel];
+    if (typeof value === "number" && Number.isFinite(value))
+      volume[channel] = Phaser.Math.Clamp(value, 0, 1);
+  }
+
+  return volume;
+};
 
 export class SoundManager {
   private scene: MainScene;
@@ -68,6 +89,7 @@ export class SoundManager {
   private played: Map<SoundName, number> = new Map();
   private variants: Map<SoundName | AmbienceName, number> = new Map();
   private volume: Record<ChannelName, number>;
+  private loops: Map<Sound, number> = new Map();
   private queue: { music: MusicName[]; index: number } = {
     music: [],
     index: 0,
@@ -80,6 +102,7 @@ export class SoundManager {
     this.bus = this.manager.context.createGain();
     this.bus.gain.value = 0;
     this.bus.connect(this.manager.destination);
+    this.manager.setVolume(this.volume.master);
   }
 
   fade = {
@@ -178,15 +201,17 @@ export class SoundManager {
         configs.sounds.sfx[name as keyof typeof configs.sounds.sfx];
       if (!config) return null;
 
-      let volume = (opts?.volume ?? config.volume) * this.volume.sfx;
+      let base = opts?.volume ?? config.volume;
       let pan = 0;
 
       if (opts?.position) {
         const spatial = this._spatial(opts.position);
         if (spatial.volume <= 0 && !opts.persist) return null;
-        volume *= spatial.volume;
+        base *= spatial.volume;
         pan = spatial.pan;
       }
+
+      const volume = base * this.volume.sfx;
 
       const key = config.variants ? this._variant(name, config.variants) : name;
 
@@ -198,6 +223,9 @@ export class SoundManager {
             loop: true,
           }) as Sound,
       );
+
+      this.loops.set(sound, base);
+      sound.once(Phaser.Sound.Events.DESTROY, () => this.loops.delete(sound));
 
       if (opts?.scatter)
         sound.play({
@@ -409,6 +437,11 @@ export class SoundManager {
   setVolume(channel: ChannelName, value: number) {
     this.volume[channel] = value;
     this._save();
+
+    if (channel === ChannelName.MASTER) this.manager.setVolume(value);
+
+    if (channel === ChannelName.SFX)
+      this.loops.forEach((base, sound) => sound.setVolume(base * value));
 
     if (channel === ChannelName.MUSIC && this.current)
       this._ramp(

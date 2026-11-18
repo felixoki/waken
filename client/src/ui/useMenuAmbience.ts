@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { configs } from "@server/configs";
 import { AmbienceName, ChannelName, Event } from "@server/types";
 import EventBus from "../game/EventBus";
+import { loadVolume } from "../game/managers/Sound";
 
 const FADE_IN = 4;
 const FADE_OUT = 1;
@@ -22,11 +23,11 @@ const ramp = (ambience: Ambience, volume: number, duration: number) => {
   gain.gain.linearRampToValueAtTime(volume, now + duration);
 };
 
-const level = (volume: number) =>
+const level = (volume: Record<ChannelName, number>) =>
   Math.min(
     1,
-    configs.sounds.ambience[AmbienceName.RAIN].volume * volume * GAIN,
-  );
+    configs.sounds.ambience[AmbienceName.RAIN].volume * volume.ambience * GAIN,
+  ) * volume.master;
 
 export function useMenuAmbience(stopping: boolean) {
   const ref = useRef<Ambience | null>(null);
@@ -39,11 +40,11 @@ export function useMenuAmbience(stopping: boolean) {
     gain.gain.value = 0;
     gain.connect(context.destination);
 
-    const stored = JSON.parse(localStorage.getItem("volume") ?? "{}");
+    const volume = loadVolume();
     const ambience: Ambience = {
       context,
       gain,
-      target: level(stored.ambience ?? 0.5),
+      target: level(volume),
       started: false,
     };
     ref.current = ambience;
@@ -55,8 +56,10 @@ export function useMenuAmbience(stopping: boolean) {
       channel: ChannelName;
       value: number;
     }) => {
-      if (channel !== ChannelName.AMBIENCE) return;
-      ambience.target = level(value);
+      if (channel !== ChannelName.AMBIENCE && channel !== ChannelName.MASTER)
+        return;
+      volume[channel] = value;
+      ambience.target = level(volume);
       if (ambience.started && !stoppingRef.current)
         ramp(ambience, ambience.target, 0.1);
     };

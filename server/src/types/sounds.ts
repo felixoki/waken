@@ -130,6 +130,7 @@ export enum AmbienceDomain {
 }
 
 export enum ChannelName {
+  MASTER = "master",
   SFX = "sfx",
   MUSIC = "music",
   AMBIENCE = "ambience",

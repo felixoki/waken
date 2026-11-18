@@ -54,6 +54,7 @@ const groups = (current: Bindings): { title: string; rows: Row[] }[] => [
 ];
 
 const channels = [
+  { channel: ChannelName.MASTER, label: "Master" },
   { channel: ChannelName.MUSIC, label: "Music" },
   { channel: ChannelName.AMBIENCE, label: "Ambience" },
   { channel: ChannelName.SFX, label: "Effects" },
