@@ -182,7 +182,11 @@ Silent actions:
 - `S2.22` ◐ 2026-11-09 🟨 Sleep, wake, Sleepwander enter and exit, villain cutscene. No boss music.
   - `S2.22a` ✅ f952ed7 Boss music: Woodland Music boss theme, intro loops through the conversation, main loop from the fight, outro after the kill.
   - `S2.22b` ☐ Sleep, wake, Sleepwander enter and exit, villain cutscene sounds.
-- `S2.23` ☐ 🟨 Errand hand-in, spell learn, build place and destroy. (Tier up and improvement play `ACHIEVEMENT` since S1.2.)
+- `S2.23` ◐ 2026-11-18 🟨 Errand hand-in, spell learn, build place and destroy. (Tier up and improvement play `ACHIEVEMENT` since S1.2.)
+  - `S2.23a` ✅ 89295c6 Errand hand-in: Achievement - Trophy 18 (Universal Sound Effects), trimmed, on a new `ERRAND_FINISH` event.
+  - `S2.23b` ☐ Spell learn. Rejected: Skill 1, Spell Buff 3 and 4, Buff Spell 3 (on the source list).
+  - `S2.23c` ☐ Build place. Wood hammer 2 (100-CC0-wood-metal-SFX) is acceptable; comparing wood slams and set-down sounds. That pack has no licence file yet.
+  - `S2.23d` ✅ 89295c6 Build destroy reuses `WOOD_BREAK`.
 - `S2.24` ◐ 2026-11-08 🟨 Chest open and close; lever, door and temple door; spike trap; forge and mill working loop.
   - `S2.24a` ✅ f226f4d Spike trap plays one of three Trap variants at its position when tripped (`TrapConfig.sound`).
   - `S2.24b` ✅ 9d0081b Chest plays Treasure Chest Open and Close Drawer 1 at its position (`StorageConfig.sound`). The inventory panel stays silent while a storage with its own sound is open, so Tab still plays the inventory sounds.
@@ -233,6 +237,7 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Swim stroke and water entry, also for landing in water from a jump (S2.20b). Rejected: UI2 splash, slowed water footsteps.
 - Eating or munching, for feeding animals (S2.21d, optional: the voice plays for now).
 - Milking into a pail (S2.21e). Rejected: Pour Liquid 1-3.
+- Learning a spell (S2.23b). Rejected: Skill 1, Spell Buff 3 and 4, Buff Spell 3.
 
 ---
 
