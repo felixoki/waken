@@ -171,7 +171,14 @@ Silent actions:
   - `S2.20b` ☐ Swim strokes and water entry, including landing in water from a jump (skip `LAND` there). Candidates so far rejected (UI2 splash, slowed water footsteps).
   - `S2.20c` ✅ 9b4e6e0 Falling into a hole plays a wind gust (`FALL`, Magic and Spells 2 `Spell_Wind_1`, trimmed).
   - `S2.20d` ✅ 9b4e6e0 An escaped fish plays Line Break (`FISHING_ESCAPE`); a missed bite plays a plop (`FISHING_MISS`). Clicking before a bite stays silent.
-- `S2.21` ☐ 🟨 Pacify, resist, capture, feed, milk, lay, butcher.
+- `S2.21` ◐ 2026-11-18 🟨 Pacify, resist, capture, feed, milk, lay, butcher.
+  - `S2.21a` ✅ feb8d71 Pacify: Healing Spell Impact 15 (lentikula, CC0), trimmed.
+  - `S2.21b` ☐ Resist. Rejected: UI2 Error. Previewing the animal's own voice, sped up.
+  - `S2.21c` ✅ feb8d71 Capture reuses `CATCH_SOUL` as the creature shrinks into the Soulstone.
+  - `S2.21d` ☐ Feed. No eating sound in the library (on the source list). Previewing the animal's own voice.
+  - `S2.21e` ☐ Milk. Rejected: Pour Liquid 1-3 (on the source list).
+  - `S2.21f` ☐ Lay. Previewing the chicken's cluck, with and without a soft pop.
+  - `S2.21g` ✅ feb8d71 Butcher: Kenney knife slice, played as the knife is used.
 - `S2.22` ◐ 2026-11-09 🟨 Sleep, wake, Sleepwander enter and exit, villain cutscene. No boss music.
   - `S2.22a` ✅ f952ed7 Boss music: Woodland Music boss theme, intro loops through the conversation, main loop from the fight, outro after the kill.
   - `S2.22b` ☐ Sleep, wake, Sleepwander enter and exit, villain cutscene sounds.
@@ -224,6 +231,8 @@ Assets:
 Sounds to source (the library has no fit; find a pack at the end):
 - Roll: body or cloth tumble (S2.20a). Rejected: dagger swing, GS2 and UI swish.
 - Swim stroke and water entry, also for landing in water from a jump (S2.20b). Rejected: UI2 splash, slowed water footsteps.
+- Eating or munching, for feeding animals (S2.21d).
+- Milking into a pail (S2.21e). Rejected: Pour Liquid 1-3.
 
 ---
 
