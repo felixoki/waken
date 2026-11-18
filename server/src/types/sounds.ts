@@ -77,6 +77,7 @@ export enum SoundName {
   FALL = "fall",
   PACIFY = "pacify",
   BUTCHER = "butcher",
+  ERRAND = "errand",
   MINE = "mine",
   WOOD_BREAK = "wood_break",
   VASES_BREAK = "vases_break",

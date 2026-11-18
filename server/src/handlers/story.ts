@@ -329,6 +329,7 @@ export const story = {
           }
           player.story.lastErrand = errand.id;
           player.story.errand = undefined;
+          socket.emit(Event.ERRAND_FINISH);
           break;
         }
 

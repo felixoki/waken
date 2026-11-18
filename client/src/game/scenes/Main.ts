@@ -436,6 +436,10 @@ export class MainScene extends Phaser.Scene {
         }
         else if (extractable)
           vfx.emitters.puff(entity.scene, entity.x, entity.y);
+        else if (configs.buildable[entity.name])
+          this.managers.sound.play.sfx(SoundName.WOOD_BREAK, {
+            position: { x: entity.x, y: entity.y },
+          });
       }
 
       this.managers.entities.remove(data);
@@ -1078,6 +1082,10 @@ export class MainScene extends Phaser.Scene {
 
     this.managers.socket.on(Event.ITEM_COURIER, () => {
       this.managers.sound.play.sfx(SoundName.COLLECT);
+    });
+
+    this.managers.socket.on(Event.ERRAND_FINISH, () => {
+      this.managers.sound.play.sfx(SoundName.ERRAND, { rate: 1 });
     });
 
     this.managers.socket.on(Event.NOTIFY, (notice: Notice) => {
