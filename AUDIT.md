@@ -221,6 +221,10 @@ Assets:
 - `S2.40` ☐ ⬜ `fire.ogg` is a 3.4 s loop.
 - `S2.41` ☐ ⬜ Orphans: `footsteps/stepwater0-7.wav` (1.5 MB). Mixed formats; positional SFX should be mono.
 
+Sounds to source (the library has no fit; find a pack at the end):
+- Roll: body or cloth tumble (S2.20a). Rejected: dagger swing, GS2 and UI swish.
+- Swim stroke and water entry, also for landing in water from a jump (S2.20b). Rejected: UI2 splash, slowed water footsteps.
+
 ---
 
 ## 3. Content, story, economy
