@@ -353,6 +353,9 @@ export class Fishing implements State {
     this.biteTimer = entity.scene.time.delayedCall(
       DURATION_FISHING_WINDOW,
       () => {
+        entity.scene.managers.sound.play.sfx(SoundName.FISHING_MISS, {
+          position: { x: this.bobberX, y: this.bobberY },
+        });
         this._miss(entity);
       },
     );
@@ -416,6 +419,9 @@ export class Fishing implements State {
     this._endReel(entity);
 
     if (outcome === ReelOutcome.ESCAPED) {
+      entity.scene.managers.sound.play.sfx(SoundName.FISHING_ESCAPE, {
+        position: { x: entity.x, y: entity.y },
+      });
       this._miss(entity);
       return;
     }

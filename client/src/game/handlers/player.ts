@@ -268,6 +268,10 @@ export const player = {
   fall: (player: Player): Promise<void> => {
     if (player.falling) return player.falling;
 
+    player.scene.managers.sound.play.sfx(SoundName.FALL, {
+      position: { x: player.x, y: player.y },
+    });
+
     player.transitionTo(StateName.IDLE);
     player.isLocked = true;
     (player.body as Phaser.Physics.Arcade.Body)?.setVelocity(0, 0);

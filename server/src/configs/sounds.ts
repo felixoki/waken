@@ -84,6 +84,21 @@ export const sounds = {
       folder: "misc",
       variants: ["splash"],
     },
+    [SoundName.FISHING_ESCAPE]: {
+      volume: 0.4,
+      folder: "misc",
+      variants: ["line_break"],
+    },
+    [SoundName.FISHING_MISS]: {
+      volume: 0.5,
+      folder: "misc",
+      variants: ["plop"],
+    },
+    [SoundName.FALL]: {
+      volume: 0.4,
+      folder: "misc",
+      variants: ["fall"],
+    },
     [SoundName.MINE]: {
       volume: 0.5,
       folder: "misc",
