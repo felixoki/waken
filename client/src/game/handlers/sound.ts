@@ -6,7 +6,12 @@ import type { Entity } from "../Entity";
 
 export const sound = {
   sync: (main: MainScene, map: MapName, band?: LocationBand): void => {
-    const config = configs.maps[map]?.sound;
+    const mapConfig = configs.maps[map];
+    const muffled =
+      !!mapConfig?.isIndoor && !mapConfig.isInstanced && !mapConfig.sound;
+    const config = muffled
+      ? configs.maps[MapName.VILLAGE].sound
+      : mapConfig?.sound;
 
     const currentQueue = main.managers.sound.getActiveMusic();
     const targetQueue = config?.music ?? null;
@@ -36,6 +41,7 @@ export const sound = {
         main.managers.sound.play.ambience(name, AmbienceDomain.MAP);
     });
 
+    main.managers.sound.muffle(muffled);
     main.managers.weather.syncAmbience(map);
   },
 

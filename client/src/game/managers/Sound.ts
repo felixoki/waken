@@ -15,6 +15,9 @@ import {
   BOSS_LOOKAHEAD,
   CROSSFADE_DURATION,
   MASTER_FADE_OUT,
+  MUFFLE_FREQUENCY,
+  MUFFLE_GAIN,
+  MUFFLE_OPEN,
   MUSIC_GAP,
 } from "@server/globals";
 import {
@@ -82,6 +85,9 @@ export class SoundManager {
   private scene: MainScene;
   private manager: Phaser.Sound.WebAudioSoundManager;
   private bus: GainNode;
+  private filter: BiquadFilterNode;
+  private dim: GainNode;
+  private muffled = false;
   private current: Stream | null = null;
   private track: BossTrack | null = null;
   private layers: Map<AmbienceName, Layer> = new Map();
@@ -104,6 +110,11 @@ export class SoundManager {
     this.bus = this.manager.context.createGain();
     this.bus.gain.value = 0;
     this.bus.connect(this.manager.destination);
+    this.filter = this.manager.context.createBiquadFilter();
+    this.filter.type = "lowpass";
+    this.filter.frequency.value = MUFFLE_OPEN;
+    this.dim = this.manager.context.createGain();
+    this.filter.connect(this.dim).connect(this.bus);
     this.manager.setVolume(this.volume.master);
   }
 
@@ -111,6 +122,22 @@ export class SoundManager {
     in: () => this._ramp(this.bus.gain, 1, CROSSFADE_DURATION),
     out: () => this._ramp(this.bus.gain, 0, MASTER_FADE_OUT),
   };
+
+  muffle(on: boolean) {
+    if (this.muffled === on) return;
+    this.muffled = on;
+
+    const now = this.manager.context.currentTime;
+    const frequency = this.filter.frequency;
+
+    frequency.cancelScheduledValues(now);
+    frequency.setValueAtTime(frequency.value, now);
+    frequency.exponentialRampToValueAtTime(
+      on ? MUFFLE_FREQUENCY : MUFFLE_OPEN,
+      now + CROSSFADE_DURATION / 1000,
+    );
+    this._ramp(this.dim.gain, on ? MUFFLE_GAIN : 1, CROSSFADE_DURATION);
+  }
 
   play = {
     sfx: (
@@ -274,6 +301,7 @@ export class SoundManager {
               volume: 0,
               loop: true,
             }) as Sound,
+          this.filter,
         );
         sound.play();
 
@@ -507,7 +535,7 @@ export class SoundManager {
     const gain = context.createGain();
 
     gain.gain.value = 0;
-    source.connect(gain).connect(this.bus);
+    source.connect(gain).connect(this.filter);
 
     const start = () => {
       if (element.src) element.play().catch(() => {});
@@ -588,10 +616,10 @@ export class SoundManager {
     return variants[i];
   }
 
-  private _routed<T>(create: () => T): T {
+  private _routed<T>(create: () => T, target: AudioNode = this.bus): T {
     const destination = this.manager.destination;
 
-    this.manager.destination = this.bus;
+    this.manager.destination = target;
     const result = create();
     this.manager.destination = destination;
 

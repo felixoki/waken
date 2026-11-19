@@ -642,6 +642,9 @@ export const REEL_WEIGHT_DRAIN = 0.2;
 
 export const CROSSFADE_DURATION = 1000;
 export const MUSIC_GAP = 30000;
+export const MUFFLE_FREQUENCY = 900;
+export const MUFFLE_OPEN = 20000;
+export const MUFFLE_GAIN = 0.63;
 export const VOICE_RESIST_RATE = 1.15;
 export const MASTER_FADE_OUT = 300;
 export const BOSS_LOOKAHEAD = 0.05;
