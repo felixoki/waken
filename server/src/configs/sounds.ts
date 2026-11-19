@@ -119,6 +119,21 @@ export const sounds = {
       folder: "misc",
       variants: ["build_place"],
     },
+    [SoundName.THROW]: {
+      volume: 0.4,
+      folder: "misc",
+      variants: ["throw"],
+    },
+    [SoundName.ROCK_IMPACT]: {
+      volume: 0.5,
+      folder: "misc",
+      variants: ["rock_impact"],
+    },
+    [SoundName.DASH]: {
+      volume: 0.4,
+      folder: "misc",
+      variants: ["dash"],
+    },
     [SoundName.MINE]: {
       volume: 0.5,
       folder: "misc",

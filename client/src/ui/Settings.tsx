@@ -120,6 +120,11 @@ const credits = [
       },
       { name: "RPGSounds", source: "Kenney.nl", href: "https://kenney.nl" },
       {
+        name: "CoMiGo",
+        source: "Bleeps and Bloops, CC0",
+        href: "https://comigo.itch.io/bleeps-n-bloops",
+      },
+      {
         name: "lentikula",
         source: "Healing Spell Impacts, CC0",
         href: "https://lentikula.itch.io/healing-spell-impacts",

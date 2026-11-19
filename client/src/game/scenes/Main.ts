@@ -532,6 +532,10 @@ export class MainScene extends Phaser.Scene {
             this.managers.sound.play.sfx(SoundName.TREE_FALL, {
               position: { x, y },
             });
+          else if (entity.getComponent(ComponentName.MINEABLE))
+            this.managers.sound.play.sfx(SoundName.RUIN_BREAK, {
+              position: { x, y },
+            });
           vfx.shaders.bounce(entity);
           scene.time.delayedCall(DURATION_EXTRACTION_BOUNCE, () => {
             vfx.emitters.puff(scene, x, y);

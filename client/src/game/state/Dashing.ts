@@ -1,4 +1,4 @@
-import { ComponentName, StateName } from "@server/types";
+import { ComponentName, SoundName, StateName } from "@server/types";
 import { State } from "./State";
 import { Entity } from "../Entity";
 import { AnimationComponent } from "../components/Animation";
@@ -20,6 +20,9 @@ export class Dashing implements State {
 
     handlers.combat.recover(entity);
     handlers.move.getVelocity(entity, SPEED_DASHING * entity.speed);
+    entity.scene.managers.sound.play.sfx(SoundName.DASH, {
+      position: { x: entity.x, y: entity.y },
+    });
 
     this.timer = entity.scene.time.delayedCall(DURATION_DASHING, () => {
       this.exit(entity);

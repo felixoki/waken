@@ -1,4 +1,10 @@
-import { ComponentName, Direction, ProjectileName, StateName } from "@server/types";
+import {
+  ComponentName,
+  Direction,
+  ProjectileName,
+  SoundName,
+  StateName,
+} from "@server/types";
 import { DamageType } from "@server/types/damage";
 import { State } from "./State";
 import { Entity } from "../Entity";
@@ -30,10 +36,25 @@ const ROCK_SPAWN_OFFSET: Record<Direction, { x: number; y: number }> = {
 
 const PROJECTILES: Record<
   ProjectileName,
-  { texture: string; splash: (scene: Scene, x: number, y: number) => void }
+  {
+    texture: string;
+    splash: (scene: Scene, x: number, y: number) => void;
+    throw: SoundName;
+    impact: SoundName;
+  }
 > = {
-  [ProjectileName.ROCK]: { texture: "troll_throwing_rock", splash: vfx.emitters.dust },
-  [ProjectileName.MUD]: { texture: "bog_troll_mud", splash: vfx.emitters.mud },
+  [ProjectileName.ROCK]: {
+    texture: "troll_throwing_rock",
+    splash: vfx.emitters.dust,
+    throw: SoundName.THROW,
+    impact: SoundName.ROCK_IMPACT,
+  },
+  [ProjectileName.MUD]: {
+    texture: "bog_troll_mud",
+    splash: vfx.emitters.mud,
+    throw: SoundName.THROW,
+    impact: SoundName.ROCK_IMPACT,
+  },
 };
 
 export class Throwing implements State {
@@ -98,6 +119,9 @@ export class Throwing implements State {
     const projectile = PROJECTILES[attack?.projectile ?? ProjectileName.ROCK];
 
     const rock = entity.scene.add.image(startX, startY, projectile.texture);
+    entity.scene.managers.sound.play.sfx(projectile.throw, {
+      position: { x: startX, y: startY },
+    });
     rock.setDepth(1000 + startY);
 
     entity.scene.tweens.add({
@@ -118,6 +142,9 @@ export class Throwing implements State {
         rock.destroy();
         if (!entity.scene) return;
         projectile.splash(entity.scene, targetX, targetY);
+        entity.scene.managers.sound.play.sfx(projectile.impact, {
+          position: { x: targetX, y: targetY },
+        });
 
         new Hitbox(
           entity.scene,

@@ -66,6 +66,10 @@ License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
 Source: https://kenney.nl/assets/rpg-audio
 License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
 
+**Bleeps and Bloops** by Cosmo Myzrail Gorynych (CoMiGo).
+Source: https://comigo.itch.io/bleeps-n-bloops
+License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+
 ## Music
 
 **Village Music** ("Sweet Village") by 16Pixel (https://16pixel.itch.io/).
