@@ -351,6 +351,26 @@ for (const [name, rules] of Object.entries(configs.schedules))
     if (Object.values(SpotName).includes(target as SpotName) && !placed.has(target as SpotName))
       problems.push(`${name}: spot "${target}" is not placed in any map`);
 
+const firstTier = new Map<string, number>();
+for (const need of configs.needs)
+  for (const { item, tier } of need.items)
+    firstTier.set(item, Math.min(firstTier.get(item) ?? tier, tier));
+
+for (const [name, definition] of Object.entries(configs.entities))
+  for (const component of definition.components) {
+    if (component.name !== ComponentName.CRAFTER) continue;
+    for (const recipe of component.config.recipes)
+      for (const { item } of recipe.ingredients) {
+        const tier = firstTier.get(item);
+        if (tier === undefined)
+          problems.push(`${name}: ${recipe.output} needs ${item}, which has no tier in needs.ts`);
+        else if (tier > recipe.tier)
+          problems.push(
+            `${name}: ${recipe.output} is tier ${recipe.tier} but ${item} is first available at tier ${tier}`,
+          );
+      }
+  }
+
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);

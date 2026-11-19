@@ -330,7 +330,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
               ],
             },
             {
-              tier: 2,
+              tier: 4,
               output: EntityName.POTION3,
               quantity: 1,
               ingredients: [
@@ -1487,7 +1487,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
               ingredients: [{ item: EntityName.WOOL, quantity: 8 }],
             },
             {
-              tier: 1,
+              tier: 4,
               output: EntityName.ROBE3,
               quantity: 1,
               ingredients: [
@@ -1524,7 +1524,6 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
                 { item: EntityName.TROLL_SCALES, quantity: 10 },
                 { item: EntityName.CAVEFISH, quantity: 6 },
                 { item: EntityName.BEAR_PELT, quantity: 5 },
-                { item: EntityName.WANDERERS_GIFT, quantity: 1 },
                 { item: EntityName.PLUME, quantity: 4 },
               ],
             },
@@ -1537,7 +1536,6 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
                 { item: EntityName.BEAR_PELT, quantity: 4 },
                 { item: EntityName.WOOL, quantity: 10 },
                 { item: EntityName.AZURITE1, quantity: 5 },
-                { item: EntityName.WANDERERS_GIFT, quantity: 1 },
               ],
             },
           ] satisfies Recipe[],
