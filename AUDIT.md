@@ -212,7 +212,7 @@ Maps:
   - `S2.29c` ✖ Felix is making the Isles, Nether and Cave music himself.
 - `S2.30` ◐ 2026-11-19 🟨 All 9 interiors are silent: music stops on entry. The tavern has no crowd, fire or music.
   - `S2.30a` ✅ 31d984e Interiors keep the village music and ambience. Ambience goes through a lowpass (900 Hz, −4 dB, `SoundManager.muffle`); music and SFX stay unfiltered (a muffled score sounded wrong).
-  - `S2.30b` ☐ Tavern crowd and fire (Crowd Ambience pack candidates), and its music.
+  - `S2.30b` ☐ Tavern crowd: a lively, laughing crowd as a `TAVERN` map ambience, clear rather than muffled, with the village music carried in. Fire waits until the tavern has a fireplace (then Nature Ambient Pack Campfire Crackling).
 - `S2.31` ◐ 2026-11-08 🟨 Swamp and mountain bands inherit forest music and birds (birds over snow). `location.ts:38` already detects bands, so it could carry a sound override.
   - `S2.31a` ✅ c1b986b Ambience per band: swamp plays Swamp, mountain plays Mountain Peak (`BiomeConfig.ambience`, carried on the band).
   - `S2.31b` ☐ Music per band.
@@ -245,6 +245,7 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Milking into a pail (S2.21e). Rejected: Pour Liquid 1-3.
 - Learning a spell (S2.23b). Rejected: Skill 1, Spell Buff 3 and 4, Buff Spell 3.
 - Wing flaps for grouse, villain and dragon flight (S2.25d).
+- Tavern crowd: lively, fun, laughter (S2.30b). Rejected: Crowd Ambience 1-20 (mild talking).
 
 ---
 
