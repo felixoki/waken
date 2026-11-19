@@ -192,7 +192,11 @@ Silent actions:
   - `S2.24b` ✅ 9d0081b Chest plays Treasure Chest Open and Close Drawer 1 at its position (`StorageConfig.sound`). The inventory panel stays silent while a storage with its own sound is open, so Tab still plays the inventory sounds.
   - `S2.24c` ☐ Lever, door and temple door.
   - `S2.24d` ☐ Forge and mill working loop.
-- `S2.25` ☐ 🟨 Mined-out rock crumble (`Main.ts:460` only gates `FELLABLE`). Troll rock and mud throw and impact (`Throwing.ts`). Wanderer and grandmother dash. Grouse, villain and dragon flight.
+- `S2.25` ◐ 2026-11-19 🟨 Mined-out rock crumble (`Main.ts:460` only gates `FELLABLE`). Troll rock and mud throw and impact (`Throwing.ts`). Wanderer and grandmother dash. Grouse, villain and dragon flight.
+  - `S2.25a` ✅ a90aff6 Mined-out rocks reuse `RUIN_BREAK`.
+  - `S2.25b` ✅ a90aff6 Troll throw: Fantasy SFX sword swing at 0.7× (`THROW`); rock and mud both land with CoMiGo's Impact 01 (`ROCK_IMPACT`).
+  - `S2.25c` ✅ a90aff6 Wanderer and grandmother dash: Air Spell 2, trimmed (`DASH`).
+  - `S2.25d` ☐ Grouse, villain and dragon flight. No wing flaps in the library (on the source list).
 - `S2.26` ☐ ⬜ Harvest, crop mature, wither; hive swarm buzz; item drop; effect apply; miss and crit.
 - `S2.27` ◐ 2026-11-08 ⬜ All UI: panel open and close, hotbar switch, dialogue advance, menu clicks, location banner.
   - `S2.27a` ✅ 6a98aff Tab inventory open plays Inventory Open 01, cut short on reopen. Adds `Event.SOUND_PLAY` so UI components can play sounds, and `SfxConfig.exclusive`.
@@ -240,6 +244,7 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Eating or munching, for feeding animals (S2.21d, optional: the voice plays for now).
 - Milking into a pail (S2.21e). Rejected: Pour Liquid 1-3.
 - Learning a spell (S2.23b). Rejected: Skill 1, Spell Buff 3 and 4, Buff Spell 3.
+- Wing flaps for grouse, villain and dragon flight (S2.25d).
 
 ---
 
