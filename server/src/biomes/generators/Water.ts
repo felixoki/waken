@@ -128,7 +128,6 @@ const SHORE = [
   EntityName.ROCK15,
 ];
 const UNDERS = 3;
-const HERONS = [1, 3];
 const STRETCH = 24;
 const LEAP = 4;
 const FISH: Record<Exclude<WaterKind, "creek">, FishName[]> = {
@@ -455,7 +454,7 @@ export class WaterGenerator {
         lo + Math.floor(this.random() * (hi - lo + 1)),
       );
     const offset = configs.entities[EntityName.HERON]?.offset;
-    for (const i of [...wading("lake", HERONS), ...wading("marsh", MARSH_HERONS)]) {
+    for (const i of wading("marsh", MARSH_HERONS)) {
       const x = i % width;
       const y = (i - x) / width;
       placed.push({
