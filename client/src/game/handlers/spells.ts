@@ -312,7 +312,6 @@ export const spells: Record<SpellName, SpellHandler> = {
       (impact) => {
         entity.scene?.managers.sound.play.sfx(SoundName.METEOR, {
           position: impact,
-          seek: 1.5,
         });
       },
       (impact) => {
