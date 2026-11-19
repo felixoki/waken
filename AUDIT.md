@@ -266,7 +266,7 @@ Progression and references (beyond section 0):
   - robe3 needs claws and ergot (`:1490`)
   - robe2 and robe5 need Wanderer's gift (`:1520`)
   - compass and axe need iron, but no iron exists before unlock 2 (`:563`). There's no axe at tier 1.
-- `S3.4` ☐ 🟨 `needs.ts` tiers don't follow first availability:
+- `S3.4` ✅ d812c56 🟨 `needs.ts` tiers don't follow first availability (iron ore and azurite → 2, both need the pickaxe; bone → 1 from cave remains; herons removed from forest lakes so beak and plume stay 2; iron, glowshroom and shadow wanderer were already right, from cave chests, cave pickup and a cave-chest soulstone):
   - iron, iron ore, azurite and glowshroom are listed as tier 1
   - bone is tier 2 but the tier-1 glass recipe uses it
   - heron beak and plume are tier 2
