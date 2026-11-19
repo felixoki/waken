@@ -6,7 +6,6 @@ import { loadVolume } from "../game/managers/Sound";
 
 const FADE_IN = 4;
 const FADE_OUT = 1;
-const GAIN = 2;
 
 type Ambience = {
   context: AudioContext;
@@ -24,10 +23,9 @@ const ramp = (ambience: Ambience, volume: number, duration: number) => {
 };
 
 const level = (volume: Record<ChannelName, number>) =>
-  Math.min(
-    1,
-    configs.sounds.ambience[AmbienceName.RAIN].volume * volume.ambience * GAIN,
-  ) * volume.master;
+  configs.sounds.ambience[AmbienceName.RAIN].volume *
+  volume.ambience *
+  volume.master;
 
 export function useMenuAmbience(stopping: boolean) {
   const ref = useRef<Ambience | null>(null);

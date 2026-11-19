@@ -535,23 +535,23 @@ export const sounds = {
   },
 
   music: {
-    [MusicName.SWEET_VILLAGE]: { volume: 0.5 },
-    [MusicName.BRAIDED_LIGHTS]: { volume: 0.5 },
-    [MusicName.AFTER_RAIN]: { volume: 0.5 },
-    [MusicName.INTO_THE_MIST]: { volume: 0.5 },
-    [MusicName.AT_DAYBREAK]: { volume: 0.5 },
-    [MusicName.THE_DEPTHS]: { volume: 0.5 },
-    [MusicName.DRUMS_IN_THE_DEEP]: { volume: 0.5 },
+    [MusicName.SWEET_VILLAGE]: { volume: 0.93 },
+    [MusicName.BRAIDED_LIGHTS]: { volume: 0.32 },
+    [MusicName.AFTER_RAIN]: { volume: 0.42 },
+    [MusicName.INTO_THE_MIST]: { volume: 0.55 },
+    [MusicName.AT_DAYBREAK]: { volume: 0.62 },
+    [MusicName.THE_DEPTHS]: { volume: 0.28 },
+    [MusicName.DRUMS_IN_THE_DEEP]: { volume: 0.37 },
   },
 
   ambience: {
-    [AmbienceName.RAIN]: { volume: 0.75 },
+    [AmbienceName.RAIN]: { volume: 0.65 },
     [AmbienceName.STORM]: {
       volume: 0.75,
       variants: ["storm1", "storm2"],
     },
     [AmbienceName.BIRDS]: {
-      volume: 0.005,
+      volume: 0.05,
       variants: ["birds1", "birds2", "birds3"],
       night: AmbienceName.NIGHT,
     },
