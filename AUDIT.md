@@ -229,7 +229,7 @@ Assets:
   - rustle 10.1
   - cow 10.4
   - duck 10.8
-- `S2.37` ☐ 🟨 `canals.ogg`, `bear_idle.ogg` and `bear_slash.ogg` are FLAC inside an `.ogg` container. ~~`rustle1-20` are 96 kHz stereo while playing at volume 0.1~~ (48 kHz mono since S2.36).
+- `S2.37` ✅ b2a1111 🟨 `canals.ogg`, `bear_idle.ogg` and `bear_slash.ogg` are FLAC inside an `.ogg` container. ~~`rustle1-20` are 96 kHz stereo while playing at volume 0.1~~ (48 kHz mono since S2.36). Canals and bear are Opus now.
 - `S2.38` ☐ 🟨 `meteor.ogg` is 12 s long and overlaps 6× per shower. Trim the tails on shield, absorb, chop and cast.
 - `S2.39` ☐ 🟨 Single-variant sounds on frequent actions:
   - pickup, land, sow, water, cast, splash
