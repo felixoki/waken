@@ -286,7 +286,7 @@ Item data:
 - `S3.10` ☐ 🟨 The grape plant grows in 1000 ms, probably a test value (`crops.ts:675`).
 - `S3.11` ✅ 9679641 🟨 "Bale" is described as cattle fat: the name means hay and the substance is tallow. It is also a draught ingredient (`resources.ts:966`).
 - `S3.12` ☐ ⬜ Meteor's animation key is "growling". "Catch Soul" capitalisation. "Faded wanderer" is a placeholder name. Aubrel has no displayName.
-- `S3.13` ☐ 🟨 `Fishing.tsx:69` uses `fish_placeholder.png` instead of the hooked fish's icon.
+- `S3.13` ✅ c6e4f68 🟨 `Fishing.tsx:69` uses `fish_placeholder.png` instead of the hooked fish's icon.
 
 Dialogue (flagged only; text is yours to write):
 - `S3.14` ✅ bd6dc2d 🟨 Garleas's sleepless line is gated on HAPPY (`people.ts:1695`).
