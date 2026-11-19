@@ -383,6 +383,7 @@ export class Fishing implements State {
 
     EventBus.emit(Event.FISHING_MINIGAME_START, {
       bar: this.reel.difficulty.bar,
+      name: hooked.name,
     });
   }
 

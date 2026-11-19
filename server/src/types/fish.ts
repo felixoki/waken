@@ -12,6 +12,12 @@ export interface FishDifficulty {
   drain: number;
 }
 
+export interface FishSwim {
+  row: number;
+  frames: number;
+  ms: number;
+}
+
 export interface FishConfig {
   rarity: Rarity;
   encounter: number;
@@ -19,6 +25,7 @@ export interface FishConfig {
   difficulty: FishDifficulty;
   trophy: FishTrophy;
   meat?: number;
+  swim: FishSwim;
 }
 
 export enum FishingPhase {
