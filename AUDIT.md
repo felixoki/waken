@@ -289,7 +289,7 @@ Item data:
 - `S3.13` ☐ 🟨 `Fishing.tsx:69` uses `fish_placeholder.png` instead of the hooked fish's icon.
 
 Dialogue (flagged only; text is yours to write):
-- `S3.14` ☐ 🟨 Garleas's sleepless line is gated on HAPPY (`people.ts:1695`).
+- `S3.14` ✅ bd6dc2d 🟨 Garleas's sleepless line is gated on HAPPY (`people.ts:1695`).
 - `S3.15` ☐ 🟨 Aurin's quest line praises venison, against her vegetarian arc (`:1333`).
 - `S3.16` ☐ 🟨 Emy has no post-frame greeting (`:1881`).
 - `S3.17` ☐ 🟨 Chronwen has no COLD or THIRSTY greeting, so she falls back to the HAPPY bear line (`:2310`). Add a verifier rule: keyed greetings must cover every mood.
