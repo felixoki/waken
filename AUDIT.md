@@ -216,7 +216,7 @@ Maps:
 - `S2.31` ◐ 2026-11-08 🟨 Swamp and mountain bands inherit forest music and birds (birds over snow). `location.ts:38` already detects bands, so it could carry a sound override.
   - `S2.31a` ✅ c1b986b Ambience per band: swamp plays Swamp, mountain plays Mountain Peak (`BiomeConfig.ambience`, carried on the band).
   - `S2.31b` ☐ Music per band.
-- `S2.32` ☐ 🟨 Birds play at night. There are no crickets or owls. Cloudy weather has no wind. Snowfall is silent, because rain is suppressed in frost and nothing replaces it. Indoor rain cuts out instead of being muffled.
+- `S2.32` ✅ 19294bf 🟨 Birds play at night. There are no crickets or owls. Cloudy weather has no wind. Snowfall is silent, because rain is suppressed in frost and nothing replaces it. Indoor rain cuts out instead of being muffled.
 - `S2.33` ☐ ⬜ The menu has rain only, no menu music.
 - `S2.42` ☐ 🟨 Village crowd chatter plays at night when nobody is out. The `PEOPLE` emitter loops forever with no schedule or time-of-day check (`AmbientSound.ts:22`, `people.ts:3196`), while the villagers go `AWAY` at night (`schedules.ts`).
 
