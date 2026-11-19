@@ -963,8 +963,8 @@ export const resources: Partial<Record<EntityName, EntityDefinition>> = {
     states: [],
     behaviors: [],
     metadata: {
-      displayName: "Bale",
-      description: "A dish of thick amber fat taken from cattle.",
+      displayName: "Tallow",
+      description: "Rendered cattle fat, set hard in a dish.",
       stackable: true,
       icon: { spritesheet: "items", row: 24, col: 7 },
       weight: 0.5,

@@ -368,7 +368,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
                 { item: EntityName.VIAL, quantity: 1 },
                 { item: EntityName.HENBANE, quantity: 2 },
                 { item: EntityName.OPIUM_POPPY, quantity: 2 },
-                { item: EntityName.BALE, quantity: 1 },
+                { item: EntityName.MILK, quantity: 1 },
               ],
             },
             {
