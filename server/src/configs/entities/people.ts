@@ -1886,6 +1886,21 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           ],
         },
         {
+          text: "I put her frame on the sill. She always liked the morning light.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 0.5,
+          when: { flags: [StoryFlag.EMY_FRAME] },
+        },
+        {
+          text: "Does she... no. I won't ask again.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 0.5,
+          when: {
+            flags: [StoryFlag.EMY_TOLD],
+            unflags: [StoryFlag.EMY_FRAME],
+          },
+        },
+        {
           text: "There are stones in the market house with people in them. *swallows* It makes me sick.",
           choices: [{ ref: ChoiceId.GOODBYE }],
           salience: 1,
