@@ -91,12 +91,10 @@ export class StorageComponent extends Component {
   }
 
   private _confirm(entityId: string): void {
-    if (entityId !== this.entity.id) return;
-
-    const wasActive = StorageComponent.active === this;
+    if (entityId !== this.entity.id || StorageComponent.active === this) return;
     StorageComponent.active = this;
 
-    if (!wasActive && this.sound)
+    if (this.sound)
       this.entity.scene.managers.sound.play.sfx(this.sound.open, {
         position: { x: this.entity.x, y: this.entity.y },
       });
