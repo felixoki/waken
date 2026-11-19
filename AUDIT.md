@@ -291,7 +291,7 @@ Item data:
 Dialogue (flagged only; text is yours to write):
 - `S3.14` ✅ bd6dc2d 🟨 Garleas's sleepless line is gated on HAPPY (`people.ts:1695`).
 - `S3.15` ✅ aa578b4 🟨 Aurin's quest line praises venison, against her vegetarian arc (`:1333`).
-- `S3.16` ☐ 🟨 Emy has no post-frame greeting (`:1881`).
+- `S3.16` ✅ 9637693 🟨 Emy has no post-frame greeting (`:1881`).
 - `S3.17` ☐ 🟨 Chronwen has no COLD or THIRSTY greeting, so she falls back to the HAPPY bear line (`:2310`). Add a verifier rule: keyed greetings must cover every mood.
 - `S3.18` ☐ 🟨 Thin villagers: Duneas (1 line), Irelle, Aunne, Lonna, Fishwife, Helper2, Alya after friendship.
 - `S3.19` ☐ ⬜ Esken is unchanged after ESKEN_GLIMBLID. Fishwife's "Fish again…" can fire at tier 1. Odda's "dusk" lotus hint has no time gating. Lynha's gift checks for any wood but takes 5. Aubrel's rumour never replaces the report.
