@@ -1329,7 +1329,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         ],
       },
       [NodeId.QUEST]: {
-        text: "A ripe tomato or a fat carrot will always find a buyer, and a good cut of venison even faster. Grow it, gather it, or hunt it, I'll take it off your hands.",
+        text: "Tomatoes, carrots, anything with a bit of soil still on it. People keep asking me for venison. *wrinkles her nose* They can ask the hunters.",
         choices: [
           {
             ref: ChoiceId.GOODBYE,
