@@ -261,11 +261,11 @@ Sounds to source (the library has no fit; find a pack at the end):
 Progression and references (beyond section 0):
 - `S3.1` ✅ 65acb9d 🟧 The `barren.ore` errand is tier 1 but needs iron ore, which needs a pickaxe (tier 2) and swamp access (`errands.ts:25`).
 - `S3.2` ☐ 🟨 Tier-2 errands (flour, grapes, hops, carrots) need seeds that drop only in the cave or dungeon, at 6% (`errands.ts:39-66`).
-- `S3.3` ☐ 🟨 Recipe tier is below ingredient availability:
+- `S3.3` ✅ 4158b16 🟨 Recipe tier is below ingredient availability (troll blood and robe3 → tier 4; robe2 and robe5 drop the gift; `verify:story` now checks recipe tiers):
   - troll blood needs rat claws (`people.ts:332`)
   - robe3 needs claws and ergot (`:1490`)
   - robe2 and robe5 need Wanderer's gift (`:1520`)
-  - compass and axe need iron, but no iron exists before unlock 2 (`:563`). There's no axe at tier 1.
+  - ~~compass and axe need iron, but no iron exists before unlock 2~~ (cave chests drop iron from unlock 0; the axe is tier 1)
 - `S3.4` ✅ d812c56 🟨 `needs.ts` tiers don't follow first availability (iron ore and azurite → 2, both need the pickaxe; bone → 1 from cave remains; herons removed from forest lakes so beak and plume stay 2; iron, glowshroom and shadow wanderer were already right, from cave chests, cave pickup and a cave-chest soulstone):
   - iron, iron ore, azurite and glowshroom are listed as tier 1
   - bone is tier 2 but the tier-1 glass recipe uses it
