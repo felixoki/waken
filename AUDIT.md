@@ -238,8 +238,8 @@ Assets:
   - `S2.39a` ✖ the pop is a signature sound with no match in the library; the random ±5% rate already varies it. Pickup.
   - `S2.39b` ◐ 2026-11-19 Land, sow, water.
   - `S2.39c` ✖ fine without variants for now; the random ±5% rate varies them. Collect, drink, equip, grab, door.
-  - `S2.39d` ☐ Fishing cast and splash.
-  - `S2.39e` ☐ Bear, orc and wanderer idles; bear, boar and wolf slash.
+  - `S2.39d` ✖ variants are for the future. Fishing cast and splash.
+  - `S2.39e` ✖ variants are for the future. Bear, orc and wanderer idles; bear, boar and wolf slash.
 - `S2.40` ☐ ⬜ `fire.ogg` is a 3.4 s loop.
 - `S2.41` ☐ ⬜ Orphans: `footsteps/stepwater0-7.wav` (1.5 MB). Mixed formats; positional SFX should be mono (stepgrass, mine, rustle, cow and duck idles are mono since S2.36; meteor, shield, absorb life, cast and chop since S2.38).
 
