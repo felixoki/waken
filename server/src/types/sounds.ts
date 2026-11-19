@@ -117,6 +117,10 @@ export enum AmbienceName {
   FOG = "fog",
   SWAMP = "swamp",
   MOUNTAIN_PEAK = "mountain_peak",
+  NIGHT = "night",
+  WIND = "wind",
+  WINTER_WIND = "winter_wind",
+  RAIN_INDOOR = "rain_indoor",
 }
 
 export enum BossThemeName {
@@ -167,4 +171,5 @@ export interface AmbientSoundConfig {
 export interface AudioConfig {
   volume: number;
   variants?: string[];
+  night?: AmbienceName;
 }

@@ -1,4 +1,10 @@
-import { AmbienceDomain, ComponentName, MapName } from "@server/types";
+import {
+  AmbienceDomain,
+  AudioConfig,
+  ComponentName,
+  MapName,
+  TimePhase,
+} from "@server/types";
 import type { LocationBand } from "@server/types/generation";
 import { configs } from "@server/configs";
 import type { MainScene } from "../scenes/Main";
@@ -29,7 +35,14 @@ export const sound = {
       else main.managers.sound.stop.music();
     }
 
-    const target = new Set(band?.ambience ?? config?.ambience ?? []);
+    const night = main.managers.daycycle.phase === TimePhase.NIGHT;
+    const target = new Set(
+      (band?.ambience ?? config?.ambience ?? []).map((name) => {
+        const ambience: AudioConfig | undefined =
+          configs.sounds.ambience[name];
+        return (night && ambience?.night) || name;
+      }),
+    );
     const active = main.managers.sound.getActiveAmbience(AmbienceDomain.MAP);
 
     active.forEach((name) => {

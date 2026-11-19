@@ -223,8 +223,10 @@ export class MainScene extends Phaser.Scene {
     });
 
     this.managers.socket.on(Event.WORLD_TIME, (data: TimeState) => {
+      const before = this.managers.daycycle.phase;
       this.managers.daycycle.setClock(data.current);
       this.managers.daycycle.setPhase(data.phase, false);
+      if (before !== data.phase) this._ambience();
     });
 
     this.managers.socket.on(Event.WORLD_WEATHER, (data: WeatherName) => {
@@ -236,7 +238,9 @@ export class MainScene extends Phaser.Scene {
     });
 
     this.managers.socket.on(Event.WORLD_PHASE, (data: TimePhase) => {
+      const before = this.managers.daycycle.phase;
       this.managers.daycycle.setPhase(data, true);
+      if (before !== data) this._ambience();
     });
 
     /**
@@ -1479,6 +1483,14 @@ export class MainScene extends Phaser.Scene {
       if (reason === "io client disconnect") return;
       disconnect.leave("Disconnected from the world");
     });
+  }
+
+  private _ambience(): void {
+    const player = this.managers.players.player;
+    if (!player || player.isTransitioning) return;
+
+    const scene = this.scene.get(player.map) as Scene;
+    handlers.sound.sync(this, player.map, scene.band);
   }
 
   private _affected(id: string): Entity | undefined {

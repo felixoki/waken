@@ -553,11 +553,16 @@ export const sounds = {
     [AmbienceName.BIRDS]: {
       volume: 0.005,
       variants: ["birds1", "birds2", "birds3"],
+      night: AmbienceName.NIGHT,
     },
     [AmbienceName.CANALS]: { volume: 1.2 },
     [AmbienceName.FOG]: { volume: 1.2 },
     [AmbienceName.SWAMP]: { volume: 1 },
     [AmbienceName.MOUNTAIN_PEAK]: { volume: 1 },
+    [AmbienceName.NIGHT]: { volume: 0.12 },
+    [AmbienceName.WIND]: { volume: 0.2 },
+    [AmbienceName.WINTER_WIND]: { volume: 0.32 },
+    [AmbienceName.RAIN_INDOOR]: { volume: 0.1 },
   },
 
   boss: {

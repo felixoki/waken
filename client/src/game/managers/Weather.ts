@@ -118,9 +118,18 @@ const WEATHERS: Record<WeatherName, WeatherModifier> = {
 };
 
 const AMBIENCES: Partial<Record<WeatherName, AmbienceName>> = {
+  [WeatherName.CLOUDY]: AmbienceName.WIND,
   [WeatherName.RAIN]: AmbienceName.RAIN,
   [WeatherName.STORM]: AmbienceName.STORM,
 };
+
+const WEATHER_AMBIENCES = [
+  AmbienceName.RAIN,
+  AmbienceName.STORM,
+  AmbienceName.WIND,
+  AmbienceName.WINTER_WIND,
+  AmbienceName.RAIN_INDOOR,
+];
 
 const WETNESS: Record<WeatherName, number> = {
   [WeatherName.CLEAR]: 0,
@@ -379,10 +388,16 @@ export class WeatherManager {
 
   syncAmbience(map: MapName, duration?: number, ease?: string): void {
     const indoor = !!configs.maps[map]?.isIndoor;
-    const wanted =
-      indoor || this.frosty ? null : (AMBIENCES[this.current] ?? null);
+    const outdoor = AMBIENCES[this.current] ?? null;
+    const wanted = indoor
+      ? outdoor === AmbienceName.RAIN || outdoor === AmbienceName.STORM
+        ? AmbienceName.RAIN_INDOOR
+        : null
+      : this.frosty
+        ? outdoor && AmbienceName.WINTER_WIND
+        : outdoor;
 
-    for (const name of [AmbienceName.RAIN, AmbienceName.STORM]) {
+    for (const name of WEATHER_AMBIENCES) {
       const playing = this.scene.managers.sound.hasAmbience(name);
 
       if (name === wanted && !playing)
