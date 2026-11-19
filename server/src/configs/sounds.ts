@@ -41,7 +41,7 @@ export const sounds = {
     [SoundName.WATER]: {
       volume: 0.15,
       folder: "misc",
-      variants: ["watering"],
+      variants: ["watering", "watering2"],
     },
     [SoundName.CHOP]: {
       volume: 1,
