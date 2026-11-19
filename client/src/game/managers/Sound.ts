@@ -535,7 +535,7 @@ export class SoundManager {
     const gain = context.createGain();
 
     gain.gain.value = 0;
-    source.connect(gain).connect(this.filter);
+    source.connect(gain).connect(this.bus);
 
     const start = () => {
       if (element.src) element.play().catch(() => {});
