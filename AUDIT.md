@@ -211,7 +211,7 @@ Maps:
   - `S2.29b` ✖ Felix is making the Isles and Nether ambience himself.
   - `S2.29c` ✖ Felix is making the Isles, Nether and Cave music himself.
 - `S2.30` ◐ 2026-11-19 🟨 All 9 interiors are silent: music stops on entry. The tavern has no crowd, fire or music.
-  - `S2.30a` ✅ 4da01d5 Interiors keep the village music and ambience through a lowpass (900 Hz, −4 dB) on the music and ambience routes; SFX stay crisp (`SoundManager.muffle`).
+  - `S2.30a` ✅ 31d984e Interiors keep the village music and ambience. Ambience goes through a lowpass (900 Hz, −4 dB, `SoundManager.muffle`); music and SFX stay unfiltered (a muffled score sounded wrong).
   - `S2.30b` ☐ Tavern crowd and fire (Crowd Ambience pack candidates), and its music.
 - `S2.31` ◐ 2026-11-08 🟨 Swamp and mountain bands inherit forest music and birds (birds over snow). `location.ts:38` already detects bands, so it could carry a sound override.
   - `S2.31a` ✅ c1b986b Ambience per band: swamp plays Swamp, mountain plays Mountain Peak (`BiomeConfig.ambience`, carried on the band).
