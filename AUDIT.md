@@ -222,7 +222,7 @@ Maps:
 
 Assets:
 - `S2.34` ✅ 5f43fad 🟧 `pop.ogg` (pickup) averages −6.7 dB, the loudest one-shot in the game. `bite1-4` (the key fishing cue) sit at −36 to −42 dB, probably inaudible.
-- `S2.35` ☐ 🟨 Rain is 18 dB quieter than storm, and `useMenuAmbience` hard-codes GAIN 2 to compensate. Birds run at volume 0.005. Music varies by 10.8 dB across tracks.
+- `S2.35` ✅ d2677d4 🟨 Rain is 18 dB quieter than storm, and `useMenuAmbience` hard-codes GAIN 2 to compensate. Birds run at volume 0.005. Music varies by 10.8 dB across tracks.
 - `S2.36` ☐ 🟨 Large level gaps within variant sets (in dB):
   - stepgrass 10.2
   - mine 10.4
