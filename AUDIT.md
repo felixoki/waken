@@ -231,10 +231,15 @@ Assets:
   - duck 10.8
 - `S2.37` ✅ b2a1111 🟨 `canals.ogg`, `bear_idle.ogg` and `bear_slash.ogg` are FLAC inside an `.ogg` container. ~~`rustle1-20` are 96 kHz stereo while playing at volume 0.1~~ (48 kHz mono since S2.36). Canals and bear are Opus now.
 - `S2.38` ✅ be7c5a5 🟨 `meteor.ogg` is 12 s long and overlaps 6× per shower. Trim the tails on shield, absorb, chop and cast. Meteor is now 5.5 s with the lead baked in (no `seek`), so a shower rings about 7 s; shield 2.5 s, absorb 5.0 s, cast 1.6 s, chop 0.75 s, all faded out.
-- `S2.39` ☐ 🟨 Single-variant sounds on frequent actions:
+- `S2.39` ◐ 2026-11-19 🟨 Single-variant sounds on frequent actions:
   - pickup, land, sow, water, cast, splash
   - collect, door, drink, equip, grab
   - bear, orc and wanderer idles; bear, boar and wolf slash
+  - `S2.39a` ✖ the pop is a signature sound with no match in the library; the random ±5% rate already varies it. Pickup.
+  - `S2.39b` ◐ 2026-11-19 Land, sow, water.
+  - `S2.39c` ✖ fine without variants for now; the random ±5% rate varies them. Collect, drink, equip, grab, door.
+  - `S2.39d` ☐ Fishing cast and splash.
+  - `S2.39e` ☐ Bear, orc and wanderer idles; bear, boar and wolf slash.
 - `S2.40` ☐ ⬜ `fire.ogg` is a 3.4 s loop.
 - `S2.41` ☐ ⬜ Orphans: `footsteps/stepwater0-7.wav` (1.5 MB). Mixed formats; positional SFX should be mono (stepgrass, mine, rustle, cow and duck idles are mono since S2.36; meteor, shield, absorb life, cast and chop since S2.38).
 
