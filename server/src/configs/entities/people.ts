@@ -1693,7 +1693,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           text: "Slept? I closed my eyes. Different thing.",
           choices: [{ ref: ChoiceId.GOODBYE }],
           salience: 1,
-          when: { mood: Mood.HAPPY },
+          when: { mood: Mood.SLEEPLESS },
         },
         {
           text: "They know the voice. They call it the Daeowol. *quietly* I thought that was a tale for children.",
