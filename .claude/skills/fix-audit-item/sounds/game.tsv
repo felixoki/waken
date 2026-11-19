@@ -2,7 +2,7 @@ path	pack	ext	codec	dur	ch	rate	peak_db	mean_db	mtime
 ambience/birds1.ogg	ambience	ogg	opus	94.06	2	48000	-3.4	-33.0	1795093097
 ambience/birds2.ogg	ambience	ogg	opus	90.05	2	48000	-0.0	-29.0	1783860102
 ambience/birds3.ogg	ambience	ogg	opus	60.05	2	48000	-6.2	-28.8	1795093097
-ambience/canals.ogg	ambience	ogg	flac	55.43	2	44100	-8.7	-22.7	1783929838
+ambience/canals.ogg	ambience	ogg	opus	55.44	2	48000	-8.9	-22.7	1795094293
 ambience/fog.ogg	ambience	ogg	opus	78.01	2	48000	-4.7	-22.7	1794171900
 ambience/mountain_peak.ogg	ambience	ogg	opus	78.01	2	48000	-2.1	-26.0	1794172210
 ambience/night.ogg	ambience	ogg	opus	76.01	2	48000	-0.9	-20.5	1795077048
@@ -14,8 +14,8 @@ ambience/storm2.ogg	ambience	ogg	opus	78.01	2	48000	-0.2	-24.0	1795093096
 ambience/swamp.ogg	ambience	ogg	opus	78.01	2	48000	-5.4	-26.0	1794172209
 ambience/wind.ogg	ambience	ogg	opus	76.01	2	48000	-2.1	-23.5	1795077051
 ambience/winter_wind.ogg	ambience	ogg	opus	76.01	2	48000	-8.3	-24.7	1795077053
-animals/bear_idle.ogg	animals	ogg	flac	0.71	2	44100	-6.8	-22.0	1783944500
-animals/bear_slash.ogg	animals	ogg	flac	1.10	2	44100	-2.2	-13.7	1783944500
+animals/bear_idle.ogg	animals	ogg	opus	0.72	1	48000	-6.8	-22.0	1795094293
+animals/bear_slash.ogg	animals	ogg	opus	1.10	1	48000	-2.2	-13.7	1795094293
 animals/boar_idle1.ogg	animals	ogg	opus	0.34	2	48000	-3.5	-23.1	1781721007
 animals/boar_idle2.ogg	animals	ogg	opus	0.78	2	48000	-3.5	-20.7	1781721007
 animals/boar_slash.ogg	animals	ogg	opus	1.51	2	48000	-2.5	-16.2	1781721007
