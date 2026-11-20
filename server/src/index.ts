@@ -7,6 +7,7 @@ import { SERVER_PORT, WORLD_ID } from "./server.js";
 import {
   AUTOSAVE_INTERVAL,
   HEARTBEAT_INTERVAL,
+  MAX_TICK_DELTA,
   RESTORE_RETRIES,
   TICK_RATE,
 } from "./globals.js";
@@ -51,9 +52,13 @@ if (!restored) world.load();
 
 const intervals: NodeJS.Timeout[] = [];
 
+let last = performance.now();
+
 intervals.push(
   setInterval(() => {
-    world.update(TICK_RATE);
+    const now = performance.now();
+    world.update(Math.min(now - last, MAX_TICK_DELTA));
+    last = now;
   }, TICK_RATE),
 );
 
