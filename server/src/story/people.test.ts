@@ -135,7 +135,7 @@ describe("cravings", () => {
   test("garleas never says he slept well", () => {
     const node = conditions.pick(
       greeting(EntityName.BEVERAGE_SALER),
-      context({ mood: Mood.HAPPY }),
+      context({ mood: Mood.SLEEPLESS }),
     );
     assert.match(String(node?.text), /closed my eyes/);
   });
