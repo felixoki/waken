@@ -389,7 +389,7 @@ Ops and security:
 - `S4.40` ✖ before Steam: needs a domain. TLS via a Caddy proxy with path-routed worlds; CORS `*` is harmless (no credentials) 🟧 CORS is `*`, and the server runs plain HTTP/WS to a hard-coded IP (`.env.production`, `Menu.tsx:12`).
 - `S4.41` ✖ before Steam: bundled with the S4.40 production setup (domain, Caddy, TLS); DB and Redis ports are loopback-only 🟨 Default `waken:waken` credentials are used as fallbacks, and production runs the dev compose file. TLS from S4.40 lands with the production setup.
 - `S4.42` ☐ 🟨 `npm start` (`node dist/lobby.js`) is broken: extensionless ESM imports, and `schema.sql` isn't copied.
-- `S4.43` ✅ d56b95b 🟨 Each world has its own `pg.Pool` of 10, so about 10 worlds exhaust Postgres.
+- `S4.43` ✅ 1d1b320 🟨 Each world has its own `pg.Pool` of 10, so about 10 worlds exhaust Postgres.
 - `S4.44` ☐ ⬜ World names have no length cap. `DEV_COMMANDS` is inherited by every world. `dev.commands[name]` resolves prototype keys.
 - `S4.45` ☐ 🟨 `load.ts` caches what it read with an unguarded `redis.setex`, so while Redis rejects writes (out of memory) every world boot and player join fails even though Postgres is fine (`load.ts:36,63`). Found in S4.14.
 - `S4.46` ✅ 63385a8 🟨 Crop timers use the wall clock (`Date.now()`) while game time pauses when the world is down, so crops grow and wither offline. `DURATION_CROP_DEHYDRATION` is 24 real hours (48 game days), so withering only ever fires after an absence: every crop waiting for water withers on the first load after a day away (`Growable.ts` `_init`, `_checkDehydration`). Found in S4.16.
