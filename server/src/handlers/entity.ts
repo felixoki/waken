@@ -21,6 +21,7 @@ import { randomUUID } from "crypto";
 import { World } from "../World";
 import { handlers } from ".";
 import { configs } from "../configs";
+import { converter } from "../story/converter.js";
 import {
   DURATION_EXTRACTION_BOUNCE,
   EXTRACTION_DAMAGE,
@@ -37,7 +38,7 @@ export const entity = {
     world: World,
     partyId?: string,
   ) => {
-    const config = {
+    const config: EntityConfig = {
       ...data,
       id: randomUUID(),
       createdAt: Date.now(),
@@ -45,7 +46,10 @@ export const entity = {
     };
 
     world.entities.add(config.id, config);
-    if (handlers.item.decays(config)) world.dropped.add(config.id);
+    if (handlers.item.decays(config)) {
+      config.droppedAt = converter.clock(world.getTime());
+      world.dropped.add(config.id);
+    }
     world.chunks.registerEntity(
       config.id,
       config.map,

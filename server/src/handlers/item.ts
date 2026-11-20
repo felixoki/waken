@@ -249,7 +249,7 @@ export const item = {
         continue;
       }
 
-      if (now - entity.createdAt < DROP_LIFETIME) continue;
+      if (now - (entity.droppedAt ?? now) < DROP_LIFETIME) continue;
 
       world.dropped.delete(id);
       handlers.entity.remove(id, Event.ENTITY_DESPAWN, null, world.server, world);

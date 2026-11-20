@@ -15,7 +15,7 @@ import {
   PlayerConfig,
   Warning,
 } from "../types";
-import { DROP_LIFETIME, INVENTORY_SIZE } from "../globals";
+import { DAY, DROP_LIFETIME, INVENTORY_SIZE } from "../globals";
 import { configs } from "../configs";
 import { redis } from "../db/redis";
 import { pg } from "../db/postgres";
@@ -235,11 +235,12 @@ describe("item notices", () => {
     assert.equal(created[0].loose, LooseKind.DROP);
   });
 
-  const created = (name: EntityName, loose?: LooseKind) => {
+  const create = (name: EntityName, loose?: LooseKind) => {
     const world = {
       entities: { add: () => {} },
       chunks: { registerEntity: () => {}, toChunkKey: () => "" },
       dropped: new Set<string>(),
+      getTime: () => ({ days: 2, current: 500 }),
     } as unknown as World;
 
     const broadcast = handlers.broadcast.entity;
@@ -252,8 +253,11 @@ describe("item notices", () => {
     );
     handlers.broadcast.entity = broadcast;
 
-    return world.dropped.has(config.id);
+    return { config, decays: world.dropped.has(config.id) };
   };
+
+  const created = (name: EntityName, loose?: LooseKind) =>
+    create(name, loose).decays;
 
   test("loot, extraction and fish decay like drops", () => {
     assert.ok(created(EntityName.WOOD, LooseKind.LOOT));
@@ -265,10 +269,18 @@ describe("item notices", () => {
     assert.ok(!created(EntityName.WOOD));
   });
 
+  test("loose items are stamped with the game clock, not the wall clock", () => {
+    assert.equal(
+      create(EntityName.WOOD, LooseKind.LOOT).config.droppedAt,
+      2 * DAY + 500,
+    );
+    assert.equal(create(EntityName.WOOD).config.droppedAt, undefined);
+  });
+
   test("decay removes loose items after DROP_LIFETIME", () => {
-    const entities = new Map<string, Pick<EntityConfig, "createdAt">>([
-      ["old", { createdAt: 0 }],
-      ["new", { createdAt: DROP_LIFETIME }],
+    const entities = new Map<string, Pick<EntityConfig, "droppedAt">>([
+      ["old", { droppedAt: 0 }],
+      ["new", { droppedAt: DROP_LIFETIME }],
     ]);
     const world = {
       entities,

@@ -82,6 +82,7 @@ export interface EntityConfig {
   soul?: EntityName;
   hive?: boolean;
   loose?: LooseKind;
+  droppedAt?: number;
   built?: boolean;
   link?: string;
   parent?: string;

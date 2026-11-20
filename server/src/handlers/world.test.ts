@@ -7,6 +7,7 @@ import { save } from "../db/save";
 import { load } from "../db/load";
 import { redis } from "../db/redis";
 import { pg } from "../db/postgres";
+import { DAY } from "../globals";
 
 const entity = (id: string, map: MapName, name = EntityName.WOOD): EntityConfig =>
   ({ id, map, name, x: 0, y: 0 }) as EntityConfig;
@@ -89,6 +90,35 @@ describe("world persistence", () => {
     await handlers.world.restore("w", world);
 
     assert.deepEqual([...dropped].sort(), ["drop", "loot"]);
+  });
+
+  test("restore keeps loose items' game-clock age and gives old saves a fresh lifetime", async () => {
+    const now = 3 * DAY + 100;
+    load.world = (async () => ({
+      time: { days: 3, current: 100 },
+      entities: [
+        { ...entity("aged", MapName.VILLAGE), loose: LooseKind.LOOT, droppedAt: now - 1000 },
+        { ...entity("legacy", MapName.VILLAGE), loose: LooseKind.LOOT, createdAt: 0 },
+        { ...entity("ahead", MapName.VILLAGE), loose: LooseKind.DROP, droppedAt: now + 5000 },
+      ],
+    })) as unknown as typeof load.world;
+
+    const added = new Map<string, EntityConfig>();
+    const world = {
+      entities: {
+        add: (id: string, config: EntityConfig) => added.set(id, config),
+        spawners: { get: () => undefined },
+      },
+      chunks: { registerEntity: () => {} },
+      dropped: new Set<string>(),
+      setTime: () => {},
+    } as unknown as World;
+
+    await handlers.world.restore("w", world);
+
+    assert.equal(added.get("aged")?.droppedAt, now - 1000);
+    assert.equal(added.get("legacy")?.droppedAt, now);
+    assert.equal(added.get("ahead")?.droppedAt, now);
   });
 
   test("restore clears locks saved mid-use", async () => {

@@ -31,6 +31,7 @@ import { handlers } from "./handlers/index.js";
 import { SublevelStore } from "./stores/Sublevel.js";
 import { RelicStore } from "./stores/Relic.js";
 import { StoryStore } from "./stores/Story.js";
+import { converter } from "./story/converter.js";
 
 export class World {
   private time: TimeState = { current: 0, days: 0, phase: TimePhase.DAWN };
@@ -166,7 +167,7 @@ export class World {
 
     handlers.spawner.entity.tick(this, this.server, Date.now());
     handlers.spawner.texture.tick(this, this.server, Date.now());
-    handlers.item.decay(this, Date.now());
+    handlers.item.decay(this, converter.clock(this.time));
   }
 
   getTime(): TimeState {
