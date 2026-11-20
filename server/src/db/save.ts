@@ -29,6 +29,8 @@ export const save = {
   player: async (worldId: string, player: PlayerData) => {
     const key = `player:${worldId}:${player.playerId}`;
 
+    await tryCatch(redis.del(key));
+
     const { error: pgError } = await tryCatch(
       pg.query(
         `INSERT INTO player_data (player_id, world_id, position_x, position_y, health, data, updated_at)
@@ -63,11 +65,16 @@ export const save = {
       ),
     );
 
-    if (redisError) console.error("save.player redis failed:", redisError);
+    if (redisError) {
+      console.error("save.player redis failed:", redisError);
+      await tryCatch(redis.del(key));
+    }
   },
 
   world: async (worldId: string, state: WorldState) => {
     const key = `world:${worldId}`;
+
+    await tryCatch(redis.del(key));
 
     const { error: pgError } = await tryCatch(
       pg.query(
@@ -97,6 +104,9 @@ export const save = {
       redis.setex(key, 300, JSON.stringify(state)),
     );
 
-    if (redisError) console.error("save.world redis failed:", redisError);
+    if (redisError) {
+      console.error("save.world redis failed:", redisError);
+      await tryCatch(redis.del(key));
+    }
   },
 };
