@@ -55,6 +55,7 @@ export class GrowableComponent extends Component {
   private _init(): void {
     const duration = this.config.duration;
     const last = this.config.stages.length - 1;
+    const now = this._now();
 
     if (this.crop) {
       this.stageIndex = Math.min(Math.max(this.crop.growth ?? 0, 0), last);
@@ -65,34 +66,20 @@ export class GrowableComponent extends Component {
       if (this.watered && this.stageIndex < last && this.crop.wateredAt) {
         const nextAt = this.config.stages[this.stageIndex + 1].at * duration;
         this.elapsed = Math.min(
-          base + (Date.now() - this.crop.wateredAt),
+          base + Math.max(now - this.crop.wateredAt, 0),
           nextAt,
         );
       } else this.elapsed = base;
 
-      this.lastWateredAt =
-        this.crop.wateredAt ?? this.entity.createdAt ?? Date.now();
-
-      return;
-    }
-
-    if (!this.config.needsWater) {
-      this.elapsed = this.entity.createdAt
-        ? Date.now() - this.entity.createdAt
-        : 0;
-      this.stageIndex = this.getStageIndex(
-        Math.min(this.elapsed / duration, 1),
-      );
-      this.watered = true;
-      this.lastWateredAt = Date.now();
+      this.lastWateredAt = this.crop.wateredAt ?? this.crop.plantedAt ?? now;
 
       return;
     }
 
     this.elapsed = 0;
     this.stageIndex = 0;
-    this.watered = false;
-    this.lastWateredAt = this.entity.createdAt || Date.now();
+    this.watered = !this.config.needsWater;
+    this.lastWateredAt = now;
   }
 
   update(): void {
@@ -145,7 +132,7 @@ export class GrowableComponent extends Component {
     if (this.isMature() || this.watered) return;
 
     this.watered = true;
-    this.lastWateredAt = Date.now();
+    this.lastWateredAt = this._now();
     this.entity.clearTint();
 
     this._refreshHint();
@@ -221,12 +208,16 @@ export class GrowableComponent extends Component {
     const player = this.entity.scene.managers.players.player;
     if (!player?.isAuthority) return;
 
-    if (Date.now() - this.lastWateredAt < DURATION_CROP_DEHYDRATION) return;
+    if (this._now() - this.lastWateredAt < DURATION_CROP_DEHYDRATION) return;
 
     this.withering = true;
     this.entity.scene.game.events.emit(Event.ENTITY_WITHER, {
       id: this.entity.id,
     });
+  }
+
+  private _now(): number {
+    return this.entity.scene.managers.daycycle.now;
   }
 
   private getStageIndex(progress: number): number {

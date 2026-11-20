@@ -22,6 +22,7 @@ export class DaycycleManager {
   >();
 
   private clock = 0;
+  private total = 0;
   private settle = 0;
   private tint = -1;
 
@@ -33,12 +34,18 @@ export class DaycycleManager {
     return this.current;
   }
 
-  setClock(current: number) {
+  get now(): number {
+    return this.total;
+  }
+
+  setClock(current: number, days: number) {
     this.clock = current;
+    this.total = days * DAY + current;
   }
 
   update(delta: number) {
     this.clock = (this.clock + delta) % DAY;
+    this.total += delta;
 
     if (this.settle > 0) {
       this.settle -= delta;

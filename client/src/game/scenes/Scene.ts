@@ -55,6 +55,7 @@ export class Scene extends Phaser.Scene {
       chunks: main.managers.chunks,
       sound: main.managers.sound,
       weather: main.managers.weather,
+      daycycle: main.managers.daycycle,
       physics: this.physicsManager,
       tile: this.tileManager,
       camera: this.cameraManager,

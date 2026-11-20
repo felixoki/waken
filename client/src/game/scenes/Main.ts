@@ -224,7 +224,7 @@ export class MainScene extends Phaser.Scene {
 
     this.managers.socket.on(Event.WORLD_TIME, (data: TimeState) => {
       const before = this.managers.daycycle.phase;
-      this.managers.daycycle.setClock(data.current);
+      this.managers.daycycle.setClock(data.current, data.days);
       this.managers.daycycle.setPhase(data.phase, false);
       if (before !== data.phase) this._ambience();
     });

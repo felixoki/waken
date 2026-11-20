@@ -1,8 +1,17 @@
 import { Server, Socket } from "socket.io";
-import { ComponentName, EntityName, Event, Item, seeds } from "../types";
+import {
+  ComponentName,
+  CropState,
+  EntityConfig,
+  EntityName,
+  Event,
+  Item,
+  seeds,
+} from "../types";
 import { World } from "../World";
 import { handlers } from ".";
 import { configs } from "../configs";
+import { converter } from "../story/converter.js";
 
 export const farming = {
   plant: (
@@ -35,6 +44,7 @@ export const farming = {
         health: 1,
         maxHealth: 1,
         isLocked: false,
+        crop: { plantedAt: converter.clock(world.getTime()) },
       },
       socket,
       io,
@@ -75,7 +85,11 @@ export const farming = {
     if (!target) return;
 
     world.entities.update(data.id, {
-      crop: { ...target.crop, watered: true, wateredAt: Date.now() },
+      crop: {
+        ...target.crop,
+        watered: true,
+        wateredAt: converter.clock(world.getTime()),
+      },
     });
 
     handlers.broadcast.toChunk(
@@ -101,6 +115,21 @@ export const farming = {
     world.entities.update(data.id, {
       crop: { ...target.crop, growth: data.stage, watered: false },
     });
+  },
+
+  rebase: (entity: EntityConfig, now: number): CropState | undefined => {
+    const growable = configs.entities[entity.name]?.components.some(
+      (c) => c.name === ComponentName.GROWABLE,
+    );
+    if (!growable) return entity.crop;
+
+    const { wateredAt, plantedAt } = entity.crop ?? {};
+
+    return {
+      ...entity.crop,
+      plantedAt: plantedAt ?? now,
+      wateredAt: wateredAt !== undefined && wateredAt > now ? now : wateredAt,
+    };
   },
 
   wither: (data: { id: string }, socket: Socket, io: Server, world: World) => {

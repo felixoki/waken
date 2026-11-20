@@ -10,6 +10,7 @@ import {
 import { MapLoader } from "../loaders/Map.js";
 import { configs } from "../configs/index.js";
 import { handlers } from "./index.js";
+import { converter } from "../story/converter.js";
 
 export const world = {
   restore: async (id: string, world: World): Promise<boolean> => {
@@ -24,6 +25,7 @@ export const world = {
       );
 
       const loader = new MapLoader();
+      const now = state.time ? converter.clock(state.time) : 0;
 
       for (const [name, config] of Object.entries(configs.maps)) {
         if (config.isInstanced || !config.json) continue;
@@ -44,6 +46,7 @@ export const world = {
           entity.anchor ??= { map: entity.map, x: entity.x, y: entity.y };
 
         entity.tame = handlers.taming.native(entity);
+        entity.crop = handlers.farming.rebase(entity, now);
         entity.isLocked = false;
         entity.lockedBy = undefined;
 

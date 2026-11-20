@@ -44,6 +44,7 @@ export interface CropState {
   growth?: number;
   watered?: boolean;
   wateredAt?: number;
+  plantedAt?: number;
 }
 
 export interface TameState {
