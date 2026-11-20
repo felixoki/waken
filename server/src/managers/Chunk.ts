@@ -36,7 +36,7 @@ export class ChunkManager {
     const key = this.chunkByEntity.get(id);
     if (!key) return;
 
-    this.entitiesInChunk.get(key)?.delete(id);
+    this._leave(key, id);
     this.chunkByEntity.delete(id);
   }
 
@@ -59,7 +59,7 @@ export class ChunkManager {
     const next = this.toChunkKey(map, x, y, partyId);
     if (prev === next) return false;
 
-    this.entitiesInChunk.get(prev!)?.delete(id);
+    if (prev) this._leave(prev, id);
 
     if (!this.entitiesInChunk.has(next))
       this.entitiesInChunk.set(next, new Set());
@@ -68,6 +68,14 @@ export class ChunkManager {
     this.chunkByEntity.set(id, next);
 
     return true;
+  }
+
+  private _leave(key: ChunkKey, id: string): void {
+    const ids = this.entitiesInChunk.get(key);
+    if (!ids) return;
+
+    ids.delete(id);
+    if (!ids.size) this.entitiesInChunk.delete(key);
   }
 
   getChunkByEntity(id: string): ChunkKey | undefined {
