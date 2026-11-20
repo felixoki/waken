@@ -92,4 +92,5 @@ process.on("SIGINT", shutdown);
 
 server.listen(SERVER_PORT, "0.0.0.0", () => {
   console.log(`World ${WORLD_ID} running on port ${SERVER_PORT}`);
+  process.send?.({ type: "ready" });
 });

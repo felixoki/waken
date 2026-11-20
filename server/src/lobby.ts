@@ -18,6 +18,7 @@ import { tryCatch } from "./utils/tryCatch.js";
 type World = {
   child: ChildProcess;
   port: number;
+  ready: Promise<void>;
   lastActiveAt: number;
 };
 
@@ -87,16 +88,28 @@ const start = (id: string) => {
     stdio: "inherit",
   });
 
-  const info: World = { child, port, lastActiveAt: Date.now() };
+  let resolve = () => {};
+  let reject = (_error: Error) => {};
+
+  const ready = new Promise<void>((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+
+  ready.catch(() => {});
+
+  const info: World = { child, port, ready, lastActiveAt: Date.now() };
   running.set(id, info);
 
   child.on("message", (msg: any) => {
     if (msg?.type === "heartbeat") info.lastActiveAt = Date.now();
+    if (msg?.type === "ready") resolve();
   });
 
   child.on("exit", () => {
     running.delete(id);
     release(port);
+    reject(new Error("World exited before it was ready"));
   });
 
   child.on("error", (error) => {
@@ -145,6 +158,12 @@ app.post("/worlds", async (req, res) => {
 
   const world = start(worldId);
   if (!world) return res.status(503).json({ error: "Server full" });
+
+  const { error: startError } = await tryCatch(world.ready);
+  if (startError) {
+    console.error("World failed to start", { worldId, error: startError });
+    return res.status(500).json({ error: "World failed to start" });
+  }
 
   return res.json({ worldId, host: host(req), port: world.port });
 });
@@ -195,6 +214,12 @@ app.post("/worlds/:id/start", async (req, res) => {
   const world = start(worldId);
   if (!world) return res.status(503).json({ error: "Server full" });
 
+  const { error: startError } = await tryCatch(world.ready);
+  if (startError) {
+    console.error("World failed to start", { worldId, error: startError });
+    return res.status(500).json({ error: "World failed to start" });
+  }
+
   res.json({ worldId, host: host(req), port: world.port });
 });
 
@@ -219,6 +244,12 @@ app.post("/worlds/:id/join", async (req, res) => {
 
   const world = start(worldId);
   if (!world) return res.status(503).json({ error: "Server full" });
+
+  const { error: startError } = await tryCatch(world.ready);
+  if (startError) {
+    console.error("World failed to start", { worldId, error: startError });
+    return res.status(500).json({ error: "World failed to start" });
+  }
 
   res.json({ worldId, host: host(req), port: world.port });
 });
