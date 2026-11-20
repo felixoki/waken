@@ -1,3 +1,6 @@
+import { MapName } from "./maps";
+import { StateName } from "./states";
+
 export enum BehaviorName {
   PATROL = "patrol",
   ATTACK = "attack",
@@ -59,6 +62,11 @@ export interface StandoffConfig {
   leave: number;
 }
 
+export interface StayBehaviorConfig {
+  state: StateName;
+  map: MapName;
+}
+
 export interface AttackBehaviorConfig {
   spacing?: number;
   recovery?: number;
@@ -71,7 +79,7 @@ export type BehaviorConfig =
   | { name: BehaviorName.AMBUSH; config?: AmbushBehaviorConfig }
   | { name: BehaviorName.ATTACK; config?: AttackBehaviorConfig }
   | { name: BehaviorName.DEFEND; config?: DefendBehaviorConfig }
-  | { name: BehaviorName.STAY }
+  | { name: BehaviorName.STAY; config?: StayBehaviorConfig }
   | { name: BehaviorName.AMBLE; config?: AmbleBehaviorConfig }
   | { name: BehaviorName.WANDER; config?: WanderBehaviorConfig }
   | { name: BehaviorName.FLEE; config?: FleeBehaviorConfig }

@@ -871,6 +871,21 @@ const citizens: Spritesheet[] = [
   },
 ];
 
+const tanner: Spritesheet[] = [
+  {
+    key: "tanner-idle",
+    file: "people/tanner_idle.png",
+    frameWidth: 48,
+    frameHeight: 48,
+  },
+  {
+    key: "tanner-working",
+    file: "people/tanner_working.png",
+    frameWidth: 48,
+    frameHeight: 48,
+  },
+];
+
 const creatures: Spritesheet[] = [
   { key: "orc1-idle", file: "creatures/orc1_idle.png" },
   { key: "orc1-walking", file: "creatures/orc1_walking.png" },
@@ -1270,12 +1285,7 @@ export const maps: Record<MapName, MapConfig> = {
         frameWidth: 48,
         frameHeight: 48,
       },
-      {
-        key: "tanner-idle",
-        file: "people/tanner_idle.png",
-        frameWidth: 48,
-        frameHeight: 48,
-      },
+      ...tanner,
       {
         key: "blacksmith",
         file: "buildings/blacksmith.png",
@@ -1469,6 +1479,7 @@ export const maps: Record<MapName, MapConfig> = {
       ...player,
       ...entities,
       ...citizens,
+      ...tanner,
       {
         key: "tavern",
         file: "buildings/tavern.png",

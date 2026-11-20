@@ -43,7 +43,8 @@ export const animations: Partial<
     [StateName.WALKING]: { frameCount: 6, frameRate: 6, repeat: -1 },
   },
   [EntityName.TANNER]: {
-    [StateName.IDLE]: { frameCount: 6, frameRate: 6, repeat: -1 },
+    [StateName.IDLE]: { frameCount: 12, frameRate: 10, repeat: -1 },
+    [StateName.WORKING]: { frameCount: 6, frameRate: 6, repeat: -1 },
   },
   [EntityName.BOOKKEEPER]: {
     [StateName.IDLE]: { frameCount: 6, frameRate: 6, repeat: -1 },

@@ -18,6 +18,7 @@ export enum StateName {
   SLEEPING = "sleeping",
   SWIMMING = "swimming",
   DEAD = "dead",
+  WORKING = "working",
 }
 
 export interface StateResolution {

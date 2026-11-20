@@ -29,7 +29,7 @@ export class BehaviorFactory {
           be = new DefendBehavior(behavior.config);
           break;
         case BehaviorName.STAY:
-          be = new StayBehavior();
+          be = new StayBehavior(behavior.config);
           break;
         case BehaviorName.AMBLE:
           be = new AmbleBehavior(behavior.config);

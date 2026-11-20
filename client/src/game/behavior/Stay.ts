@@ -1,19 +1,23 @@
-import { BehaviorName, Input } from "@server/types";
+import { BehaviorName, Input, StayBehaviorConfig } from "@server/types";
 import { Behavior } from "./Behavior";
 import { Entity } from "../Entity";
 
 export class StayBehavior extends Behavior {
   public name = BehaviorName.STAY;
 
-  constructor() {
+  constructor(private config?: StayBehaviorConfig) {
     super();
     this.repeat = true;
   }
 
-  update(_entity: Entity): Partial<Input> {
+  update(entity: Entity): Partial<Input> {
     return {
       moving: [],
       isRunning: false,
+      state:
+        this.config && entity.map === this.config.map
+          ? this.config.state
+          : undefined,
     };
   }
 

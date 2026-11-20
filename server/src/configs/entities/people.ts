@@ -10,6 +10,7 @@ import {
   EntityDefinition,
   EntityName,
   FishName,
+  MapName,
   FactName,
   Mood,
   NodeId,
@@ -783,8 +784,13 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
       },
       { name: ComponentName.BEHAVIOR_QUEUE },
     ],
-    states: [StateName.IDLE],
-    behaviors: [{ name: BehaviorName.STAY }],
+    states: [StateName.IDLE, StateName.WORKING],
+    behaviors: [
+      {
+        name: BehaviorName.STAY,
+        config: { state: StateName.WORKING, map: MapName.BLACKSMITH_HOUSE },
+      },
+    ],
     metadata: {
       name: "Tarro",
       displayName: "Tanner",

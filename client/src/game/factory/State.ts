@@ -19,6 +19,7 @@ import { Watering } from "../state/Watering";
 import { Warning } from "../state/Warning";
 import { Sleeping } from "../state/Sleeping";
 import { Swimming } from "../state/Swimming";
+import { Working } from "../state/Working";
 
 export class StateFactory {
     static create(names: StateName[]): Map<StateName, State> {
@@ -42,6 +43,7 @@ export class StateFactory {
         [StateName.SLEEPING]: new Sleeping(),
         [StateName.SWIMMING]: new Swimming(),
         [StateName.DEAD]: new Dead(),
+        [StateName.WORKING]: new Working(),
       };
 
     const states = new Map<StateName, State>();

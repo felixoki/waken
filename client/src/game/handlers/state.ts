@@ -25,6 +25,10 @@ const selectors: Selector[] = [
     state: () => StateName.CASTING,
   },
   {
+    condition: (input) => input.state === StateName.WORKING,
+    state: () => StateName.WORKING,
+  },
+  {
     condition: (input) => input.state === StateName.WARNING,
     state: () => StateName.WARNING,
   },
