@@ -93,6 +93,7 @@ Settings, menus and connection:
 - `S1.37` ✅ f0cf894 🟨 The disabled Save button is misleading while autosave runs. Show a "saved" indicator.
 - `S1.38` ✅ 771028e 🟧 Loading screen: if `PLAYER_CREATE_LOCAL` never arrives, the player is stuck grey with no way out (`Loading.tsx:36`, `ui.ts:11`).
 - `S1.39` ✅ 8552ceb 🟨 `connect_error` isn't handled, so a refused connection waits 10 s before "timed out" (`Menu.tsx:182`). All errors read "Failed to …".
+- `S1.50` ✅ 730c62f 🟧 New worlds fail with "Couldn't reach the world server". Regression from S1.39: the lobby replies with the port as soon as it forks the world (`lobby.ts` POST `/worlds`, `/start`, `/join`), the world only listens ~0.5 s later (`index.ts`), and since 8552ceb the menu aborts on the first `connect_error` instead of letting socket.io retry. Found in play. Each failed attempt leaves a stray world in the list.
 - `S1.40` ✅ b520a8a 🟨 "Quit" is `location.reload()`. There's no quit to desktop, and the main menu has no Quit, Settings or Credits (`Settings.tsx:184`, `Menu.tsx:263`).
 - `S1.41` ☐ ⬜ Worlds can't be deleted or renamed. The shared `loading` flag shows "Starting…" on every row.
 - `S1.42` ✅ 9e6010e ⬜ The Controls list leaves out hotbar click. (Attack / interact and Demolish rows added in S1.4.)
