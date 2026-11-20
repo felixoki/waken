@@ -135,8 +135,20 @@ describe("game time", () => {
 
     for (let i = 0; i < 100; i++) economy.update(DAY / 100);
 
-    assert.ok(Math.abs(supply.get(EntityName.RASPBERRY) - 9.5) < 0.001);
-    assert.ok(Math.abs(supply.get(EntityName.GAME_MEAT) - 9.5) < 0.001);
+    assert.ok(Math.abs(supply.get(EntityName.RASPBERRY) - 7) < 0.001);
+    assert.ok(Math.abs(supply.get(EntityName.GAME_MEAT) - 7) < 0.001);
+  });
+
+  test("a full store of food is eaten within a few play sessions", () => {
+    const { supply, economy } = stocked({
+      [EntityName.RASPBERRY]: STORE_CAPACITY,
+    });
+
+    for (let day = 0; day < 15; day++) economy.update(DAY);
+    assert.ok(supply.get(EntityName.RASPBERRY) > 0);
+
+    for (let day = 0; day < 3; day++) economy.update(DAY);
+    assert.equal(supply.get(EntityName.RASPBERRY), 0);
   });
 
   test("small ticks add up before anything is consumed", () => {

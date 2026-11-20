@@ -39,7 +39,7 @@ export const needs: NeedConfig[] = [
       { item: EntityName.CABBAGE, tier: 2, group: GroupName.VEGETABLES },
       { item: EntityName.BREAD, tier: 3, group: GroupName.BAKED },
     ],
-    consumption: 0.5,
+    consumption: 3,
   },
   {
     name: NeedName.DRINKS,
@@ -56,7 +56,7 @@ export const needs: NeedConfig[] = [
       { item: EntityName.MEAD, tier: 5, group: GroupName.ALCOHOL },
       { item: EntityName.BRANDY, tier: 5, group: GroupName.ALCOHOL },
     ],
-    consumption: 0.5,
+    consumption: 3,
   },
   {
     name: NeedName.WARMTH,
@@ -68,7 +68,7 @@ export const needs: NeedConfig[] = [
       { item: EntityName.VEST, tier: 2, group: GroupName.CLOTHING },
       { item: EntityName.WOOL_CLOAK, tier: 3, group: GroupName.CLOTHING },
     ],
-    consumption: 0.5,
+    consumption: 3,
     demand: { phases: { [TimePhase.NIGHT]: 1.5 }, rain: 1.5 },
   },
   {
@@ -83,7 +83,7 @@ export const needs: NeedConfig[] = [
       { item: EntityName.BOG_MYRTLE, tier: 2, group: GroupName.BEDDING },
       { item: EntityName.CANDLE, tier: 4, group: GroupName.LIGHT },
     ],
-    consumption: 0.5,
+    consumption: 3,
     demand: {
       phases: {
         [TimePhase.DAWN]: 0,
