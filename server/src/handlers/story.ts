@@ -49,6 +49,7 @@ export const story = {
           player.story.facts[FactName.LAST_HAND_IN] ?? 0,
         [FactName.VILLAGE]: world.story.village,
         [FactName.MEATLESS]: world.story.meatless,
+        [FactName.RESTED]: world.story.rested,
       },
       mood: world.economy.getMood(villager),
       craving: !!villager && world.economy.craves(villager),
@@ -63,6 +64,7 @@ export const story = {
       record: (fish) => player.records?.[fish] ?? 0,
       stock: (name: EntityName) => world.items.get(name),
       present: (name: EntityName) => story.present(world, name),
+      tamed: (name: EntityName) => story.tamed(world, name),
       at: (name: EntityName, spot: SpotName) => story.at(world, name, spot),
       raining: world.isRaining(),
       bond: (name: EntityName) => player.story.bond[name] ?? 0,
@@ -80,6 +82,7 @@ export const story = {
       [FactName.LAST_HAND_IN]: 0,
       [FactName.VILLAGE]: world.story.village,
       [FactName.MEATLESS]: world.story.meatless,
+      [FactName.RESTED]: world.story.rested,
     },
     mood: world.economy.getMood(),
     flagged: (flag: StoryFlag) => world.story.has(flag),
@@ -93,6 +96,7 @@ export const story = {
     leaning: false,
     stock: (name: EntityName) => world.items.get(name),
     present: (name: EntityName) => story.present(world, name),
+    tamed: (name: EntityName) => story.tamed(world, name),
     at: (name: EntityName, spot: SpotName) => story.at(world, name, spot),
     raining: world.isRaining(),
   }),
@@ -115,6 +119,14 @@ export const story = {
         entity.map === MapName.VILLAGE &&
         !entity.away &&
         !entity.tame?.isTamed,
+    ).length,
+
+  tamed: (world: World, name: EntityName): number =>
+    world.entities.all.filter(
+      (entity) =>
+        entity.name === name &&
+        entity.map === MapName.VILLAGE &&
+        !!entity.tame?.isTamed,
     ).length,
 
   at: (world: World, name: EntityName, spot: SpotName): boolean =>

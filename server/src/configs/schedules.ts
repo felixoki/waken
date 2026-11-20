@@ -55,10 +55,7 @@ export const schedules: Partial<Record<EntityName, Schedule>> = {
   [EntityName.CITIZEN10]: [
     {
       phases: [TimePhase.DAY],
-      when: {
-        stock: { [EntityName.BREAD]: 1 },
-        present: { [EntityName.DUCK]: 1 },
-      },
+      when: { stock: { [EntityName.BREAD]: 1 } },
       target: SpotName.LAKE_GLIMBLID,
     },
     tavern(SpotName.TAVERN_GLIMBLID, 0.3),

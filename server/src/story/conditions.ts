@@ -22,6 +22,7 @@ export interface StoryContext {
   leaning: boolean;
   stock: (name: EntityName) => number;
   present: (name: EntityName) => number;
+  tamed: (name: EntityName) => number;
   raining: boolean;
   at: (name: EntityName, spot: SpotName) => boolean;
   errand: ErrandState;
@@ -114,6 +115,17 @@ export const conditions = {
     ][])
       if (context.present(name) < min)
         failures.push(`${min} ${name} present needed, is ${context.present(name)}`);
+
+    for (const name of when.absent ?? [])
+      if (context.present(name) > 0)
+        failures.push(`${name} present, is ${context.present(name)}`);
+
+    for (const [name, min] of Object.entries(when.tamed ?? {}) as [
+      EntityName,
+      number,
+    ][])
+      if (context.tamed(name) < min)
+        failures.push(`${min} tamed ${name} needed, is ${context.tamed(name)}`);
 
     if (when.raining !== undefined && when.raining !== context.raining)
       failures.push(when.raining ? "not raining" : "raining");

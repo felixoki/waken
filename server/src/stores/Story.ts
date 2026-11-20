@@ -7,6 +7,7 @@ export class StoryStore {
   public village: VillageState = VillageState.WHOLE;
   public cultDays = 0;
   public meatless = 0;
+  public rested = 0;
 
   has(flag: StoryFlag): boolean {
     return this.flags.has(flag);
@@ -45,6 +46,7 @@ export class StoryStore {
       village: this.village,
       cultDays: this.cultDays,
       meatless: this.meatless,
+      rested: this.rested,
     };
   }
 
@@ -62,5 +64,6 @@ export class StoryStore {
     this.village = story.village ?? VillageState.WHOLE;
     this.cultDays = story.cultDays ?? 0;
     this.meatless = story.meatless ?? 0;
+    this.rested = story.rested ?? 0;
   }
 }

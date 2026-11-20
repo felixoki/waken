@@ -84,6 +84,9 @@ const flagSet = (flag: StoryFlag): StoryEffect => ({
   scope: StoryScope.PLAYER,
 });
 
+const MALIE_WHISTLING =
+  "He was up before me today. Whistling. *shakes her head* I'd forgotten he whistles.";
+
 const listen = (
   flag: StoryFlag,
   first: string,
@@ -1499,6 +1502,11 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           choices: [{ ref: ChoiceId.GOODBYE }],
           when: { mood: Mood.HAPPY },
         },
+        {
+          text: "I don't want to know where they gathered their bread.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          when: { tier: 2 },
+        },
       ],
       [WINDMILL]: opens(
         EntityName.BAKER,
@@ -1761,6 +1769,12 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           choices: [{ ref: ChoiceId.GOODBYE }],
           salience: 2,
           when: { craving: true },
+        },
+        {
+          text: "Slept through. First time since the ford. *frowns at his cup* Strange taste, waking clear.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 3,
+          when: { facts: { [FactName.RESTED]: 3 } },
         },
       ],
       [NodeId.STORY]: {
@@ -2096,43 +2110,50 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
     ],
     metadata: { name: "Faire" },
     dialogue: {
-      [NodeId.GREETING]: {
-        text: {
-          [Mood.HAPPY]: [
-            "I slept like a stone last night. Bliss.",
-            "Morning. For once my head feels quiet.",
-          ],
-          [Mood.HUNGRY]: [
-            "*presses a hand to her stomach* I can't sit still today. I haven't eaten.",
-            "Don't mind me pacing. I haven't eaten.",
-          ],
-          [Mood.COLD]: [
-            "*teeth chattering* There's a chill in me no fire seems to reach.",
-            "I can't remember the last time I felt warm.",
-          ],
-          [Mood.THIRSTY]: [
-            "My mouth's gone dry as chalk. Is there nothing left to drink in this village?",
-            "*swallows hard* I keep dreaming of a cool cup of spring water.",
-          ],
-          [Mood.SLEEPLESS]:
-            "I didn't dream last night. I didn't sleep long enough to.",
-        },
-        choices: [
-          {
-            text: {
-              [Mood.HAPPY]: "Long may it last.",
-              [Mood.HUNGRY]: "Is it just the hunger, or something more?",
-              [Mood.COLD]: "You should sit by a fire for a while.",
-              [Mood.THIRSTY]: "I'll see what I can find.",
-              [Mood.SLEEPLESS]: "What kept you up?",
+      [NodeId.GREETING]: [
+        {
+          text: {
+            [Mood.HAPPY]: [
+              "I slept like a stone last night. Bliss.",
+              "Morning. For once my head feels quiet.",
+            ],
+            [Mood.HUNGRY]: [
+              "*presses a hand to her stomach* I can't sit still today. I haven't eaten.",
+              "Don't mind me pacing. I haven't eaten.",
+            ],
+            [Mood.COLD]: [
+              "*teeth chattering* There's a chill in me no fire seems to reach.",
+              "I can't remember the last time I felt warm.",
+            ],
+            [Mood.THIRSTY]: [
+              "My mouth's gone dry as chalk. Is there nothing left to drink in this village?",
+              "*swallows hard* I keep dreaming of a cool cup of spring water.",
+            ],
+            [Mood.SLEEPLESS]:
+              "I didn't dream last night. I didn't sleep long enough to.",
+          },
+          choices: [
+            {
+              text: {
+                [Mood.HAPPY]: "Long may it last.",
+                [Mood.HUNGRY]: "Is it just the hunger, or something more?",
+                [Mood.COLD]: "You should sit by a fire for a while.",
+                [Mood.THIRSTY]: "I'll see what I can find.",
+                [Mood.SLEEPLESS]: "What kept you up?",
+              },
+              next: NodeId.STORY,
             },
-            next: NodeId.STORY,
-          },
-          {
-            ref: ChoiceId.GOODBYE,
-          },
-        ],
-      },
+            {
+              ref: ChoiceId.GOODBYE,
+            },
+          ],
+        },
+        {
+          text: "Strange. I dreamt about those goats, and here they are.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          when: { tamed: { [EntityName.GOAT]: 1 } },
+        },
+      ],
       [NodeId.STORY]: {
         text: {
           [Mood.HAPPY]: "That would be almost too much to ask for.",
@@ -2699,13 +2720,33 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
     metadata: { name: "Glimblid" },
     topics: [{ text: "You used to wander?", next: NodeId.STORY }],
     dialogue: {
-      [NodeId.GREETING]: {
-        text: [
-          "Ah... the smell of cut grass and stacked wood on the cusp of summer. You must be a city dweller if you're unfamiliar with that.",
-          "I once owned a ring that made me feel invincible. But I lost it in the river. *shakes head*",
-        ],
-        choices: [{ ref: ChoiceId.GOODBYE }],
-      },
+      [NodeId.GREETING]: [
+        {
+          text: [
+            "Ah... the smell of cut grass and stacked wood on the cusp of summer. You must be a city dweller if you're unfamiliar with that.",
+            "I once owned a ring that made me feel invincible. But I lost it in the river. *shakes head*",
+          ],
+          choices: [{ ref: ChoiceId.GOODBYE }],
+        },
+        {
+          text: "*tears off a corner of bread* Slowly now. There's enough.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 1,
+          when: {
+            at: { [EntityName.CITIZEN10]: SpotName.LAKE_GLIMBLID },
+            present: { [EntityName.DUCK]: 1 },
+          },
+        },
+        {
+          text: "*holds the bread out over the water* They were here every year. Every year.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 1,
+          when: {
+            at: { [EntityName.CITIZEN10]: SpotName.LAKE_GLIMBLID },
+            absent: [EntityName.DUCK],
+          },
+        },
+      ],
       [NodeId.STORY]: {
         text: "I used to walk the whole coast. Measured this village once, too. A hundred and thirty-four paces, near enough.",
         choices: [{ ref: ChoiceId.GOODBYE }],
@@ -2773,6 +2814,28 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           choices: [{ ref: ChoiceId.GOODBYE }],
           salience: 1,
           when: { tier: 2, bond: { [EntityName.CITIZEN11]: BOND_FRIEND } },
+        },
+        {
+          text: MALIE_WHISTLING,
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 3,
+          when: {
+            facts: { [FactName.RESTED]: 3 },
+            unflags: [StoryFlag.MALIE_THANKS],
+          },
+          story: [
+            { name: StoryEffectName.BOND_ADD, amount: 1 },
+            flagSet(StoryFlag.MALIE_THANKS),
+          ],
+        },
+        {
+          text: MALIE_WHISTLING,
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 3,
+          when: {
+            facts: { [FactName.RESTED]: 3 },
+            flags: [StoryFlag.MALIE_THANKS],
+          },
         },
       ],
       [NodeId.STORY]: {

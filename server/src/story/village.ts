@@ -8,6 +8,8 @@ export const village = {
     return content ? Math.max(0, lean - 1) : Math.min(LEAN_MAX, lean + 1);
   },
 
+  streak: (days: number, met: boolean): number => (met ? days + 1 : 0),
+
   leaning: (lean: number): boolean => lean >= LEAN_TAKEN,
 
   state: (leaning: number, total: number): VillageState => {

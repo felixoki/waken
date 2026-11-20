@@ -33,6 +33,12 @@ export const village = {
       fed && !world.economy.meatEaten ? world.story.meatless + 1 : 0;
     world.economy.meatEaten = false;
 
+    const rest = configs.needs.find((need) => need.name === NeedName.REST);
+    world.story.rested = rules.streak(
+      world.story.rested,
+      !!rest && world.economy.isMet(rest),
+    );
+
     if (world.economy.getTier() < 2) return;
 
     world.story.cultDays++;

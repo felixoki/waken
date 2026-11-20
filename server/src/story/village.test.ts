@@ -35,3 +35,10 @@ describe("village state", () => {
     assert.equal(village.state(5, 12), VillageState.SPLIT);
   });
 });
+
+describe("streaks", () => {
+  test("a met day extends the streak, a missed day resets it", () => {
+    assert.equal(village.streak(2, true), 3);
+    assert.equal(village.streak(5, false), 0);
+  });
+});

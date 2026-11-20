@@ -34,6 +34,9 @@ const context = (options: {
   village?: VillageState;
   stock?: Partial<Record<EntityName, number>>;
   at?: Partial<Record<EntityName, SpotName>>;
+  rested?: number;
+  present?: Partial<Record<EntityName, number>>;
+  tamed?: Partial<Record<EntityName, number>>;
 }): StoryContext => ({
   facts: {
     [FactName.TIER]: options.tier ?? 1,
@@ -41,6 +44,7 @@ const context = (options: {
     [FactName.LAST_HAND_IN]: 0,
     [FactName.VILLAGE]: options.village ?? VillageState.WHOLE,
     [FactName.MEATLESS]: 0,
+    [FactName.RESTED]: options.rested ?? 0,
   },
   mood: options.mood ?? Mood.HAPPY,
   flagged: (flag) => options.flags?.includes(flag) ?? false,
@@ -53,7 +57,8 @@ const context = (options: {
   craving: options.craving ?? false,
   leaning: false,
   stock: (name) => options.stock?.[name] ?? 0,
-  present: () => 0,
+  present: (name) => options.present?.[name] ?? 0,
+  tamed: (name) => options.tamed?.[name] ?? 0,
   raining: false,
   at: (name, spot) => options.at?.[name] === spot,
 });
@@ -333,5 +338,64 @@ describe("replies belong to the line, topics to the villager", () => {
       topics.offer(node, NodeId.STORY, configs.entities[EntityName.BOOKKEEPER]!.topics).length,
       node.choices!.length,
     );
+  });
+});
+
+describe("planned stories", () => {
+  const texts = (name: EntityName, story: StoryContext) =>
+    new Set(
+      Array.from({ length: 40 }, () => {
+        const text = conditions.pick(greeting(name), story)?.text;
+        return typeof text === "string" ? text : "";
+      }),
+    );
+
+  test("garleas sleeps through after three rested days", () => {
+    assert.match(
+      conditions.pick(greeting(EntityName.BEVERAGE_SALER), context({ rested: 3, mood: Mood.SLEEPLESS }))?.text as string,
+      /Slept through/,
+    );
+    assert.doesNotMatch(
+      conditions.pick(greeting(EntityName.BEVERAGE_SALER), context({ rested: 2, mood: Mood.SLEEPLESS }))?.text as string,
+      /Slept through/,
+    );
+  });
+
+  test("malie thanks once, then keeps telling it", () => {
+    const first = conditions.pick(greeting(EntityName.CITIZEN11), context({ rested: 3 }));
+    assert.match(first?.text as string, /Whistling/);
+    assert.ok(first?.story?.some((effect) => effect.name === "bond:add"));
+
+    const again = conditions.pick(
+      greeting(EntityName.CITIZEN11),
+      context({ rested: 3, flags: [StoryFlag.MALIE_THANKS] }),
+    );
+    assert.match(again?.text as string, /Whistling/);
+    assert.equal(again?.story, undefined);
+  });
+
+  test("glimblid feeds the ducks, or misses them", () => {
+    const lake = { [EntityName.CITIZEN10]: SpotName.LAKE_GLIMBLID };
+    assert.match(
+      conditions.pick(greeting(EntityName.CITIZEN10), context({ at: lake, present: { [EntityName.DUCK]: 2 } }))?.text as string,
+      /Slowly now/,
+    );
+    assert.match(
+      conditions.pick(greeting(EntityName.CITIZEN10), context({ at: lake }))?.text as string,
+      /every year/,
+    );
+    assert.equal(conditions.pick(greeting(EntityName.CITIZEN10), context({}))?.when, undefined);
+  });
+
+  test("faire notices tamed goats in the village", () => {
+    const line = "Strange. I dreamt about those goats, and here they are.";
+    assert.ok(texts(EntityName.CITIZEN2, context({ tamed: { [EntityName.GOAT]: 1 } })).has(line));
+    assert.ok(!texts(EntityName.CITIZEN2, context({})).has(line));
+  });
+
+  test("aunne distrusts the cult's bread from tier 2", () => {
+    const line = "I don't want to know where they gathered their bread.";
+    assert.ok(texts(EntityName.BAKER, context({ tier: 2, mood: Mood.COLD })).has(line));
+    assert.ok(!texts(EntityName.BAKER, context({ tier: 1, mood: Mood.COLD })).has(line));
   });
 });

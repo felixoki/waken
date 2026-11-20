@@ -51,6 +51,7 @@ export enum StoryFlag {
   ODDA_RELIEF = "odda.relief",
   ODDA_LATER = "odda.later",
   ODDA_TOLD_EMY = "odda.toldEmy",
+  MALIE_THANKS = "malie.thanks",
 }
 
 export enum ErrandState {
@@ -86,6 +87,7 @@ export enum FactName {
   LAST_HAND_IN = "lastHandIn",
   VILLAGE = "village",
   MEATLESS = "meatless",
+  RESTED = "rested",
 }
 
 export enum VillageState {
@@ -101,6 +103,7 @@ export interface WorldStory {
   village: VillageState;
   cultDays: number;
   meatless: number;
+  rested: number;
 }
 
 export type Facts = Record<FactName, number>;
@@ -123,6 +126,8 @@ export interface Condition {
   leaning?: boolean;
   stock?: Partial<Record<EntityName, number>>;
   present?: Partial<Record<EntityName, number>>;
+  absent?: EntityName[];
+  tamed?: Partial<Record<EntityName, number>>;
   raining?: boolean;
   at?: Partial<Record<EntityName, SpotName>>;
 }
