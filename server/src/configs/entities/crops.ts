@@ -672,7 +672,7 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
               offsetY: -16,
             },
           ],
-          duration: 1000,
+          duration: 2 * DAY,
           yield: [{ name: EntityName.GRAPE, quantity: 1, stackable: true }],
           regrows: false,
           needsWater: true,
