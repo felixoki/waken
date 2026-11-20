@@ -2,7 +2,7 @@ import { after, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { handlers } from "./index";
 import { World } from "../World";
-import { EntityConfig, EntityName, MapName } from "../types";
+import { EntityConfig, EntityName, MapName, WeatherName } from "../types";
 import { save } from "../db/save";
 import { load } from "../db/load";
 import { redis } from "../db/redis";
@@ -32,6 +32,7 @@ describe("world persistence", () => {
       relics: { snapshot: () => [] },
       story: { snapshot: () => ({}) },
       economy: { state: () => ({}) },
+      weather: { current: WeatherName.CLOUDY, remaining: 0, lightning: 0 },
     } as unknown as World;
 
     await handlers.world.save("w", world);
@@ -97,5 +98,67 @@ describe("world persistence", () => {
       assert.equal(restored?.isLocked, false);
       assert.equal(restored?.lockedBy, undefined);
     }
+  });
+
+  test("save includes weather and meatEaten", async () => {
+    let saved: Parameters<typeof save.world>[1] | undefined;
+    save.world = (async (_: string, state: Parameters<typeof save.world>[1]) => {
+      saved = state;
+    }) as typeof save.world;
+
+    const world = {
+      entities: { all: [] },
+      players: { all: [], get: () => undefined },
+      getTime: () => ({}),
+      relics: { snapshot: () => [] },
+      story: { snapshot: () => ({}) },
+      economy: { state: () => ({ meatEaten: true }) },
+      weather: {
+        current: WeatherName.STORM,
+        remaining: 4000,
+        lightning: 900,
+        soaked: 123,
+        waded: 456,
+      },
+    } as unknown as World;
+
+    await handlers.world.save("w", world);
+
+    assert.deepEqual(saved?.weather, {
+      current: WeatherName.STORM,
+      remaining: 4000,
+      lightning: 900,
+    });
+    assert.equal(saved?.economy.meatEaten, true);
+  });
+
+  test("restore applies saved weather and ignores unknown names", async () => {
+    const restore = async (current: string) => {
+      load.world = (async () => ({
+        weather: { current, remaining: 4000, lightning: 900 },
+      })) as unknown as typeof load.world;
+
+      const world = {
+        weather: {
+          current: WeatherName.CLOUDY,
+          remaining: 0,
+          lightning: 0,
+          soaked: 0,
+          waded: 0,
+        },
+      } as unknown as World;
+
+      await handlers.world.restore("w", world);
+      return world.weather;
+    };
+
+    const rain = await restore(WeatherName.RAIN);
+    assert.equal(rain.current, WeatherName.RAIN);
+    assert.equal(rain.remaining, 4000);
+    assert.equal(rain.lightning, 900);
+
+    const unknown = await restore("hail");
+    assert.equal(unknown.current, WeatherName.CLOUDY);
+    assert.equal(unknown.remaining, 0);
   });
 });

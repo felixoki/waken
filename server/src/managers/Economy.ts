@@ -188,6 +188,7 @@ export class EconomyManager {
       tier: this.tier,
       improvements: [...this.improvements],
       store: this.supply.snapshot(),
+      meatEaten: this.meatEaten,
     };
   }
 
@@ -199,6 +200,7 @@ export class EconomyManager {
       (state.improvements ?? []).filter((name) => names.includes(name)),
     );
     if (state.store) this.supply.hydrate(state.store);
+    this.meatEaten = state.meatEaten ?? false;
     this.dirty = true;
   }
 

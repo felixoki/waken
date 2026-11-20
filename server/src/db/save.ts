@@ -1,7 +1,12 @@
 import { pg } from "./postgres.js";
 import { redis } from "./redis.js";
 import { tryCatch } from "../utils/tryCatch.js";
-import { EconomyState, EntityName, WorldStory } from "../types/index.js";
+import {
+  EconomyState,
+  EntityName,
+  WeatherState,
+  WorldStory,
+} from "../types/index.js";
 
 type PlayerData = {
   playerId: string;
@@ -17,6 +22,7 @@ type WorldState = {
   relics: [EntityName, string | null][];
   story: WorldStory;
   economy: EconomyState;
+  weather: Pick<WeatherState, "current" | "remaining" | "lightning">;
 };
 
 export const save = {
@@ -65,10 +71,10 @@ export const save = {
 
     const { error: pgError } = await tryCatch(
       pg.query(
-        `INSERT INTO world_state (world_id, entities, chunks, time, relics, story, economy, updated_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())
+        `INSERT INTO world_state (world_id, entities, chunks, time, relics, story, economy, weather, updated_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW())
      ON CONFLICT (world_id)
-     DO UPDATE SET entities = $2, chunks = $3, time = $4, relics = $5, story = $6, economy = $7, updated_at = NOW()`,
+     DO UPDATE SET entities = $2, chunks = $3, time = $4, relics = $5, story = $6, economy = $7, weather = $8, updated_at = NOW()`,
         [
           worldId,
           JSON.stringify(state.entities),
@@ -77,6 +83,7 @@ export const save = {
           JSON.stringify(state.relics),
           JSON.stringify(state.story),
           JSON.stringify(state.economy),
+          JSON.stringify(state.weather),
         ],
       ),
     );

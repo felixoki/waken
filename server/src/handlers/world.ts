@@ -1,7 +1,12 @@
 import { save } from "../db/save.js";
 import { load } from "../db/load.js";
 import { World } from "../World.js";
-import { EntityConfig, EntityName, MapName } from "../types/index.js";
+import {
+  EntityConfig,
+  EntityName,
+  MapName,
+  WeatherName,
+} from "../types/index.js";
 import { MapLoader } from "../loaders/Map.js";
 import { configs } from "../configs/index.js";
 import { handlers } from "./index.js";
@@ -62,6 +67,12 @@ export const world = {
 
     if (state?.economy) world.economy.hydrate(state.economy);
 
+    if (Object.values(WeatherName).includes(state?.weather?.current)) {
+      world.weather.current = state.weather.current;
+      world.weather.remaining = state.weather.remaining ?? 0;
+      world.weather.lightning = state.weather.lightning ?? 0;
+    }
+
     return !!state?.entities?.length;
   },
 
@@ -78,28 +89,18 @@ export const world = {
       }),
       story: world.story.snapshot(),
       economy: world.economy.state(),
+      weather: {
+        current: world.weather.current,
+        remaining: world.weather.remaining,
+        lightning: world.weather.lightning,
+      },
     });
 
     await Promise.all(
       world.players.all
         .filter((player) => !configs.maps[player.map].isInstanced)
         .map((player) =>
-          save.player(id, {
-            playerId: player.id,
-            position: { x: player.x, y: player.y },
-            health: player.health,
-            data: {
-              map: player.map,
-              facing: player.facing,
-              spells: player.spells,
-              inventory: player.inventory,
-              hotbar: player.hotbar,
-              robe: player.robe,
-              active: player.active,
-              records: player.records,
-              story: player.story,
-            },
-          }),
+          save.player(id, handlers.player.snapshot(player, Date.now())),
         ),
     );
   },

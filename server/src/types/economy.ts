@@ -62,6 +62,7 @@ export type EconomyState = {
   tier?: number;
   improvements?: ImprovementName[];
   store?: Partial<Record<EntityName, number>>;
+  meatEaten?: boolean;
 };
 
 export type EconomySnapshot = {

@@ -237,10 +237,11 @@ describe("improvements", () => {
     ]);
   });
 
-  test("tier, improvements and store survive a save", () => {
+  test("tier, improvements, store and meatEaten survive a save", () => {
     const { economy } = stocked({ [EntityName.WOOD]: 120 });
 
     economy.setTier(3);
+    economy.meatEaten = true;
     economy.improve(ImprovementName.STORAGE);
 
     const saved = JSON.parse(JSON.stringify(economy.state()));
@@ -250,5 +251,6 @@ describe("improvements", () => {
     assert.equal(restored.economy.getTier(), 3);
     assert.equal(restored.economy.has(ImprovementName.STORAGE), true);
     assert.equal(restored.supply.get(EntityName.WOOD), 120);
+    assert.equal(restored.economy.meatEaten, true);
   });
 });
