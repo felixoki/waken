@@ -195,3 +195,21 @@ describe("player input", () => {
     assert.equal(received, 1);
   });
 });
+
+describe("remote player", () => {
+  test("others get what they draw, not inventory, story or socket", () => {
+    const config = player({
+      socketId: "socket1",
+      inventory: [wood],
+      robe: [null],
+      hotbar: [],
+    });
+    const remote = handlers.player.remote(config);
+
+    assert.equal(remote.id, config.id);
+    assert.equal(remote.health, config.health);
+    assert.deepEqual(remote.robe, config.robe);
+    for (const key of ["inventory", "story", "socketId", "records", "spells"])
+      assert.equal(key in remote, false);
+  });
+});

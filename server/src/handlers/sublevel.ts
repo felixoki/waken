@@ -162,6 +162,7 @@ export const sublevel = {
       handlers.authority.assign(io, world, map, player.id, entranceId);
 
     const updated = world.players.get(player.id);
+    const remote = updated && handlers.player.remote(updated);
     const occupants = world.sublevels.occupants(entranceId);
 
     for (const id of occupants) {
@@ -170,12 +171,15 @@ export const sublevel = {
       const other = world.players.get(id);
       const otherSocket = other && io.sockets.sockets.get(other.socketId);
 
-      otherSocket?.emit(Event.PLAYER_CREATE, updated);
+      otherSocket?.emit(Event.PLAYER_CREATE, remote);
     }
 
     const players = occupants
       .map((id) => world.players.get(id))
-      .filter(Boolean);
+      .filter((occupant) => occupant !== undefined)
+      .map((occupant) =>
+        occupant.id === player.id ? occupant : handlers.player.remote(occupant),
+      );
 
     socket.emit(Event.SUBLEVEL_START, {
       map,

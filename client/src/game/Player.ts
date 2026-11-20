@@ -36,7 +36,7 @@ const FOOTSTEPS: Partial<Record<SurfaceName, SoundName>> = {
 const WADE_STEP_DEPTH = 0.5;
 
 export class Player extends Entity {
-  public socketId: string;
+  public socketId?: string;
   public isAuthority: boolean;
   public isControllable: boolean;
   public isTransitioning: boolean = false;
@@ -60,7 +60,7 @@ export class Player extends Entity {
     facing: Direction,
     moving: Direction[],
     states: Map<StateName, State>,
-    socketId: string,
+    socketId: string | undefined,
     isAuthority: boolean,
     isControllable: boolean,
   ) {

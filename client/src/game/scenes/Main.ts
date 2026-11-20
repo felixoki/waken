@@ -8,6 +8,7 @@ import {
   EntityConfig,
   EntityName,
   PlayerConfig,
+  RemotePlayer,
   Input,
   Hit,
   Hurt,
@@ -287,14 +288,14 @@ export class MainScene extends Phaser.Scene {
 
     this.managers.socket.on(
       Event.PLAYER_CREATE_OTHERS,
-      (data: PlayerConfig[]) => {
+      (data: RemotePlayer[]) => {
         data.forEach((config) => {
           this.managers.players.add(config, false);
         });
       },
     );
 
-    this.managers.socket.on(Event.PLAYER_CREATE, (data: PlayerConfig) => {
+    this.managers.socket.on(Event.PLAYER_CREATE, (data: RemotePlayer) => {
       this.managers.players.add(data, false);
     });
 
@@ -1317,7 +1318,7 @@ export class MainScene extends Phaser.Scene {
         map: MapName;
         tilemap: any;
         spawn: { x: number; y: number };
-        players: PlayerConfig[];
+        players: (PlayerConfig | RemotePlayer)[];
         landmarks: Landmark[];
       }) => {
         const scene = this.scene.get(data.map) as SublevelScene;
@@ -1326,7 +1327,9 @@ export class MainScene extends Phaser.Scene {
 
         const onReady = () => {
           const localId = this.managers.players.player?.id;
-          const config = data.players.find((p) => p.id === localId);
+          const config = data.players.find(
+            (p): p is PlayerConfig => p.id === localId,
+          );
 
           if (config) {
             this.scene.bringToTop(data.map);

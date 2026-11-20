@@ -1,4 +1,10 @@
-import { PlayerConfig, Input, StateName, ComponentName } from "@server/types";
+import {
+  PlayerConfig,
+  RemotePlayer,
+  Input,
+  StateName,
+  ComponentName,
+} from "@server/types";
 import { Player } from "../Player";
 import { handlers } from "../handlers";
 import { EntityName } from "@server/types";
@@ -53,7 +59,7 @@ export class PlayerManager {
     }
   }
 
-  add(config: PlayerConfig, isLocal: boolean): void {
+  add(config: PlayerConfig | RemotePlayer, isLocal: boolean): void {
     if (!isLocal) {
       const existing = this.others.get(config.id);
 
@@ -101,7 +107,7 @@ export class PlayerManager {
         [StateName.SWIMMING, new Swimming()],
         [StateName.DEAD, new Dead()],
       ]),
-      config.socketId,
+      "socketId" in config ? config.socketId : undefined,
       config.isAuthority,
       isLocal,
     );

@@ -17,6 +17,7 @@ import {
   Input,
   MapName,
   PlayerConfig,
+  RemotePlayer,
   PlayerStory,
   SavedEffect,
   SpellName,
@@ -146,7 +147,9 @@ export const player = {
       socket.emit(Event.EFFECT_APPLY, { id: player.id, effect });
     socket.emit(
       Event.PLAYER_CREATE_OTHERS,
-      world.players.getOthersOnMap(player.id, player.map),
+      world.players
+        .getOthersOnMap(player.id, player.map)
+        .map(handlers.player.remote),
     );
 
     socket.emit(Event.WORLD_TIME, world.getTime());
@@ -160,7 +163,9 @@ export const player = {
       player.y,
     );
 
-    socket.to(`map:${player.map}`).emit(Event.PLAYER_CREATE, player);
+    socket
+      .to(`map:${player.map}`)
+      .emit(Event.PLAYER_CREATE, handlers.player.remote(player));
     socket.emit(Event.PARTY_LIST, world.parties.getLobbies());
     socket.emit(Event.WORLD_WEATHER, world.getWeather());
     socket.emit(Event.ECONOMY_UPDATE, world.economy.getSnapshot());
@@ -225,6 +230,23 @@ export const player = {
       handlers.authority.transfer(io, world, player.map, player.id, candidates);
     }
   },
+
+  remote: (player: PlayerConfig): RemotePlayer => ({
+    id: player.id,
+    map: player.map,
+    x: player.x,
+    y: player.y,
+    facing: player.facing,
+    health: player.health,
+    maxHealth: player.maxHealth,
+    mana: player.mana,
+    maxMana: player.maxMana,
+    isAuthority: player.isAuthority,
+    robe: player.robe,
+    hotbar: player.hotbar,
+    effects: player.effects,
+    sleep: player.sleep,
+  }),
 
   snapshot: (player: PlayerConfig, now: number) => ({
     playerId: player.id,
@@ -431,7 +453,7 @@ export const player = {
     const others = world.players.getOthersOnMap(playerId, to);
 
     socket.emit(Event.PLAYER_TRANSITION, updated);
-    socket.emit(Event.PLAYER_CREATE_OTHERS, others);
+    socket.emit(Event.PLAYER_CREATE_OTHERS, others.map(handlers.player.remote));
 
     handlers.chunks.sync.player(
       socket,
@@ -444,7 +466,10 @@ export const player = {
       toPartyId,
     );
 
-    socket.to(`map:${to}`).emit(Event.PLAYER_CREATE, updated);
+    if (updated)
+      socket
+        .to(`map:${to}`)
+        .emit(Event.PLAYER_CREATE, handlers.player.remote(updated));
   },
 
   transition: async (

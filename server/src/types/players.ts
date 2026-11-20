@@ -41,3 +41,21 @@ export interface PlayerConfig {
   records?: Partial<Record<FishName, number>>;
   story: PlayerStory;
 }
+
+export type RemotePlayer = Pick<
+  PlayerConfig,
+  | "id"
+  | "map"
+  | "x"
+  | "y"
+  | "facing"
+  | "health"
+  | "maxHealth"
+  | "mana"
+  | "maxMana"
+  | "isAuthority"
+  | "robe"
+  | "hotbar"
+  | "effects"
+  | "sleep"
+>;
