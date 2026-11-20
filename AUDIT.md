@@ -378,7 +378,11 @@ Performance:
 - `S4.37` ✅ c235160 🟨 The full economy snapshot goes to every socket every second. Full PlayerConfig (inventory, story, socketId) is sent to other players.
   - `S4.37a` ✅ fd21008 The 6 KB snapshot went out on every 1 s tick (1,800 a game day) though the client only shows whole quantities; now only when one changes (6 a game day at tier 5).
   - `S4.37b` ✅ c235160 Other players get the full PlayerConfig on join, transition and sublevel entry (`player.ts` PLAYER_CREATE and PLAYER_CREATE_OTHERS, `sublevel.ts`). The client reads only id, map, x, y, facing, health, mana and their maxima, isAuthority, robe, hotbar, effects and sleep. PARTY_START still sends every member in full, since each receiver needs their own entry.
-- `S4.38` ☐ 🟨 `soak` scans every entity every 2 s. Map JSON is re-read synchronously mid-game. The world is stringified twice per save. Empty chunk sets are never deleted.
+- `S4.38` ✅ a743776 🟨 `soak` scans every entity every 2 s. Map JSON is re-read synchronously mid-game. The world is stringified twice per save. Empty chunk sets are never deleted.
+  - `S4.38a` ✖ measured 0.05–0.07 ms per 2 s (631 entities, 45 with behaviours) `soak` scans every entity.
+  - `S4.38b` ✖ measured 1.7 ms (isles) once per dream start; surface grids are cached Map JSON re-read in `party.enter` for fixed maps.
+  - `S4.38c` ✖ measured 0.25 ms (114 KB of entities) per 30 s autosave The world is stringified for Postgres and again for Redis.
+  - `S4.38d` ✅ a743776 Empty chunk sets were left behind on remove and move, so every dream or cave run added a few hundred keys for the life of the world and slowed later prefix scans.
 - `S4.39` ☐ ⬜ 60 Hz spawner and texture ticks, and a 60 Hz tick overall where 10–20 Hz would do.
 
 Ops and security:
