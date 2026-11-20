@@ -260,7 +260,7 @@ Sounds to source (the library has no fit; find a pack at the end):
 
 Progression and references (beyond section 0):
 - `S3.1` ✅ 65acb9d 🟧 The `barren.ore` errand is tier 1 but needs iron ore, which needs a pickaxe (tier 2) and swamp access (`errands.ts:25`).
-- `S3.2` ☐ 🟨 Tier-2 errands (flour, grapes, hops, carrots) need seeds that drop only in the cave or dungeon, at 6% (`errands.ts:39-66`).
+- `S3.2` ✅ 3da3d34 🟨 Tier-2 errands (flour, grapes, hops, carrots) need seeds that drop only in the cave or dungeon, at 6% (`errands.ts:39-66`). Every run builds 3 fresh caves, so carrot and wheat (20%) were fine; grape and hops now drop at 12%, like tomato and bean.
 - `S3.3` ✅ 4158b16 🟨 Recipe tier is below ingredient availability (troll blood and robe3 → tier 4; robe2 and robe5 drop the gift; `verify:story` now checks recipe tiers):
   - troll blood needs rat claws (`people.ts:332`)
   - robe3 needs claws and ergot (`:1490`)
