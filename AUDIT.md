@@ -344,7 +344,7 @@ Persistence (rule: save and load in the same change):
 - `S4.12` ✅ 2576372 🟨 Player saves miss mana, effects, sleep and isDead. `health || MAX` turns 0 health into full, and `x || spawn` treats x=0 as missing (`player.ts:78-81`). The save block is duplicated in two places.
 - `S4.13` ✅ 03c0565 🟨 Weather, climate, `economy.meatEaten` and party `unlocked` aren't saved. Climate ✖ nothing to save: it is re-derived from the surface every scan. Party `unlocked` ✖ parties are session state, like runs.
 - `S4.14` ✅ 27d346d 🟨 A failed Redis write after Postgres succeeds leaves Redis stale, and Redis is read first (`load.ts:9`).
-- `S4.15` ☐ 🟨 Only `spill` drops decay. Loot, extraction, crop and fish drops pile up in saves forever.
+- `S4.15` ✅ 47cab33 🟨 Only `spill` drops decay. Loot, extraction and fish drops pile up in saves forever. (Crops go to the inventory; only overflow spills, and that already decayed.)
 - `S4.16` ☐ 🟨 Crop growth is reported by the client, so crops only grow while an authority client has the chunk loaded, and never offline (`farming.ts:92`).
 - `S4.17` ☐ ⬜ The autosave interval can overlap a slow save. A save with zero entities re-adds the tmx entities.
 
