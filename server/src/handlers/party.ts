@@ -57,15 +57,7 @@ export const party = {
 
       handlers.sleep.clear(memberId, world, io);
 
-      const keeps = party.keeps(member);
-      if (!keeps) world.relics.forfeit(member.inventory);
-
-      const wipe: Wipe = {
-        kept: keeps,
-        lost: keeps
-          ? []
-          : member.inventory.filter((item): item is Item => !!item),
-      };
+      const { wipe, inventory } = party.forfeit(member, world);
 
       handlers.player.transfer(
         memberSocket,
@@ -78,9 +70,7 @@ export const party = {
         {
           health: MAX_HEALTH,
           isDead: false,
-          inventory: keeps
-            ? member.inventory
-            : new Array(member.inventory.length).fill(null),
+          inventory,
         },
         data.members,
         data.id,
@@ -230,8 +220,7 @@ export const party = {
 
       handlers.sleep.clear(player.id, world, io);
 
-      const keeps = keep || party.keeps(player);
-      if (!keeps) world.relics.forfeit(player.inventory);
+      const { wipe, inventory } = party.forfeit(player, world, keep);
 
       handlers.player.transfer(
         socket,
@@ -244,15 +233,13 @@ export const party = {
         {
           isDead: false,
           health: MAX_HEALTH,
-          inventory: keeps
-            ? player.inventory
-            : new Array(player.inventory.length).fill(null),
+          inventory,
         },
         undefined,
         data.id,
       );
 
-      if (!keeps) socket.emit(Event.PLAYER_INVENTORY_WIPE);
+      if (!wipe.kept) socket.emit(Event.PLAYER_INVENTORY_WIPE);
 
       world.sublevels.takeReturn(player.id);
 
@@ -466,6 +453,25 @@ export const party = {
       return;
 
     await party.begin(io, world, data);
+  },
+
+  forfeit: (
+    player: PlayerConfig,
+    world: World,
+    keep = false,
+  ): { wipe: Wipe; inventory: (Item | null)[] } => {
+    const kept = keep || party.keeps(player);
+    if (kept) return { wipe: { kept, lost: [] }, inventory: player.inventory };
+
+    world.relics.forfeit(player.inventory);
+
+    return {
+      wipe: {
+        kept,
+        lost: player.inventory.filter((item): item is Item => !!item),
+      },
+      inventory: new Array(player.inventory.length).fill(null),
+    };
   },
 
   keeps: (player: PlayerConfig): boolean =>

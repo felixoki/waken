@@ -4,6 +4,7 @@ import {
   ComponentName,
   DamageType,
   Direction,
+  Effect,
   EffectName,
   EntityName,
   Event,
@@ -17,8 +18,10 @@ import {
   MapName,
   PlayerConfig,
   PlayerStory,
+  SavedEffect,
   SpellName,
   Transition,
+  Wipe,
 } from "../types/index.js";
 import { configs } from "../configs/index.js";
 import { World } from "../World.js";
@@ -46,6 +49,7 @@ export const player = {
     playerId?: string,
   ) => {
     let player = world.players.getBySocketId(socket.id);
+    let wipe: Wipe | undefined;
 
     if (!player) {
       const map = configs.maps[MapName.VILLAGE];
@@ -73,20 +77,22 @@ export const player = {
         !!savedMap && (!configs.maps[savedMap] || configs.maps[savedMap].isInstanced);
       const mapId = respawn || !savedMap ? map.id : savedMap;
       const isAuthority = !world.authority.get(mapId);
+      const restored = handlers.player.restore(saved, Date.now());
 
       player = {
         id,
         socketId: socket.id,
         map: mapId,
-        x: respawn ? map.spawn.x : saved?.position?.x || map.spawn.x,
-        y: respawn ? map.spawn.y : saved?.position?.y || map.spawn.y,
+        x: respawn ? map.spawn.x : (saved?.position?.x ?? map.spawn.x),
+        y: respawn ? map.spawn.y : (saved?.position?.y ?? map.spawn.y),
         facing: (saved?.data?.facing as Direction) || Direction.DOWN,
-        health: saved?.health || MAX_HEALTH,
+        health: restored.health,
         maxHealth: MAX_HEALTH,
-        mana: MAX_MANA,
+        mana: restored.mana,
         maxMana: MAX_MANA,
         isAuthority,
         isDead: false,
+        effects: restored.effects,
         spells: [
           ...new Set([
             SpellName.SHARD,
@@ -116,7 +122,14 @@ export const player = {
         },
       };
 
+      if (restored.isDown) {
+        const outcome = handlers.party.forfeit(player, world);
+        player.inventory = outcome.inventory;
+        wipe = outcome.wipe;
+      }
+
       world.players.add(player.id, player);
+      if (player.effects?.length) world.affected.add(player.id);
       socket.join(`map:${player.map}`);
       handlers.broadcast.notice(socket.broadcast, {
         kind: NoticeKind.PLAYER,
@@ -128,6 +141,9 @@ export const player = {
     }
 
     socket.emit(Event.PLAYER_CREATE_LOCAL, player);
+    if (wipe) socket.emit(Event.PARTY_WIPE, wipe);
+    for (const effect of player.effects ?? [])
+      socket.emit(Event.EFFECT_APPLY, { id: player.id, effect });
     socket.emit(
       Event.PLAYER_CREATE_OTHERS,
       world.players.getOthersOnMap(player.id, player.map),
@@ -160,22 +176,7 @@ export const player = {
     handlers.taming.release(player.id, io, world);
 
     if (WORLD_ID && !configs.maps[player.map].isInstanced)
-      await save.player(WORLD_ID, {
-        playerId: player.id,
-        position: { x: player.x, y: player.y },
-        health: player.health,
-        data: {
-          map: player.map,
-          facing: player.facing,
-          spells: player.spells,
-          inventory: player.inventory,
-          hotbar: player.hotbar,
-          robe: player.robe,
-          active: player.active,
-          records: player.records,
-          story: player.story,
-        },
-      });
+      await save.player(WORLD_ID, handlers.player.snapshot(player, Date.now()));
 
     if (player.locked) {
       const entity = world.entities.get(player.locked);
@@ -222,6 +223,65 @@ export const player = {
       const candidates = world.players.getByMap(player.map);
       handlers.authority.transfer(io, world, player.map, player.id, candidates);
     }
+  },
+
+  snapshot: (player: PlayerConfig, now: number) => ({
+    playerId: player.id,
+    position: { x: player.x, y: player.y },
+    health: player.health,
+    data: {
+      map: player.map,
+      facing: player.facing,
+      spells: player.spells,
+      inventory: player.inventory,
+      hotbar: player.hotbar,
+      robe: player.robe,
+      active: player.active,
+      records: player.records,
+      story: player.story,
+      mana: player.mana,
+      isDead: player.isDead,
+      effects: (player.effects ?? [])
+        .filter((effect) => !effect.held && effect.expiresAt > now)
+        .map(
+          ({ name, expiresAt, ownerId, absorb }): SavedEffect => ({
+            name,
+            remaining: expiresAt - now,
+            ownerId,
+            absorb,
+          }),
+        ),
+    },
+  }),
+
+  restore: (
+    saved: {
+      health?: number;
+      data?: { mana?: number; isDead?: boolean; effects?: SavedEffect[] };
+    } | null,
+    now: number,
+  ) => {
+    const health = saved?.health ?? MAX_HEALTH;
+    const isDown = !!saved?.data?.isDead || health <= 0;
+
+    return {
+      isDown,
+      health: isDown ? MAX_HEALTH : health,
+      mana: saved?.data?.mana ?? MAX_MANA,
+      effects: isDown
+        ? []
+        : (saved?.data?.effects ?? [])
+            .filter((effect) => configs.effects[effect.name])
+            .map(
+              ({ name, remaining, ownerId, absorb }): Effect => ({
+                name,
+                expiresAt: now + remaining,
+                lastTickAt: now,
+                ownerId,
+                absorb,
+              }),
+            ),
+    };
   },
 
   input: (data: Input, socket: Socket, io: Server, world: World) => {
@@ -359,7 +419,8 @@ export const player = {
       ...updates,
     });
 
-    if (isAuthority) handlers.authority.assign(io, world, to, playerId, toPartyId);
+    if (isAuthority)
+      handlers.authority.assign(io, world, to, playerId, toPartyId);
 
     socket.leave(`map:${from}`);
     socket.join(`map:${to}`);
@@ -502,7 +563,10 @@ export const player = {
       const { multipliers, regen, max, bonus, taken } = modifier;
 
       if (taken)
-        for (const [type, value] of Object.entries(taken) as [DamageType, number][])
+        for (const [type, value] of Object.entries(taken) as [
+          DamageType,
+          number,
+        ][])
           stats.taken[type] = (stats.taken[type] ?? 1) * value;
 
       if (multipliers) {
@@ -589,7 +653,8 @@ export const player = {
 
       for (const effect of player.effects)
         if (effect.expiresAt > now)
-          taken *= 1 - (configs.effects[effect.name]?.modifier?.resist?.[name] ?? 0);
+          taken *=
+            1 - (configs.effects[effect.name]?.modifier?.resist?.[name] ?? 0);
     }
 
     return 1 - taken;

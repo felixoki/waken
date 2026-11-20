@@ -13,6 +13,10 @@ export interface SleepState {
   max?: { health: number; mana: number };
 }
 
+export type SavedEffect = Pick<Effect, "name" | "ownerId" | "absorb"> & {
+  remaining: number;
+};
+
 export interface PlayerConfig {
   id: string;
   socketId: string;
