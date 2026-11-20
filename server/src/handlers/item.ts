@@ -12,6 +12,7 @@ import {
   PartyStatus,
   PlayerConfig,
   LooseKind,
+  EntityConfig,
 } from "../types";
 import { DROP_LIFETIME, INVENTORY_MAX_SIZE } from "../globals.js";
 import { World } from "../World";
@@ -145,6 +146,9 @@ export const item = {
     );
   },
 
+  decays: (entity: Pick<EntityConfig, "name" | "loose">): boolean =>
+    !!entity.loose && !configs.relics.has(entity.name),
+
   droppable: (name: EntityName): boolean => {
     const pickable = configs.entities[name]?.components.find(
       (c) => c.name === ComponentName.PICKABLE,
@@ -165,9 +169,7 @@ export const item = {
 
     const isInstanced = configs.maps[player.map].isInstanced;
     const party = world.parties.getByPlayerId(player.id);
-    const relic = configs.relics.has(entry.name);
-
-    const created = handlers.entity.create(
+    handlers.entity.create(
       {
         name: entry.name,
         map: player.map,
@@ -179,7 +181,6 @@ export const item = {
         quantity: entry.quantity,
         soul: entry.soul,
         weight: entry.weight,
-        dropped: !relic,
         loose: LooseKind.DROP,
       },
       socket,
@@ -187,8 +188,6 @@ export const item = {
       world,
       isInstanced ? party?.id : undefined,
     );
-
-    if (!relic) world.dropped.add(created.id);
   },
 
   give: (

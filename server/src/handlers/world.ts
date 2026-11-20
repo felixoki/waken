@@ -50,7 +50,7 @@ export const world = {
         world.entities.add(entity.id, entity);
         if (!entity.away)
           world.chunks.registerEntity(entity.id, entity.map, entity.x, entity.y);
-        if (entity.dropped) world.dropped.add(entity.id);
+        if (handlers.item.decays(entity)) world.dropped.add(entity.id);
       });
 
       state.entities.forEach((entity: EntityConfig) => {

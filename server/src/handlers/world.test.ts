@@ -2,7 +2,7 @@ import { after, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { handlers } from "./index";
 import { World } from "../World";
-import { EntityConfig, EntityName, MapName, WeatherName } from "../types";
+import { EntityConfig, EntityName, LooseKind, MapName, WeatherName } from "../types";
 import { save } from "../db/save";
 import { load } from "../db/load";
 import { redis } from "../db/redis";
@@ -67,6 +67,28 @@ describe("world persistence", () => {
     assert.ok(added.includes("v"));
     assert.ok(!added.includes("f"));
     assert.ok(!added.includes("d"));
+  });
+
+  test("restore tracks loose items for decay, except relics", async () => {
+    load.world = (async () => ({
+      entities: [
+        { ...entity("loot", MapName.VILLAGE), loose: LooseKind.LOOT },
+        { ...entity("drop", MapName.VILLAGE), loose: LooseKind.DROP, dropped: true },
+        { ...entity("relic", MapName.VILLAGE, EntityName.SILVER_SWORD), loose: LooseKind.DROP },
+        entity("placed", MapName.VILLAGE),
+      ],
+    })) as unknown as typeof load.world;
+
+    const dropped = new Set<string>();
+    const world = {
+      entities: { add: () => {}, spawners: { get: () => undefined } },
+      chunks: { registerEntity: () => {} },
+      dropped,
+    } as unknown as World;
+
+    await handlers.world.restore("w", world);
+
+    assert.deepEqual([...dropped].sort(), ["drop", "loot"]);
   });
 
   test("restore clears locks saved mid-use", async () => {

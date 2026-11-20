@@ -45,6 +45,7 @@ export const entity = {
     };
 
     world.entities.add(config.id, config);
+    if (handlers.item.decays(config)) world.dropped.add(config.id);
     world.chunks.registerEntity(
       config.id,
       config.map,

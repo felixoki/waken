@@ -15,7 +15,7 @@ import {
   PlayerConfig,
   Warning,
 } from "../types";
-import { INVENTORY_SIZE } from "../globals";
+import { DROP_LIFETIME, INVENTORY_SIZE } from "../globals";
 import { configs } from "../configs";
 import { redis } from "../db/redis";
 import { pg } from "../db/postgres";
@@ -233,6 +233,57 @@ describe("item notices", () => {
 
     assert.equal(created.length, 1);
     assert.equal(created[0].loose, LooseKind.DROP);
-    assert.ok(world.dropped.has("0-0-0-0-drop1"));
+  });
+
+  const created = (name: EntityName, loose?: LooseKind) => {
+    const world = {
+      entities: { add: () => {} },
+      chunks: { registerEntity: () => {}, toChunkKey: () => "" },
+      dropped: new Set<string>(),
+    } as unknown as World;
+
+    const broadcast = handlers.broadcast.entity;
+    handlers.broadcast.entity = () => {};
+    const config = handlers.entity.create(
+      { name, map: MapName.FOREST, x: 0, y: 0, health: 1, maxHealth: 1, isLocked: false, loose },
+      null,
+      {} as Server,
+      world,
+    );
+    handlers.broadcast.entity = broadcast;
+
+    return world.dropped.has(config.id);
+  };
+
+  test("loot, extraction and fish decay like drops", () => {
+    assert.ok(created(EntityName.WOOD, LooseKind.LOOT));
+    assert.ok(created(EntityName.WOOD, LooseKind.DROP));
+  });
+
+  test("relics and placed entities never decay", () => {
+    assert.ok(!created(EntityName.SILVER_SWORD, LooseKind.DROP));
+    assert.ok(!created(EntityName.WOOD));
+  });
+
+  test("decay removes loose items after DROP_LIFETIME", () => {
+    const entities = new Map<string, Pick<EntityConfig, "createdAt">>([
+      ["old", { createdAt: 0 }],
+      ["new", { createdAt: DROP_LIFETIME }],
+    ]);
+    const world = {
+      entities,
+      dropped: new Set(["old", "new", "gone"]),
+    } as unknown as World;
+
+    const removed: string[] = [];
+    const remove = handlers.entity.remove;
+    handlers.entity.remove = ((id: string) => {
+      removed.push(id);
+    }) as typeof handlers.entity.remove;
+    handlers.item.decay(world, DROP_LIFETIME);
+    handlers.entity.remove = remove;
+
+    assert.deepEqual(removed, ["old"]);
+    assert.deepEqual([...world.dropped], ["new"]);
   });
 });
