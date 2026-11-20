@@ -92,7 +92,7 @@ Settings, menus and connection:
 - `S1.36` ✖ not needed for early access 🟨 No UI scale or colourblind support. Bars rely on red and green alone.
 - `S1.37` ✅ f0cf894 🟨 The disabled Save button is misleading while autosave runs. Show a "saved" indicator.
 - `S1.38` ✅ 771028e 🟧 Loading screen: if `PLAYER_CREATE_LOCAL` never arrives, the player is stuck grey with no way out (`Loading.tsx:36`, `ui.ts:11`).
-- `S1.39` ☐ 🟨 `connect_error` isn't handled, so a refused connection waits 10 s before "timed out" (`Menu.tsx:182`). All errors read "Failed to …".
+- `S1.39` ✅ 8552ceb 🟨 `connect_error` isn't handled, so a refused connection waits 10 s before "timed out" (`Menu.tsx:182`). All errors read "Failed to …".
 - `S1.40` ✅ b520a8a 🟨 "Quit" is `location.reload()`. There's no quit to desktop, and the main menu has no Quit, Settings or Credits (`Settings.tsx:184`, `Menu.tsx:263`).
 - `S1.41` ☐ ⬜ Worlds can't be deleted or renamed. The shared `loading` flag shows "Starting…" on every row.
 - `S1.42` ✅ 9e6010e ⬜ The Controls list leaves out hotbar click. (Attack / interact and Demolish rows added in S1.4.)
@@ -411,7 +411,7 @@ Bugs:
 - `S5.19` ☐ 🟨 Meadow bends grass for entities on other maps (`meadow.ts:283`). The villain `isle` caches a zero result (`villain.ts:112`). The hurt flash reveals invisible entities (`combat.ts:255`). Building is allowed on top of players (`build.ts:145`).
 - `S5.20` ☐ 🟨 Hoverable outlines stick, and pipelines stack (`Hoverable.ts:24`). Static AmbientSound never ticks, so `firebowl1` freezes (`AmbientSound.ts:43`). BODY attached before TEXTURE positions the body against `__MISSING` (`Body.ts:20`). `detach` while open never emits CLOSE (`Storage.ts:58`).
 - `S5.21` ☐ 🟨 Throwing targets the nearest player, not the attack target (`Throwing.ts:67`). Flying snaps z to 0 in one frame (`Flying.ts:66`). An animal fleeing a disconnected player despawns in view.
-- `S5.22` ☐ ⬜ Socket `init` leaks when called while connecting, and `Menu.tsx:187` `off("connect")` removes the internal listener. Camera `dash` overlaps. Daycycle and weather tweens aren't killed before new ones. `Main.ts:539` uses the wrong tween manager. WAKE_REQUEST is handled on two buses. `createdAt ?? Date.now()` never falls back. Trap timers grow without bound. The hard-coded depth bands break at y ≈ 9000.
+- `S5.22` ☐ ⬜ Socket `init` leaks when called while connecting (the `off("connect")` half is fixed in S1.39). Camera `dash` overlaps. Daycycle and weather tweens aren't killed before new ones. `Main.ts:539` uses the wrong tween manager. WAKE_REQUEST is handled on two buses. `createdAt ?? Date.now()` never falls back. Trap timers grow without bound. The hard-coded depth bands break at y ≈ 9000.
 
 Performance:
 - `S5.23` ✅ dff1c41 🟧 No send-rate cap: input is emitted on every frame (60–144 Hz) per player and per authority AI (`Player.ts:203`, `Entity.ts:127`).
