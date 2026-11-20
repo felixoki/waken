@@ -1,13 +1,22 @@
 import { after, describe, test } from "node:test";
 import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { AddressInfo } from "node:net";
+import { Server, Socket } from "socket.io";
+import { io as connect } from "socket.io-client";
 import { handlers } from "./index";
 import { World } from "../World";
+import { ChunkManager } from "../managers/Chunk";
 import {
+  Direction,
   EffectName,
   EntityName,
+  Event,
+  Input,
   Item,
   MapName,
   PlayerConfig,
+  StateName,
 } from "../types";
 import { MAX_HEALTH, MAX_MANA } from "../globals";
 import { redis } from "../db/redis";
@@ -111,5 +120,78 @@ describe("player save", () => {
 
     assert.deepEqual(kept.wipe, { kept: true, lost: [] });
     assert.deepEqual(kept.inventory, [wood, null]);
+  });
+});
+
+describe("player input", () => {
+  test("a party member in the same chunk gets each input once", async () => {
+    const http = createServer();
+    const io = new Server(http);
+    await new Promise<void>((resolve) => http.listen(0, resolve));
+    const url = `http://localhost:${(http.address() as AddressInfo).port}`;
+
+    const sockets: Socket[] = [];
+    io.on("connection", (socket) => sockets.push(socket));
+
+    const sender = connect(url, { transports: ["websocket"] });
+    const receiver = connect(url, { transports: ["websocket"] });
+    await Promise.all(
+      [sender, receiver].map(
+        (client) =>
+          new Promise<void>((resolve) => client.on("connect", () => resolve())),
+      ),
+    );
+    await new Promise((resolve) => setImmediate(resolve));
+
+    const senderSocket = sockets.find((socket) => socket.id === sender.id)!;
+    const receiverSocket = sockets.find((socket) => socket.id === receiver.id)!;
+
+    const players = new Map<string, PlayerConfig>([
+      [
+        senderSocket.id,
+        player({ id: "player1", socketId: senderSocket.id, isDead: false }),
+      ],
+    ]);
+    const chunks = new ChunkManager();
+    const world = {
+      players: {
+        getBySocketId: (id: string) => players.get(id),
+        update: () => {},
+      },
+      parties: { getByPlayerId: () => ({ id: "party1" }) },
+      sublevels: { entranceOf: () => undefined },
+      chunks,
+      entities: { get: () => undefined },
+    } as unknown as World;
+
+    const key = chunks.toChunkKey(MapName.VILLAGE, 0, 0);
+    receiverSocket.join([`chunk:${key}`, "party:party1"]);
+
+    let received = 0;
+    receiver.on(Event.PLAYER_INPUT, () => received++);
+
+    const input: Input = {
+      id: "player1",
+      x: 0,
+      y: 0,
+      facing: Direction.DOWN,
+      moving: [],
+      isRunning: false,
+      isJumping: false,
+      isRolling: false,
+      pointerdown: false,
+      state: StateName.IDLE,
+      equipped: null,
+      active: 0,
+    };
+    handlers.player.input(input, senderSocket, io, world);
+
+    await new Promise((resolve) => setTimeout(resolve, 100));
+
+    sender.close();
+    receiver.close();
+    io.close();
+
+    assert.equal(received, 1);
   });
 });

@@ -307,9 +307,9 @@ export const player = {
       : undefined;
 
     const key = world.chunks.toChunkKey(player.map, data.x, data.y, partyId);
-    socket.to(`chunk:${key}`).emit(Event.PLAYER_INPUT, data);
-
-    if (party) socket.to(`party:${party.id}`).emit(Event.PLAYER_INPUT, data);
+    socket
+      .to(party ? [`chunk:${key}`, `party:${party.id}`] : `chunk:${key}`)
+      .emit(Event.PLAYER_INPUT, data);
 
     handlers.chunks.sync.player(
       socket,
