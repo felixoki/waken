@@ -69,6 +69,26 @@ the proposal:
 Also check `git status`: if another session has uncommitted changes in the same
 files, say so and leave those hunks alone.
 
+### Regression cases
+
+Audit fixes have shipped regressions (S1.50 from S1.39; offline decay from S4.15;
+withering on chunk load after S4.46; old saves wiping after S4.12; Tarro's pose
+for other players after S3.36a). Each worked on its own path and broke a
+neighbouring one. Before proposing, trace the fix through each case and put a
+one-line answer per case in the proposal:
+
+- **New vs loaded:** a brand-new world and a restored save; a world that isn't
+  running yet vs one that is.
+- **Old saves:** state written before this change (missing fields, old defaults,
+  values the new code reads differently, such as 0 vs missing).
+- **Time offline:** the world down, or the chunk or map unloaded (dream runs,
+  sublevels). Wall-clock timers run on while game time stops.
+- **Other clients:** a remote player, a late joiner, host vs guest, a player in
+  another map. State that only one client changes, or that the server doesn't
+  store, diverges.
+
+"Not affected" is a fine answer, but say why.
+
 ## 4. Propose and stop
 
 Post the proposal and **wait for approval**. Don't edit code before Felix answers.
@@ -87,6 +107,11 @@ Overlaps:
   S1.1 pickup toast: kept fixable, the partial-pickup result goes through ...
   S1.8 local removal before confirm: covered, same code path; propose doing both?
   S2.28 PICKUP sound before confirm: untouched
+Cases:
+  new vs loaded: same path for both
+  old saves: no new fields
+  offline: not affected, pickup is instant
+  other clients: the picked entity is removed for everyone via ENTITY_PICKED, not locally
 Check: typecheck, server tests, a new test for partial pickup, in game: fill 18 slots, pick up a stack of 5
 ```
 
@@ -128,7 +153,10 @@ stop and say why before going on.
 
 ## 6. Verify
 
-Run what applies and report results honestly, including failures you didn't cause:
+**The test suite must be green before you commit.** If a test fails, even one
+you didn't cause, stop and tell Felix; never commit on top of a red suite.
+
+Run what applies and report results honestly:
 
 ```sh
 npm run typecheck
@@ -143,6 +171,16 @@ npm run verify:maps
 (S6.12): don't count that against your change. Add a test for server logic
 (`server/src/**/*.test.ts`). For anything you can see or hear, say what Felix
 should try in game, or use the `run` skill.
+
+**Run the real flow** for anything on the connection, lobby, save or load path:
+unit tests don't cover it. Start the lobby and world, or script it (S1.50 used a
+socket.io-client probe against the dev lobby with `reconnection: false`, a
+throwaway `playerId`, and deleted its rows afterwards). Put the result in the
+summary.
+
+**Re-read the finding's text** after the fix and check every sentence of it
+against the new behaviour, not just the tests you wrote. Then re-check the
+regression cases from step 3 against the code you actually wrote.
 
 ## 7. Close
 
