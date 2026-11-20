@@ -22,11 +22,14 @@ const HEADERS = {
 };
 
 const refused = async (response: Response, fallback: string) => {
-  if (response.status !== 426) return fallback;
+  const body = await tryCatch<{ error?: string; server?: string }>(
+    response.json(),
+  );
 
-  const body = await tryCatch<{ server?: string }>(response.json());
+  if (response.status === 426)
+    return `Update required: you have ${VERSION}, the server runs ${body.data?.server ?? "another version"}`;
 
-  return `Update required: you have ${VERSION}, the server runs ${body.data?.server ?? "another version"}`;
+  return body.data?.error ?? fallback;
 };
 
 const getPlayerId = (): string => {
@@ -140,7 +143,7 @@ export function Menu({ ready }: { ready: () => void }) {
       }),
     );
 
-    if (result.error) return fail("Failed to create world");
+    if (result.error) return fail("Can't reach the lobby");
 
     if (!result.data.ok)
       return fail(await refused(result.data, "Failed to create world"));
@@ -163,7 +166,7 @@ export function Menu({ ready }: { ready: () => void }) {
       }),
     );
 
-    if (result.error) return fail("Failed to load worlds");
+    if (result.error) return fail("Can't reach the lobby");
 
     if (!result.data.ok)
       return fail(await refused(result.data, "Failed to load worlds"));
@@ -190,7 +193,7 @@ export function Menu({ ready }: { ready: () => void }) {
       }),
     );
 
-    if (result.error) return fail("Failed to start world");
+    if (result.error) return fail("Can't reach the lobby");
 
     if (!result.data.ok)
       return fail(await refused(result.data, "Failed to start world"));
@@ -220,11 +223,11 @@ export function Menu({ ready }: { ready: () => void }) {
       }),
     );
 
-    if (result.error) return fail("Failed to join world");
+    if (result.error) return fail("Can't reach the lobby");
 
     if (!result.data.ok)
       return fail(
-        await refused(result.data, "World not found or failed to join"),
+        await refused(result.data, "Failed to join world"),
       );
 
     const dataResult = await tryCatch(result.data.json());
@@ -238,16 +241,29 @@ export function Menu({ ready }: { ready: () => void }) {
     const worldUrl = `${PROTOCOL}://${host}:${port}`;
     SocketManager.init(worldUrl);
 
-    const timeout = setTimeout(() => {
-      SocketManager.off("connect");
-      SocketManager.disconnect();
-      fail("Connection timed out");
-    }, 10000);
-
-    SocketManager.on("connect", () => {
+    const settle = () => {
       clearTimeout(timeout);
+      SocketManager.off("connect", onConnect);
+      SocketManager.off("connect_error", onError);
+    };
+
+    const abort = (message: string) => {
+      settle();
+      SocketManager.disconnect();
+      fail(message);
+    };
+
+    const onConnect = () => {
+      settle();
       setConnected(true);
-    });
+    };
+
+    const onError = () => abort("Couldn't reach the world server");
+
+    const timeout = setTimeout(() => abort("Connection timed out"), 10000);
+
+    SocketManager.on("connect", onConnect);
+    SocketManager.on("connect_error", onError);
   };
 
   return (
