@@ -369,7 +369,10 @@ Authority (trusting the client):
 
 Performance:
 - `S4.35` ✅ e914baa 🟧 Storage `drive` searched every entity's components every second (`storage.ts:204`); it was one hopper, not O(n²). The schedule scan while a villager is locked measured 0.07 ms per tick at 5k entities: left as is.
-- `S4.36` ☐ 🟨 Every input packet spreads the whole PlayerConfig and rebuilds 25 chunk keys. Input is double-sent to the chunk and party rooms.
+- `S4.36` ◐ 2026-11-20 🟨 Every input packet spreads the whole PlayerConfig and rebuilds 25 chunk keys. Input is double-sent to the chunk and party rooms.
+  - `S4.36a` ✅ 48a8f8c Input went to the chunk and party rooms in two emits, so a party member in both got it twice and their remote footsteps ran at double rate. Now one emit to both rooms.
+  - `S4.36b` ✖ shallow copy of a small server-side record, written back with Object.assign; no measurable gain. The PlayerConfig spread in `player.input`.
+  - `S4.36c` ☐ Optional: skip the 25-key rebuild in `updatePlayerChunks` while the centre chunk and prefix are unchanged (reset in `clearPlayer`). Same result, fewer allocations at 20 packets/s per player.
 - `S4.37` ☐ 🟨 The full economy snapshot goes to every socket every second. Full PlayerConfig (inventory, story, socketId) is sent to other players.
 - `S4.38` ☐ 🟨 `soak` scans every entity every 2 s. Map JSON is re-read synchronously mid-game. The world is stringified twice per save. Empty chunk sets are never deleted.
 - `S4.39` ☐ ⬜ 60 Hz spawner and texture ticks, and a 60 Hz tick overall where 10–20 Hz would do.
