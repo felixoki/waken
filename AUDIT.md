@@ -341,7 +341,7 @@ Persistence (rule: save and load in the same change):
 - `S4.9` ✅ 999cb83 🟧 Instanced entities get saved and restored as invisible orphans, piling up every restart (`world.ts:70`).
 - `S4.10` ✅ 05fd70b 🟧 `isLocked` and `lockedBy` are persisted, so a chest, bed or NPC locked at save time stays locked forever. It also makes the schedule scan run every tick.
 - `S4.11` ✖ intended: existing saves keep their world; map changes reach new worlds only 🟧 New tmx entities from content patches never reach existing saves; only zones are merged (`world.ts:13`).
-- `S4.12` ☐ 🟨 Player saves miss mana, effects, sleep and isDead. `health || MAX` turns 0 health into full, and `x || spawn` treats x=0 as missing (`player.ts:78-81`). The save block is duplicated in two places.
+- `S4.12` ✅ 2576372 🟨 Player saves miss mana, effects, sleep and isDead. `health || MAX` turns 0 health into full, and `x || spawn` treats x=0 as missing (`player.ts:78-81`). The save block is duplicated in two places.
 - `S4.13` ✅ 03c0565 🟨 Weather, climate, `economy.meatEaten` and party `unlocked` aren't saved. Climate ✖ nothing to save: it is re-derived from the surface every scan. Party `unlocked` ✖ parties are session state, like runs.
 - `S4.14` ☐ 🟨 A failed Redis write after Postgres succeeds leaves Redis stale, and Redis is read first (`load.ts:9`).
 - `S4.15` ☐ 🟨 Only `spill` drops decay. Loot, extraction, crop and fish drops pile up in saves forever.
