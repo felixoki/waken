@@ -151,6 +151,22 @@ describe("game time", () => {
     assert.equal(supply.get(EntityName.RASPBERRY), 0);
   });
 
+  test("only a drop to a new whole number marks the economy changed", () => {
+    const { supply, economy } = stocked({
+      [EntityName.RASPBERRY]: 10.5,
+      [EntityName.GAME_MEAT]: 10.5,
+      [EntityName.TUNIC]: 10.5,
+    });
+    economy.dirty = false;
+
+    economy.update(1000);
+    assert.equal(economy.dirty, false);
+    assert.ok(supply.get(EntityName.RASPBERRY) < 10.5);
+
+    while (supply.get(EntityName.RASPBERRY) >= 10) economy.update(1000);
+    assert.equal(economy.dirty, true);
+  });
+
   test("small ticks add up before anything is consumed", () => {
     const { supply, economy } = stocked(tierOne);
     economy.update(500);

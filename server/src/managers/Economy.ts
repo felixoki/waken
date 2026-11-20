@@ -58,8 +58,7 @@ export class EconomyManager {
         const items = this._counted(need, group.name);
         if (this._supplyOf(items) <= 0) continue;
 
-        this._consume(items, rate * days);
-        this.dirty = true;
+        if (this._consume(items, rate * days)) this.dirty = true;
       }
     });
   }
@@ -130,7 +129,7 @@ export class EconomyManager {
     return need.groups.every((group) => this.isGroupMet(need, group));
   }
 
-  private _consume(items: NeedItem[], amount: number) {
+  private _consume(items: NeedItem[], amount: number): boolean {
     const stocked = items
       .map((item) => ({
         name: item.item,
@@ -138,13 +137,14 @@ export class EconomyManager {
       }))
       .filter((item) => item.available > 0);
 
-    if (!stocked.length) return;
+    if (!stocked.length) return false;
 
     const total = stocked.reduce((sum, item) => sum + item.available, 0);
-    if (total <= 0) return;
+    if (total <= 0) return false;
 
     const target = Math.min(amount, total);
     let consumedTotal = 0;
+    let changed = false;
 
     stocked.forEach((item, index) => {
       const isLast = index === stocked.length - 1;
@@ -157,7 +157,12 @@ export class EconomyManager {
       this.supply.remove(item.name, share);
       if (MEATS.includes(item.name)) this.meatEaten = true;
       consumedTotal += share;
+
+      if (Math.floor(this.supply.get(item.name)) !== Math.floor(item.available))
+        changed = true;
     });
+
+    return changed;
   }
 
   getTier(): number {
