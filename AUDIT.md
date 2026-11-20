@@ -345,7 +345,7 @@ Persistence (rule: save and load in the same change):
 - `S4.13` ✅ 03c0565 🟨 Weather, climate, `economy.meatEaten` and party `unlocked` aren't saved. Climate ✖ nothing to save: it is re-derived from the surface every scan. Party `unlocked` ✖ parties are session state, like runs.
 - `S4.14` ✅ 27d346d 🟨 A failed Redis write after Postgres succeeds leaves Redis stale, and Redis is read first (`load.ts:9`).
 - `S4.15` ✅ 47cab33 🟨 Only `spill` drops decay. Loot, extraction and fish drops pile up in saves forever. (Crops go to the inventory; only overflow spills, and that already decayed.)
-- `S4.16` ☐ 🟨 Crop growth is reported by the client, so crops only grow while an authority client has the chunk loaded, and never offline (`farming.ts:92`).
+- `S4.16` ✖ growth catches up from timestamps on load; the server copy lags but nothing reads it. See S4.46 🟨 Crop growth is reported by the client, so crops only grow while an authority client has the chunk loaded, and never offline (`farming.ts:92`).
 - `S4.17` ☐ ⬜ The autosave interval can overlap a slow save. A save with zero entities re-adds the tmx entities.
 
 Authority (trusting the client):
@@ -381,6 +381,7 @@ Ops and security:
 - `S4.43` ☐ 🟨 Each world has its own `pg.Pool` of 10, so about 10 worlds exhaust Postgres.
 - `S4.44` ☐ ⬜ World names have no length cap. `DEV_COMMANDS` is inherited by every world. `dev.commands[name]` resolves prototype keys.
 - `S4.45` ☐ 🟨 `load.ts` caches what it read with an unguarded `redis.setex`, so while Redis rejects writes (out of memory) every world boot and player join fails even though Postgres is fine (`load.ts:36,63`). Found in S4.14.
+- `S4.46` ✅ 63385a8 🟨 Crop timers use the wall clock (`Date.now()`) while game time pauses when the world is down, so crops grow and wither offline. `DURATION_CROP_DEHYDRATION` is 24 real hours (48 game days), so withering only ever fires after an absence: every crop waiting for water withers on the first load after a day away (`Growable.ts` `_init`, `_checkDehydration`). Found in S4.16.
 
 ---
 
