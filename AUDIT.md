@@ -393,6 +393,7 @@ Ops and security:
 - `S4.48` ☐ 🟨 A crop can wither without ever showing thirst. Leftover of S4.46 (63385a8): wither is now 2 game days (1 real hour). A crop whose chunk is unloaded for longer (a dream run, another map) catches up on load, becomes thirsty and withers on the same frame (`Growable.ts` `_init`, `_checkDehydration`). Also decide whether 1 real hour is the intended wither time.
 - `S4.49` ☐ ⬜ Saves written before S4.12 (2576372) with health 0 now load as a party wipe (`player.ts` `restore`): inventory cleared and relics freed on the next login. The wipe-on-load is intended for new saves; old ones used to load at full health.
 - `S4.50` ☐ ⬜ Tarro's forge pose diverges between players. From S3.36a (8c86d48): talking to him switches him to idle on every client, but only the map's authority switches him back, and it doesn't resend his state because he hasn't moved (`Entity.ts` `_changed`). The server stores no NPC state (`entity.ts:104`), so late joiners see him idle too (`Main.ts:734`).
+- `S4.51` ☐ ⬜ Animals grow up, breed and lay while the world is down. Maturing (`taming.ts` `mature`, `Maturable.ts`), the breed cooldown (`taming.ts:256`) and laying (`taming.ts:384`, `Layable.ts`) compare `Date.now()` against `createdAt` and `bredAt`, which keep counting offline. Durations are 30 s to 5 min, so after any downtime every young animal is grown and every cooldown is ready at once; nothing is lost. Same class as S4.46 and S4.47: move them to the game clock and rebase on restore.
 
 ---
 
