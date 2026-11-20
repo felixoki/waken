@@ -304,7 +304,7 @@ Dialogue (flagged only; text is yours to write):
 Economy:
 - `S3.22` ✖ copies stacking is intended; `max` items not adding up is accepted 🟧 Ring2 doubles damage. It drops at tier 1, and carried copies multiply (two rings give ×4). Same for boots1 ×1.5 speed, bell ×0.5 defense, feather and pickles +150 HP, silver sword ×1.75. Mark them `unique` or tone them down (`equipment.ts`, `player.ts:446`).
 - `S3.23` ✅ a11befe 🟨 Needs drain 0.5 per group per day, so a full store lasts about 80 game days. Needs are not a real sink.
-- `S3.24` ☐ 🟨 Many raw goods have no consumer: wolf fang, bear fat, fungus, glowshroom, lily, down, ore.
+- `S3.24` ✅ 14ad6a2 🟨 Many raw goods have no consumer: wolf fang, bear fat, fungus, glowshroom, lily, down, ore. Fungus and lily now go into The Further; down (beds) and ore (forge) were already used. Bear fat, glowshroom and wolf fang have no intended use yet: DEVLOG backlog.
 - `S3.25` ☐ ⬜ Wool comes only from killing sheep, so 30 for tier 4 is a grind.
 - `S3.26` ☐ ⬜ 2→3 needs 100 wood, above the base cap of 50. Nothing tells the player Storage is needed first.
 
