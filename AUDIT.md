@@ -380,6 +380,7 @@ Ops and security:
 - `S4.42` ☐ 🟨 `npm start` (`node dist/lobby.js`) is broken: extensionless ESM imports, and `schema.sql` isn't copied.
 - `S4.43` ☐ 🟨 Each world has its own `pg.Pool` of 10, so about 10 worlds exhaust Postgres.
 - `S4.44` ☐ ⬜ World names have no length cap. `DEV_COMMANDS` is inherited by every world. `dev.commands[name]` resolves prototype keys.
+- `S4.45` ☐ 🟨 `load.ts` caches what it read with an unguarded `redis.setex`, so while Redis rejects writes (out of memory) every world boot and player join fails even though Postgres is fine (`load.ts:36,63`). Found in S4.14.
 
 ---
 
