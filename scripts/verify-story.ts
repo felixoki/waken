@@ -246,6 +246,12 @@ for (const [name, definition] of Object.entries(configs.entities)) {
     const owners = new Map<string, number>();
 
     for (const line of lines) {
+      const silent = MOODS.filter((mood) => !moods(line.text).includes(mood));
+      if (silent.length)
+        problems.push(
+          `${name}: line in [${id}] changes with mood but has no text for ${silent.join(", ")}`,
+        );
+
       for (const choice of own(line)) {
         const text = label(choice.text);
         owners.set(text, (owners.get(text) ?? 0) + 1);

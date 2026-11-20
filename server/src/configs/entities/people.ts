@@ -2326,6 +2326,10 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
               "*stomach growls loudly* ...let's both pretend you didn't hear that.",
             [Mood.SLEEPLESS]:
               "Forgive my state. Sleep and I are not on speaking terms.",
+            [Mood.COLD]:
+              "*pulls the shawl tighter* Where I come from, the winters were worse. I tell myself that every morning. It helps a little less each time.",
+            [Mood.THIRSTY]:
+              "*clears throat* Forgive me. My mouth is dry as chalk, and talking to strangers does not help.",
           },
           choices: [{ ref: ChoiceId.GOODBYE }],
         },
