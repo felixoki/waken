@@ -297,8 +297,8 @@ Dialogue (flagged only; text is yours to write):
 - `S3.19` ☐ ⬜ Esken is unchanged after ESKEN_GLIMBLID. Fishwife's "Fish again…" can fire at tier 1. Odda's "dusk" lotus hint has no time gating. Lynha's gift checks for any wood but takes 5. Aubrel's rumour never replaces the report.
 - `S3.20` ☐ ⬜ "Beverage saler" typo. Ennor's "kind of busy". MEATS excludes fish meat, so fish never break Aurin's streak.
 - `S3.21` ✅ 65454dd 🟨 Planned but missing: Garleas sleeps through and Malie's thanks (so Malie's quest never resolves), Faire's goats, Glimblid sad about the ducks, Aunne's cult-bread line. Smaller ones are listed in the report. Faire mentions the goats where she stands; she doesn't move to them.
-- `S3.36` ☐ 🟨 Tarro (`TANNER`) at the tavern (`TAVERN_TARRO`, `schedules.ts:42`):
-  - `S3.36a` ☐ He uses the wrong sprite there.
+- `S3.36` ◐ 2026-11-20 🟨 Tarro (`TANNER`) at the tavern (`TAVERN_TARRO`, `schedules.ts:42`):
+  - `S3.36a` ✅ 8c86d48 He uses the wrong sprite there. Now a standing idle there and a `WORKING` scraping pose only in the blacksmith house.
   - `S3.36b` ☐ His dialogue is the same as in the village, with nothing specific to the tavern.
 
 Economy:
@@ -498,7 +498,7 @@ Maps:
 - `S6.12` ✅ f6c16d7 🟨 `verify:maps` fails on `generated-dungeon*.tmx` and `temple-generated.tmx`: mark them `reference` or delete them.
 - `S6.13` ☐ 🟨 Dead `Light` objects in blacksmith, glassblower, herbalist and village. `Key` and `Locked_door` in generated-dungeon.
 - `S6.14` ☐ 🟨 `tavern.tmx:480-486`: 7 bottle tile-objects show in Tiled but not in game.
-- `S6.15` ☐ 🟨 The dungeon spawns rat, chicken, rooster and goat without loading their sheets. The tanner in the tavern has the same problem. Both work only because the village loaded the sheets first.
+- `S6.15` ☐ 🟨 The dungeon spawns rat, chicken, rooster and goat without loading their sheets. It works only because the village loaded the sheets first. (The tanner in the tavern is fixed in S3.36a; `schedules.test.ts` now checks scheduled entities.)
 - `S6.16` ☐ 🟨 Visually unfinished: about 6 bare Isles islands (131 detail tiles across the whole map), the sparse Nether, large flat earth patches in the village, the empty windmill interior.
 - `S6.17` ☐ ⬜ Empty tile layers in isles and nether. Editor-only layers shipped in `village.json`. helper2 is never placed.
 - `S6.18` ☐ ⬜ windmill uses whole-tile collision only.
