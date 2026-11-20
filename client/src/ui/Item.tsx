@@ -4,9 +4,18 @@ import { ComponentName, EntityName, SpellName } from "@server/types";
 import { SpellConfig } from "@server/types/spells";
 import { Ingredient } from "@server/types/crafter";
 import { configs } from "@server/configs";
+import { levels } from "@server/configs/levels";
 import { Icon } from "./Icon";
 import { useIsDragging, useSlotActions, type DragData } from "./Provider";
 import { scale } from "./scale";
+
+const reaches = (unlock: number): string | undefined => {
+  for (const level of levels) {
+    if (level.requires === unlock) return level.map;
+    const biome = level.biomes?.find((b) => b.requires === unlock);
+    if (biome) return biome.biome;
+  }
+};
 
 interface Props {
   name: EntityName | SpellName | null;
@@ -234,10 +243,18 @@ export function Item({
                   </div>
                 )}
                 {unlock !== undefined && (
-                  <div className="flex justify-between">
-                    <span className="text-white/50">Effect</span>
-                    <span className="text-white">Expands dream depth</span>
-                  </div>
+                  <>
+                    <div className="flex justify-between">
+                      <span className="text-white/50">Dreams reach</span>
+                      <span className="text-white capitalize">
+                        {reaches(unlock) ?? "Deeper"}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-white/50">Drink</span>
+                      <span className="text-white">In the party lobby</span>
+                    </div>
+                  </>
                 )}
                 {wake && (
                   <div className="flex justify-between">
@@ -309,6 +326,8 @@ export function Item({
               });
             if (bonus?.crit)
               rows.push({ label: "Crit chance", value: percent(bonus.crit) });
+            if (modifier.depth)
+              rows.push({ label: "Dream depth", value: `+${modifier.depth}` });
             if (bonus?.reflect)
               rows.push({
                 label: "Reflect damage",
