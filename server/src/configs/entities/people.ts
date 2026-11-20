@@ -140,6 +140,7 @@ const fishwifeTopics: DialogueChoice[] = [
       },
     ],
   },
+  { text: "How long have you kept the scales?", next: NodeId.STORY },
 ];
 
 const oddaTopics: DialogueChoice[] = [
@@ -870,6 +871,11 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           choices: [{ ref: ChoiceId.GOODBYE }],
           when: { tier: 2 },
         },
+        {
+          text: "I've started a page for you. *taps the ledger* Don't worry. It's mostly credit.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          when: { bond: { [EntityName.BOOKKEEPER]: BOND_FRIEND } },
+        },
       ],
       [NodeId.STORY]: {
         text: "Every sack, jar and barrel that crosses the market. Weights, prices, debts. If it was sold in this village, it is written down here.",
@@ -1155,7 +1161,21 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
     },
     topics: [{ text: "What is it you craft?", next: NodeId.STORY }],
     dialogue: {
-      [NodeId.GREETING]: { ref: NodeId.GREETING },
+      [NodeId.GREETING]: [
+        { ref: NodeId.GREETING },
+        {
+          text: "Only warm spot in the village is my furnace. Stay a while.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 1,
+          when: { mood: Mood.COLD },
+        },
+        {
+          text: "I dreamt of glass that wouldn't cool. Woke with my hands burning.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 1,
+          when: { mood: Mood.SLEEPLESS },
+        },
+      ],
       [NodeId.STORY]: {
         text: "I coax glass out of quartz. There's a quiet magic in watching plain sand turn into something you can see clean through.",
         choices: [
@@ -1401,6 +1421,15 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           when: { craving: true },
         },
       ],
+      [NodeId.STORY]: {
+        text: "Since my mother's hands got too stiff for gutting. She still checks my weights when she thinks I'm not looking.",
+        choices: [
+          {
+            ref: ChoiceId.GOODBYE,
+            effects: [{ name: DialogueEffectName.CONVERSATION_END }],
+          },
+        ],
+      },
     },
   },
   [EntityName.BAKER]: {
@@ -1458,6 +1487,17 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           choices: [{ ref: ChoiceId.GOODBYE }],
           salience: 1,
           when: { craving: true },
+        },
+        {
+          text: "Every loaf's spoken for before it's out of the oven.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 1,
+          when: { mood: Mood.HUNGRY },
+        },
+        {
+          text: "Come back at dawn. First loaf's always the best.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          when: { mood: Mood.HAPPY },
         },
       ],
       [WINDMILL]: opens(
@@ -1565,6 +1605,15 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
       [NodeId.GREETING]: [
         {
           ref: NodeId.GREETING,
+        },
+        {
+          text: "Most folk see a blanket. You look at the knots. *almost smiles*",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 2,
+          when: {
+            unflags: [StoryFlag.IRELLE_WEAVE],
+            bond: { [EntityName.WEAVER]: BOND_FRIEND },
+          },
         },
         {
           text: "Those visitors' coats. *fingers the cloth you brought* Same weave. Same knots.",
@@ -2131,19 +2180,38 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
       },
     ],
     metadata: { name: "Duneas" },
+    topics: [{ text: "Tell me about your adventures.", next: NodeId.STORY }],
     dialogue: {
-      [NodeId.GREETING]: {
-        text: "*breathes in* Ah, nothing better than the sea breeze.",
-        choices: [
-          {
-            text: "Tell me about your adventures.",
-            next: NodeId.STORY,
-          },
-          {
-            ref: ChoiceId.GOODBYE,
-          },
-        ],
-      },
+      [NodeId.GREETING]: [
+        {
+          text: "*breathes in* Ah, nothing better than the sea breeze.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+        },
+        {
+          text: "We ate better on ship's biscuit than this.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 1,
+          when: { mood: Mood.HUNGRY },
+        },
+        {
+          text: "Cold as the northern crossing. Ice on the rigging, every morning.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 1,
+          when: { mood: Mood.COLD },
+        },
+        {
+          text: "Water all around at sea, and not a drop to drink. Feels like that again.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 1,
+          when: { mood: Mood.THIRSTY },
+        },
+        {
+          text: "Can't sleep. Feels like the floor's rolling under me.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 1,
+          when: { mood: Mood.SLEEPLESS },
+        },
+      ],
       [NodeId.STORY]: {
         text: "I remember the first time I set foot on a ship. I was feverish with excitement, the air crackling... I could already picture us sailing to distant shores in the months to come...",
         choices: [
