@@ -526,7 +526,6 @@ export const DURATION_SLASHING = 800;
 export const DURATION_WARNING = 1333;
 export const DURATION_THROWING = 1000;
 export const DURATION_FELLING = 600;
-export const DURATION_HURT_FLASH = 60;
 export const DURATION_MINING = 600;
 export const DURATION_EXTRACTION_BOUNCE = 800;
 export const HIVE_HONEY: [number, number] = [2, 3];

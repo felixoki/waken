@@ -23,7 +23,6 @@ import {
   DURATION_FINISHER_LOCK,
   ENTITY_PARTY_RANGE,
   MAX_HEALTH,
-  DURATION_HURT_FLASH,
 } from "@server/globals";
 import { handlers } from ".";
 import EventBus from "../EventBus";
@@ -276,21 +275,18 @@ export const combat = {
     if (entity.alpha === 0) return;
 
     entity.flash?.stop();
+    entity.setAlpha(1);
 
-    const tint = entity.isTinted && !entity.tintFill ? entity.tintTopLeft : null;
-    const restore = () => {
-      if (tint === null) entity.clearTint();
-      else entity.setTint(tint);
-      entity.flash = undefined;
-    };
-
-    entity.setTintFill(0xffffff);
-    entity.flash = entity.scene.tweens.addCounter({
-      from: 0,
-      to: 1,
-      duration: DURATION_HURT_FLASH,
-      onComplete: restore,
-      onStop: restore,
+    entity.flash = entity.scene.tweens.add({
+      targets: entity,
+      alpha: 0.1,
+      duration: 50,
+      yoyo: true,
+      repeat: 2,
+      onComplete: () => {
+        entity.setAlpha(1);
+        entity.flash = undefined;
+      },
     });
   },
 
