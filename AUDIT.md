@@ -419,7 +419,7 @@ Bugs:
 - `S5.13` ✅ b99072f 🟨 Depth isn't updated while locked (roll, dash, knockback), so entities draw wrong against props (`Player.ts:136`, `Entity.ts:102`). `Player.ts:212` ignores `depthOffset`.
 - `S5.14` ◐ 2026-11-21 🟨 Fishing:
   - `S5.14a` ✅ 1d5dee8 remotes roll their own fish and bite timer
-  - `S5.14b` ☐ a null `findZone` means no bite timer, so the player waits forever (most village water and all of Isles has no fish zone)
+  - `S5.14b` ✅ 1168b1b a null `findZone` means no bite timer, so the player waits forever in water with no fish
   - `S5.14c` ☐ steps driven by animation events have no fallback timer (a robe swap during the throw or catch locks the player for good)
 - `S5.15` ☐ 🟨 Thresholds are toggled by the local player's y for everyone, including AI (`Tile.ts:73`).
 - `S5.16` ☐ 🟨 Holding W through a door stops you, because the new InputManager doesn't see held keys. `input.off("pointerdown")` with no handler removes every listener. Jump and roll pressed while locked are lost (`Input.ts`, `Player.ts:129`).
