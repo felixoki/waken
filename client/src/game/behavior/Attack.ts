@@ -228,6 +228,7 @@ export class AttackBehavior extends Behavior {
           moving: [],
           isRunning: false,
           state: config.state,
+          target: { x: target.x, y: target.y, id: target.id },
         };
       }
 

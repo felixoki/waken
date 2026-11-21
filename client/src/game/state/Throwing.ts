@@ -82,10 +82,30 @@ export class Throwing implements State {
     });
   }
 
+  private _aim(
+    entity: Entity,
+  ): { player: { x: number; y: number; id: string }; distance: number } | null {
+    const id = entity.target?.id;
+    const target = id ? entity.scene.managers.players.get(id) : undefined;
+
+    if (!target || target.map !== entity.map || target.state === StateName.DEAD)
+      return handlers.player.nearest(entity);
+
+    return {
+      player: target,
+      distance: Phaser.Math.Distance.Between(
+        entity.x,
+        entity.y,
+        target.x,
+        target.y,
+      ),
+    };
+  }
+
   private _launchRock(entity: Entity): void {
     if (!entity.scene) return;
 
-    const nearest = handlers.player.nearest(entity);
+    const nearest = this._aim(entity);
     if (!nearest) return;
 
     const player = entity.scene.managers.players.get(nearest.player.id);
