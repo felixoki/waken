@@ -131,13 +131,14 @@ export class Entity extends Phaser.GameObjects.Sprite {
       this.lastSentAt = this.scene.game.loop.time;
       this.scene.game.events.emit(Event.ENTITY_INPUT, input);
     }
+  }
 
+  syncDepth(): void {
     const depthY = Math.round(this.y);
+    if (depthY === this.depthY) return;
 
-    if (depthY !== this.depthY) {
-      this.depthY = depthY;
-      this.setDepth(1000 + this.y + this.depthOffset);
-    }
+    this.depthY = depthY;
+    this.setDepth(1000 + this.y + this.depthOffset);
   }
 
   protected _changed(input: Partial<Input>): boolean {

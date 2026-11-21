@@ -110,6 +110,7 @@ export class EntityManager {
       entity.tick();
       handlers.interpolation.settle(entity, delta);
       entity.update();
+      entity.syncDepth();
     });
 
     StorageComponent.tick();

@@ -198,13 +198,12 @@ export class Player extends Entity {
       this.lastSentAt = this.scene.game.loop.time;
       this.scene.game.events.emit(Event.PLAYER_INPUT, input);
     }
+  }
 
-    const depthY = Math.round(this.y);
+  syncDepth(): void {
+    if (this.falling) return;
 
-    if (depthY !== this.depthY) {
-      this.depthY = depthY;
-      this.setDepth(1000 + this.y);
-    }
+    super.syncDepth();
   }
 
   private _footsteps(): void {

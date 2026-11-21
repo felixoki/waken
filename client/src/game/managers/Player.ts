@@ -50,12 +50,14 @@ export class PlayerManager {
   update(): void {
     this.player?.tick();
     this.player?.update();
+    this.player?.syncDepth();
 
     const delta = this.main.game.loop.delta;
 
     for (const other of this.others.values()) {
       other.tick();
       handlers.interpolation.settle(other, delta);
+      other.syncDepth();
     }
   }
 

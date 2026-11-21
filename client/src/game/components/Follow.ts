@@ -28,6 +28,7 @@ export class FollowComponent extends Component {
     const oy = offset?.y ?? 0;
 
     this.entity.setPosition(this.target.x + ox, this.target.y + oy);
+    this.entity.depthOffset = this.target.depth - 1000 - this.entity.y;
     this.entity.setDepth(this.target.depth);
   }
 
