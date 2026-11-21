@@ -66,6 +66,9 @@ const rgb = (color: number): [number, number, number] => [
 ];
 
 export class WaterPipeline extends SinglePipeline {
+  private viewX = 0;
+  private viewY = 0;
+  private zoom = 1;
   private water?: Water;
 
   constructor(game: Phaser.Game, name: string = PipelineName.WATER) {
@@ -128,17 +131,12 @@ export class WaterPipeline extends SinglePipeline {
     this.set3f("uWakeColor", ...rgb(WAKE_COLOR));
   }
 
-  onPreRender() {
-    super.onPreRender();
-
-    this.set1f("uTime", this.game.loop.time / 1000);
-  }
-
   onRender(_scene: Phaser.Scene, camera: Phaser.Cameras.Scene2D.Camera) {
     const { x, y } = water.origin(camera);
 
-    this.set2f("uWorldView", x, y);
-    this.set1f("uZoom", camera.zoom);
+    this.viewX = x;
+    this.viewY = y;
+    this.zoom = camera.zoom;
   }
 
   onBind(gameObject?: Phaser.GameObjects.GameObject) {
@@ -150,6 +148,10 @@ export class WaterPipeline extends SinglePipeline {
   }
 
   onBeforeFlush() {
+    this.set1f("uTime", this.game.loop.time / 1000);
+    this.set2f("uWorldView", this.viewX, this.viewY);
+    this.set1f("uZoom", this.zoom);
+
     const state = this.water;
     const caustics = this.game.textures.get(WATER_CAUSTIC_TEXTURE).source[0].glTexture;
     const depth = state?.depth.source[0].glTexture;

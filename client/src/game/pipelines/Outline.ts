@@ -24,7 +24,7 @@ export class OutlinePipeline extends PostFXPipeline {
     this.color = new Color(255, 255, 255);
   }
 
-  onPreRender() {
+  onDraw(target: Phaser.Renderer.WebGL.RenderTarget) {
     this.set1f("thickness", this.thickness);
     this.set3f(
       "outlineColor",
@@ -33,5 +33,6 @@ export class OutlinePipeline extends PostFXPipeline {
       this.color.blueGL
     );
     this.set2f("texSize", this.renderer.width, this.renderer.height);
+    this.bindAndDraw(target);
   }
 }

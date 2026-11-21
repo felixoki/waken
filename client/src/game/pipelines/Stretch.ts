@@ -69,9 +69,7 @@ export class StretchPipeline extends MultiPipeline {
     });
   }
 
-  onPreRender() {
-    super.onPreRender();
-
+  onBeforeFlush() {
     this.set1f("stretch_start_time", this.startTime);
     this.set1f("stretch_amplitude", this.amplitude);
     this.set1f("stretch_squeeze", this.squeeze);

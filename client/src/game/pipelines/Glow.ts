@@ -28,10 +28,6 @@ export class GlowPipeline extends SinglePipeline {
     this.set1f("uPeriod", GLOW_BREATH_PERIOD);
   }
 
-  onPreRender() {
-    this.set1f("uTime", this.game.loop.time / 1000);
-  }
-
   onBind(gameObject?: Phaser.GameObjects.GameObject) {
     const image = gameObject as Phaser.GameObjects.Image | undefined;
     if (image === this.image) return;
@@ -41,6 +37,8 @@ export class GlowPipeline extends SinglePipeline {
   }
 
   onBeforeFlush() {
+    this.set1f("uTime", this.game.loop.time / 1000);
+
     const image = this.image;
     if (!image) return;
 

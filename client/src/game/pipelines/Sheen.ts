@@ -32,6 +32,9 @@ export interface Soak {
 }
 
 export class SheenPipeline extends SinglePipeline {
+  private viewX = 0;
+  private viewY = 0;
+  private zoom = 1;
   private sprite?: Phaser.GameObjects.Sprite;
 
   public readonly state: SheenState = {
@@ -65,17 +68,12 @@ export class SheenPipeline extends SinglePipeline {
     this.set1f("uCrest", SHEEN_CREST);
   }
 
-  onPreRender() {
-    this.set1f("uTime", this.game.loop.time / 1000);
-    this.set1f("uFlash", this.state.flash);
-    this.set3f("uSky", this.state.sky.r, this.state.sky.g, this.state.sky.b);
-  }
-
   onRender(_scene: Phaser.Scene, camera: Phaser.Cameras.Scene2D.Camera) {
     const { x, y } = water.origin(camera);
 
-    this.set2f("uWorldView", x, y);
-    this.set1f("uZoom", camera.zoom);
+    this.viewX = x;
+    this.viewY = y;
+    this.zoom = camera.zoom;
   }
 
   onBind(gameObject?: Phaser.GameObjects.GameObject) {
@@ -87,6 +85,12 @@ export class SheenPipeline extends SinglePipeline {
   }
 
   onBeforeFlush() {
+    this.set1f("uTime", this.game.loop.time / 1000);
+    this.set1f("uFlash", this.state.flash);
+    this.set3f("uSky", this.state.sky.r, this.state.sky.g, this.state.sky.b);
+    this.set2f("uWorldView", this.viewX, this.viewY);
+    this.set1f("uZoom", this.zoom);
+
     const sprite = this.sprite;
     const soak = sprite?.getData("soak") as Soak | undefined;
     if (!sprite || !soak) return;

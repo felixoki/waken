@@ -63,7 +63,9 @@ export class WindPipeline extends MultiPipeline {
 
     this.clock =
       (this.clock + this.game.loop.delta * this.wind.speed) % (Math.PI * 20);
+  }
 
+  onBeforeFlush() {
     this.set1f("wind_clock", this.clock);
     this.set1f("wind_amplitude", this.wind.amplitude);
   }

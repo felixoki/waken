@@ -19,11 +19,12 @@ export class VortexPipeline extends PostFXPipeline {
     });
   }
 
-  onPreRender() {
+  onDraw(target: Phaser.Renderer.WebGL.RenderTarget) {
     this.set1f("uProgress", this.progress);
     this.set1f("uTime", this.time);
     this.set2f("uCenter", this.centerX, this.centerY);
     this.set1f("uRadius", this.radius);
     this.set2f("resolution", this.renderer.width, this.renderer.height);
+    this.bindAndDraw(target);
   }
 }

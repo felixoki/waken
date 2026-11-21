@@ -204,7 +204,7 @@ export class AmbiencePipeline extends PostFXPipeline {
     this.set2f(name, Math.cos(radians), Math.sin(radians));
   }
 
-  onPreRender() {
+  private _apply() {
     let brightness = this.base.brightness;
     let saturation = this.base.saturation;
     let contrast = this.base.contrast;
@@ -311,6 +311,8 @@ export class AmbiencePipeline extends PostFXPipeline {
   }
 
   onDraw(target: Phaser.Renderer.WebGL.RenderTarget) {
+    this._apply();
+
     const cam = this.gameObject as unknown as Phaser.Cameras.Scene2D.Camera;
     const { scrollX, scrollY, width, height, originX, originY, zoomX, zoomY } =
       cam;

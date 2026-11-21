@@ -77,9 +77,7 @@ export class BouncePipeline extends MultiPipeline {
     });
   }
 
-  onPreRender() {
-    super.onPreRender();
-
+  onBeforeFlush() {
     this.set1f("bounce_start_time", this.startTime);
     this.set1f("bounce_amplitude", this.amplitude);
     this.set1f("bounce_speed", this.speed);

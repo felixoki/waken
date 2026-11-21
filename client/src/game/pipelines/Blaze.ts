@@ -27,6 +27,8 @@ export interface Flame {
 }
 
 export class BlazePipeline extends SinglePipeline {
+  private viewX = 0;
+  private viewY = 0;
   private sprite?: Phaser.GameObjects.Sprite;
   private zoom = 1;
 
@@ -63,16 +65,12 @@ export class BlazePipeline extends SinglePipeline {
     this.set1f("uBandAlpha", SINK_BAND_ALPHA);
   }
 
-  onPreRender() {
-    this.set1f("uTime", this.game.loop.time / 1000);
-  }
-
   onRender(_scene: Phaser.Scene, camera: Phaser.Cameras.Scene2D.Camera) {
     const { x, y } = water.origin(camera);
 
     this.zoom = camera.zoom;
-    this.set2f("uWorldView", x, y);
-    this.set1f("uZoom", camera.zoom);
+    this.viewX = x;
+    this.viewY = y;
   }
 
   onBind(gameObject?: Phaser.GameObjects.GameObject) {
@@ -84,6 +82,10 @@ export class BlazePipeline extends SinglePipeline {
   }
 
   onBeforeFlush() {
+    this.set1f("uTime", this.game.loop.time / 1000);
+    this.set2f("uWorldView", this.viewX, this.viewY);
+    this.set1f("uZoom", this.zoom);
+
     const sprite = this.sprite;
     const flame = sprite?.getData("flame") as Flame | undefined;
     if (!sprite || !flame) return;

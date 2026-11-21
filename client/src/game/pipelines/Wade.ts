@@ -12,6 +12,9 @@ import Phaser from "phaser";
 const SinglePipeline = Phaser.Renderer.WebGL.Pipelines.SinglePipeline;
 
 export class WadePipeline extends SinglePipeline {
+  private viewX = 0;
+  private viewY = 0;
+  private zoom = 1;
   private wading?: Wading;
 
   constructor(game: Phaser.Game, name: string = PipelineName.WADE) {
@@ -42,8 +45,9 @@ export class WadePipeline extends SinglePipeline {
   onRender(_scene: Phaser.Scene, camera: Phaser.Cameras.Scene2D.Camera) {
     const { x, y } = water.origin(camera);
 
-    this.set2f("uWorldView", x, y);
-    this.set1f("uZoom", camera.zoom);
+    this.viewX = x;
+    this.viewY = y;
+    this.zoom = camera.zoom;
   }
 
   onBind(gameObject?: Phaser.GameObjects.GameObject) {
@@ -55,6 +59,9 @@ export class WadePipeline extends SinglePipeline {
   }
 
   onBeforeFlush() {
+    this.set2f("uWorldView", this.viewX, this.viewY);
+    this.set1f("uZoom", this.zoom);
+
     const wading = this.wading;
     if (!wading) return;
 
