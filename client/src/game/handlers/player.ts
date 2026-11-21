@@ -276,6 +276,7 @@ export const player = {
     player.isLocked = true;
     (player.body as Phaser.Physics.Arcade.Body)?.setVelocity(0, 0);
 
+    player.landing?.stop();
     const origin = player.displayOriginY;
     const speed = (HEIGHT_JUMPING * Math.PI) / DURATION_JUMPING;
     const behind = handlers.player.behind(

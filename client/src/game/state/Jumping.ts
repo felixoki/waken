@@ -40,6 +40,7 @@ export class Jumping implements State {
     if (delay) (entity.body as Phaser.Physics.Arcade.Body)?.setVelocity(0, 0);
     else handlers.move.getVelocity(entity, speed);
 
+    entity.landing?.stop();
     this.baseOriginY = entity.displayOriginY;
     this.baseOffsetY = entity.body
       ? (entity.body as Phaser.Physics.Arcade.Body).offset.y

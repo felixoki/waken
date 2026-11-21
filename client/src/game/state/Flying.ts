@@ -21,6 +21,7 @@ export class Flying implements State {
     anim?.play(this.name, entity.facing);
 
     if (this.tween) this.tween.stop();
+    entity.landing?.stop();
 
     this.baseOriginY = entity.displayOriginY;
     this.baseOffsetY = entity.body
@@ -63,14 +64,41 @@ export class Flying implements State {
       this.tween = null;
     }
 
-    entity.z = 0;
-    entity.displayOriginY = this.baseOriginY;
-
     if (entity.body) {
       const body = entity.body as Phaser.Physics.Arcade.Body;
-      body.offset.y = this.baseOffsetY;
       body.checkCollision.none = false;
       if (!entity.knockback) body.setVelocity(0, 0);
     }
+
+    const baseOriginY = this.baseOriginY;
+    const baseOffsetY = this.baseOffsetY;
+
+    const place = () => {
+      entity.displayOriginY = baseOriginY + entity.z;
+      if (entity.body)
+        (entity.body as Phaser.Physics.Arcade.Body).offset.y =
+          baseOffsetY + entity.z;
+    };
+
+    const settle = () => {
+      entity.z = 0;
+      place();
+      entity.landing = undefined;
+    };
+
+    if (entity.z <= 0) {
+      settle();
+      return;
+    }
+
+    entity.landing = entity.scene.tweens.add({
+      targets: entity,
+      z: 0,
+      duration: DURATION_LIFT,
+      ease: "Sine.easeIn",
+      onUpdate: place,
+      onComplete: settle,
+      onStop: settle,
+    });
   }
 }
