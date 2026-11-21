@@ -75,12 +75,6 @@ export class TileManager {
       for (let i = 0; i < this.thresholds.length; i++) {
         const threshold = this.thresholds[i];
 
-        if (threshold.body) {
-          const isAbove = player.y > threshold.tileY;
-          const body = threshold.body.body as Phaser.Physics.Arcade.StaticBody;
-          body.enable = isAbove !== threshold.rendersAbove;
-        }
-
         if (threshold.image && threshold.clearance !== undefined)
           threshold.image.setDepth(
             player.z > threshold.clearance

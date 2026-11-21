@@ -314,6 +314,11 @@ export class MapFactory {
         if (rendersAbove !== undefined) {
           isThreshold = true;
 
+          rect.setData("threshold", {
+            tileY: tile.pixelY,
+            rendersAbove: rendersAbove.value,
+          });
+
           thresholds.push({
             body: rect,
             tileY: tile.pixelY,
