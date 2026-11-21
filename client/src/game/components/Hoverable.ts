@@ -33,6 +33,7 @@ export class HoverableComponent extends Component {
     this.entity.off("pointerover", this._hover, this);
     this.entity.off("pointerout", this._unhover, this);
     if (HoverableComponent.hovered === this) HoverableComponent.hovered = undefined;
+    this._outline(false);
   }
 
   private _hover(): void {

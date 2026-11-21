@@ -4,7 +4,13 @@ import { Component } from "./Component";
 import { Entity } from "../Entity";
 
 export class AmbientSoundComponent extends Component {
+  private static loops = new Set<AmbientSoundComponent>();
+
   name = ComponentName.AMBIENT_SOUND;
+
+  static tick(): void {
+    for (const loop of AmbientSoundComponent.loops) loop._spatial();
+  }
 
   private entity: Entity;
   private config: AmbientSoundConfig;
@@ -35,14 +41,18 @@ export class AmbientSoundComponent extends Component {
         duration: CROSSFADE_DURATION,
       });
 
+      if (this.sound) AmbientSoundComponent.loops.add(this);
+
       return;
     }
     
     this._schedule();
   }
 
-  update(): void {
-    if (!this.config.loop || !this.sound) return;
+  update(): void {}
+
+  private _spatial(): void {
+    if (!this.sound) return;
 
     const { volume, pan } = this.entity.scene.managers.sound.spatial(
       this.config.name,
@@ -54,6 +64,7 @@ export class AmbientSoundComponent extends Component {
   }
 
   detach(): void {
+    AmbientSoundComponent.loops.delete(this);
     this.timer?.destroy();
     this.timer = undefined;
     this.entity.scene?.tweens.killTweensOf(this.gain);
