@@ -660,6 +660,7 @@ export class MapBuilder {
 
         ceiling.properties = [
           { name: "rendersAbove", type: "bool", value: true },
+          { name: "collides", type: "bool", value: true },
         ];
         tiledLayers.push(
           ...tiledLayers.splice(tiledLayers.indexOf(ceiling), 1),
