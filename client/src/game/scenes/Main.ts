@@ -367,6 +367,7 @@ export class MainScene extends Phaser.Scene {
       const player = this.managers.players.player;
       if (!player) return;
 
+      if (player.state !== StateName.IDLE) player.transitionTo(StateName.IDLE);
       player.isLocked = true;
       player.isTransitioning = true;
 

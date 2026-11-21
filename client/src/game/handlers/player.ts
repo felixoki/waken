@@ -351,6 +351,9 @@ export const player = {
     EventBus.emit(Event.ENTITY_DIALOGUE_END);
     StorageComponent.close();
 
+    const current = main.managers.players.player;
+    if (current.state !== StateName.IDLE && current.state !== StateName.DEAD)
+      current.transitionTo(StateName.IDLE);
     main.managers.players.player.isLocked = true;
     main.managers.players.player.isTransitioning = true;
 
