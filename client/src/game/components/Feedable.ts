@@ -13,6 +13,7 @@ export class FeedableComponent extends Component {
   private isFeedable = false;
   private isHovered = false;
 
+  private shown: { text: string; x: number; y: number } | null = null;
   public name = ComponentName.FEEDABLE;
 
   constructor(entity: Entity, config: FeedableConfig) {
@@ -76,18 +77,20 @@ export class FeedableComponent extends Component {
       Date.now() - this.entity.tame.fedAt < this.config.duration;
 
     const cam = this.entity.scene.cameras.main;
-    const x = (this.entity.x - cam.worldView.x) * cam.zoom;
-    const y = (this.entity.y - cam.worldView.y) * cam.zoom;
+    const x = Math.round((this.entity.x - cam.worldView.x) * cam.zoom);
+    const y = Math.round((this.entity.y - cam.worldView.y) * cam.zoom);
+    const text = fed ? "Happy" : "Hungry";
 
-    EventBus.emit(Event.TOOLTIP_TOGGLE, {
-      text: fed ? "Happy" : "Hungry",
-      x,
-      y,
-    });
+    const shown = this.shown;
+    if (shown && shown.text === text && shown.x === x && shown.y === y) return;
+
+    this.shown = { text, x, y };
+    EventBus.emit(Event.TOOLTIP_TOGGLE, this.shown);
   }
 
   private _onHoverOut(): void {
     this.isHovered = false;
+    this.shown = null;
     EventBus.emit(Event.TOOLTIP_TOGGLE, null);
   }
 
