@@ -465,7 +465,15 @@ Performance:
   - `S5.30b` ✅ 10cd5f2 All 19 states are instantiated per spawn.
   - `S5.30c` ✖ not worth the risk: about 0.1–0.3 ms per frame (RTree rebuild measured 0.05 ms at 400 bodies), and only 42 of the 68 types could move 68 types with `static: true, collides: false` get dynamic bodies in the `overlaps` group (about 400 in the village: 266 farm plots, 112 reeds). Move the ones that never move to a static sensors group; list which of the 68 are tweened first and measure the physics step before and after.
   - `S5.30d` ✅ 9c4e0f7 The Feedable tooltip re-renders every frame.
-- `S5.31` ☐ 🟨 Hover compiles an OutlinePipeline plus a full-screen RT. About 20 `useProgram` calls per frame on idle pipelines. One Ambience pipeline per scene. Full-resolution fbm fog. The shadowmap is rebuilt every frame. One draw per overlay sprite. BITE creates 63 timers. `transform` issues a fillRect per particle per frame.
+- `S5.31` ✅ 9c740b1 🟨 Rendering costs:
+  - `S5.31a` ✅ 7e2855e Hover compiles an OutlinePipeline plus a full-screen RT: one shared instance is attached to the hovered entity.
+  - `S5.31b` ✅ 9c740b1 About 20 `useProgram` calls per frame on idle pipelines: uniforms move from the PRE_RENDER/RENDER hooks to `onBeforeFlush`/`onDraw`, including the 16 per-scene Ambience instances.
+  - `S5.31c` ✅ df53ac4 One Ambience pipeline per scene: a sleeping scene's render target shrinks to 1×1 and regrows on wake.
+  - `S5.31d` ✖ cheaper fog changes its look (fewer octaves or half resolution); revisit only with a profile Full-resolution fbm fog.
+  - `S5.31e` ✅ 97b6d78 The shadowmap is rebuilt every frame: only when light count, positions, radii or the occluder change.
+  - `S5.31f` ✖ can't reproduce: overlay objects share texture, depth and pipeline, so Phaser batches them One draw per overlay sprite.
+  - `S5.31g` ✖ stale: the bite VFX was rewritten and uses 9 spike timers plus 2 BITE creates 63 timers.
+  - `S5.31h` ✖ the villain's dragon transform plays once per boss fight `transform` issues a fillRect per particle per frame.
 - `S5.32` ☐ ⬜ Many per-frame allocations: Chunk keys, `getWorldPoint`, Input spreads, `light.setSize`, weather and daycycle filters, AmbientSound spatial. The details are in the agent report; ask if you want it.
 
 Rendering and game feel:
