@@ -62,6 +62,7 @@ describe("crop clock", () => {
       watered: true,
       wateredAt: now,
       plantedAt: now,
+      thirstyAt: undefined,
     });
     assert.equal(handlers.farming.rebase(crop(), now)?.plantedAt, now);
   });
@@ -72,7 +73,33 @@ describe("crop clock", () => {
     assert.deepEqual(handlers.farming.rebase(entity, now), {
       plantedAt: now - 2 * DAY,
       wateredAt: now - DAY,
+      thirstyAt: undefined,
     });
+  });
+
+  test("growing stamps when the crop turned thirsty", () => {
+    const entity = crop({ plantedAt: now - DAY, watered: true });
+    const world = worldWith([entity]);
+
+    handlers.farming.grow(
+      { id: "c", stage: 1 },
+      {} as Socket,
+      {} as Server,
+      world,
+    );
+
+    assert.equal(entity.crop?.watered, false);
+    assert.equal(entity.crop?.thirstyAt, now);
+  });
+
+  test("rebase starts the thirst clock for old thirsty crops", () => {
+    const old = crop({ growth: 1, watered: false, wateredAt: now - 3 * DAY });
+    const seedling = crop({ growth: 0, plantedAt: now - 3 * DAY });
+    const later = crop({ growth: 1, thirstyAt: now + DAY });
+
+    assert.equal(handlers.farming.rebase(old, now)?.thirstyAt, now);
+    assert.equal(handlers.farming.rebase(seedling, now)?.thirstyAt, undefined);
+    assert.equal(handlers.farming.rebase(later, now)?.thirstyAt, now);
   });
 
   test("rebase leaves other entities alone", () => {

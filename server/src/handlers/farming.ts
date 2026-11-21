@@ -113,7 +113,12 @@ export const farming = {
     if (!target) return;
 
     world.entities.update(data.id, {
-      crop: { ...target.crop, growth: data.stage, watered: false },
+      crop: {
+        ...target.crop,
+        growth: data.stage,
+        watered: false,
+        thirstyAt: converter.clock(world.getTime()),
+      },
     });
   },
 
@@ -123,12 +128,18 @@ export const farming = {
     );
     if (!growable) return entity.crop;
 
-    const { wateredAt, plantedAt } = entity.crop ?? {};
+    const { wateredAt, plantedAt, thirstyAt, growth, watered } =
+      entity.crop ?? {};
+    const clamp = (at?: number) => (at !== undefined && at > now ? now : at);
 
     return {
       ...entity.crop,
       plantedAt: plantedAt ?? now,
-      wateredAt: wateredAt !== undefined && wateredAt > now ? now : wateredAt,
+      wateredAt: clamp(wateredAt),
+      thirstyAt:
+        thirstyAt === undefined && (growth ?? 0) > 0 && !watered
+          ? now
+          : clamp(thirstyAt),
     };
   },
 

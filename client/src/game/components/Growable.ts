@@ -71,7 +71,9 @@ export class GrowableComponent extends Component {
         );
       } else this.elapsed = base;
 
-      this.lastWateredAt = this.crop.wateredAt ?? this.crop.plantedAt ?? now;
+      this.lastWateredAt = this.watered
+        ? (this.crop.wateredAt ?? now)
+        : (this.crop.thirstyAt ?? this.crop.plantedAt ?? now);
 
       return;
     }
@@ -109,8 +111,10 @@ export class GrowableComponent extends Component {
           stage: index,
         });
 
-      if (this.config.needsWater && !this.isMature()) this._setThirsty();
-      else if (this.isMature()) this.entity.clearTint();
+      if (this.config.needsWater && !this.isMature()) {
+        this._setThirsty();
+        this.lastWateredAt = this._now();
+      } else if (this.isMature()) this.entity.clearTint();
 
       this._refreshHint();
     }
