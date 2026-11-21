@@ -1,4 +1,4 @@
-import { MapName } from "@server/types";
+import { MapName, TiledMap } from "@server/types";
 import { Scene } from "./Scene";
 import { configs } from "@server/configs";
 import { TileManager } from "../managers/Tile";
@@ -42,7 +42,7 @@ export default class SublevelScene extends Scene {
     this.cache.tilemap.remove(this.map);
   }
 
-  rebuild(tilemap: any): void {
+  rebuild(tilemap: TiledMap): void {
     super.create();
 
     this.cache.tilemap.add(this.map, {

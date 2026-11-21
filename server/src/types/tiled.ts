@@ -40,3 +40,8 @@ export interface TiledTileset {
   firstgid: number;
   source: string;
 }
+
+export interface TiledTileData {
+  animation?: { tileid: number; duration: number }[];
+  objectgroup?: { objects: TiledObject[] };
+}

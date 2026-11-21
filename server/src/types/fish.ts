@@ -81,3 +81,12 @@ export enum ReelOutcome {
   LANDED = "landed",
   ESCAPED = "escaped",
 }
+
+export interface FishCatch {
+  name: EntityName;
+  x: number;
+  y: number;
+  originX: number;
+  originY: number;
+  weight?: number;
+}

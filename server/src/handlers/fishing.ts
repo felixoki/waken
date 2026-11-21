@@ -2,6 +2,7 @@ import { Server, Socket } from "socket.io";
 import {
   EntityName,
   Event,
+  FishCatch,
   FishName,
   FishingSync,
   Item,
@@ -27,19 +28,7 @@ export const fishing = {
 
   toEntityName: (name: FishName): EntityName => name as unknown as EntityName,
 
-  catch: (
-    data: {
-      name: EntityName;
-      x: number;
-      y: number;
-      originX: number;
-      originY: number;
-      weight?: number;
-    },
-    socket: Socket,
-    io: Server,
-    world: World,
-  ) => {
+  catch: (data: FishCatch, socket: Socket, io: Server, world: World) => {
     const player = world.players.getBySocketId(socket.id);
     if (!player) return;
 

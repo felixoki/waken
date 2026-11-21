@@ -25,6 +25,7 @@ import {
   MAX_HEALTH,
 } from "@server/globals";
 import { handlers } from ".";
+import type { Collidable } from "./physics";
 import EventBus from "../EventBus";
 import { vfx } from "../vfx";
 import type { Scene } from "../scenes/Scene";
@@ -164,7 +165,7 @@ export const combat = {
     return { stepConfig, isFinisher, duration };
   },
 
-  hit: (obj1: any, obj2: any) => {
+  hit: (obj1: Collidable, obj2: Collidable) => {
     const entity = obj1 as Entity;
     const hitbox = obj2 as Hitbox;
 

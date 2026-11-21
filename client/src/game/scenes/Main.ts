@@ -38,6 +38,10 @@ import {
   WeatherName,
   TameState,
   FishingSync,
+  FishCatch,
+  HarvestData,
+  PlantData,
+  TiledMap,
 } from "@server/types";
 import EventBus from "../EventBus";
 import { handlers } from "../handlers";
@@ -822,15 +826,15 @@ export class MainScene extends Phaser.Scene {
       this.managers.socket.emit(Event.ENTITY_PICKUP, data);
     });
 
-    this.game.events.on(Event.ENTITY_PLANT, (data: any) => {
+    this.game.events.on(Event.ENTITY_PLANT, (data: PlantData) => {
       this.managers.socket.emit(Event.ENTITY_PLANT, data);
     });
 
-    this.game.events.on(Event.ENTITY_HARVEST, (data: any) => {
+    this.game.events.on(Event.ENTITY_HARVEST, (data: HarvestData) => {
       this.managers.socket.emit(Event.ENTITY_HARVEST, data);
     });
 
-    this.game.events.on(Event.ENTITY_FISH, (data: any) => {
+    this.game.events.on(Event.ENTITY_FISH, (data: FishCatch) => {
       this.managers.socket.emit(Event.ENTITY_FISH, data);
     });
 
@@ -1202,7 +1206,7 @@ export class MainScene extends Phaser.Scene {
       Event.PARTY_START,
       (data: {
         map: MapName;
-        tilemap: any;
+        tilemap: TiledMap | null;
         spawn: { x: number; y: number };
         players: PlayerConfig[];
         landmarks: Landmark[];
@@ -1365,7 +1369,7 @@ export class MainScene extends Phaser.Scene {
       Event.SUBLEVEL_START,
       (data: {
         map: MapName;
-        tilemap: any;
+        tilemap: TiledMap;
         spawn: { x: number; y: number };
         players: (PlayerConfig | RemotePlayer)[];
         landmarks: Landmark[];

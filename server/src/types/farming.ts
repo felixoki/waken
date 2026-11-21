@@ -22,3 +22,13 @@ export const seeds: Partial<Record<EntityName, EntityName>> = {
   [EntityName.HOPS_SEED]: EntityName.HOPS_PLANT,
   [EntityName.BEAN_SEED]: EntityName.BEAN_PLANT,
 };
+
+export interface PlantData {
+  seed: EntityName;
+  x: number;
+  y: number;
+}
+
+export interface HarvestData {
+  entityId: string;
+}

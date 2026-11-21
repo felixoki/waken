@@ -3,9 +3,10 @@ import {
   ComponentName,
   CropState,
   EntityConfig,
-  EntityName,
   Event,
+  HarvestData,
   Item,
+  PlantData,
   seeds,
 } from "../types";
 import { World } from "../World";
@@ -14,12 +15,7 @@ import { configs } from "../configs";
 import { converter } from "../story/converter.js";
 
 export const farming = {
-  plant: (
-    data: { seed: EntityName; x: number; y: number },
-    socket: Socket,
-    io: Server,
-    world: World,
-  ) => {
+  plant: (data: PlantData, socket: Socket, io: Server, world: World) => {
     const player = world.players.getBySocketId(socket.id);
     if (!player) return;
 
@@ -53,12 +49,7 @@ export const farming = {
     );
   },
 
-  harvest: (
-    data: { entityId: string },
-    socket: Socket,
-    io: Server,
-    world: World,
-  ) => {
+  harvest: (data: HarvestData, socket: Socket, io: Server, world: World) => {
     const player = world.players.getBySocketId(socket.id);
     const target = world.entities.get(data.entityId);
     if (!player || !target) return;

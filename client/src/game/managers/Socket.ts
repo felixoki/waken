@@ -29,20 +29,23 @@ class SocketManager {
     return this.socket;
   }
 
-  on(event: string, callback: (...args: any[]) => void): void {
-    this.socket?.on(event, callback);
+  on<T extends unknown[]>(event: string, callback: (...args: T) => void): void {
+    this.socket?.on(event, callback as (...args: unknown[]) => void);
   }
 
-  off(event: string, callback?: (...args: any[]) => void): void {
+  off<T extends unknown[]>(
+    event: string,
+    callback?: (...args: T) => void,
+  ): void {
     if (callback) {
-      this.socket?.off(event, callback);
+      this.socket?.off(event, callback as (...args: unknown[]) => void);
       return;
     }
 
     this.socket?.off(event);
   }
 
-  emit(event: string, ...args: any[]): void {
+  emit(event: string, ...args: unknown[]): void {
     this.socket?.emit(event, ...args);
   }
 

@@ -1,4 +1,4 @@
-import { SurfaceName, TiledProperty } from "@server/types";
+import { SurfaceName, TiledProperty, TiledTileData } from "@server/types";
 import { HEIGHT_JUMPING, LIGHT_ALPHA } from "@server/globals";
 
 const SURFACES = Object.values(SurfaceName);
@@ -214,14 +214,14 @@ export class TileManager {
     this.tilemap.tilesets.forEach((tileset) => {
       if (!tileset.tileData) return;
 
-      Object.entries(tileset.tileData).forEach(([id, data]: [string, any]) => {
+      const tiles = tileset.tileData as Record<string, TiledTileData>;
+
+      Object.entries(tiles).forEach(([id, data]) => {
         if (!data.animation?.length) return;
 
         const baseGid = tileset.firstgid + parseInt(id);
-        const frames = data.animation.map(
-          (f: any) => tileset.firstgid + f.tileid,
-        );
-        const durations = data.animation.map((f: any) => f.duration);
+        const frames = data.animation.map((f) => tileset.firstgid + f.tileid);
+        const durations = data.animation.map((f) => f.duration);
 
         this.animations.set(baseGid, {
           frames,

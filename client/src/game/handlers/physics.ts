@@ -1,7 +1,8 @@
 import { Entity } from "../Entity";
 import { Event } from "@server/types";
 
-type Collidable = Parameters<Phaser.Types.Physics.Arcade.ArcadePhysicsCallback>[0];
+export type Collidable =
+  Parameters<Phaser.Types.Physics.Arcade.ArcadePhysicsCallback>[0];
 
 export const physics = {
   clearance: (a: Collidable, b: Collidable): boolean => {
@@ -21,7 +22,7 @@ export const physics = {
     return entity.z <= clearance;
   },
 
-  overlap: (obj1: any, obj2: any) => {
+  overlap: (obj1: Collidable, obj2: Collidable) => {
     const entity = obj1 as Entity;
     const other = obj2 as Entity;
 

@@ -1,4 +1,9 @@
-import { MapName, TiledProperty } from "@server/types";
+import {
+  MapName,
+  TiledLayer,
+  TiledProperty,
+  TiledTileData,
+} from "@server/types";
 import { Scene } from "../scenes/Scene";
 import { configs } from "@server/configs";
 import { Threshold } from "../managers/Tile";
@@ -35,7 +40,8 @@ export class MapFactory {
       })
       .filter((t): t is Phaser.Tilemaps.Tileset => t !== null);
 
-    const rawLayers = scene.cache.tilemap.get(map)?.data?.layers ?? [];
+    const rawLayers: TiledLayer[] =
+      scene.cache.tilemap.get(map)?.data?.layers ?? [];
 
     let tileLayerIndex = 0;
     let objectLayerIndex = 0;
@@ -54,7 +60,7 @@ export class MapFactory {
     const thresholds: Threshold[] = [];
     const colliders: Phaser.GameObjects.Rectangle[] = [];
 
-    rawLayers.forEach((rawLayer: any, overallIndex: number) => {
+    rawLayers.forEach((rawLayer, overallIndex) => {
       const depth = overallIndex * 10;
 
       if (rawLayer.type === "tilelayer") {
@@ -274,21 +280,21 @@ export class MapFactory {
       if (!tileset) return;
 
       const id = tile.index - tileset.firstgid;
-      const data = (tileset as any).tileData?.[id];
+      const data = (tileset.tileData as Record<number, TiledTileData>)[id];
 
       if (!data?.objectgroup?.objects) return;
 
       let isThreshold = false;
       const tileThresholds: Threshold[] = [];
 
-      data.objectgroup.objects.forEach((obj: any) => {
+      data.objectgroup.objects.forEach((obj) => {
         const worldX = tile.pixelX + (obj.x || 0);
         const worldY = tile.pixelY + (obj.y || 0);
 
         if (!obj.width || !obj.height) return;
 
         const rendersAbove = obj.properties?.find(
-          (p: any) => p.name === "rendersAbove",
+          (p) => p.name === "rendersAbove",
         );
 
         const rect = scene.add.rectangle(
@@ -300,9 +306,7 @@ export class MapFactory {
 
         rect.setVisible(false);
 
-        const clearance = obj.properties?.find(
-          (p: any) => p.name === "clearance",
-        );
+        const clearance = obj.properties?.find((p) => p.name === "clearance");
         const tileClearance =
           clearance !== undefined ? clearance.value : layerClearance;
         if (typeof tileClearance === "number")

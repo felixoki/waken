@@ -1,4 +1,4 @@
-import { MapName } from "@server/types";
+import { MapName, TiledMap } from "@server/types";
 import { Scene } from "./Scene";
 import { MapFactory } from "../factory/Map";
 import { TileManager } from "../managers/Tile";
@@ -44,7 +44,7 @@ export default class TempleScene extends Scene {
     this.cache.tilemap.remove(MapName.TEMPLE);
   }
 
-  rebuild(tilemap: any): void {
+  rebuild(tilemap: TiledMap): void {
     super.create();
 
     this.cache.tilemap.add(MapName.TEMPLE, {

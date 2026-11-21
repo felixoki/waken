@@ -18,6 +18,9 @@ import {
   PlaceBuildData,
   DestroyBuildData,
   FishingSync,
+  FishCatch,
+  HarvestData,
+  PlantData,
 } from "../types/index.js";
 import { World } from "../World.js";
 import { NodeId } from "../types/dialogue.js";
@@ -164,11 +167,13 @@ export function registerHandlers(io: Server, socket: Socket, world: World) {
      */
     {
       event: Event.ENTITY_PLANT,
-      handler: (data: any) => handlers.farming.plant(data, socket, io, world),
+      handler: (data: PlantData) =>
+        handlers.farming.plant(data, socket, io, world),
     },
     {
       event: Event.ENTITY_HARVEST,
-      handler: (data: any) => handlers.farming.harvest(data, socket, io, world),
+      handler: (data: HarvestData) =>
+        handlers.farming.harvest(data, socket, io, world),
     },
     {
       event: Event.ENTITY_WATER,
@@ -187,7 +192,8 @@ export function registerHandlers(io: Server, socket: Socket, world: World) {
     },
     {
       event: Event.ENTITY_FISH,
-      handler: (data: any) => handlers.fishing.catch(data, socket, io, world),
+      handler: (data: FishCatch) =>
+        handlers.fishing.catch(data, socket, io, world),
     },
     {
       event: Event.FISHING_PHASE,

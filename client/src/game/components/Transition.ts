@@ -1,6 +1,7 @@
 import { ComponentName, Event, TransitionConfig } from "@server/types";
 import { Entity } from "../Entity";
 import { Component } from "./Component";
+import type { Collidable } from "../handlers/physics";
 
 export class TransitionComponent extends Component {
   private entity: Entity;
@@ -85,7 +86,7 @@ export class TransitionComponent extends Component {
     }
   }
 
-  private _enter(_zone: any, player: any): void {
+  private _enter(_zone: Collidable, player: Collidable): void {
     if (this.fired || !this.armed) return;
 
     const local = player as Entity;
