@@ -489,7 +489,7 @@ Rendering and game feel:
 - `S5.40` ✖ combo works as intended, fast clicking chains fine 🟧 Combo clicks aren't buffered, so combos need frame-precise timing (`Casting.ts:93`).
 - `S5.41` ✖ intended: sub-pixel camera scroll is the chosen smooth look (no pixel snap); the stale pointer is 1–2 world px at running speed 🟨 `startFollow(target, false)` gives sub-pixel camera scroll, so tiles crawl against sprites (`Camera.ts:17`). The pointer world position is one frame stale.
 - `S5.42` ✅ b71d776 🟨 Combat feel:
-  - `S5.42a` ✅ d360c2b No hit-stop or white flash (a 60 ms white flash replaces the alpha blink; no hit-stop).
+  - `S5.42a` ✖ Felix prefers the alpha blink; the white flash was tried and reverted No hit-stop or white flash.
   - `S5.42b` ✅ e17e8da EXTRACT fires about 250 ms after the visible impact.
   - `S5.42c` ✅ f4f9096 The dash is 50 ms against a 1000 ms animation.
   - `S5.42d` ✅ fbb12ac Meteor and lightning shake every client.
