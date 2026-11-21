@@ -272,6 +272,8 @@ export const combat = {
   hurt: (entity: Entity, health: number) => {
     entity.health = health;
 
+    if (entity.alpha === 0) return;
+
     entity.flash?.stop();
     entity.setAlpha(1);
 

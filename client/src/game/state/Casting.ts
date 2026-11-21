@@ -79,6 +79,8 @@ export class Casting implements State {
     /** @todo We should refactor this later on */
     if (config.name === SpellName.DRAGON_FORM) {
       vfx.emitters.transform(entity);
+      entity.flash?.stop();
+      entity.flash = undefined;
       entity.setAlpha(0);
       this.hidden = true;
     } else if (config.animation)
