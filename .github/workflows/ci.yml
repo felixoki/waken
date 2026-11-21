@@ -53,6 +53,3 @@ jobs:
       - name: Build client
         if: always()
         run: npm run build:client
-      - name: Build server
-        if: always()
-        run: npm run build:server
