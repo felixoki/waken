@@ -4,9 +4,11 @@ import { Entity } from "../Entity";
 import { AnimationComponent } from "../components/Animation";
 import { DURATION_DASHING, SPEED_DASHING } from "@server/globals";
 import { handlers } from "../handlers";
+import { configs } from "@server/configs";
 
 export class Dashing implements State {
   private timer: Phaser.Time.TimerEvent | null = null;
+  private stop: Phaser.Time.TimerEvent | null = null;
   public name = StateName.DASHING;
 
   enter(entity: Entity): void {
@@ -24,9 +26,18 @@ export class Dashing implements State {
       position: { x: entity.x, y: entity.y },
     });
 
-    this.timer = entity.scene.time.delayedCall(DURATION_DASHING, () => {
-      this.exit(entity);
+    const config = configs.animations[entity.name]?.[StateName.DASHING];
+    const duration = config
+      ? ((config.frameCount - (config.from ?? 0)) / config.frameRate) * 1000
+      : DURATION_DASHING;
+
+    this.stop = entity.scene.time.delayedCall(DURATION_DASHING, () => {
+      (entity.body as Phaser.Physics.Arcade.Body | null)?.setVelocity(0, 0);
     });
+    this.timer = entity.scene.time.delayedCall(
+      Math.max(duration, DURATION_DASHING),
+      () => this.exit(entity),
+    );
   }
 
   update(_entity: Entity): void {}
@@ -36,6 +47,8 @@ export class Dashing implements State {
       this.timer.destroy();
       this.timer = null;
     }
+    this.stop?.destroy();
+    this.stop = null;
 
     if (!entity.body) return;
 

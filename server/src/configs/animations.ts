@@ -141,13 +141,13 @@ export const animations: Partial<
   [EntityName.SHADOW_WANDERER]: {
     [StateName.IDLE]: { frameCount: 6, frameRate: 6, repeat: -1 },
     [StateName.WALKING]: { frameCount: 4, frameRate: 4, repeat: -1 },
-    [StateName.DASHING]: { frameCount: 5, frameRate: 5, repeat: 0 },
+    [StateName.DASHING]: { frameCount: 5, frameRate: 20, repeat: 0, from: 2 },
     [StateName.CASTING]: { frameCount: 6, frameRate: 6, repeat: 0 },
   },
   [EntityName.GRANDMOTHER]: {
     [StateName.IDLE]: { frameCount: 6, frameRate: 6, repeat: -1 },
     [StateName.WALKING]: { frameCount: 4, frameRate: 4, repeat: -1 },
-    [StateName.DASHING]: { frameCount: 5, frameRate: 5, repeat: 0 },
+    [StateName.DASHING]: { frameCount: 5, frameRate: 20, repeat: 0, from: 2 },
     [StateName.CASTING]: { frameCount: 6, frameRate: 6, repeat: 0 },
   },
   [EntityName.BLOODGEIST1]: {

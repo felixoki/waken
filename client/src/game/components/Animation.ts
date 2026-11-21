@@ -183,8 +183,8 @@ export class AnimationComponent extends Component {
 
       directions.forEach((direction, dirIndex) => {
         const anim = `${key}-${direction}`;
-        const start = dirIndex * config.frameCount;
-        const end = start + config.frameCount - 1;
+        const start = dirIndex * config.frameCount + (config.from ?? 0);
+        const end = dirIndex * config.frameCount + config.frameCount - 1;
 
         if (!scene.anims.exists(anim)) {
           scene.anims.create({
@@ -210,8 +210,8 @@ export class AnimationComponent extends Component {
 
       directions.forEach((direction, dirIndex) => {
         const anim = `${key}-${direction}`;
-        const start = dirIndex * config.frameCount;
-        const end = start + config.frameCount - 1;
+        const start = dirIndex * config.frameCount + (config.from ?? 0);
+        const end = dirIndex * config.frameCount + config.frameCount - 1;
 
         if (!scene.anims.exists(anim)) {
           scene.anims.create({
