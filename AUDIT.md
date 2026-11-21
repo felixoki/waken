@@ -488,7 +488,13 @@ Rendering and game feel:
 - `S5.39` ✅ 223aa31 🟧 Creature slash hitboxes use a fixed 150 ms delay and 800 ms window, ignoring the animation (`Slashing.ts:45`).
 - `S5.40` ✖ combo works as intended, fast clicking chains fine 🟧 Combo clicks aren't buffered, so combos need frame-precise timing (`Casting.ts:93`).
 - `S5.41` ✖ intended: sub-pixel camera scroll is the chosen smooth look (no pixel snap); the stale pointer is 1–2 world px at running speed 🟨 `startFollow(target, false)` gives sub-pixel camera scroll, so tiles crawl against sprites (`Camera.ts:17`). The pointer world position is one frame stale.
-- `S5.42` ☐ 🟨 No hit-stop or white flash. EXTRACT fires about 250 ms after the visible impact. The dash is 50 ms against a 1000 ms animation. Meteor and lightning shake every client. Sway is in screen space. Melee trails are left behind on lunge.
+- `S5.42` ✅ b71d776 🟨 Combat feel:
+  - `S5.42a` ✅ d360c2b No hit-stop or white flash (a 60 ms white flash replaces the alpha blink; no hit-stop).
+  - `S5.42b` ✅ e17e8da EXTRACT fires about 250 ms after the visible impact.
+  - `S5.42c` ✅ f4f9096 The dash is 50 ms against a 1000 ms animation.
+  - `S5.42d` ✅ fbb12ac Meteor and lightning shake every client.
+  - `S5.42e` ✅ b71d776 Sway is in screen space.
+  - `S5.42f` ✖ not found: melee has no trail effect and nothing lunges Melee trails are left behind on lunge.
 - `S5.43` ☐ 🟨 Health-bar and effect depth: ~~`vfx/texture.ts:28` `setDepth(y)` without the 1000 base~~ (fixed in S5.34b). `transform` stacks Vortex pipelines, including for offscreen casters.
 - `S5.44` ☐ ⬜ `frags/spikes.ts` pixel-snaps and posterizes, and `bomb.ts` dithers. Both conflict with the smooth-VFX rule. Six frags use mediump with world coordinates.
 
