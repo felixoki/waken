@@ -6,6 +6,7 @@ import { OutlinePipeline } from "../pipelines/Outline";
 
 export class HoverableComponent extends Component {
   private static hovered?: HoverableComponent;
+  private static outline?: OutlinePipeline;
 
   private entity: Entity;
   private outlined = false;
@@ -65,18 +66,34 @@ export class HoverableComponent extends Component {
     if (on === this.outlined) return;
     this.outlined = on;
 
+    const entity = this.entity;
+    const outline = HoverableComponent._pipeline(entity);
+    if (!outline) return;
+
+    const index = entity.postPipelines.indexOf(outline);
+
     if (!on) {
-      this.entity.resetPostPipeline();
+      if (index !== -1) entity.postPipelines.splice(index, 1);
+      entity.hasPostPipeline = entity.postPipelines.length > 0;
       return;
     }
 
-    this.entity.setPostPipeline(PipelineName.OUTLINE);
+    if (index === -1) entity.postPipelines.push(outline);
+    outline.gameObject = entity;
+    outline.thickness = 2;
+    entity.hasPostPipeline = true;
+  }
 
-    const pipelines = this.entity.postPipelines;
+  private static _pipeline(entity: Entity): OutlinePipeline | undefined {
+    if (HoverableComponent.outline) return HoverableComponent.outline;
 
-    if (pipelines && pipelines.length) {
-      const pipeline = pipelines[pipelines.length - 1];
-      (pipeline as OutlinePipeline).thickness = 2;
-    }
+    const renderer = entity.scene.game.renderer;
+    if (!(renderer instanceof Phaser.Renderer.WebGL.WebGLRenderer)) return;
+
+    const outline = renderer.pipelines.getPostPipeline(PipelineName.OUTLINE);
+    if (!(outline instanceof OutlinePipeline)) return;
+
+    HoverableComponent.outline = outline;
+    return outline;
   }
 }
