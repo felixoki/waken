@@ -19,6 +19,12 @@ export class AnimationComponent extends Component {
   private robe: string | null = null;
   private wanted: string | null = null;
   private speed: number;
+  private last: {
+    state: StateName;
+    direction: Direction;
+    texture: string;
+    anim: string;
+  } | null = null;
 
   public name = ComponentName.ANIMATION;
 
@@ -54,6 +60,7 @@ export class AnimationComponent extends Component {
 
   setVariant(variant: string | null): void {
     this.variant = variant;
+    this.last = null;
     if (variant) this._createVariantAnims(variant);
   }
 
@@ -71,6 +78,7 @@ export class AnimationComponent extends Component {
 
   private _wear(robe: string | null): void {
     this.robe = robe;
+    this.last = null;
     this._createAnims();
     if (this.variant) this._createVariantAnims(this.variant);
     this.play(this.entity.state, this.entity.facing);
@@ -78,12 +86,28 @@ export class AnimationComponent extends Component {
 
   setSkin(skin: string | null): void {
     this.skin = skin;
+    this.last = null;
     this._createAnims();
     this.play(this.entity.state, this.entity.facing);
   }
 
   play(state: StateName, direction: Direction): void {
     if (!this.activeConfig[state]) return;
+
+    const last = this.last;
+    if (
+      last &&
+      last.state === state &&
+      last.direction === direction &&
+      this.entity.texture.key === last.texture &&
+      this.entity.anims.currentAnim?.key === last.anim
+    ) {
+      this.entity.anims.timeScale =
+        state === StateName.WALKING || state === StateName.RUNNING
+          ? this.speed
+          : 1;
+      return;
+    }
 
     const base = this._base(state);
     const variantKey = this.variant ? `${base}-${state}-${this.variant}` : null;
@@ -104,6 +128,8 @@ export class AnimationComponent extends Component {
 
     if (this.entity.anims.currentAnim?.key !== animKey)
       this.entity.play(animKey);
+
+    this.last = { state, direction, texture: textureKey, anim: animKey };
   }
 
   playKey(key: string, direction: Direction, config: AnimationConfig): void {
