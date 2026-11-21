@@ -24,6 +24,7 @@ export class FleeBehavior extends Behavior {
   private origin: Waypoint = { x: 0, y: 0 };
   private resume: number = 0;
   private flying: boolean = false;
+  private threat: Waypoint | null = null;
 
   public name = BehaviorName.FLEE;
   public chance: number;
@@ -41,6 +42,7 @@ export class FleeBehavior extends Behavior {
 
   start(targetId: string): void {
     this.targetId = targetId;
+    this.threat = null;
     this.completed = false;
     this.path = [];
     this.exit = null;
@@ -108,6 +110,7 @@ export class FleeBehavior extends Behavior {
     this.path = [];
     this.exit = null;
     this.targetId = "";
+    this.threat = null;
     this.attempts = 0;
     this.resume = 0;
   }
@@ -173,10 +176,12 @@ export class FleeBehavior extends Behavior {
     height: number,
   ): Waypoint | null {
     const player = entity.scene.managers.players.get(this.targetId);
-    if (!player) return null;
+    if (player && player.map === entity.map)
+      this.threat = { x: player.x, y: player.y };
+    if (!this.threat) return null;
 
-    let dx = entity.x - player.x;
-    let dy = entity.y - player.y;
+    let dx = entity.x - this.threat.x;
+    let dy = entity.y - this.threat.y;
 
     if (this.attempts > 0) {
       const jitter = (Math.random() - 0.5) * Math.PI * 0.5;
