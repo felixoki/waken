@@ -107,6 +107,7 @@ export class MainScene extends Phaser.Scene {
   public location?: string;
   public chart?: Chart;
   private joining?: ReturnType<typeof setTimeout>;
+  private dropped = { removed: [] as string[], deactivated: [] as string[] };
 
   constructor() {
     super("main");
@@ -338,12 +339,21 @@ export class MainScene extends Phaser.Scene {
     );
 
     this.managers.socket.on(Event.PLAYER_TRANSITION, (data: PlayerConfig) => {
+      this.dropped.removed.length = 0;
+      this.dropped.deactivated.length = 0;
       handlers.player.transition(data, this);
     });
 
     this.managers.socket.on(Event.PLAYER_TRANSITION_DENIED, () => {
       const player = this.managers.players.player;
       if (!player) return;
+
+      for (const id of this.dropped.removed) this.managers.entities.remove(id);
+      if (this.dropped.deactivated.length)
+        this.managers.entities.deactivate(this.dropped.deactivated);
+
+      this.dropped.removed.length = 0;
+      this.dropped.deactivated.length = 0;
 
       player.isLocked = false;
       player.isTransitioning = false;
@@ -403,7 +413,10 @@ export class MainScene extends Phaser.Scene {
     });
 
     this.managers.socket.on(Event.ENTITY_DESTROY, (data: string) => {
-      if (this.managers.players.player?.isTransitioning) return;
+      if (this.managers.players.player?.isTransitioning) {
+        this.dropped.removed.push(data);
+        return;
+      }
 
       const entity = this.managers.entities.entities.get(data);
 
@@ -464,7 +477,10 @@ export class MainScene extends Phaser.Scene {
     );
 
     this.managers.socket.on(Event.ENTITY_PICKUP, (data: string) => {
-      if (this.managers.players.player?.isTransitioning) return;
+      if (this.managers.players.player?.isTransitioning) {
+        this.dropped.removed.push(data);
+        return;
+      }
 
       const entity = this.managers.entities.entities.get(data);
       if (!entity) return;
@@ -494,7 +510,10 @@ export class MainScene extends Phaser.Scene {
     });
 
     this.managers.socket.on(Event.ENTITY_DESPAWN, (data: string) => {
-      if (this.managers.players.player?.isTransitioning) return;
+      if (this.managers.players.player?.isTransitioning) {
+        this.dropped.removed.push(data);
+        return;
+      }
 
       this.managers.entities.remove(data);
     });
@@ -884,9 +903,10 @@ export class MainScene extends Phaser.Scene {
      * Chunks
      */
     this.managers.socket.on(Event.CHUNK_DEACTIVATE, (data: string[]) => {
-      const transitioning = !!this.managers.players.player?.isTransitioning;
-
-      if (transitioning) return;
+      if (this.managers.players.player?.isTransitioning) {
+        this.dropped.deactivated.push(...data);
+        return;
+      }
 
       this.managers.entities.deactivate(data);
     });
