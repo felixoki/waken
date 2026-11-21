@@ -495,7 +495,7 @@ Rendering and game feel:
   - `S5.42d` ✅ fbb12ac Meteor and lightning shake every client.
   - `S5.42e` ✅ b71d776 Sway is in screen space.
   - `S5.42f` ✖ not found: melee has no trail effect and nothing lunges Melee trails are left behind on lunge.
-- `S5.43` ☐ 🟨 Health-bar and effect depth: ~~`vfx/texture.ts:28` `setDepth(y)` without the 1000 base~~ (fixed in S5.34b). `transform` stacks Vortex pipelines, including for offscreen casters.
+- `S5.43` ✅ 5b7ad4d 🟨 Health-bar and effect depth: ~~`vfx/texture.ts:28` `setDepth(y)` without the 1000 base~~ (fixed in S5.34b). `transform` stacks Vortex pipelines, including for offscreen casters.
 - `S5.44` ☐ ⬜ `frags/spikes.ts` pixel-snaps and posterizes, and `bomb.ts` dithers. Both conflict with the smooth-VFX rule. Six frags use mediump with world coordinates.
 
 Rule violations:
