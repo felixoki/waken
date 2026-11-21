@@ -75,12 +75,14 @@ export class TileManager {
       for (let i = 0; i < this.thresholds.length; i++) {
         const threshold = this.thresholds[i];
 
-        if (threshold.image && threshold.clearance !== undefined)
-          threshold.image.setDepth(
-            player.z > threshold.clearance
-              ? (threshold.depth ?? 0)
-              : 1000 + threshold.tileY,
-          );
+        if (!threshold.image || threshold.clearance === undefined) continue;
+
+        const depth =
+          player.z > threshold.clearance
+            ? (threshold.depth ?? 0)
+            : 1000 + threshold.tileY;
+
+        if (threshold.image.depth !== depth) threshold.image.setDepth(depth);
       }
 
     const cam = this.tilemap.scene.cameras.main;
