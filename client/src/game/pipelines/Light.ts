@@ -18,6 +18,12 @@ export class OccludedLightPipeline extends LightPipeline {
   private count = 0;
   private pending = false;
   private limit: number;
+  private drawn = {
+    origins: new Float32Array(0),
+    reach: new Float32Array(0),
+    count: -1,
+    occluder: null as Phaser.Renderer.WebGL.Wrappers.WebGLTextureWrapper | null,
+  };
 
   constructor(game: Phaser.Game) {
     super({ name: PipelineName.LIGHT, game, fragShader: getLightFrag() });
@@ -25,6 +31,23 @@ export class OccludedLightPipeline extends LightPipeline {
     this.limit = game.config.maxLights;
     this.origins = new Float32Array(this.limit * 2);
     this.reach = new Float32Array(this.limit);
+    this.drawn.origins = new Float32Array(this.limit * 2);
+    this.drawn.reach = new Float32Array(this.limit);
+  }
+
+  private _changed(): boolean {
+    const { drawn, count } = this;
+    if (drawn.count !== count || drawn.occluder !== this.occluder) return true;
+
+    for (let i = 0; i < count; i++)
+      if (
+        drawn.reach[i] !== this.reach[i] ||
+        drawn.origins[i * 2] !== this.origins[i * 2] ||
+        drawn.origins[i * 2 + 1] !== this.origins[i * 2 + 1]
+      )
+        return true;
+
+    return false;
   }
 
   onRender(scene: Phaser.Scene, camera: Phaser.Cameras.Scene2D.Camera): void {
@@ -53,7 +76,7 @@ export class OccludedLightPipeline extends LightPipeline {
       this.reach[i] = radius;
     }
 
-    this.pending = this.count > 0;
+    if (this.count > 0 && this._changed()) this.pending = true;
     this.set2f("uView", camera.worldView.x, camera.worldView.y);
     this.set1f("uViewHeight", this.renderer.height);
     this.set2f("uWorld", this.mask.width, this.mask.height);
@@ -71,6 +94,10 @@ export class OccludedLightPipeline extends LightPipeline {
 
     if (this.pending) {
       this.pending = false;
+      this.drawn.count = this.count;
+      this.drawn.occluder = this.occluder;
+      this.drawn.origins.set(this.origins);
+      this.drawn.reach.set(this.reach);
       this.shadowmap.render(
         2,
         this.mask.width,
