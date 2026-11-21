@@ -112,10 +112,28 @@ export class Scene extends Phaser.Scene {
     this.game.events.on(Event.CAMERA_FOLLOW, this._follow, this);
 
     this.events.on(Phaser.Scenes.Events.SLEEP, this._hush, this);
+    this.events.on(Phaser.Scenes.Events.SLEEP, this._release, this);
+    this.events.on(Phaser.Scenes.Events.WAKE, this._restore, this);
   }
 
   private _hush(): void {
     if (this.waterSounds) waterSound.stop(this.waterSounds);
+  }
+
+  private _release(): void {
+    this._target(1, 1, false);
+  }
+
+  private _restore(): void {
+    this._target(this.renderer.width, this.renderer.height, true);
+  }
+
+  private _target(width: number, height: number, follow: boolean): void {
+    for (const target of this.ambience?.renderTargets ?? []) {
+      target.setAutoResize(true);
+      target.resize(width, height);
+      target.setAutoResize(follow);
+    }
   }
 
   private _follow(data: { key: string; player: Player }): void {
@@ -164,6 +182,8 @@ export class Scene extends Phaser.Scene {
     this.cameraManager.destroy();
     this.interfaceManager.destroy();
     this.events.off(Phaser.Scenes.Events.SLEEP, this._hush, this);
+    this.events.off(Phaser.Scenes.Events.SLEEP, this._release, this);
+    this.events.off(Phaser.Scenes.Events.WAKE, this._restore, this);
   }
 
   update(_time: number, delta: number): void {
