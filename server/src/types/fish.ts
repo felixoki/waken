@@ -58,6 +58,14 @@ export interface Hooked {
   percentile: number;
 }
 
+export interface FishingSync {
+  id: string;
+  phase: FishingPhase;
+  x?: number;
+  y?: number;
+  fish?: Hooked;
+}
+
 export interface Reel extends Hooked {
   difficulty: FishDifficulty;
   barPos: number;

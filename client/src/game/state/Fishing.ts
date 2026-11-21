@@ -4,6 +4,7 @@ import {
   Event,
   FishName,
   FishingPhase,
+  FishingSync,
   Hooked,
   Reel,
   ReelOutcome,
@@ -67,15 +68,20 @@ export class Fishing implements State {
   private reel: Reel | null = null;
   private reelSound: Phaser.Sound.WebAudioSound | null = null;
   private anchor: { depth: number; x: number; y: number } | null = null;
+  private pending: FishingSync | null = null;
+  private landing: Hooked | null = null;
 
   enter(entity: Entity): void {
+    this.pending = null;
+
     if (
-      !handlers.fishing.grounded(entity) ||
-      !handlers.fishing.findWater(
-        entity,
-        entity.target ?? entity,
-        FISHING_CAST_MAX_TILES * TILE_SIZE,
-      )
+      this._owns(entity) &&
+      (!handlers.fishing.grounded(entity) ||
+        !handlers.fishing.findWater(
+          entity,
+          entity.target ?? entity,
+          FISHING_CAST_MAX_TILES * TILE_SIZE,
+        ))
     ) {
       this._returnToIdle(entity);
       return;
@@ -139,7 +145,7 @@ export class Fishing implements State {
     this._drawLine(entity);
 
     if (this.phase === FishingPhase.CHARGING) {
-      if (!entity.pointerdown) {
+      if (!entity.pointerdown && this._owns(entity)) {
         this._cast(entity);
         return;
       }
@@ -161,6 +167,8 @@ export class Fishing implements State {
       return;
     }
 
+    if (!this._owns(entity)) return;
+
     const justClicked = entity.pointerdown && !this.prevPointerdown;
     this.prevPointerdown = entity.pointerdown;
 
@@ -171,6 +179,10 @@ export class Fishing implements State {
   }
 
   exit(entity: Entity): void {
+    if (this.onCatchComplete && this.landing && !this._owns(entity))
+      this._spawnFishArc(entity, this.landing);
+    this.landing = null;
+
     if (this.onThrowUpdate)
       entity.off(
         Phaser.Animations.Events.ANIMATION_UPDATE,
@@ -185,7 +197,52 @@ export class Fishing implements State {
     this._clearTimers();
     this._clearLine();
     this._release(entity);
+    this.pending = null;
     entity.isLocked = false;
+  }
+
+  sync(entity: Entity, data: FishingSync): void {
+    if (this._owns(entity)) return;
+
+    if (data.phase === FishingPhase.CASTING) {
+      if (
+        this.phase === FishingPhase.CHARGING &&
+        data.x !== undefined &&
+        data.y !== undefined
+      )
+        this._throw(entity, { x: data.x, y: data.y });
+      return;
+    }
+
+    if (
+      this.phase === FishingPhase.CHARGING ||
+      this.phase === FishingPhase.CASTING
+    ) {
+      this.pending = data;
+      return;
+    }
+
+    this._apply(entity, data);
+  }
+
+  private _apply(entity: Entity, data: FishingSync): void {
+    if (data.phase === FishingPhase.BITE && this.phase === FishingPhase.WAITING)
+      this._startBite(entity);
+    else if (data.phase === FishingPhase.REELING)
+      this.phase = FishingPhase.REELING;
+    else if (data.phase === FishingPhase.CATCHING)
+      this._catch(entity, data.fish ?? null);
+  }
+
+  private _owns(entity: Entity): boolean {
+    return entity === entity.scene.managers.players.player;
+  }
+
+  private _send(entity: Entity, data: Omit<FishingSync, "id">): void {
+    entity.scene.game.events.emit(Event.FISHING_PHASE, {
+      ...data,
+      id: entity.id,
+    });
   }
 
   private _castReach(entity: Entity): number {
@@ -213,6 +270,11 @@ export class Fishing implements State {
       return;
     }
 
+    this._send(entity, { phase: FishingPhase.CASTING, x: water.x, y: water.y });
+    this._throw(entity, water);
+  }
+
+  private _throw(entity: Entity, water: { x: number; y: number }): void {
     this.phase = FishingPhase.CASTING;
     this.bobberX = water.x;
     this.bobberY = water.y;
@@ -327,6 +389,13 @@ export class Fishing implements State {
       .getComponent<AnimationComponent>(ComponentName.ANIMATION)
       ?.play(StateName.FISHING, this.facing);
 
+    if (!this._owns(entity)) {
+      const pending = this.pending;
+      this.pending = null;
+      if (pending) this._apply(entity, pending);
+      return;
+    }
+
     this.zoneFish = handlers.fishing.findZone(
       entity,
       this.bobberX,
@@ -350,6 +419,10 @@ export class Fishing implements State {
       position: { x: this.bobberX, y: this.bobberY },
     });
 
+    if (!this._owns(entity)) return;
+
+    this._send(entity, { phase: FishingPhase.BITE });
+
     this.biteTimer = entity.scene.time.delayedCall(
       DURATION_FISHING_WINDOW,
       () => {
@@ -365,13 +438,13 @@ export class Fishing implements State {
     this._clearTimers();
 
     const hooked = handlers.fishing.roll(this.zoneFish);
-    const isOwner = entity === entity.scene.managers.players.player;
 
-    if (!hooked || !isOwner) {
-      this._catch(entity, hooked);
+    if (!hooked) {
+      this._catch(entity, null);
       return;
     }
 
+    this._send(entity, { phase: FishingPhase.REELING });
     this.phase = FishingPhase.REELING;
     this.reel = handlers.fishing.start(hooked);
 
@@ -460,10 +533,17 @@ export class Fishing implements State {
   private _catch(entity: Entity, hooked: Hooked | null): void {
     this.phase = FishingPhase.CATCHING;
     this._clearTimers();
+    if (this._owns(entity))
+      this._send(entity, {
+        phase: FishingPhase.CATCHING,
+        fish: hooked ?? undefined,
+      });
     this._playVariant(entity, "catch", 6, 10, 0);
 
+    this.landing = hooked;
     this.onCatchComplete = () => {
       this.onCatchComplete = null;
+      this.landing = null;
       if (hooked) this._spawnFishArc(entity, hooked);
       this._returnToIdle(entity);
     };
@@ -485,6 +565,7 @@ export class Fishing implements State {
     this._clearTimers();
     this._clearLine();
     this._release(entity);
+    this.pending = null;
     entity.isLocked = false;
 
     entity.states?.get(StateName.IDLE)?.enter(entity);

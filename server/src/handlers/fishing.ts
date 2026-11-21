@@ -1,7 +1,9 @@
 import { Server, Socket } from "socket.io";
 import {
   EntityName,
+  Event,
   FishName,
+  FishingSync,
   Item,
   ZoneName,
   LooseKind,
@@ -88,6 +90,21 @@ export const fishing = {
       world,
       partyId,
     );
+  },
+
+  phase: (data: FishingSync, socket: Socket, world: World) => {
+    const player = world.players.getBySocketId(socket.id);
+    if (!player) return;
+
+    const party = world.parties.getByPlayerId(player.id);
+    const partyId = configs.maps[player.map].isInstanced
+      ? (world.sublevels.entranceOf(player.id) ?? party?.id)
+      : undefined;
+
+    const key = world.chunks.toChunkKey(player.map, player.x, player.y, partyId);
+    socket
+      .to(party ? [`chunk:${key}`, `party:${party.id}`] : `chunk:${key}`)
+      .emit(Event.FISHING_PHASE, { ...data, id: player.id });
   },
 
   weigh: (

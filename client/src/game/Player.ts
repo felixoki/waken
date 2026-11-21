@@ -145,6 +145,15 @@ export class Player extends Entity {
       )
         this.pointerdown = false;
 
+      if (
+        remoteInput &&
+        this.state === StateName.FISHING &&
+        input.state !== StateName.FISHING
+      ) {
+        this.transitionTo(input.state);
+        return;
+      }
+
       if (this.inputManager) {
         this.target = this.inputManager.getPointer();
         input.target = this.target;

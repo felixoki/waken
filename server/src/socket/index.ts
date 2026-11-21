@@ -17,6 +17,7 @@ import {
   SlotType,
   PlaceBuildData,
   DestroyBuildData,
+  FishingSync,
 } from "../types/index.js";
 import { World } from "../World.js";
 import { NodeId } from "../types/dialogue.js";
@@ -187,6 +188,11 @@ export function registerHandlers(io: Server, socket: Socket, world: World) {
     {
       event: Event.ENTITY_FISH,
       handler: (data: any) => handlers.fishing.catch(data, socket, io, world),
+    },
+    {
+      event: Event.FISHING_PHASE,
+      handler: (data: FishingSync) =>
+        handlers.fishing.phase(data, socket, world),
     },
     {
       event: Event.FISHING_WEIGH,

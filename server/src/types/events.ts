@@ -72,6 +72,7 @@ export enum Event {
   ENTITY_BUTCHER = "entity_butcher",
   ENTITY_FISH = "entity:fish",
   FISHING_WEIGH = "fishing:weigh",
+  FISHING_PHASE = "fishing:phase",
   FISHING_MINIGAME_START = "fishing:minigame_start",
   FISHING_MINIGAME_UPDATE = "fishing:minigame_update",
   FISHING_MINIGAME_END = "fishing:minigame_end",

@@ -37,6 +37,7 @@ import {
   SoundName,
   WeatherName,
   TameState,
+  FishingSync,
 } from "@server/types";
 import EventBus from "../EventBus";
 import { handlers } from "../handlers";
@@ -57,6 +58,7 @@ import { HiveComponent } from "../components/Hive";
 import { GrowableComponent } from "../components/Growable";
 import { CapturableComponent } from "../components/Capturable";
 import { StorageComponent } from "../components/Storage";
+import { Fishing } from "../state/Fishing";
 import { vfx } from "../vfx";
 import { DaycycleManager } from "../managers/Daycycle";
 import { WeatherManager } from "../managers/Weather";
@@ -816,6 +818,18 @@ export class MainScene extends Phaser.Scene {
 
     this.game.events.on(Event.ENTITY_FISH, (data: any) => {
       this.managers.socket.emit(Event.ENTITY_FISH, data);
+    });
+
+    this.game.events.on(Event.FISHING_PHASE, (data: FishingSync) => {
+      this.managers.socket.emit(Event.FISHING_PHASE, data);
+    });
+
+    this.managers.socket.on(Event.FISHING_PHASE, (data: FishingSync) => {
+      const player = this.managers.players.others.get(data.id);
+      if (player?.state !== StateName.FISHING) return;
+
+      const state = player.states?.get(StateName.FISHING);
+      if (state instanceof Fishing) state.sync(player, data);
     });
 
     this.game.events.on(Event.EXTRACT_MATERIAL, (data: { id: string }) => {
