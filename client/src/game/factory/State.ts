@@ -21,34 +21,34 @@ import { Sleeping } from "../state/Sleeping";
 import { Swimming } from "../state/Swimming";
 import { Working } from "../state/Working";
 
+const STATES: Record<StateName, new () => State> = {
+  [StateName.IDLE]: Idle,
+  [StateName.WALKING]: Walking,
+  [StateName.RUNNING]: Running,
+  [StateName.FLYING]: Flying,
+  [StateName.JUMPING]: Jumping,
+  [StateName.CASTING]: Casting,
+  [StateName.SLASHING]: Slashing,
+  [StateName.ROLLING]: Rolling,
+  [StateName.DASHING]: Dashing,
+  [StateName.THROWING]: Throwing,
+  [StateName.FISHING]: Fishing,
+  [StateName.FELLING]: Felling,
+  [StateName.MINING]: Mining,
+  [StateName.RAKING]: Raking,
+  [StateName.WATERING]: Watering,
+  [StateName.WARNING]: Warning,
+  [StateName.SLEEPING]: Sleeping,
+  [StateName.SWIMMING]: Swimming,
+  [StateName.DEAD]: Dead,
+  [StateName.WORKING]: Working,
+};
+
 export class StateFactory {
     static create(names: StateName[]): Map<StateName, State> {
-      const map: Record<StateName, State> = {
-        [StateName.IDLE]: new Idle(),
-        [StateName.WALKING]: new Walking(),
-        [StateName.RUNNING]: new Running(),
-        [StateName.FLYING]: new Flying(),
-        [StateName.JUMPING]: new Jumping(),
-        [StateName.CASTING]: new Casting(),
-        [StateName.SLASHING]: new Slashing(),
-        [StateName.ROLLING]: new Rolling(),
-        [StateName.DASHING]: new Dashing(),
-        [StateName.THROWING]: new Throwing(),
-        [StateName.FISHING]: new Fishing(),
-        [StateName.FELLING]: new Felling(),
-        [StateName.MINING]: new Mining(),
-        [StateName.RAKING]: new Raking(),
-        [StateName.WATERING]: new Watering(),
-        [StateName.WARNING]: new Warning(),
-        [StateName.SLEEPING]: new Sleeping(),
-        [StateName.SWIMMING]: new Swimming(),
-        [StateName.DEAD]: new Dead(),
-        [StateName.WORKING]: new Working(),
-      };
-
     const states = new Map<StateName, State>();
 
-    for (const name of names) states.set(name, map[name] || new Idle());
+    for (const name of names) states.set(name, new (STATES[name] ?? Idle)());
 
     return states;
   }
