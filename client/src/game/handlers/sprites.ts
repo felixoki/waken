@@ -11,20 +11,19 @@ export interface SpriteChunk {
   alpha: number;
 }
 
+interface Pixels {
+  width: number;
+  height: number;
+  data: Uint8ClampedArray;
+}
+
+const cache = new Map<string, Pixels>();
+
 export const sprites = {
-  pixels: (
-    entity: Entity,
-    block: number = 1,
-    frame: Phaser.Textures.Frame = entity.frame,
-  ): SpriteChunk[] => {
-    const {
-      scaleX: sx,
-      scaleY: sy,
-      x: worldX,
-      y: worldY,
-      originX,
-      originY,
-    } = entity;
+  read: (entity: Entity, frame: Phaser.Textures.Frame): Pixels | null => {
+    const key = `${frame.texture.key}:${frame.name}`;
+    const cached = cache.get(key);
+    if (cached) return cached;
 
     const source = frame.source.image as CanvasImageSource;
     const drawable =
@@ -57,13 +56,36 @@ export const sprites = {
         ComponentName.TEXTURE,
       );
 
-      if (!texture) return [];
+      if (!texture) return null;
       canvas = texture.canvas();
     }
 
-    const width = canvas.width;
-    const height = canvas.height;
+    const { width, height } = canvas;
     const { data } = canvas.getContext("2d")!.getImageData(0, 0, width, height);
+    const pixels = { width, height, data };
+
+    cache.set(key, pixels);
+    return pixels;
+  },
+
+  pixels: (
+    entity: Entity,
+    block: number = 1,
+    frame: Phaser.Textures.Frame = entity.frame,
+  ): SpriteChunk[] => {
+    const {
+      scaleX: sx,
+      scaleY: sy,
+      x: worldX,
+      y: worldY,
+      originX,
+      originY,
+    } = entity;
+
+    const pixels = sprites.read(entity, frame);
+    if (!pixels) return [];
+
+    const { width, height, data } = pixels;
     const chunks: SpriteChunk[] = [];
 
     for (let by = 0; by < height; by += block)

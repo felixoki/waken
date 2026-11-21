@@ -424,6 +424,7 @@ export const WATERFALL_BASE = 10;
 export const WATERFALL_EDGE = 4;
 export const WATERFALL_DEPTH = 999;
 export const WATERFALL_MIST_PAD = 20;
+export const WATERFALL_CULL = 32;
 export const WATERFALL_BARE_GROUND = 0x967e5d;
 export const WATERFALL_MIST_BELOW = 12;
 export const WATERFALL_MIST_ALPHA = 0.3;

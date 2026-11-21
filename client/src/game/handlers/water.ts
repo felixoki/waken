@@ -59,6 +59,7 @@ import {
   WATERFALL_MIST_ALPHA,
   WATERFALL_MIST_BELOW,
   WATERFALL_MIST_PAD,
+  WATERFALL_CULL,
   WATERFALL_WAVE,
   WATERFALL_WAVE_PERIOD,
   WATERFALL_WAVE_REACH,
@@ -681,8 +682,19 @@ export const water = {
       state.entities.delete(id);
     }
 
-    for (const fall of state.falls)
-      (fall.uniforms as Record<string, { value: number }>).uTime.value = state.time;
+    const seen = camera.worldView;
+
+    for (const fall of state.falls) {
+      const visible =
+        fall.x + fall.width / 2 >= seen.x - WATERFALL_CULL &&
+        fall.x - fall.width / 2 <= seen.right + WATERFALL_CULL &&
+        fall.y + fall.height / 2 >= seen.y - WATERFALL_CULL &&
+        fall.y - fall.height / 2 <= seen.bottom + WATERFALL_CULL;
+
+      fall.setVisible(visible);
+      if (visible)
+        (fall.uniforms as Record<string, { value: number }>).uTime.value = state.time;
+    }
 
     water.splashes(state);
     const rooted = water.roots(state, width, height) + water.waves(state, width, height);

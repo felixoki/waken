@@ -234,11 +234,11 @@ export const path = {
     }
 
     const open: Node[] = [];
-    const closed: Set<string> = new Set<string>();
+    const closed = new Set<number>();
+    const best = new Map<number, number>();
+    const columns = grid[0]?.length ?? 0;
 
-    const best: Map<string, number> = new Map();
-
-    best.set(`${start.x},${start.y}`, 0);
+    best.set(start.y * columns + start.x, 0);
 
     path.heap.push(open, {
       x: start.x,
@@ -252,7 +252,7 @@ export const path = {
 
     while (open.length) {
       const current = path.heap.pop(open);
-      const key = `${current.x},${current.y}`;
+      const key = current.y * columns + current.x;
 
       if (closed.has(key)) continue;
 
@@ -268,7 +268,7 @@ export const path = {
       for (const { dx, dy } of directions) {
         const nx = current.x + dx;
         const ny = current.y + dy;
-        const neighbour = `${nx},${ny}`;
+        const neighbour = ny * columns + nx;
 
         if (closed.has(neighbour)) continue;
 

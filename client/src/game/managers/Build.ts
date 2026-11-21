@@ -15,6 +15,7 @@ import type { HotbarComponent } from "../components/Hotbar";
 
 const VALID_TINT = 0x66ff66;
 const INVALID_TINT = 0xff6666;
+const RECHECK = 200;
 
 export class BuildManager {
   private main: MainScene;
@@ -26,6 +27,14 @@ export class BuildManager {
   private pulse: Phaser.Tweens.Tween | null = null;
   private valid = false;
   private store: Record<string, number> = {};
+  private checked = {
+    x: NaN,
+    y: NaN,
+    name: null as EntityName | null,
+    store: this.store,
+    count: 0,
+    at: 0,
+  };
 
   constructor(main: MainScene) {
     this.main = main;
@@ -74,14 +83,34 @@ export class BuildManager {
     if (!this.ghost || !this.highlight) return;
     if (this.ghost.texture.key !== key) this.ghost.setTexture(key);
 
-    this.valid = handlers.build.placeable(
-      this.active,
-      x,
-      y,
-      player,
-      this.main,
-      this.store,
-    );
+    const now = this.main.time.now;
+    const count = this.main.managers.entities.entities.size;
+    const checked = this.checked;
+
+    if (
+      x !== checked.x ||
+      y !== checked.y ||
+      this.active !== checked.name ||
+      this.store !== checked.store ||
+      count !== checked.count ||
+      now - checked.at >= RECHECK
+    ) {
+      this.valid = handlers.build.placeable(
+        this.active,
+        x,
+        y,
+        player,
+        this.main,
+        this.store,
+      );
+      checked.x = x;
+      checked.y = y;
+      checked.name = this.active;
+      checked.store = this.store;
+      checked.count = count;
+      checked.at = now;
+    }
+
     this.ghost.setTint(this.valid ? VALID_TINT : INVALID_TINT);
 
     this.ghost
@@ -116,6 +145,7 @@ export class BuildManager {
       this.main.managers.sound.play.sfx(SoundName.BUILD_PLACE, {
         position: { x, y },
       });
+      this.checked.at = -Infinity;
     }
   }
 
@@ -178,6 +208,7 @@ export class BuildManager {
     this.ghost?.setVisible(false);
     this.highlight?.setVisible(false);
     this.valid = false;
+    this.checked.at = -Infinity;
   }
 
   private _destroyGhost(): void {
