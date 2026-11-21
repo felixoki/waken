@@ -6,10 +6,12 @@ import {
   FishingPhase,
   FishingSync,
   Hooked,
+  NoticeKind,
   Reel,
   ReelOutcome,
   SoundName,
   StateName,
+  Warning,
 } from "@server/types";
 import {
   DURATION_FISHING_WAIT_MIN,
@@ -401,14 +403,21 @@ export class Fishing implements State {
       this.bobberX,
       this.bobberY,
     );
-    if (!this.zoneFish) return;
-
     const delay =
       DURATION_FISHING_WAIT_MIN +
       Math.random() * (DURATION_FISHING_WAIT_MAX - DURATION_FISHING_WAIT_MIN);
 
     this.waitTimer = entity.scene.time.delayedCall(delay, () => {
-      this._startBite(entity);
+      if (this.zoneFish) {
+        this._startBite(entity);
+        return;
+      }
+
+      EventBus.emit(Event.NOTIFY, {
+        kind: NoticeKind.WARN,
+        warning: Warning.NO_FISH,
+      });
+      this._returnToIdle(entity);
     });
   }
 

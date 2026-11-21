@@ -52,6 +52,8 @@ const warning = (notice: Extract<Notice, { kind: NoticeKind.WARN }>) => {
       return "The store is full";
     case Warning.NOT_NEEDED:
       return "The village has no use for that";
+    case Warning.NO_FISH:
+      return "Nothing bites here";
     case Warning.NEEDS_TOOL: {
       const tool = label(notice.entity).toLowerCase();
       return `Needs ${/^[aeiou]/.test(tool) ? "an" : "a"} ${tool}`;
@@ -69,7 +71,11 @@ function mergeKey(notice: Notice): string | null {
       return NoticeKind.LEDGER;
     case NoticeKind.WARN:
       if (notice.warning === Warning.NEEDS_TOOL) return `tool:${notice.entity}`;
-      if (notice.warning === Warning.NO_MANA || notice.warning === Warning.SACRED)
+      if (
+        notice.warning === Warning.NO_MANA ||
+        notice.warning === Warning.SACRED ||
+        notice.warning === Warning.NO_FISH
+      )
         return `warn:${notice.warning}`;
       return null;
     default:

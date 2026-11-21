@@ -28,6 +28,7 @@ export enum Warning {
   STORE_FULL = "store_full",
   NOT_NEEDED = "not_needed",
   NEEDS_TOOL = "needs_tool",
+  NO_FISH = "no_fish",
 }
 
 export type Notice =
@@ -54,7 +55,8 @@ export type Notice =
         | Warning.NO_MANA
         | Warning.SACRED
         | Warning.STORE_FULL
-        | Warning.NOT_NEEDED;
+        | Warning.NOT_NEEDED
+        | Warning.NO_FISH;
     }
   | {
       kind: NoticeKind.WARN;
