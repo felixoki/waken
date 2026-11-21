@@ -479,7 +479,7 @@ Rendering and game feel:
 - `S5.38` ✅ 84dd247 🟧 `pow(neg, 2.0)` gives NaN on Metal (`mist.ts:22`, `swell.ts:87`, `hyperbeam.ts:118,135`).
 - `S5.39` ✅ 223aa31 🟧 Creature slash hitboxes use a fixed 150 ms delay and 800 ms window, ignoring the animation (`Slashing.ts:45`).
 - `S5.40` ✖ combo works as intended, fast clicking chains fine 🟧 Combo clicks aren't buffered, so combos need frame-precise timing (`Casting.ts:93`).
-- `S5.41` ☐ 🟨 `startFollow(target, false)` gives sub-pixel camera scroll, so tiles crawl against sprites (`Camera.ts:17`). The pointer world position is one frame stale.
+- `S5.41` ✖ intended: sub-pixel camera scroll is the chosen smooth look (no pixel snap); the stale pointer is 1–2 world px at running speed 🟨 `startFollow(target, false)` gives sub-pixel camera scroll, so tiles crawl against sprites (`Camera.ts:17`). The pointer world position is one frame stale.
 - `S5.42` ☐ 🟨 No hit-stop or white flash. EXTRACT fires about 250 ms after the visible impact. The dash is 50 ms against a 1000 ms animation. Meteor and lightning shake every client. Sway is in screen space. Melee trails are left behind on lunge.
 - `S5.43` ☐ 🟨 Health-bar and effect depth: ~~`vfx/texture.ts:28` `setDepth(y)` without the 1000 base~~ (fixed in S5.34b). `transform` stacks Vortex pipelines, including for offscreen casters.
 - `S5.44` ☐ ⬜ `frags/spikes.ts` pixel-snaps and posterizes, and `bomb.ts` dithers. Both conflict with the smooth-VFX rule. Six frags use mediump with world coordinates.
