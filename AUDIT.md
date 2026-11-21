@@ -460,10 +460,10 @@ Performance:
   - `S5.29e` ✅ 606ad87 One Shader per waterfall and mist, never culled: hidden outside the camera view.
   - `S5.29f` ✅ 606ad87 The legacy string A* allocates about 180k strings: numeric keys, routes identical on 300 village queries.
   - `S5.29g` ✖ the bake renders the sway and character bending, so 20 Hz is the grass animation rate The meadow re-bakes at 20 Hz even with a still camera.
-- `S5.30` ◐ 2026-11-21 🟨 Per-frame and per-spawn costs:
+- `S5.30` ✅ 9c4e0f7 🟨 Per-frame and per-spawn costs:
   - `S5.30a` ✅ 4ceb409 `Animation.play` runs every frame and rebuilds keys.
   - `S5.30b` ✅ 10cd5f2 All 19 states are instantiated per spawn.
-  - `S5.30c` ☐ 68 types with `static: true, collides: false` get dynamic bodies in the `overlaps` group (about 400 in the village: 266 farm plots, 112 reeds). Move the ones that never move to a static sensors group; list which of the 68 are tweened first and measure the physics step before and after.
+  - `S5.30c` ✖ not worth the risk: about 0.1–0.3 ms per frame (RTree rebuild measured 0.05 ms at 400 bodies), and only 42 of the 68 types could move 68 types with `static: true, collides: false` get dynamic bodies in the `overlaps` group (about 400 in the village: 266 farm plots, 112 reeds). Move the ones that never move to a static sensors group; list which of the 68 are tweened first and measure the physics step before and after.
   - `S5.30d` ✅ 9c4e0f7 The Feedable tooltip re-renders every frame.
 - `S5.31` ☐ 🟨 Hover compiles an OutlinePipeline plus a full-screen RT. About 20 `useProgram` calls per frame on idle pipelines. One Ambience pipeline per scene. Full-resolution fbm fog. The shadowmap is rebuilt every frame. One draw per overlay sprite. BITE creates 63 timers. `transform` issues a fillRect per particle per frame.
 - `S5.32` ☐ ⬜ Many per-frame allocations: Chunk keys, `getWorldPoint`, Input spreads, `light.setSize`, weather and daycycle filters, AmbientSound spatial. The details are in the agent report; ask if you want it.
