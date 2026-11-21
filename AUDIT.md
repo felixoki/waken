@@ -421,7 +421,7 @@ Bugs:
   - `S5.14a` ✅ 1d5dee8 remotes roll their own fish and bite timer
   - `S5.14b` ✅ 1168b1b a null `findZone` means no bite timer, so the player waits forever in water with no fish
   - `S5.14c` ☐ steps driven by animation events have no fallback timer (a robe swap during the throw or catch locks the player for good)
-- `S5.15` ☐ 🟨 Thresholds are toggled by the local player's y for everyone, including AI (`Tile.ts:73`).
+- `S5.15` ✅ fec16c4 🟨 Thresholds are toggled by the local player's y for everyone, including AI (`Tile.ts:73`).
 - `S5.16` ☐ 🟨 Holding W through a door stops you, because the new InputManager doesn't see held keys. `input.off("pointerdown")` with no handler removes every listener. Jump and roll pressed while locked are lost (`Input.ts`, `Player.ts:129`).
 - `S5.17` ☐ 🟨 SUBLEVEL_START has no tilemap guard and doesn't re-apply the daycycle or weather (`Main.ts:1164`).
 - `S5.18` ☐ 🟨 BLINK has no walkability check. HYPERBEAM, GAIN_MOMENTUM, REFLECT_DAMAGE and HEAL_PARTY only play a puff: implement them or pull their pages.
