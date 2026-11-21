@@ -148,6 +148,15 @@ export const build = {
       if (other && intersects(area, other)) return false;
     }
 
+    const self = build.bodyRect(player);
+    if (self && intersects(area, self)) return false;
+
+    for (const p of main.managers.players.others.values()) {
+      if (p.map !== player.map) continue;
+      const other = build.bodyRect(p);
+      if (other && intersects(area, other)) return false;
+    }
+
     return true;
   },
 
