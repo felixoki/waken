@@ -417,10 +417,10 @@ Bugs:
 - `S5.11` ✅ 708e1aa 🟨 State `exit()` always unlocks, overriding transition and system locks (Rolling, Jumping, Dashing, Felling, Mining, Raking, Watering, Casting).
 - `S5.12` ✅ 3d7e3c9 🟨 ~~A transition locks without leaving the current state~~ (fixed in S5.11). Events dropped during a transition stay as ghosts if the transition is denied (`Main.ts:363`).
 - `S5.13` ✅ b99072f 🟨 Depth isn't updated while locked (roll, dash, knockback), so entities draw wrong against props (`Player.ts:136`, `Entity.ts:102`). `Player.ts:212` ignores `depthOffset`.
-- `S5.14` ◐ 2026-11-21 🟨 Fishing:
+- `S5.14` ✅ 431e2f8 🟨 Fishing:
   - `S5.14a` ✅ 1d5dee8 remotes roll their own fish and bite timer
   - `S5.14b` ✅ 1168b1b a null `findZone` means no bite timer, so the player waits forever in water with no fish
-  - `S5.14c` ☐ steps driven by animation events have no fallback timer (a robe swap during the throw or catch locks the player for good)
+  - `S5.14c` ✅ 431e2f8 steps driven by animation events have no fallback timer (a robe swap during the throw or catch locks the player for good)
 - `S5.15` ✅ fec16c4 🟨 Thresholds are toggled by the local player's y for everyone, including AI (`Tile.ts:73`).
 - `S5.16` ☐ 🟨 Holding W through a door stops you, because the new InputManager doesn't see held keys. `input.off("pointerdown")` with no handler removes every listener. Jump and roll pressed while locked are lost (`Input.ts`, `Player.ts:129`).
 - `S5.17` ☐ 🟨 SUBLEVEL_START has no tilemap guard and doesn't re-apply the daycycle or weather (`Main.ts:1164`).
