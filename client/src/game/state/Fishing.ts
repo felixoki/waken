@@ -63,6 +63,7 @@ export class Fishing implements State {
     | null = null;
   private waitTimer: Phaser.Time.TimerEvent | null = null;
   private biteTimer: Phaser.Time.TimerEvent | null = null;
+  private stepTimer: Phaser.Time.TimerEvent | null = null;
   private onCatchComplete:
     | ((anim: Phaser.Animations.Animation) => void)
     | null = null;
@@ -293,15 +294,30 @@ export class Fishing implements State {
       position: { x: entity.x, y: entity.y },
     });
 
-    this.onThrowUpdate = (_anim, frame) => {
-      if (Number(frame.frame.name) % FISHING_THROW_FRAMES < FISHING_RELEASE_FRAME)
-        return;
-
-      entity.off(Phaser.Animations.Events.ANIMATION_UPDATE, this.onThrowUpdate!);
+    const release = () => {
+      entity.off(Phaser.Animations.Events.ANIMATION_UPDATE, onThrowUpdate);
       this.onThrowUpdate = null;
+      this.stepTimer?.destroy();
+      this.stepTimer = null;
       this._launch(entity);
     };
-    entity.on(Phaser.Animations.Events.ANIMATION_UPDATE, this.onThrowUpdate);
+    const onThrowUpdate = (
+      _anim: Phaser.Animations.Animation,
+      frame: Phaser.Animations.AnimationFrame,
+    ) => {
+      if (Number(frame.frame.name) % FISHING_THROW_FRAMES < FISHING_RELEASE_FRAME)
+        return;
+      release();
+    };
+
+    this.onThrowUpdate = onThrowUpdate;
+    entity.on(Phaser.Animations.Events.ANIMATION_UPDATE, onThrowUpdate);
+    this.stepTimer = entity.scene.time.delayedCall(
+      ((FISHING_THROW_FRAMES - FISHING_WINDUP_FRAME - 1) /
+        FISHING_THROW_FRAMERATE) *
+        1000,
+      release,
+    );
   }
 
   private _launch(entity: Entity): void {
@@ -547,19 +563,26 @@ export class Fishing implements State {
         phase: FishingPhase.CATCHING,
         fish: hooked ?? undefined,
       });
-    this._playVariant(entity, "catch", 6, 10, 0);
+    const frames = 6;
+    const rate = 10;
+    this._playVariant(entity, "catch", frames, rate, 0);
 
     this.landing = hooked;
-    this.onCatchComplete = () => {
+    const done = () => {
+      entity.off(Phaser.Animations.Events.ANIMATION_COMPLETE, done);
       this.onCatchComplete = null;
+      this.stepTimer?.destroy();
+      this.stepTimer = null;
       this.landing = null;
       if (hooked) this._spawnFishArc(entity, hooked);
       this._returnToIdle(entity);
     };
 
-    entity.once(
-      Phaser.Animations.Events.ANIMATION_COMPLETE,
-      this.onCatchComplete,
+    this.onCatchComplete = done;
+    entity.once(Phaser.Animations.Events.ANIMATION_COMPLETE, done);
+    this.stepTimer = entity.scene.time.delayedCall(
+      ((frames + 1) / rate) * 1000,
+      done,
     );
   }
 
@@ -698,7 +721,9 @@ export class Fishing implements State {
     this.onThrowUpdate = null;
     this.waitTimer?.destroy();
     this.biteTimer?.destroy();
+    this.stepTimer?.destroy();
     this.waitTimer = null;
     this.biteTimer = null;
+    this.stepTimer = null;
   }
 }
