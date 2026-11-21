@@ -30,6 +30,9 @@ const STORM_SCALES = [1, 0.55, 0.85, 0.5, 1.1, 0.65, 0.9];
 const STORM_CHAIN_LIFT = 150;
 const STORM_CHAIN_SCALE = 0.5;
 
+const visible = (scene: Phaser.Scene, x: number, y: number) =>
+  scene.cameras.main.worldView.contains(x, y);
+
 type SpellHandler = (
   entity: Entity,
   config: SpellConfig,
@@ -336,7 +339,7 @@ export const spells: Record<SpellName, SpellHandler> = {
       (impact) => {
         if (!entity.scene) return;
 
-        if (!isShaking) {
+        if (!isShaking && visible(entity.scene, impact.x, impact.y)) {
           isShaking = true;
           entity.scene.cameras.main.shake(2000, 0.0004);
         }
@@ -444,7 +447,8 @@ export const spells: Record<SpellName, SpellHandler> = {
     }
 
     scene.time.delayedCall(STORM_LIFT, () => {
-      if (scene.sys) scene.cameras.main.shake(140, 0.002);
+      if (scene.sys && visible(scene, target.x, target.y))
+        scene.cameras.main.shake(140, 0.002);
     });
   },
 
