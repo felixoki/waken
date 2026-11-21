@@ -430,7 +430,11 @@ Bugs:
   - `S5.19b` ✖ unreachable: first built at the villain's placed spawn, which is on `ground3`; each run makes a new villain The villain `isle` caches a zero result (`villain.ts:112`).
   - `S5.19c` ✅ 4ff479c The hurt flash reveals invisible entities (`combat.ts:255`): the villain during his dragon transform.
   - `S5.19d` ✅ ecb061f Building is allowed on top of players (`build.ts:145`).
-- `S5.20` ☐ 🟨 Hoverable outlines stick, and pipelines stack (`Hoverable.ts:24`). Static AmbientSound never ticks, so `firebowl1` freezes (`AmbientSound.ts:43`). BODY attached before TEXTURE positions the body against `__MISSING` (`Body.ts:20`). `detach` while open never emits CLOSE (`Storage.ts:58`).
+- `S5.20` ✅ f95d324 🟨 Assorted:
+  - `S5.20a` ✅ f95d324 Hoverable outlines stick, and pipelines stack (`Hoverable.ts:24`): `detach` left the outline on, so a revived player kept it.
+  - `S5.20b` ✅ f95d324 Static AmbientSound never ticks, so `firebowl1` freezes (`AmbientSound.ts:43`): loops now tick from `EntityManager.update`.
+  - `S5.20c` ✖ offsets of the 38 affected props are tuned in game against the shift; fixing the order would move every collision box BODY attached before TEXTURE positions the body against `__MISSING` (`Body.ts:20`).
+  - `S5.20d` ✖ unreachable: an open store is locked to its user, locked builds can't be demolished, and no store is destructible `detach` while open never emits CLOSE (`Storage.ts:58`).
 - `S5.21` ✅ f47d213 🟨 Throwing, flying and fleeing:
   - `S5.21a` ✅ 634672f Throwing targets the nearest player, not the attack target (`Throwing.ts:67`).
   - `S5.21b` ✅ 06e49b9 Flying snaps z to 0 in one frame (`Flying.ts:66`).
