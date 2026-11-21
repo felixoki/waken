@@ -74,6 +74,8 @@ export const shaders = {
     });
   },
 
+  bouncing: (entity: Entity): boolean => bounces.has(entity.id),
+
   bounce: (entity: Entity, onComplete?: () => void) => {
     const renderer = entity.scene.game
       .renderer as Phaser.Renderer.WebGL.WebGLRenderer;

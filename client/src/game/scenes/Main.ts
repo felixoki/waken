@@ -582,7 +582,7 @@ export class MainScene extends Phaser.Scene {
             vfx.emitters.puff(scene, x, y);
             this.managers.entities.remove(data.id);
           });
-        } else vfx.shaders.bounce(entity);
+        } else if (!vfx.shaders.bouncing(entity)) vfx.shaders.bounce(entity);
       },
     );
 

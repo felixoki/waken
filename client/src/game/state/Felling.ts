@@ -10,6 +10,7 @@ export class Felling implements State {
 
   private timer: Phaser.Time.TimerEvent | null = null;
   private target?: { x: number; y: number; id?: string };
+  private extracted = false;
   private onFrame?: (
     anim: Phaser.Animations.Animation,
     frame: Phaser.Animations.AnimationFrame,
@@ -17,6 +18,7 @@ export class Felling implements State {
 
   enter(entity: Entity): void {
     this.target = entity.target;
+    this.extracted = false;
 
     entity.setState(this.name);
     entity.isLocked = true;
@@ -32,6 +34,7 @@ export class Felling implements State {
       entity.off(Phaser.Animations.Events.ANIMATION_UPDATE, this.onFrame!);
       this.onFrame = undefined;
       this._impact(entity);
+      this._chop(entity);
     };
     entity.on(Phaser.Animations.Events.ANIMATION_UPDATE, this.onFrame);
 
@@ -74,7 +77,8 @@ export class Felling implements State {
     const isLocal = entity === entity.scene.managers.players.player;
     const target = this.target;
 
-    if (!isLocal || !target?.id) return;
+    if (this.extracted || !isLocal || !target?.id) return;
+    this.extracted = true;
 
     entity.scene.game.events.emit(Event.EXTRACT_MATERIAL, { id: target.id });
   }
