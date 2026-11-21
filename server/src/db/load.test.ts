@@ -43,4 +43,24 @@ describe("load", () => {
     stub([]);
     assert.equal(await load.player("w", "p"), null);
   });
+
+  test("world loads when the cache write fails", async () => {
+    stub([{ time: 1 }]);
+    redis.setex = (async () => {
+      throw new Error("OOM");
+    }) as unknown as typeof redis.setex;
+    assert.deepEqual(await load.world("w"), { time: 1 });
+  });
+
+  test("player loads when the cache write fails", async () => {
+    stub([{ position_x: 1, position_y: 2, health: 3, data: {} }]);
+    redis.setex = (async () => {
+      throw new Error("OOM");
+    }) as unknown as typeof redis.setex;
+    assert.deepEqual(await load.player("w", "p"), {
+      position: { x: 1, y: 2 },
+      health: 3,
+      data: {},
+    });
+  });
 });

@@ -33,7 +33,10 @@ export const load = {
       data: row.data,
     };
 
-    await redis.setex(key, 300, JSON.stringify(data));
+    const { error: redisError } = await tryCatch(
+      redis.setex(key, 300, JSON.stringify(data)),
+    );
+    if (redisError) console.error("load.player redis failed:", redisError);
 
     return data;
   },
@@ -60,7 +63,10 @@ export const load = {
 
     const data = result.rows[0];
 
-    await redis.setex(key, 300, JSON.stringify(data));
+    const { error: redisError } = await tryCatch(
+      redis.setex(key, 300, JSON.stringify(data)),
+    );
+    if (redisError) console.error("load.world redis failed:", redisError);
 
     return data;
   },
