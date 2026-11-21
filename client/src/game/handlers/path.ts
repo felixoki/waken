@@ -107,6 +107,35 @@ export const path = {
     return grid[y] && grid[y][x] === 0;
   },
 
+  fits: (entity: Entity, x: number, y: number): boolean => {
+    const map = entity.scene.tileManager?.map;
+    const grid = handlers.path.getGrid(entity);
+    if (!map || !grid.length) return true;
+
+    const body = entity.body as Phaser.Physics.Arcade.Body | undefined;
+    const hw = body?.halfWidth ?? 0;
+    const hh = body?.halfHeight ?? 0;
+    const rails = entity.scene.tileManager.getRails();
+
+    for (const [ox, oy] of [[0, 0], [-hw, -hh], [hw, -hh], [-hw, hh], [hw, hh]]) {
+      const px = x + ox;
+      const py = y + oy;
+
+      if (
+        !handlers.path.isWalkable(
+          grid,
+          Math.floor(px / map.tileWidth),
+          Math.floor(py / map.tileHeight),
+        )
+      )
+        return false;
+
+      if (rails.some((rail) => rail.contains(px, py))) return false;
+    }
+
+    return true;
+  },
+
   canMoveDiagonally: (
     grid: number[][],
     x: number,

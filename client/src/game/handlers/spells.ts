@@ -270,13 +270,32 @@ export const spells: Record<SpellName, SpellHandler> = {
     const dx = target.x - entity.x;
     const dy = target.y - entity.y;
 
-    const dist = Math.min(Math.hypot(dx, dy), config.range!);
     const angle = Math.atan2(dy, dx);
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const center = handlers.path.position(entity);
+    const ox = center.x - entity.x;
+    const oy = center.y - entity.y;
+    const step = (entity.scene.tileManager?.map?.tileWidth ?? 16) / 2;
 
-    const x = entity.x + Math.cos(angle) * dist;
-    const y = entity.y + Math.sin(angle) * dist;
+    let dist = Math.min(Math.hypot(dx, dy), config.range!);
+    while (
+      dist > 0 &&
+      !handlers.path.fits(
+        entity,
+        entity.x + ox + cos * dist,
+        entity.y + oy + sin * dist,
+      )
+    )
+      dist -= step;
+    dist = Math.max(0, dist);
+
+    const x = entity.x + cos * dist;
+    const y = entity.y + sin * dist;
 
     vfx.emitters.puff(entity.scene, entity.x, entity.y);
+
+    if (dist === 0) return;
 
     if ((entity as Player).isControllable) {
       const fromX = entity.x;
