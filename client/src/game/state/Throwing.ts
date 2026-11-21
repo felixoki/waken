@@ -4,8 +4,8 @@ import {
   ProjectileName,
   SoundName,
   StateName,
+  WeaponName,
 } from "@server/types";
-import { DamageType } from "@server/types/damage";
 import { State } from "./State";
 import { Entity } from "../Entity";
 import { AnimationComponent } from "../components/Animation";
@@ -18,7 +18,6 @@ import {
   ROCK_ARC_HEIGHT,
   ROCK_FLIGHT_DURATION,
   ROCK_HITBOX_SIZE,
-  ROCK_HITBOX_DURATION,
   ROCK_MAX_THROW_RANGE,
   ROCK_INACCURACY_SCALE,
 } from "@server/globals";
@@ -174,11 +173,8 @@ export class Throwing implements State {
           ROCK_HITBOX_SIZE,
           entity.id,
           {
-            name: null as any,
-            damage: throwDamage ?? { type: DamageType.PHYSICAL, amount: 60 },
-            knockback: 80,
-            range: 0,
-            duration: ROCK_HITBOX_DURATION,
+            ...configs.weapons[WeaponName.THROW],
+            ...(throwDamage && { damage: throwDamage }),
           },
         );
       },

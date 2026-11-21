@@ -8,20 +8,18 @@ type WeaponHandler = (
   direction: { x: number; y: number },
 ) => Hitbox;
 
+const strike: WeaponHandler = (entity, config, direction) =>
+  new Hitbox(
+    entity.scene,
+    entity.x + direction.x,
+    entity.y + direction.y,
+    config.hitbox?.width || 16,
+    config.hitbox?.height || 16,
+    entity.id,
+    config,
+  );
+
 export const weapons: Record<WeaponName, WeaponHandler> = {
-  [WeaponName.SLASH]: (
-    entity: Entity,
-    config: WeaponConfig,
-    direction: { x: number; y: number },
-  ) => {
-    return new Hitbox(
-      entity.scene,
-      entity.x + direction.x,
-      entity.y + direction.y,
-      config.hitbox?.width || 16,
-      config.hitbox?.height || 16,
-      entity.id,
-      config,
-    );
-  },
+  [WeaponName.SLASH]: strike,
+  [WeaponName.THROW]: strike,
 };

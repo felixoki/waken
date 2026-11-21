@@ -3,6 +3,7 @@ import { EffectName } from './effects.js';
 
 export enum WeaponName {
   SLASH = "slash",
+  THROW = "throw",
 }
 
 export interface WeaponConfig {
