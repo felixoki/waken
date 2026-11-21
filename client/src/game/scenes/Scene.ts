@@ -18,6 +18,18 @@ import { water, type Water } from "../handlers/water";
 import { meadow, type Meadow } from "../handlers/meadow";
 import { waterSound, type WaterSounds } from "../handlers/waterSound";
 
+type MainManagers = MainScene["managers"];
+
+type SceneManagers = Pick<
+  MainManagers,
+  "players" | "entities" | "socket" | "chunks" | "sound" | "weather" | "daycycle"
+> & {
+  physics: PhysicsManager;
+  tile: TileManager;
+  camera: CameraManager;
+  interface: InterfaceManager;
+};
+
 export class Scene extends Phaser.Scene {
   public physicsManager!: PhysicsManager;
   public tileManager!: TileManager;
@@ -38,6 +50,7 @@ export class Scene extends Phaser.Scene {
   public chart?: Chart;
 
   private ambience?: AmbiencePipeline;
+  private bundle?: SceneManagers;
   private climate?: ClimateManager;
   private indoor = false;
 
@@ -45,10 +58,12 @@ export class Scene extends Phaser.Scene {
     return this.climate?.frost ?? 0;
   }
 
-  get managers() {
+  get managers(): SceneManagers {
+    if (this.bundle) return this.bundle;
+
     const main = this.scene.get("main") as MainScene;
 
-    return {
+    return (this.bundle = {
       players: main.managers.players,
       entities: main.managers.entities,
       socket: main.managers.socket,
@@ -60,7 +75,7 @@ export class Scene extends Phaser.Scene {
       tile: this.tileManager,
       camera: this.cameraManager,
       interface: this.interfaceManager,
-    };
+    });
   }
 
   create(): void {
@@ -70,6 +85,7 @@ export class Scene extends Phaser.Scene {
     this.physicsManager = new PhysicsManager(this);
     this.cameraManager = new CameraManager(this);
     this.interfaceManager = new InterfaceManager(this);
+    this.bundle = undefined;
 
     this.lights.enable();
     this.lights.setAmbientColor(config?.ambient ?? 0xffffff);
@@ -111,6 +127,7 @@ export class Scene extends Phaser.Scene {
     if (this.shadows) shadows.destroy(this.shadows);
 
     this.tileManager = tiles;
+    this.bundle = undefined;
     this.lightMask = light.texture(this);
     this.snow = snow.create(this, tiles) ?? undefined;
     this.shadows = shadows.create(this, tiles.map);
@@ -141,6 +158,7 @@ export class Scene extends Phaser.Scene {
     this.lightMask = null;
     this.tileManager?.destroy();
     this.tileManager = undefined!;
+    this.bundle = undefined;
 
     this.physicsManager.destroy();
     this.cameraManager.destroy();

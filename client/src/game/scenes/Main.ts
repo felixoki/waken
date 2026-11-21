@@ -97,6 +97,17 @@ const GENERATED_MAPS = [
   MapName.CAVE,
 ];
 
+type MainManagers = {
+  players: PlayerManager;
+  entities: EntityManager;
+  daycycle: DaycycleManager;
+  socket: typeof SocketManager;
+  chunks: ChunkManager;
+  sound: SoundManager;
+  weather: WeatherManager;
+  build: BuildManager;
+};
+
 export class MainScene extends Phaser.Scene {
   public playerManager!: PlayerManager;
   public entityManager!: EntityManager;
@@ -115,8 +126,10 @@ export class MainScene extends Phaser.Scene {
     super("main");
   }
 
-  get managers() {
-    return {
+  private bundle?: MainManagers;
+
+  get managers(): MainManagers {
+    return (this.bundle ??= {
       players: this.playerManager,
       entities: this.entityManager,
       daycycle: this.daycycleManager,
@@ -125,7 +138,7 @@ export class MainScene extends Phaser.Scene {
       sound: this.soundManager,
       weather: this.weatherManager,
       build: this.buildManager,
-    };
+    });
   }
 
   preload(): void {
@@ -143,6 +156,7 @@ export class MainScene extends Phaser.Scene {
     this.chunkManager = new ChunkManager();
     this.soundManager = new SoundManager(this);
     this.buildManager = new BuildManager(this);
+    this.bundle = undefined;
 
     const scenes = STARTUP_MAPS;
     const ready = new Set<string>();
