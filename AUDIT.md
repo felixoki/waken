@@ -446,7 +446,11 @@ Performance:
 - `S5.24` ✅ c138c31 🟧 `state.resolve` builds about 20 objects and 40 closures per entity per frame (`state.ts:5`).
 - `S5.25` ✅ fefef26 🟧 12 scenes preload the same 229 keys, about 1,128 redundant queue entries (`loaders/Texture.ts:134`). Use one Boot scene.
 - `S5.26` ✖ no visible stutter on first cast; revisit if one shows up 🟧 Spell pools compile a program per pooled Shader on first cast, e.g. about 25 for meteors (`quads.ts:546`). Pre-warm them.
-- `S5.27` ☐ 🟨 The `managers` getter allocates on every access (`Scene.ts:46`). `_drain` uses `shift()` (`Entity.ts:201`). Tile animation walks every position on the map (`Tile.ts:103`). `setDepth` runs every frame on thresholds.
+- `S5.27` ✅ c2e4499 🟨 Per-frame costs:
+  - `S5.27a` ✅ 9f1ddb6 The `managers` getter allocates on every access (`Scene.ts:46`).
+  - `S5.27b` ✖ not needed: V8 shifts in place; worst case (all deferred) measured 0.04 ms/frame at 1,000 queued `_drain` uses `shift()` (`Entity.ts:201`).
+  - `S5.27c` ✖ not needed: the village has 1,634 animated positions, a few hundred bounds checks per frame Tile animation walks every position on the map (`Tile.ts:103`).
+  - `S5.27d` ✅ c2e4499 `setDepth` runs every frame on thresholds (Phaser queues a full depth sort on every set).
 - `S5.28` ✅ 7b0ed1e 🟨 Vision raycasts loop over the whole map width; cap the loop at `maxDistance`. Since S5.6 there is one raycast per check instead of 7. ENTITY_OVERLAP fires per pair per frame for 52 BOUNCE types.
 - `S5.29` ☐ 🟨 Shadows are redrawn per scene per frame. `sprites.ts` creates a canvas and calls `getImageData` per death. Build `placeable` runs every frame. Splash creates a new emitter each time. One Shader per waterfall and mist, never culled. The legacy string A* allocates about 180k strings. The meadow re-bakes at 20 Hz even with a still camera.
 - `S5.30` ☐ 🟨 `Animation.play` runs every frame and rebuilds keys. All 19 states are instantiated per spawn. 61 types have needless dynamic bodies. The Feedable tooltip re-renders every frame.
