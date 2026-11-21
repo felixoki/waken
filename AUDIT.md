@@ -416,7 +416,7 @@ Bugs:
 - `S5.10` ✅ 3d735f5 🟧 Remote interpolation only lerps when a message arrives, so remotes park off-position. Locked remotes snap (`interpolation.ts`, `Entity.ts:117`, `Player.ts:155`).
 - `S5.11` ✅ 708e1aa 🟨 State `exit()` always unlocks, overriding transition and system locks (Rolling, Jumping, Dashing, Felling, Mining, Raking, Watering, Casting).
 - `S5.12` ☐ 🟨 ~~A transition locks without leaving the current state~~ (fixed in S5.11). Events dropped during a transition stay as ghosts if the transition is denied (`Main.ts:363`).
-- `S5.13` ☐ 🟨 Depth isn't updated while locked (roll, dash, knockback), so entities draw wrong against props (`Player.ts:136`, `Entity.ts:102`). `Player.ts:212` ignores `depthOffset`.
+- `S5.13` ✅ b99072f 🟨 Depth isn't updated while locked (roll, dash, knockback), so entities draw wrong against props (`Player.ts:136`, `Entity.ts:102`). `Player.ts:212` ignores `depthOffset`.
 - `S5.14` ☐ 🟨 Fishing:
   - remotes roll their own fish and bite timer
   - a null `findZone` means no bite timer, so the player waits forever
