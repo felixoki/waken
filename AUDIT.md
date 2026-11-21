@@ -414,8 +414,8 @@ Bugs:
 - `S5.8` ✅ fca1d1c 🟧 Knockback was overwritten by `setVelocity` on moving targets (`combat.ts:274`). Movement input now waits out the 300 ms push; dash and roll recover from it.
 - `S5.9` ✅ c57c039 🟧 Pickables could be clicked from anywhere on screen. Clicks now reach 64 px; loot (kills, felling, mining, fish) is collected by walking over it, own drops once you step away and back.
 - `S5.10` ✅ 3d735f5 🟧 Remote interpolation only lerps when a message arrives, so remotes park off-position. Locked remotes snap (`interpolation.ts`, `Entity.ts:117`, `Player.ts:155`).
-- `S5.11` ☐ 🟨 State `exit()` always unlocks, overriding transition and system locks (Rolling, Jumping, Dashing, Felling, Mining, Raking, Watering, Casting).
-- `S5.12` ☐ 🟨 A transition locks without leaving the current state (`Main.ts:329`). Events dropped during a transition stay as ghosts if the transition is denied (`Main.ts:363`).
+- `S5.11` ✅ 708e1aa 🟨 State `exit()` always unlocks, overriding transition and system locks (Rolling, Jumping, Dashing, Felling, Mining, Raking, Watering, Casting).
+- `S5.12` ☐ 🟨 ~~A transition locks without leaving the current state~~ (fixed in S5.11). Events dropped during a transition stay as ghosts if the transition is denied (`Main.ts:363`).
 - `S5.13` ☐ 🟨 Depth isn't updated while locked (roll, dash, knockback), so entities draw wrong against props (`Player.ts:136`, `Entity.ts:102`). `Player.ts:212` ignores `depthOffset`.
 - `S5.14` ☐ 🟨 Fishing:
   - remotes roll their own fish and bite timer
