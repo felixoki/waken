@@ -431,7 +431,10 @@ Bugs:
   - `S5.19c` ✅ 4ff479c The hurt flash reveals invisible entities (`combat.ts:255`): the villain during his dragon transform.
   - `S5.19d` ✅ ecb061f Building is allowed on top of players (`build.ts:145`).
 - `S5.20` ☐ 🟨 Hoverable outlines stick, and pipelines stack (`Hoverable.ts:24`). Static AmbientSound never ticks, so `firebowl1` freezes (`AmbientSound.ts:43`). BODY attached before TEXTURE positions the body against `__MISSING` (`Body.ts:20`). `detach` while open never emits CLOSE (`Storage.ts:58`).
-- `S5.21` ☐ 🟨 Throwing targets the nearest player, not the attack target (`Throwing.ts:67`). Flying snaps z to 0 in one frame (`Flying.ts:66`). An animal fleeing a disconnected player despawns in view.
+- `S5.21` ✅ f47d213 🟨 Throwing, flying and fleeing:
+  - `S5.21a` ✅ 634672f Throwing targets the nearest player, not the attack target (`Throwing.ts:67`).
+  - `S5.21b` ✅ 06e49b9 Flying snaps z to 0 in one frame (`Flying.ts:66`).
+  - `S5.21c` ✅ f47d213 An animal fleeing a disconnected player despawns in view.
 - `S5.22` ☐ ⬜ Socket `init` leaks when called while connecting (the `off("connect")` half is fixed in S1.39). Camera `dash` overlaps. Daycycle and weather tweens aren't killed before new ones. `Main.ts:539` uses the wrong tween manager. WAKE_REQUEST is handled on two buses. `createdAt ?? Date.now()` never falls back. Trap timers grow without bound. The hard-coded depth bands break at y ≈ 9000.
 
 Performance:
