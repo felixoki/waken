@@ -452,14 +452,14 @@ Performance:
   - `S5.27c` ✖ not needed: the village has 1,634 animated positions, a few hundred bounds checks per frame Tile animation walks every position on the map (`Tile.ts:103`).
   - `S5.27d` ✅ c2e4499 `setDepth` runs every frame on thresholds (Phaser queues a full depth sort on every set).
 - `S5.28` ✅ 7b0ed1e 🟨 Vision raycasts loop over the whole map width; cap the loop at `maxDistance`. Since S5.6 there is one raycast per check instead of 7. ENTITY_OVERLAP fires per pair per frame for 52 BOUNCE types.
-- `S5.29` ◐ 2026-11-21 🟨 Per-frame costs:
+- `S5.29` ✅ 606ad87 🟨 Per-frame costs:
   - `S5.29a` ✖ only the awake map scene redraws, and shadows follow moving entities and lights; already view-culled with cached occlusion Shadows are redrawn per scene per frame.
   - `S5.29b` ✅ 606ad87 `sprites.ts` creates a canvas and calls `getImageData` per death: pixel data is cached per texture frame.
   - `S5.29c` ✅ 606ad87 Build `placeable` runs every frame: now on a cell, build, store or entity change, else every 200 ms.
   - `S5.29d` ✖ splashes are rare and each emitter is destroyed after its lifespan Splash creates a new emitter each time.
   - `S5.29e` ✅ 606ad87 One Shader per waterfall and mist, never culled: hidden outside the camera view.
   - `S5.29f` ✅ 606ad87 The legacy string A* allocates about 180k strings: numeric keys, routes identical on 300 village queries.
-  - `S5.29g` ☐ The meadow re-bakes at 20 Hz even with a still camera. The bake renders sway (`uTime`) and character bending, so 20 Hz is the grass animation rate.
+  - `S5.29g` ✖ the bake renders the sway and character bending, so 20 Hz is the grass animation rate The meadow re-bakes at 20 Hz even with a still camera.
 - `S5.30` ◐ 2026-11-21 🟨 Per-frame and per-spawn costs:
   - `S5.30a` ✅ 4ceb409 `Animation.play` runs every frame and rebuilds keys.
   - `S5.30b` ✅ 10cd5f2 All 19 states are instantiated per spawn.
