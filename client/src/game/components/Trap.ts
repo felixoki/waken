@@ -21,11 +21,10 @@ export class TrapComponent extends Component {
   }
 
   attach(): void {
-    this.entity.scene.game.events.on(Event.ENTITY_OVERLAP, this._trip, this);
+    this.entity.on(Event.ENTITY_OVERLAP, this._trip, this);
   }
 
-  private _trip = (entity: Entity, other: Entity) => {
-    if (entity.id !== this.entity.id && other.id !== this.entity.id) return;
+  private _trip = () => {
     if (!this.armed) return;
 
     this.armed = false;
@@ -79,7 +78,7 @@ export class TrapComponent extends Component {
   update(): void {}
 
   detach(): void {
-    this.entity.scene.game.events.off(Event.ENTITY_OVERLAP, this._trip, this);
+    this.entity.off(Event.ENTITY_OVERLAP, this._trip, this);
 
     for (const timer of this.timers) timer.destroy();
     this.timers = [];

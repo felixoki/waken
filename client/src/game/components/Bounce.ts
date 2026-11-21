@@ -19,11 +19,10 @@ export class BounceComponent extends Component {
   }
 
   attach(): void {
-    this.entity.scene.game.events.on(Event.ENTITY_OVERLAP, this._bounce, this);
+    this.entity.on(Event.ENTITY_OVERLAP, this._bounce, this);
   }
 
   private _bounce = (entity: Entity, other: Entity) => {
-    if (entity.id !== this.entity.id && other.id !== this.entity.id) return;
     if (this.isAnimating) return;
     const mover = entity.id === this.entity.id ? other : entity;
     const { velocity } = mover.body;
@@ -61,7 +60,7 @@ export class BounceComponent extends Component {
   update(): void {}
 
   detach(): void {
-    this.entity.scene.game.events.off(Event.ENTITY_OVERLAP, this._bounce, this);
+    this.entity.off(Event.ENTITY_OVERLAP, this._bounce, this);
 
     if (this.timer) {
       this.timer.destroy();

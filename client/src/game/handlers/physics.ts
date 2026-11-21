@@ -27,6 +27,7 @@ export const physics = {
 
     if (other.clearance !== undefined && entity.z > other.clearance) return;
 
-    entity.scene.game.events.emit(Event.ENTITY_OVERLAP, entity, other);
+    entity.emit(Event.ENTITY_OVERLAP, entity, other);
+    other.emit(Event.ENTITY_OVERLAP, entity, other);
   },
 };

@@ -26,6 +26,7 @@ export const vision = {
     const map = scene.tileManager.map;
     const blocks = (tx: number, ty: number) =>
       grid[ty]?.[tx] === 1 && !clear?.[ty * map.width + tx];
+    const steps = Math.ceil(maxDistance / Math.min(map.tileWidth, map.tileHeight)) + 1;
     const cos = Math.cos(angle);
     const sin = Math.sin(angle);
     const tan = Math.tan(angle);
@@ -41,7 +42,7 @@ export const vision = {
       let ry = y + (rx - x) * tan;
       const yo = step * tan;
 
-      for (let i = 0; i < map.width; i++) {
+      for (let i = 0; i < steps; i++) {
         const tx = Math.floor(rx / map.tileWidth);
         const ty = Math.floor(ry / map.tileHeight);
         if (blocks(tx, ty)) return Phaser.Math.Distance.Between(x, y, rx, ry);
@@ -64,7 +65,7 @@ export const vision = {
       let rx = x + (ry - y) / tan;
       const xo = step / tan;
 
-      for (let i = 0; i < map.height; i++) {
+      for (let i = 0; i < steps; i++) {
         const tx = Math.floor(rx / map.tileWidth);
         const ty = Math.floor(ry / map.tileHeight);
         if (blocks(tx, ty)) return Phaser.Math.Distance.Between(x, y, rx, ry);
