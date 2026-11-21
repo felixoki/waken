@@ -2253,8 +2253,18 @@ export const emitters = {
     const vortexY = entity.y - 15 * sy;
 
     const cam = scene.cameras.main;
-    cam.setPostPipeline(PipelineName.VORTEX);
-    const vortex = cam.getPostPipeline(PipelineName.VORTEX) as VortexPipeline;
+    const view = cam.worldView;
+    const owns =
+      !cam.postPipelines.some((p) => p.name === PipelineName.VORTEX) &&
+      vortexX > view.x - VORTEX_RADIUS &&
+      vortexX < view.right + VORTEX_RADIUS &&
+      vortexY > view.y - VORTEX_RADIUS &&
+      vortexY < view.bottom + VORTEX_RADIUS;
+
+    if (owns) cam.setPostPipeline(PipelineName.VORTEX);
+    const vortex = owns
+      ? (cam.getPostPipeline(PipelineName.VORTEX) as VortexPipeline)
+      : null;
 
     const smooth = (t: number) => t * t * (3 - 2 * t);
 
@@ -2339,7 +2349,7 @@ export const emitters = {
       },
       onComplete: () => {
         g.destroy();
-        cam.removePostPipeline(PipelineName.VORTEX);
+        if (owns) cam.removePostPipeline(PipelineName.VORTEX);
       },
     });
   },
