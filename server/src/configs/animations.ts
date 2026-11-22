@@ -362,7 +362,7 @@ export const animations: Partial<
     [StateName.IDLE]: { frameCount: 6, frameRate: 6, repeat: -1 },
   },
   [EntityName.CITIZEN9]: {
-    [StateName.IDLE]: { frameCount: 6, frameRate: 6, repeat: -1 },
+    [StateName.IDLE]: { frameCount: 12, frameRate: 12, repeat: -1 },
   },
   [EntityName.CITIZEN10]: {
     [StateName.IDLE]: { frameCount: 8, frameRate: 8, repeat: -1 },
