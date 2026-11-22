@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import EventBus from "../game/EventBus";
 import { Event } from "@server/types";
+import { resolution } from "../game/resolution";
 
 interface DamageNumber {
   id: number;
@@ -51,7 +52,10 @@ export function DamageNumbers() {
                 ? "text-slate-300 text-sm"
                 : "text-white text-base"
           }`}
-          style={{ left: n.x, top: n.y }}
+          style={{
+            left: n.x / resolution.ratio(),
+            top: n.y / resolution.ratio(),
+          }}
         >
           {n.label ?? n.damage}
         </span>

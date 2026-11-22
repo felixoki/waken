@@ -18,17 +18,28 @@ import { BlazePipeline } from "./pipelines/Blaze";
 import { StatusPipeline } from "./pipelines/Status";
 import { MeadowPipeline } from "./pipelines/Meadow";
 import { MapName, PipelineName } from "@server/types";
+import { resolution } from "./resolution";
 import IslesScene from "./scenes/Isles";
 import SublevelScene from "./scenes/Sublevel";
 import MapScene from "./scenes/Map";
 
+const fit = (game: Phaser.Game) => {
+  const ratio = resolution.ratio();
+  game.scale.resize(
+    Math.round(window.innerWidth * ratio),
+    Math.round(window.innerHeight * ratio),
+  );
+  game.scale.setZoom(1 / ratio);
+};
+
 export const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.WEBGL,
   parent: "game",
-  width: window.innerWidth,
-  height: window.innerHeight,
+  width: Math.round(window.innerWidth * resolution.ratio()),
+  height: Math.round(window.innerHeight * resolution.ratio()),
   scale: {
-    mode: Phaser.Scale.RESIZE,
+    mode: Phaser.Scale.NONE,
+    zoom: 1 / resolution.ratio(),
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
   scene: [
@@ -94,6 +105,13 @@ export const config: Phaser.Types.Core.GameConfig = {
       }
 
       game.sound.pauseOnBlur = false;
+
+      const resize = () => fit(game);
+      resize();
+      window.addEventListener("resize", resize);
+      game.events.once(Phaser.Core.Events.DESTROY, () =>
+        window.removeEventListener("resize", resize),
+      );
     },
   },
 };
