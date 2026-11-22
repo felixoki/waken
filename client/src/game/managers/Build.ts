@@ -2,8 +2,10 @@ import {
   ComponentName,
   EntityName,
   Event,
+  NoticeKind,
   SlotType,
   SoundName,
+  Warning,
 } from "@server/types";
 import { BUILD_MAPS } from "@server/globals";
 import { handlers } from "../handlers";
@@ -42,6 +44,7 @@ export class BuildManager {
     EventBus.on(Event.BUILD_SELECT, (name: EntityName | null) => {
       this.active = name;
       this._destroyGhost();
+      if (name) this._hint();
     });
 
     EventBus.on(Event.STORE_SYNC, (store: Record<string, number>) => {
@@ -147,6 +150,23 @@ export class BuildManager {
       });
       this.checked.at = -Infinity;
     }
+  }
+
+  private _hint(): void {
+    const player = this.main.managers.players.player;
+    if (!player) return;
+
+    if (!BUILD_MAPS.has(player.map))
+      EventBus.emit(Event.NOTIFY, {
+        kind: NoticeKind.WARN,
+        warning: Warning.NO_BUILD,
+      });
+    else if (!this._hammerEquipped(player))
+      EventBus.emit(Event.NOTIFY, {
+        kind: NoticeKind.WARN,
+        warning: Warning.NEEDS_TOOL,
+        entity: EntityName.HAMMER,
+      });
   }
 
   private _hammerEquipped(player: Entity): boolean {

@@ -29,6 +29,7 @@ export enum Warning {
   NOT_NEEDED = "not_needed",
   NEEDS_TOOL = "needs_tool",
   NO_FISH = "no_fish",
+  NO_BUILD = "no_build",
 }
 
 export type Notice =
@@ -56,7 +57,8 @@ export type Notice =
         | Warning.SACRED
         | Warning.STORE_FULL
         | Warning.NOT_NEEDED
-        | Warning.NO_FISH;
+        | Warning.NO_FISH
+        | Warning.NO_BUILD;
     }
   | {
       kind: NoticeKind.WARN;
