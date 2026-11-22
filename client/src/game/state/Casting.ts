@@ -9,6 +9,8 @@ import { State } from "./State";
 import { Entity } from "../Entity";
 import { AnimationComponent } from "../components/Animation";
 import { handlers } from "../handlers";
+import { ChargeState } from "../handlers/charge";
+import { BeamState } from "../handlers/beam";
 import { vfx } from "../vfx";
 import {
   DELAY_ATTACK,
@@ -24,8 +26,8 @@ export class Casting implements State {
     combo?: Phaser.Time.TimerEvent;
   } | null = null;
   private step: number = 0;
-  private charging: boolean = false;
-  private channeling: boolean = false;
+  private charge: ChargeState | null = null;
+  private beam: BeamState | null = null;
   private config: SpellConfig | null = null;
   private fizzled: number = 0;
   private hidden: boolean = false;
@@ -88,15 +90,13 @@ export class Casting implements State {
     else anim?.play(this.name, entity.facing);
 
     if (config.charge) {
-      this.charging = true;
-      handlers.charge.start(entity, config);
+      this.charge = handlers.charge.start(entity, config);
       return;
     }
 
     if (config.channel) {
-      this.channeling = true;
       this.config = config;
-      handlers.beam.start(entity, config);
+      this.beam = handlers.beam.start(entity, config);
       return;
     }
 
@@ -104,7 +104,7 @@ export class Casting implements State {
   }
 
   update(entity: Entity): void {
-    if (this.channeling) {
+    if (this.beam) {
       if (!entity.pointerdown) return this.exit(entity);
 
       const player = entity.scene.managers.players.get(entity.id);
@@ -121,7 +121,7 @@ export class Casting implements State {
       else if (this.released) this.flurry = true;
     }
 
-    if (!this.charging) return;
+    if (!this.charge) return;
 
     if (!entity.pointerdown) this._releaseCharge(entity);
   }
@@ -135,15 +135,12 @@ export class Casting implements State {
   }
 
   private _releaseCharge(entity: Entity): void {
-    if (!this.charging) return;
+    const charge = this.charge;
+    if (!charge) return;
 
-    this.charging = false;
+    this.charge = null;
 
-    const scaled = handlers.charge.release(entity);
-    if (!scaled) {
-      this.exit(entity);
-      return;
-    }
+    const scaled = handlers.charge.release(charge);
 
     const direction = handlers.direction.getDirectionToPoint(
       entity,
@@ -278,14 +275,14 @@ export class Casting implements State {
     this.armed = false;
     this.flurry = false;
 
-    if (this.charging) {
-      handlers.charge.cleanup(entity);
-      this.charging = false;
+    if (this.charge) {
+      handlers.charge.cleanup(this.charge);
+      this.charge = null;
     }
 
-    if (this.channeling) {
-      handlers.beam.stop(entity);
-      this.channeling = false;
+    if (this.beam) {
+      handlers.beam.stop(this.beam);
+      this.beam = null;
       this.config = null;
     }
 

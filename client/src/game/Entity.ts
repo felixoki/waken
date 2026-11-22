@@ -43,6 +43,12 @@ export class Entity extends Phaser.GameObjects.Sprite {
   public knockback?: Phaser.Time.TimerEvent;
   public flash?: Phaser.Tweens.Tween;
   public landing?: Phaser.Tweens.Tween;
+  public bounce?: {
+    slot: string;
+    previous: Phaser.Renderer.WebGL.WebGLPipeline;
+    timer: Phaser.Time.TimerEvent;
+  };
+  public turning?: { facing: Direction; since: number };
   public z: number = 0;
   public clearance?: number;
   public depthOffset: number = 0;

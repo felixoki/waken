@@ -10,7 +10,7 @@ const CHARGE_MS = 180;
 const IGNITION_MS = 130;
 const THICKNESS = 60;
 
-interface BeamState {
+export interface BeamState {
   config: SpellConfig;
   entity: Entity;
   beam: ReturnType<typeof vfx.quads.hyperbeam>;
@@ -23,8 +23,6 @@ interface BeamState {
   tipY: number;
   fling: { x: number; y: number };
 }
-
-const beams = new Map<string, BeamState>();
 
 function updateBeam(state: BeamState): void {
   const { entity, config, beam, chip, spark } = state;
@@ -105,7 +103,7 @@ function updateBeam(state: BeamState): void {
 }
 
 export const beam = {
-  start: (entity: Entity, config: SpellConfig): void => {
+  start: (entity: Entity, config: SpellConfig): BeamState => {
     const channel = config.channel!;
     const scene = entity.scene;
 
@@ -139,12 +137,9 @@ export const beam = {
     });
     spark.setDepth(entity.depth + EFFECT_GLOW_BIAS);
 
-    const updateListener = () => {
-      const state = beams.get(entity.id);
-      if (state) updateBeam(state);
-    };
+    const updateListener = () => updateBeam(state);
 
-    beams.set(entity.id, {
+    const state: BeamState = {
       config,
       entity,
       beam: quad,
@@ -156,21 +151,18 @@ export const beam = {
       tipX: entity.x,
       tipY: entity.y,
       fling,
-    });
+    };
 
     const player = scene.managers.players.get(entity.id);
     if (player?.isControllable) scene.managers.camera.shake(120, 0.0009);
 
     scene.events.on("update", updateListener);
+    return state;
   },
 
-  stop: (entity: Entity): void => {
-    const state = beams.get(entity.id);
-    if (!state) return;
-
-    const scene = entity.scene;
+  stop: (state: BeamState): void => {
+    const scene = state.entity.scene;
     scene.events.off("update", state.updateListener);
-    beams.delete(entity.id);
 
     const { beam: quad, chip, spark } = state;
 

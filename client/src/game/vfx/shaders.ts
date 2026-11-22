@@ -9,14 +9,6 @@ import { Entity } from "../Entity";
 import { StretchPipeline } from "../pipelines/Stretch";
 import { BouncePipeline, pool } from "../pipelines/Bounce";
 
-interface Bounce {
-  slot: string;
-  previous: Phaser.Renderer.WebGL.WebGLPipeline;
-  timer: Phaser.Time.TimerEvent;
-}
-
-const bounces = new Map<string, Bounce>();
-
 export const shaders = {
   illuminate: (scene: Scene, duration: number) => {
     const target = scene.illumination;
@@ -74,12 +66,12 @@ export const shaders = {
     });
   },
 
-  bouncing: (entity: Entity): boolean => bounces.has(entity.id),
+  bouncing: (entity: Entity): boolean => !!entity.bounce,
 
   bounce: (entity: Entity, onComplete?: () => void) => {
     const renderer = entity.scene.game
       .renderer as Phaser.Renderer.WebGL.WebGLRenderer;
-    const running = bounces.get(entity.id);
+    const running = entity.bounce;
     const slot = running?.slot ?? pool.next();
     const previous = running ? running.previous : entity.pipeline;
 
@@ -96,13 +88,13 @@ export const shaders = {
     const timer = entity.scene.time.delayedCall(
       DURATION_EXTRACTION_BOUNCE,
       () => {
-        bounces.delete(entity.id);
+        entity.bounce = undefined;
         if (entity.scene) entity.setPipeline(previous);
         onComplete?.();
       },
     );
 
-    bounces.set(entity.id, { slot, previous, timer });
+    entity.bounce = { slot, previous, timer };
   },
 
   jump: (entity: Entity) => {

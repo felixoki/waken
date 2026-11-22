@@ -27,7 +27,6 @@ import {
 import { handlers } from ".";
 
 const shallows = new WeakMap<number[][], number[][]>();
-const turning = new WeakMap<Entity, { facing: Direction; since: number }>();
 
 interface Node {
   x: number;
@@ -509,16 +508,16 @@ export const path = {
         );
 
       const now = entity.scene.time.now;
-      const turn = turning.get(entity);
+      const turn = entity.turning;
       let facing = entity.facing;
 
       if (direction === entity.facing || !entity.moving.length) {
         facing = direction;
-        turning.delete(entity);
-      } else if (!turn || turn.facing !== direction) turning.set(entity, { facing: direction, since: now });
+        entity.turning = undefined;
+      } else if (!turn || turn.facing !== direction) entity.turning = { facing: direction, since: now };
       else if (now - turn.since >= FACING_HOLD) {
         facing = direction;
-        turning.delete(entity);
+        entity.turning = undefined;
       }
 
       const jump =

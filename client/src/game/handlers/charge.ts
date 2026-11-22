@@ -3,7 +3,7 @@ import { Entity } from "../Entity";
 import { handlers } from ".";
 import { EFFECT_DEPTH_BIAS, EFFECT_GLOW_BIAS } from "@server/globals";
 
-interface ChargeState {
+export interface ChargeState {
   startTime: number;
   config: SpellConfig;
   emitter: Phaser.GameObjects.Particles.ParticleEmitter;
@@ -15,8 +15,6 @@ interface ChargeState {
   updateListener: () => void;
   sound: Phaser.Sound.WebAudioSound | null;
 }
-
-const charges = new Map<string, ChargeState>();
 
 function getChargePercent(state: ChargeState): number {
   const elapsed = state.entity.scene.time.now - state.startTime;
@@ -77,7 +75,7 @@ function updateCharge(state: ChargeState): void {
 }
 
 export const charge = {
-  start: (entity: Entity, config: SpellConfig): void => {
+  start: (entity: Entity, config: SpellConfig): ChargeState => {
     const tipX = entity.x + 14;
     const tipY = entity.y;
     const spawnZone = new Phaser.Geom.Circle(0, 0, 50);
@@ -125,8 +123,7 @@ export const charge = {
     emberEmitter.setDepth(entity.depth + EFFECT_GLOW_BIAS);
 
     const updateListener = () => {
-      const s = charges.get(entity.id);
-      if (s?.active) updateCharge(s);
+      if (state.active) updateCharge(state);
     };
 
     const sound = entity.scene.managers.sound;
@@ -150,26 +147,21 @@ export const charge = {
         : null,
     };
 
-    charges.set(entity.id, state);
     entity.scene.events.on("update", updateListener);
+    return state;
   },
 
-  release: (entity: Entity): SpellConfig | null => {
-    const state = charges.get(entity.id);
-    if (!state) return null;
-
+  release: (state: ChargeState): SpellConfig => {
     const percent = getChargePercent(state);
     const scaled = getScaledConfig(state.config, percent);
 
-    charge.cleanup(entity);
+    charge.cleanup(state);
 
     return scaled;
   },
 
-  cleanup: (entity: Entity): void => {
-    const state = charges.get(entity.id);
-    if (!state) return;
-
+  cleanup: (state: ChargeState): void => {
+    const { entity } = state;
     state.active = false;
     entity.scene.events.off("update", state.updateListener);
 
@@ -183,11 +175,5 @@ export const charge = {
       state.emitter.destroy();
       state.emberEmitter.destroy();
     });
-
-    charges.delete(entity.id);
-  },
-
-  isCharging: (entityId: string): boolean => {
-    return charges.has(entityId);
   },
 };
