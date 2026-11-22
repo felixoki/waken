@@ -89,6 +89,16 @@ export function useSlotActions() {
   return useContext(SlotActionsContext);
 }
 
+const onWorld = (x: number, y: number): boolean => {
+  const top = document.elementFromPoint(x, y);
+  return top instanceof HTMLCanvasElement && !!top.closest("#game");
+};
+
+const droppable = (source: DragData): boolean =>
+  source.zone === SlotZone.INVENTORY ||
+  (source.zone === SlotZone.HOTBAR &&
+    source.hotbarSlot?.type === SlotType.ENTITY);
+
 const collision: CollisionDetection = (args) => {
   const within = pointerWithin(args);
   if (within.length > 0) return within;
@@ -232,6 +242,18 @@ export function Provider({ children }: { children: ReactNode }) {
     const source = event.active.data.current as DragData | undefined;
     if (!source) return;
 
+    const start = event.activatorEvent as PointerEvent;
+    if (
+      droppable(source) &&
+      onWorld(start.clientX + event.delta.x, start.clientY + event.delta.y)
+    ) {
+      EventBus.emit(Event.ITEM_DROP, {
+        index: source.index,
+        zone: source.zone,
+      });
+      return;
+    }
+
     const overId = event.over?.id as string | undefined;
     if (!overId) return;
 
@@ -290,7 +312,15 @@ export function Provider({ children }: { children: ReactNode }) {
           {held && (
             <div
               className="fixed inset-0 -z-10"
-              onClick={cancel}
+              onClick={() => {
+                if (droppable(held.source))
+                  EventBus.emit(Event.ITEM_DROP, {
+                    index: held.source.index,
+                    quantity: held.quantity,
+                    zone: held.source.zone,
+                  });
+                cancel();
+              }}
               onContextMenu={(e) => {
                 e.preventDefault();
                 cancel();
@@ -320,7 +350,7 @@ export function Provider({ children }: { children: ReactNode }) {
               </span>
             </div>
           )}
-          <DragOverlay dropAnimation={null}>
+          <DragOverlay dropAnimation={null} className="pointer-events-none">
             {active ? (
               <ul>
                 <Item name={active.name} />

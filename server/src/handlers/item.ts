@@ -13,6 +13,8 @@ import {
   PlayerConfig,
   LooseKind,
   EntityConfig,
+  SlotType,
+  SlotZone,
 } from "../types";
 import { DROP_LIFETIME, INVENTORY_MAX_SIZE } from "../globals.js";
 import { World } from "../World";
@@ -273,14 +275,20 @@ export const item = {
   },
 
   drop: (
-    data: { index: number; quantity?: number },
+    data: { index: number; quantity?: number; zone?: SlotZone },
     socket: Socket,
     world: World,
   ) => {
     const player = world.players.getBySocketId(socket.id);
     if (!player) return;
 
-    const slot = player.inventory[data.index];
+    const hotbar = data.zone === SlotZone.HOTBAR;
+    const entry = hotbar ? player.hotbar[data.index] : null;
+    const slot = hotbar
+      ? entry?.type === SlotType.ENTITY
+        ? entry.item
+        : null
+      : player.inventory[data.index];
     if (!slot || slot.quantity <= 0 || !item.droppable(slot.name)) return;
 
     if (configs.maps[player.map].isInstanced && configs.relics.has(slot.name))
@@ -289,11 +297,21 @@ export const item = {
     const quantity = item.amount(slot, data.quantity);
     item.spill(player, { ...slot, quantity }, socket, world);
 
-    const inventory = handlers.storage.clone(player.inventory);
-    inventory[data.index] =
+    const rest =
       quantity < slot.quantity
         ? { ...slot, quantity: slot.quantity - quantity }
         : null;
+
+    if (hotbar) {
+      const slots = [...player.hotbar];
+      slots[data.index] = rest && { type: SlotType.ENTITY, item: rest };
+      player.hotbar = slots;
+      socket.emit(Event.HOTBAR_SYNC, player.hotbar);
+      return;
+    }
+
+    const inventory = handlers.storage.clone(player.inventory);
+    inventory[data.index] = rest;
     player.inventory = inventory;
 
     socket.emit(Event.INVENTORY_SYNC, player.inventory);

@@ -1026,7 +1026,7 @@ export class MainScene extends Phaser.Scene {
 
     EventBus.on(
       Event.ITEM_DROP,
-      (data: { index: number; quantity?: number }) => {
+      (data: { index: number; quantity?: number; zone?: SlotZone }) => {
         this.managers.socket.emit(Event.ITEM_DROP, data);
       },
     );

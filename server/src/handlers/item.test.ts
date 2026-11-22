@@ -13,6 +13,9 @@ import {
   Notice,
   NoticeKind,
   PlayerConfig,
+  SlotType,
+  SlotZone,
+  SpellName,
   Warning,
 } from "../types";
 import { DAY, DROP_LIFETIME, INVENTORY_SIZE } from "../globals";
@@ -252,6 +255,75 @@ describe("item notices", () => {
       );
       assert.equal(player.inventory[0], null);
     }
+  });
+
+  const hotbarDrop = (
+    slot: PlayerConfig["hotbar"][number],
+    quantity?: number,
+  ) => {
+    const spilled: Item[] = [];
+    const player = {
+      map: MapName.VILLAGE,
+      inventory: [],
+      hotbar: [slot, null],
+    } as unknown as PlayerConfig;
+    const world = {
+      players: { getBySocketId: () => player },
+    } as unknown as World;
+    const socket = { id: "s1", emit: () => {} } as unknown as Socket;
+    const spill = handlers.item.spill;
+    handlers.item.spill = (_player, entry) => {
+      spilled.push(entry);
+    };
+
+    handlers.item.drop(
+      { index: 0, quantity, zone: SlotZone.HOTBAR },
+      socket,
+      world,
+    );
+
+    handlers.item.spill = spill;
+
+    return { spilled, player };
+  };
+
+  test("drop takes part of a hotbar stack", () => {
+    const { spilled, player } = hotbarDrop(
+      {
+        type: SlotType.ENTITY,
+        item: { name: EntityName.WOOD, quantity: 5, stackable: true },
+      },
+      2,
+    );
+
+    assert.deepEqual(
+      spilled.map((s) => s.quantity),
+      [2],
+    );
+    assert.deepEqual(player.hotbar[0], {
+      type: SlotType.ENTITY,
+      item: { name: EntityName.WOOD, quantity: 3, stackable: true },
+    });
+  });
+
+  test("drop empties the hotbar slot for the whole stack", () => {
+    const { player } = hotbarDrop({
+      type: SlotType.ENTITY,
+      item: { name: EntityName.WOOD, quantity: 5, stackable: true },
+    });
+
+    assert.equal(player.hotbar[0], null);
+  });
+
+  test("drop ignores spells on the hotbar", () => {
+    const slot = {
+      type: SlotType.SPELL as const,
+      name: Object.values(SpellName)[0],
+    };
+    const { spilled, player } = hotbarDrop(slot);
+
+    assert.equal(spilled.length, 0);
+    assert.deepEqual(player.hotbar[0], slot);
   });
 
   test("courier warns when the village has no use for the item", () => {

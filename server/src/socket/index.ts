@@ -15,6 +15,7 @@ import {
   ImprovementName,
   SlotReference,
   SlotType,
+  SlotZone,
   PlaceBuildData,
   DestroyBuildData,
   FishingSync,
@@ -149,8 +150,11 @@ export function registerHandlers(io: Server, socket: Socket, world: World) {
     },
     {
       event: Event.ITEM_DROP,
-      handler: (data: { index: number; quantity?: number }) =>
-        handlers.item.drop(data, socket, world),
+      handler: (data: {
+        index: number;
+        quantity?: number;
+        zone?: SlotZone;
+      }) => handlers.item.drop(data, socket, world),
     },
     {
       event: Event.ITEM_COURIER,
