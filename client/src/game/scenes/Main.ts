@@ -525,6 +525,13 @@ export class MainScene extends Phaser.Scene {
       },
     );
 
+    this.managers.socket.on(
+      Event.ENTITY_RUN,
+      (data: { id: string; running: boolean }) => {
+        this.managers.entities.run(data.id, data.running);
+      },
+    );
+
     this.managers.socket.on(Event.ENTITY_LEAVE, (data: string) => {
       this.managers.entities.leave(data);
     });

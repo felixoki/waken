@@ -26,27 +26,59 @@ export class AmbientSoundComponent extends Component {
 
   attach(): void {
     if (this.config.loop) {
-      this.sound = this.entity.scene.managers.sound.play.loop(
-        this.config.name,
-        {
-          position: { x: this.entity.x, y: this.entity.y },
-          persist: true,
-          scatter: true,
-        },
-      );
-
-      this.entity.scene.tweens.add({
-        targets: this.gain,
-        value: 1,
-        duration: CROSSFADE_DURATION,
-      });
-
-      if (this.sound) AmbientSoundComponent.loops.add(this);
-
+      if (!this.config.running) this._start();
       return;
     }
-    
+
     this._schedule();
+  }
+
+  setRunning(running: boolean): void {
+    if (!this.config.loop || !this.config.running) return;
+    if (running) this._start();
+    else this._stop();
+  }
+
+  private _start(): void {
+    const scene = this.entity.scene;
+    scene.tweens.killTweensOf(this.gain);
+
+    if (!this.sound) {
+      this.sound = scene.managers.sound.play.loop(this.config.name, {
+        position: { x: this.entity.x, y: this.entity.y },
+        persist: true,
+        scatter: true,
+      });
+
+      if (!this.sound) return;
+      AmbientSoundComponent.loops.add(this);
+    }
+
+    scene.tweens.add({
+      targets: this.gain,
+      value: 1,
+      duration: CROSSFADE_DURATION,
+    });
+  }
+
+  private _stop(): void {
+    if (!this.sound) return;
+
+    const scene = this.entity.scene;
+    scene.tweens.killTweensOf(this.gain);
+    scene.tweens.add({
+      targets: this.gain,
+      value: 0,
+      duration: CROSSFADE_DURATION,
+      onComplete: () => this._release(),
+    });
+  }
+
+  private _release(): void {
+    AmbientSoundComponent.loops.delete(this);
+    this.sound?.stop();
+    this.sound?.destroy();
+    this.sound = null;
   }
 
   update(): void {}
@@ -64,13 +96,10 @@ export class AmbientSoundComponent extends Component {
   }
 
   detach(): void {
-    AmbientSoundComponent.loops.delete(this);
     this.timer?.destroy();
     this.timer = undefined;
     this.entity.scene?.tweens.killTweensOf(this.gain);
-    this.sound?.stop();
-    this.sound?.destroy();
-    this.sound = null;
+    this._release();
   }
 
   private _schedule(): void {

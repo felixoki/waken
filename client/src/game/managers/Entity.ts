@@ -137,6 +137,16 @@ export class EntityManager {
     if (fresh) this.fresh.add(config.id);
   }
 
+  run(id: string, running: boolean): void {
+    const queued = this.queue.find((config) => config.id === id);
+    if (queued) queued.running = running;
+
+    this.entities
+      .get(id)
+      ?.getComponent<AmbientSoundComponent>(ComponentName.AMBIENT_SOUND)
+      ?.setRunning(running);
+  }
+
   animate(id: string, playing: boolean): void {
     const queued = this.queue.find((config) => config.id === id);
     if (queued) queued.playing = playing;
@@ -272,6 +282,11 @@ export class EntityManager {
       entity.getComponent(ComponentName.PICKABLE)
     )
       vfx.shaders.jump(entity);
+
+    if (config.running)
+      entity
+        .getComponent<AmbientSoundComponent>(ComponentName.AMBIENT_SOUND)
+        ?.setRunning(true);
 
     if (config.playing)
       entity

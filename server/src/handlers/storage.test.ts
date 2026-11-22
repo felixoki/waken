@@ -6,6 +6,7 @@ import { World } from "../World";
 import {
   EntityConfig,
   EntityName,
+  Event,
   Item,
   PlayerConfig,
   SlotType,
@@ -118,7 +119,7 @@ describe("storage split", () => {
 });
 
 describe("storage drive", () => {
-  test("the hopper turns the sails while milling and stops them when done", () => {
+  test("the hopper runs and turns the sails while milling, and stops both when done", () => {
     const hopper = {
       id: "hopper",
       name: EntityName.MILL_HOPPER,
@@ -134,22 +135,30 @@ describe("storage drive", () => {
     } as unknown as World;
 
     const { entity } = handlers.broadcast;
-    const animated: boolean[] = [];
+    const sent: [Event, string, boolean][] = [];
     handlers.broadcast.entity = ((...args: unknown[]) => {
-      animated.push((args[3] as { playing: boolean }).playing);
+      const data = args[3] as { id: string; playing?: boolean; running?: boolean };
+      sent.push([args[2] as Event, data.id, !!(data.playing ?? data.running)]);
     }) as typeof handlers.broadcast.entity;
 
     handlers.storage.drive(world, {} as never);
     assert.equal(sails.playing, true);
+    assert.equal(hopper.running, true);
 
     days = 2;
     handlers.storage.drive(world, {} as never);
     assert.equal(sails.playing, false);
+    assert.equal(hopper.running, false);
 
     handlers.storage.drive(world, {} as never);
     handlers.broadcast.entity = entity;
 
-    assert.deepEqual(animated, [true, false]);
+    assert.deepEqual(sent, [
+      [Event.ENTITY_RUN, "hopper", true],
+      [Event.ENTITY_ANIMATE, "sails", true],
+      [Event.ENTITY_RUN, "hopper", false],
+      [Event.ENTITY_ANIMATE, "sails", false],
+    ]);
   });
 });
 

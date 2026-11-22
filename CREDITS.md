@@ -30,6 +30,14 @@ License: commercial license from the asset pack; credit to pegonthetrack & ELVGa
 | `client/public/assets/sounds/misc/lever_pull.ogg` | `Metal Lever - Pull Down - 3.wav` (Traps & Mechanisms SFX Pack 1) | Mixed to mono, trimmed to 0.55 s, re-encoded as Opus |
 | `client/public/assets/sounds/misc/lever_push.ogg` | `Metal Lever - Pull Up - 2.wav` (Traps & Mechanisms SFX Pack 1) | Mixed to mono, trimmed to 0.7 s, re-encoded as Opus |
 | `client/public/assets/sounds/misc/portcullis.ogg` | `Mechanism Moving - 1.wav` (Traps & Mechanisms SFX Pack 1) | Mixed to mono, trimmed to 1.3 s, re-encoded as Opus |
+| `client/public/assets/sounds/misc/millstone.ogg` | `Pestle & Mortar Grinding - 6.wav` (Brewing and Alchemy) | Mixed to mono, re-encoded as Opus |
+
+**RPG sounds** (library folder `jute-dh-rpgsounds`), author and source unconfirmed.
+License: unconfirmed; the pack has no licence file. Confirm before release.
+
+| File in game | Original | Changes |
+|---|---|---|
+| `client/public/assets/sounds/misc/forge.ogg` | `campfire_2.wav` | Mixed to mono, 0.5 s crossfaded loop seam, re-encoded as Opus |
 
 **Nature Ambient Pack Vol 1** by JC Sounds.
 Source: https://jcsounds.itch.io/natureambientsfxvol1 and https://opengameart.org/node/180349

@@ -536,6 +536,8 @@ export const sounds = {
       stops: [SoundName.LEVER_PULL],
     },
     [SoundName.PORTCULLIS]: { volume: 0.45, folder: "misc" },
+    [SoundName.FORGE]: { volume: 0.2, folder: "misc" },
+    [SoundName.MILLSTONE]: { volume: 0.25, folder: "misc" },
     [SoundName.DRINK]: { volume: 0.6, folder: "misc" },
     [SoundName.EQUIP]: { volume: 0.1, folder: "misc" },
     [SoundName.GRAB]: { volume: 0.05, folder: "misc" },

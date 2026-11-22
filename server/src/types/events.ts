@@ -197,6 +197,7 @@ export enum Event {
   ENTITY_ARRIVE = "entity_arrive",
   ENTITY_LEAVE = "entity_leave",
   ENTITY_ANIMATE = "entity_animate",
+  ENTITY_RUN = "entity_run",
 
   /** Dev */
   DEV_COMMAND = "dev_command",

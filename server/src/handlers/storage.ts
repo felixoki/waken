@@ -243,6 +243,18 @@ export const storage = {
         !!entity.converting &&
         !converter.ready(entity.converting.at, now, recipe);
 
+      if (!!entity.running !== running) {
+        entity.running = running;
+        handlers.broadcast.entity(
+          io,
+          world,
+          Event.ENTITY_RUN,
+          { id: entity.id, running },
+          entity.map,
+          world.chunks.getChunkByEntity(entity.id),
+        );
+      }
+
       for (const target of world.entities.all) {
         if (target.name !== recipe.drives || !!target.playing === running)
           continue;
@@ -631,6 +643,7 @@ export const storage = {
 
     const core = storage.unwrap(source.zone, value.source).core;
     const wrapped = storage.wrap(target.zone, core, type);
+    if (wrapped === undefined) return;
 
     if (
       target.zone === SlotZone.HOTBAR &&

@@ -63,6 +63,8 @@ export enum SoundName {
   LEVER_PULL = "lever_pull",
   LEVER_PUSH = "lever_push",
   PORTCULLIS = "portcullis",
+  FORGE = "forge",
+  MILLSTONE = "millstone",
   DRINK = "drink",
   EQUIP = "equip",
   GRAB = "grab",
@@ -171,6 +173,7 @@ export interface AmbientSoundConfig {
   name: SoundName;
   interval?: [number, number];
   loop?: boolean;
+  running?: boolean;
 }
 
 export interface AudioConfig {

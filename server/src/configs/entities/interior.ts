@@ -1817,6 +1817,10 @@ export const interior: Partial<Record<EntityName, EntityDefinition>> = {
       { name: ComponentName.HOVERABLE },
       { name: ComponentName.STORAGE, config: { slots: 8 } },
       {
+        name: ComponentName.AMBIENT_SOUND,
+        config: { name: SoundName.MILLSTONE, loop: true, running: true },
+      },
+      {
         name: ComponentName.CONVERTER,
         config: {
           inputs: [{ item: EntityName.WHEAT, quantity: 2 }],
@@ -1869,6 +1873,10 @@ export const interior: Partial<Record<EntityName, EntityDefinition>> = {
       { name: ComponentName.POINTABLE },
       { name: ComponentName.HOVERABLE },
       { name: ComponentName.STORAGE, config: { slots: 8 } },
+      {
+        name: ComponentName.AMBIENT_SOUND,
+        config: { name: SoundName.FORGE, loop: true },
+      },
       {
         name: ComponentName.CONVERTER,
         config: {

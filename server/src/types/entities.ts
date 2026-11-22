@@ -94,6 +94,7 @@ export interface EntityConfig {
   placement?: string;
   converting?: { at: number; amount: number };
   playing?: boolean;
+  running?: boolean;
 }
 
 export interface SpawnerConfig {
