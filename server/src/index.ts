@@ -7,9 +7,11 @@ import { SERVER_PORT, WORLD_ID } from "./server.js";
 import {
   AUTOSAVE_INTERVAL,
   HEARTBEAT_INTERVAL,
+  MAX_PLAYERS,
   MAX_TICK_DELTA,
   RESTORE_RETRIES,
   TICK_RATE,
+  WORLD_FULL,
 } from "./globals.js";
 import { World } from "./World.js";
 import { handlers } from "./handlers/index.js";
@@ -66,6 +68,12 @@ intervals.push(
   setInterval(() => {
     if (io.engine.clientsCount > 0) process.send?.({ type: "heartbeat" });
   }, HEARTBEAT_INTERVAL),
+);
+
+io.use((_socket, next) =>
+  next(
+    io.of("/").sockets.size >= MAX_PLAYERS ? new Error(WORLD_FULL) : undefined,
+  ),
 );
 
 io.on("connection", (socket) => {

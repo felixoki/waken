@@ -5,6 +5,8 @@ export const VERSION = "0.0.1";
 export const HEARTBEAT_INTERVAL = 30_000;
 export const WORLD_INACTIVITY_TIMEOUT = 5 * 60 * 1000;
 export const MAX_WORLDS = 16;
+export const MAX_PLAYERS = 8;
+export const WORLD_FULL = "World is full";
 
 /** World */
 export const GAME_WIDTH = 640;

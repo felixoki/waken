@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import SocketManager from "../game/managers/Socket";
 import { tryCatch } from "@server/utils/tryCatch";
-import { VERSION } from "@server/globals";
+import { VERSION, WORLD_FULL } from "@server/globals";
 import { MenuOverlay } from "./MenuOverlay";
 import { useMenuAmbience } from "./useMenuAmbience";
 import { GlassTitle } from "./GlassTitle";
@@ -258,7 +258,12 @@ export function Menu({ ready }: { ready: () => void }) {
       setConnected(true);
     };
 
-    const onError = () => abort("Couldn't reach the world server");
+    const onError = (error: Error) =>
+      abort(
+        error.message === WORLD_FULL
+          ? WORLD_FULL
+          : "Couldn't reach the world server",
+      );
 
     const timeout = setTimeout(() => abort("Connection timed out"), 10000);
 
