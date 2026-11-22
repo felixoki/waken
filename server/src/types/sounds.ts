@@ -58,6 +58,8 @@ export enum SoundName {
   LAKE = "lake",
   WATERFALL = "waterfall",
   DOOR = "door",
+  DREAM_ENTER = "dream_enter",
+  DREAM_EXIT = "dream_exit",
   DRINK = "drink",
   EQUIP = "equip",
   GRAB = "grab",

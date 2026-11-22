@@ -1228,8 +1228,13 @@ export class MainScene extends Phaser.Scene {
           const config = data.players.find((p) => p.id === localId);
 
           if (config) {
+            const from = this.managers.players.player?.map;
             this.scene.bringToTop(data.map);
             handlers.player.swap(config, this);
+            if (from && !configs.maps[from].isInstanced)
+              this.managers.sound.play.sfx(SoundName.DREAM_ENTER, {
+                direct: true,
+              });
           } else scene.scene.sleep();
 
           data.players
