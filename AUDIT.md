@@ -194,7 +194,8 @@ Silent actions:
   - `S2.24a` ✅ f226f4d Spike trap plays one of three Trap variants at its position when tripped (`TrapConfig.sound`).
   - `S2.24b` ✅ 9d0081b Chest plays Treasure Chest Open and Close Drawer 1 at its position (`StorageConfig.sound`). The inventory panel stays silent while a storage with its own sound is open, so Tab still plays the inventory sounds.
   - `S2.24c` ✅ 2359c08 Lever plays Metal Lever Pull Down 3 and Pull Up 2; both portcullis doors play Mechanism Moving 1 (Traps & Mechanisms 1) at their position, the temple door at 0.85× (`SwitchConfig.sound`). Doors loading already open stay silent.
-  - `S2.24d` ☐ Forge and mill working loop.
+  - `S2.24d` ✅ b90d8a9 Forge loops jute `campfire_2` (licence unconfirmed, see CREDITS.md). The millstone grinds quietly inside the windmill while the hopper runs (`ENTITY_RUN`, `AmbientSoundConfig.running`).
+  - `S2.24e` ☐ Windmill sails turning (on the source list). Rejected: Moving Wheel 1, Mechanism Moving 3.
 - `S2.25` ◐ 2026-11-19 🟨 Mined-out rock crumble (`Main.ts:460` only gates `FELLABLE`). Troll rock and mud throw and impact (`Throwing.ts`). Wanderer and grandmother dash. Grouse, villain and dragon flight.
   - `S2.25a` ✅ a90aff6 Mined-out rocks reuse `RUIN_BREAK`.
   - `S2.25b` ✅ a90aff6 Troll throw: Fantasy SFX sword swing at 0.7× (`THROW`); rock and mud both land with CoMiGo's Impact 01 (`ROCK_IMPACT`).
@@ -257,6 +258,7 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Landing thud on a jump (S2.39b). Rejected: GS2 Fall 1-2, Dirt Footstep 1, jute fall.
 - Rake or soil scrape for sowing (S2.39b). Rejected: Dirt Footstep 4, 5, 7, Grass Footstep 1-2.
 - Lying down in and getting up from bed: blanket or bedding rustle (S2.22c). Rejected: Equip Armour 1 and 3.
+- Windmill sails turning: wooden creak and whoosh (S2.24e). Rejected: Moving Wheel 1, Mechanism Moving 3.
 
 ---
 
