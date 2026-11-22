@@ -87,7 +87,7 @@ export const player = {
       const respawn =
         !!savedMap && (!configs.maps[savedMap] || configs.maps[savedMap].isInstanced);
       const mapId = respawn || !savedMap ? map.id : savedMap;
-      const isAuthority = !world.authority.get(mapId);
+      const isAuthority = handlers.authority.vacant(world, mapId);
       const restored = handlers.player.restore(saved, Date.now());
 
       player = {
@@ -448,7 +448,7 @@ export const player = {
       ? world.parties.getByPlayerId(playerId)?.id
       : undefined;
 
-    const isAuthority = !world.authority.get(to, toPartyId);
+    const isAuthority = handlers.authority.vacant(world, to, toPartyId);
 
     world.players.update(playerId, {
       map: to,

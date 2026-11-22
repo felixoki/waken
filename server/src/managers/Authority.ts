@@ -1,7 +1,13 @@
 import { MapName, PlayerConfig } from "../types";
 
+export interface AuthorityHold {
+  playerId: string;
+  map: MapName;
+  partyId?: string;
+}
+
 export class AuthorityManager {
-  private authorities = new Map<string, string>();
+  private authorities = new Map<string, AuthorityHold>();
 
   key(map: MapName, partyId?: string): string {
     return partyId ? `${map}:${partyId}` : map;
@@ -12,15 +18,19 @@ export class AuthorityManager {
   }
 
   get(map: MapName, partyId?: string): string | undefined {
-    return this.authorities.get(this.key(map, partyId));
+    return this.authorities.get(this.key(map, partyId))?.playerId;
   }
 
   set(map: MapName, playerId: string, partyId?: string): void {
-    this.authorities.set(this.key(map, partyId), playerId);
+    this.authorities.set(this.key(map, partyId), { playerId, map, partyId });
   }
 
   clear(map: MapName, partyId?: string): void {
     this.authorities.delete(this.key(map, partyId));
+  }
+
+  all(): AuthorityHold[] {
+    return [...this.authorities.values()];
   }
 
   successor(

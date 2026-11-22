@@ -49,6 +49,11 @@ export function registerHandlers(io: Server, socket: Socket, world: World) {
       handler: (data: Input) => handlers.player.input(data, socket, io, world),
     },
     {
+      event: Event.PLAYER_VISIBILITY,
+      handler: (hidden: boolean) =>
+        handlers.authority.visibility(io, socket, world, !!hidden),
+    },
+    {
       event: Event.PLAYER_FALL,
       handler: () => handlers.player.fall(socket, io, world),
     },

@@ -44,6 +44,7 @@ export interface PlayerConfig {
   mana: number;
   maxMana: number;
   isAuthority: boolean;
+  isHidden?: boolean;
   isDead: boolean;
   locked?: string;
   sleep?: SleepState;

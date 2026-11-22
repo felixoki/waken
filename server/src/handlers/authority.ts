@@ -1,4 +1,4 @@
-import { Server } from "socket.io";
+import { Server, Socket } from "socket.io";
 import { Event, MapName, PlayerConfig } from "../types";
 import { World } from "../World";
 
@@ -19,8 +19,10 @@ export const authority = {
       const prev = world.players.get(prevId);
 
       if (prev) {
-        io.sockets.sockets.get(prev.socketId)?.leave(room);
+        const socket = io.sockets.sockets.get(prev.socketId);
+        socket?.leave(room);
         world.players.update(prevId, { isAuthority: false });
+        if (prev.map === map) socket?.emit(Event.PLAYER_AUTHORITY, false);
       }
     }
 
@@ -55,7 +57,10 @@ export const authority = {
   ): string | undefined => {
     if (world.authority.get(map, partyId) !== fromId) return undefined;
 
-    const next = candidates.find((p) => p.id !== fromId)?.id;
+    const next = (
+      candidates.find((p) => p.id !== fromId && !p.isHidden) ??
+      candidates.find((p) => p.id !== fromId)
+    )?.id;
 
     if (next) {
       authority.assign(io, world, map, next, partyId);
@@ -64,6 +69,53 @@ export const authority = {
 
     authority.release(io, world, map, partyId);
     return undefined;
+  },
+
+  instance: (world: World, map: MapName, partyId?: string): PlayerConfig[] =>
+    partyId
+      ? (
+          world.parties.get(partyId)?.members ??
+          world.sublevels.occupants(partyId)
+        )
+          .map((id) => world.players.get(id))
+          .filter((p): p is PlayerConfig => !!p && p.map === map)
+      : world.players.getByMap(map),
+
+  vacant: (world: World, map: MapName, partyId?: string): boolean => {
+    const holderId = world.authority.get(map, partyId);
+    return !holderId || !!world.players.get(holderId)?.isHidden;
+  },
+
+  visibility: (io: Server, socket: Socket, world: World, hidden: boolean) => {
+    const player = world.players.getBySocketId(socket.id);
+    if (!player) return;
+
+    const playerId = player.id;
+
+    world.players.update(playerId, { isHidden: hidden });
+
+    for (const hold of world.authority.all()) {
+      if (hold.map !== player.map) continue;
+
+      if (hidden && hold.playerId === playerId) {
+        const next = authority
+          .instance(world, hold.map, hold.partyId)
+          .find((p) => p.id !== playerId && !p.isHidden);
+
+        if (next) authority.assign(io, world, hold.map, next.id, hold.partyId);
+        continue;
+      }
+
+      if (
+        !hidden &&
+        hold.playerId !== playerId &&
+        world.players.get(hold.playerId)?.isHidden &&
+        authority
+          .instance(world, hold.map, hold.partyId)
+          .some((p) => p.id === playerId)
+      )
+        authority.assign(io, world, hold.map, playerId, hold.partyId);
+    }
   },
 
   release: (io: Server, world: World, map: MapName, partyId?: string) => {

@@ -17,6 +17,7 @@ export enum Event {
   PLAYER_TRANSITION = "player_transition",
   PLAYER_TRANSITION_DENIED = "player_transition_denied",
   PLAYER_AUTHORITY = "player_authority",
+  PLAYER_VISIBILITY = "player_visibility",
   PLAYER_HURT = "player_hurt",
   PLAYER_DEATH = "player_death",
   PLAYER_REVIVE = "player_revive",

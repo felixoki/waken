@@ -386,6 +386,14 @@ export class MainScene extends Phaser.Scene {
       player.isAuthority = data;
     });
 
+    this.game.events.on(Phaser.Core.Events.HIDDEN, () =>
+      this.managers.socket.emit(Event.PLAYER_VISIBILITY, true),
+    );
+
+    this.game.events.on(Phaser.Core.Events.VISIBLE, () =>
+      this.managers.socket.emit(Event.PLAYER_VISIBILITY, false),
+    );
+
     this.game.events.on(Event.PLAYER_INPUT, (data: Input) => {
       const player = this.managers.players.player;
       if (!player?.isTransitioning)
