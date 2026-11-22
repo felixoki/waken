@@ -80,9 +80,6 @@ export const config: Phaser.Types.Core.GameConfig = {
     target: 120,
   },
   callbacks: {
-    /**
-     * We should introduce a loader for this
-     */
     postBoot: (game) => {
       const renderer = game.renderer as Phaser.Renderer.WebGL.WebGLRenderer;
       renderer.pipelines.addPostPipeline(PipelineName.OUTLINE, OutlinePipeline);

@@ -41,8 +41,6 @@ float fbm(vec2 p) {
 void main(void) {
   vec4 scene = texture2D(uMainSampler, outTexCoord);
 
-  /** Position relative to the centre, aspect-corrected and normalised so r = 1
-   * sits at the rim. Squeeze x so the storm reads as a tall column. */
   vec2 p = outTexCoord - uCenter;
   p.x *= resolution.x / resolution.y;
   p /= uRadius;
@@ -50,7 +48,6 @@ void main(void) {
 
   float r = length(p);
 
-  /** Cheap early-out for the vast majority of the screen. */
   if (r > 1.15 || uProgress <= 0.001) {
     gl_FragColor = scene;
     return;
@@ -58,36 +55,27 @@ void main(void) {
 
   float ang = atan(p.y, p.x);
 
-  /** Differential swirl: tighter rotation toward the core, spinning in time. */
   float swirl = uProgress * (2.6 / (r + 0.22)) - uTime * 2.0;
   float angS = ang + swirl;
 
-  /** Sample the storm on a circle so the noise wraps seamlessly around 2*PI
-   * (sampling on raw ang leaves an atan2 branch-cut seam on the left). The
-   * ring radius grows with r to add variation along the column. */
   vec2 dir = vec2(cos(angS), sin(angS));
   vec2 sp = dir * (1.6 + r * 2.4) + vec2(uTime * 0.3, -uTime * 1.6);
   float warp = fbm(sp + uTime * 0.4);
   float storm = fbm(sp + warp);
 
-  /** Radial profile: dense bright core fading to nothing at the rim. */
   float core = smoothstep(1.0, 0.05, r);
   float body = core * (0.35 + 0.85 * storm);
 
-  /** White-hot fusion flash at the core, strongest at peak progress. */
   float hot = pow(core, 5.0) * uProgress * uProgress;
 
-  /** Colour ramp: indigo -> violet -> electric blue -> cyan -> white. */
   vec3 col = mix(vec3(0.16, 0.08, 0.42), vec3(0.42, 0.18, 0.85), storm);
   col = mix(col, vec3(0.18, 0.55, 1.0), smoothstep(0.25, 0.75, core));
   col = mix(col, vec3(0.65, 0.95, 1.0), smoothstep(0.7, 1.0, core) * 0.7);
   col += hot * vec3(1.0, 0.96, 0.92) * 1.2;
 
-  /** Storm body gated by the envelope, with a soft outer edge. */
   float a = clamp(body * uProgress, 0.0, 1.0);
   a *= smoothstep(1.15, 0.5, r);
 
-  /** Add the storm over the scene (additive glow), dimmed overall. */
   gl_FragColor = scene + vec4(col * a * 0.6, 0.0);
 }
 `;

@@ -365,9 +365,6 @@ export const combat = {
     },
   },
 
-  /**
-   * @todo We should refactor this and split it up
-   */
   hit: (data: Hit, socket: Socket, io: Server, world: World) => {
     const players = world.players;
     const entities = world.entities;

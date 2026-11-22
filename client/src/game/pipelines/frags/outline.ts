@@ -6,11 +6,11 @@ const frag = `\
 #endif
 precision highmedp float;
 
-// Scene buffer
+/** Scene buffer */
 uniform sampler2D uMainSampler; 
 varying vec2 outTexCoord;
 
-// Effect parameters
+/** Effect parameters */
 uniform vec2 texSize;
 uniform float thickness;
 uniform vec3 outlineColor;

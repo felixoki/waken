@@ -575,7 +575,6 @@ export class MainScene extends Phaser.Scene {
         const entity = this.managers.entities.entities.get(data.id);
         if (!entity) return;
 
-        /** @todo Introduce a handler */
         if (data.felled) {
           const { scene, x, y } = entity;
           if (data.swarm)

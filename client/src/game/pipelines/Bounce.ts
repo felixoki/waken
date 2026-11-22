@@ -48,21 +48,17 @@ export class BouncePipeline extends MultiPipeline {
         void main() {
           vec2 position = inPosition;
           
-          // Calculate bounce effect using global time
           float elapsed = current_time - bounce_start_time;
           
           if (elapsed > 0.0 && elapsed < 2000.0) {
-            // Apply bounce based on vertex Y position (top vertices move more)
-            float normalizedY = inTexCoord.y; // 0 at top, 1 at bottom
-            float vertexFactor = 1.0 - normalizedY; // Top vertices = 1, bottom = 0
+            float normalizedY = inTexCoord.y;
+            float vertexFactor = 1.0 - normalizedY;
             
-            // Damped oscillation
             float decay = exp(-bounce_damping * elapsed / 1000.0);
             float wave = sin(elapsed * bounce_speed * bounce_frequency / 1000.0 + bounce_phase);
             float displacement = bounce_amplitude * wave * decay * vertexFactor;
             
-            // Apply horizontal displacement (sway effect)
-            position.x += displacement * 100.0; // Scale for visible effect
+            position.x += displacement * 100.0;
           }
           
           gl_Position = uProjectionMatrix * vec4(position, 1.0, 1.0);
@@ -73,7 +69,6 @@ export class BouncePipeline extends MultiPipeline {
           outTintEffect = inTintEffect;
         }
       `,
-      // Don't specify fragShader - use default MultiPipeline fragment shader
     });
   }
 
@@ -119,15 +114,6 @@ const slots: Slot[] = Array.from({ length: BOUNCE_POOL_SIZE }, (_, i) => ({
 let cursor = 0;
 
 export const pool = {
-  /**
-   * Slots are registered once at boot, so handing one out is free. Bounces
-   * landing within `tolerance` of a slot share its wave; anything later takes
-   * the next slot round-robin.
-   *
-   * `startTime` is deliberately not refreshed on a match: rolling it forward
-   * would funnel every bounce into one slot and re-trigger it forever, so
-   * reeds already riding that wave would never settle.
-   */
   acquire(startTime: number, tolerance = 200): string {
     for (const slot of slots)
       if (Math.abs(slot.startTime - startTime) < tolerance) return slot.name;

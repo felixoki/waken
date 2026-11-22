@@ -99,7 +99,6 @@ float rain(vec2 uv, float t, float intensity) {
     vec2 st = uv * (rainScale * (24.0 + fi * 12.0));
     st.x += fi * 37.0;
 
-    /** Per-column random drives fall speed and phase so columns don't scroll in lockstep. */
     float col = floor(st.x);
     float cr = hash(vec2(col, fi + 1.0));
     st.y += t * rainSpeed * (5.0 + cr * 8.0) + cr * 90.0;
@@ -107,7 +106,6 @@ float rain(vec2 uv, float t, float intensity) {
     vec2 id = floor(st);
     vec2 f = fract(st);
 
-    /** Per-cell randoms scatter position, length and brightness of each drop. */
     float drop = step(
       1.0 - clamp(rainDensity * intensity, 0.0, 0.6),
       hash(id + fi * 7.0)
@@ -196,22 +194,22 @@ float rays(vec2 world) {
 void main(void) {
   vec4 color = texture2D(uMainSampler, outTexCoord);
 
-  // --- Contrast ---
+  /** Contrast */
   vec3 graded = mix(vec3(0.5), color.rgb, contrast);
 
-  // --- Saturation ---
+  /** Saturation */
   float luma = dot(graded, vec3(0.299, 0.587, 0.114));
   graded = mix(vec3(luma), graded, saturation);
 
-  // --- Cool tint ---
+  /** Cool tint */
   graded.r -= coolness * 0.02;
   graded.g += coolness * 0.005;
   graded.b += coolness * 0.025;
 
-  // --- Brightness ---
+  /** Brightness */
   graded *= brightness;
 
-  // --- Wetness ---
+  /** Wetness */
   if (wetness > 0.0) {
     float wl = dot(graded, vec3(0.299, 0.587, 0.114));
     graded = mix(vec3(wl), graded, 1.0 + wetness * 0.14);
@@ -221,7 +219,7 @@ void main(void) {
   vec2 screen = vec2(outTexCoord.x, 1.0 - outTexCoord.y);
   vec2 world = cameraScroll + (screen * resolution) / cameraZoom;
 
-  // --- Cloud shadows ---
+  /** Cloud shadows */
   float cover = 0.0;
 
   if (cloudStrength > 0.0) {
@@ -229,7 +227,7 @@ void main(void) {
     graded = mix(graded, graded * cloudColor, cover * cloudStrength);
   }
 
-  // --- Fog wisps ---
+  /** Fog wisps */
   if (fogStrength > 0.0) {
     vec2 uv = world * fogScale * 0.002;
     float f = fbm(uv + vec2(time * fogSpeed, time * fogSpeed * 0.5));
@@ -238,7 +236,7 @@ void main(void) {
     graded = mix(graded, fogColor, f * fogStrength);
   }
 
-  // --- Sun rays ---
+  /** Sun rays */
   if (rayStrength > 0.0) {
     float lit = rays(world) * rayStrength * (1.0 - cover);
 
@@ -246,23 +244,23 @@ void main(void) {
     graded = 1.0 - (1.0 - graded) * (1.0 - rayColor * lit * rayHaze);
   }
 
-  // --- Rain (world-anchored so camera movement doesn't alter apparent speed) ---
+  /** Rain */
   if (rainStrength > 0.0) {
     vec2 rainUv = vec2(world.x, -world.y) * 0.003;
     float r = rain(rainUv, rainClock, rainStrength);
     graded += r * min(rainStrength, 1.5) * 0.12;
   }
 
-  // --- Snow (world-anchored, snapped to world pixels) ---
+  /** Snow */
   if (snowStrength > 0.0) {
     float f = snow(world, time);
     graded = mix(graded, snowColor, clamp(f, 0.0, 1.0) * min(snowStrength, 1.0));
   }
 
-  // --- Lightning ---
+  /** Lightning */
   graded = mix(graded, flashColor, flashStrength);
 
-  // --- Vignette ---
+  /** Vignette */
   vec2 center = outTexCoord - 0.5;
   float aspect = resolution.x / resolution.y;
   center.x *= aspect;
@@ -270,7 +268,7 @@ void main(void) {
   float vignette = smoothstep(vignetteRadius, vignetteRadius + 0.5, dist);
   graded *= 1.0 - vignette * vignetteStrength;
 
-  // --- Eclipse ---
+  /** Eclipse */
   float eclipse = smoothstep(eclipseRadius, eclipseRadius + eclipseSoftness, dist);
   graded *= 1.0 - eclipse * eclipseStrength;
 

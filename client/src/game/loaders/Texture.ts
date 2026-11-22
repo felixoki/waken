@@ -145,7 +145,7 @@ export class Texture {
     scene.load.tilemapTiledJSON(config.id, `assets/maps/${config.json}`);
 
     /**
-     * Tilesets and spritesheets - only load if not already loaded
+     * Tilesets and spritesheets
      */
     config.spritesheets.forEach((spritesheet) => {
       if (!scene.textures.exists(spritesheet.key))
