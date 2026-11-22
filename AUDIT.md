@@ -182,7 +182,9 @@ Silent actions:
   - `S2.21g` ✅ feb8d71 Butcher: Kenney knife slice, played as the knife is used.
 - `S2.22` ◐ 2026-11-09 🟨 Sleep, wake, Sleepwander enter and exit, villain cutscene. No boss music.
   - `S2.22a` ✅ f952ed7 Boss music: Woodland Music boss theme, intro loops through the conversation, main loop from the fight, outro after the kill.
-  - `S2.22b` ☐ Sleep, wake, Sleepwander enter and exit, villain cutscene sounds.
+  - `S2.22b` ✅ 3d03549 Sleepwander enter and exit: Magical Chime 2 and 1 (Brewing and Alchemy). `DREAM_ENTER` plays on arriving from a normal map; `DREAM_EXIT` replaces `DOOR` when leaving an instanced map, and the Lose jingle stops it on a wipe.
+  - `S2.22c` ☐ Sleep and wake (on the source list).
+  - `S2.22d` ✖ villain cutscene: the boss intro music already starts with it (S2.22a).
 - `S2.23` ◐ 2026-11-18 🟨 Errand hand-in, spell learn, build place and destroy. (Tier up and improvement play `ACHIEVEMENT` since S1.2.)
   - `S2.23a` ✅ 89295c6 Errand hand-in: Achievement - Trophy 18 (Universal Sound Effects), trimmed, on a new `ERRAND_FINISH` event.
   - `S2.23b` ☐ Spell learn. Rejected: Skill 1, Spell Buff 3 and 4, Buff Spell 3 (on the source list).
@@ -254,6 +256,7 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Tavern crowd: lively, fun, laughter (S2.30b). Rejected: Crowd Ambience 1-20 (mild talking).
 - Landing thud on a jump (S2.39b). Rejected: GS2 Fall 1-2, Dirt Footstep 1, jute fall.
 - Rake or soil scrape for sowing (S2.39b). Rejected: Dirt Footstep 4, 5, 7, Grass Footstep 1-2.
+- Lying down in and getting up from bed: blanket or bedding rustle (S2.22c). Rejected: Equip Armour 1 and 3.
 
 ---
 
