@@ -549,7 +549,7 @@ Animation bugs:
 - `S6.1` ✅ 71513ae 🟧 ✔ Bear and bellan `WARNING` has `frameCount 8`, but the sheet has 14 frames, so 3 directions play frames from the wrong rows (`animations.ts:82,89`).
 - `S6.2` ✅ 7df8833 🟧 Herbalist and blacksmith rows are ordered D, L, R, U instead of D, U, L, R, and the up row has 2 of 6 frames. Hidden today only by STAY.
 - `S6.3` ✖ not reproducible: the human cast is hidden behind the transform effect; dragon casts and flying use the dragon skin sheets 🟧 The Villain has CASTING and FLYING states with no sheets, so the boss freezes on its last frame while casting.
-- `S6.4` ✅ e1638bb 🟨 citizen12's right row faces left. citizen9 idle plays 6 of 12 frames. ~~Hexgeist casting is identical in all 4 directions.~~ (✖ no art for other directions) ~~Apprentice walking uses the idle sheet.~~ (✖ no walk art exists)
+- `S6.4` ✅ b3430a0 🟨 citizen12's right row faces left. citizen9 idle plays 6 of 12 frames. ~~Hexgeist casting is identical in all 4 directions.~~ (✖ no art for other directions) ~~Apprentice walking uses the idle sheet.~~ (✖ no walk art exists)
 - `S6.5` ☐ ⬜ Bookkeeper and helper1/2 have down only, which causes empty-anim warnings. About 22 NPCs have blank up, left and right idle rows, protected only by STAY: trim them or add a verifier rule.
 - `S6.6` ☐ ⬜ `beehive`, `bee`, `troll_throwing_rock` and `bog_troll_mud` are loaded with the default 64×64 frame, giving 0 frames.
 - `S6.7` ☐ ⬜ The player lantern is missing on run, jump and roll, so it pops in and out.
@@ -562,7 +562,7 @@ Missing polish:
 
 Maps:
 - `S6.12` ✅ f6c16d7 🟨 `verify:maps` fails on `generated-dungeon*.tmx` and `temple-generated.tmx`: mark them `reference` or delete them.
-- `S6.13` ☐ 🟨 Dead `Light` objects in blacksmith, glassblower, herbalist and village. `Key` and `Locked_door` in generated-dungeon.
+- `S6.13` ✅ 824b48c 🟨 Dead `Light` objects in blacksmith, glassblower, herbalist and village. ~~`Key` and `Locked_door` in generated-dungeon.~~ (✖ reference map, never loaded)
 - `S6.14` ☐ 🟨 `tavern.tmx:480-486`: 7 bottle tile-objects show in Tiled but not in game.
 - `S6.15` ✅ fefef26 🟨 (fixed by S5.25: Main preloads every map's sheets at boot, so load order no longer matters) The dungeon spawns rat, chicken, rooster and goat without loading their sheets. It works only because the village loaded the sheets first. (The tanner in the tavern is fixed in S3.36a; `schedules.test.ts` now checks scheduled entities.)
 - `S6.16` ✖ Felix's own map work, not tracked here 🟨 Visually unfinished: about 6 bare Isles islands (131 detail tiles across the whole map), the sparse Nether, large flat earth patches in the village, the empty windmill interior.
