@@ -595,7 +595,7 @@ Network and accounts: see S0.9, S0.13 and S0.14.
   - `S7.4b` ✖ deferred: a missing field reads as v0 later; add it with the first breaking save change Save version field.
   - `S7.4c` ✖ moved to the DEVLOG backlog Backups.
   - `S7.4d` ✖ not reachable: `clear` only targets the local `docker-compose.dev.yml`, and `server:deploy` ships only `./server/` `server:clear` truncates production.
-- `S7.5` ☐ 🟨 Corrupt Redis JSON crashes the world at boot (`load.ts:10`). No player cap. No crash reporter or log file.
+- `S7.5` ✅ 5d69f56 🟨 ~~Corrupt Redis JSON crashes the world at boot (`load.ts:10`).~~ (✖ not reachable: the keys are only written by an atomic `SETEX` of `JSON.stringify` with a 300 s TTL) No player cap (now `MAX_PLAYERS` 8, refused with "World is full"). ~~No crash reporter or log file.~~ (✖ pm2 logs the lobby and every world, forked with `stdio: inherit`; exit codes are S4.6)
 
 Electron:
 - `S7.6` ✖ deferred to release: set appBundleId before the first public build, sign only if shipping outside Steam 🟧 No signing or notarization, and no `appBundleId` (`forge.config.ts`).
