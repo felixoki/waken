@@ -607,7 +607,7 @@ Electron:
   - `S7.10a` ✅ f6c07df asar packaging.
   - `S7.10b` ✅ dd1e083 WebGL required: check before boot and show a message instead of crashing.
   - `S7.10c` ☐ Render at device pixels so integer zoom holds at 125% and 150% scaling (accepted: a wider view at those scales).
-  - `S7.10d` ☐ Hand authority to a visible player when the holder's window is hidden.
+  - `S7.10d` ✅ 5637008 Hand authority to a visible player when the holder's window is hidden.
 - `S7.11` ☐ ⬜ `tsconfig.electron.json` fails typecheck (`esModuleInterop`) and isn't in `npm run typecheck`. Package names mix "waking" and "client". Version 0.0.1 is never shown.
 - `S7.12` ✖ deferred to the UI pass: the font may change; bundle whichever font ships 🟧 Pixelify Sans loads from Google Fonts: offline it falls back to sans-serif, and it's a GDPR issue. Bundle it.
 - `S7.13` ☐ ⬜ No auto-update and no Steam integration at all. Felix: Steam is the target, done later.
