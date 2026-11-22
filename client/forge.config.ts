@@ -10,8 +10,11 @@ const config: ForgeConfig = {
     icon: "./public/assets/images/icon",
   },
   makers: [
-    new MakerSquirrel({ name: "Waken" }),
-    new MakerDMG({ name: "Waken" }),
+    new MakerSquirrel({
+      name: "Waken",
+      setupIcon: "./public/assets/images/icon.ico",
+    }),
+    new MakerDMG({ name: "Waken", icon: "./public/assets/images/icon.icns" }),
     new MakerZIP({}, ["darwin", "win32"]),
   ],
   plugins: [

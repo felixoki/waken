@@ -10,10 +10,14 @@ function createWindow() {
     height: 720,
     resizable: false,
     useContentSize: true,
+    show: false,
+    backgroundColor: "#000000",
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),
     },
   });
+
+  mainWindow.once("ready-to-show", () => mainWindow.show());
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:\/\//.test(url)) shell.openExternal(url);
