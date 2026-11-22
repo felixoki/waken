@@ -601,7 +601,7 @@ Electron:
 - `S7.6` ✖ deferred to release: set appBundleId before the first public build, sign only if shipping outside Steam 🟧 No signing or notarization, and no `appBundleId` (`forge.config.ts`).
 - `S7.7` ✅ e6eeda6 🟨 `productName` is missing, so user data, including the player UUID, lives under "client". Set it before release or identities get orphaned.
 - `S7.8` ✅ d81a0d0 🟨 ~~The default menu ships, so DevTools are reachable in production.~~ (✖ cheating not a concern) No `setWindowOpenHandler`, so credit links open Electron windows. ~~No CSP. The `webPreferences` aren't pinned.~~
-- `S7.9` ☐ 🟨 The installers use the default icon (no Squirrel `setupIcon`, no DMG icon). There's a white flash before mount (no `backgroundColor` or `ready-to-show`). No favicon.
+- `S7.9` ✅ 07021bc 🟨 The installers use the default icon (no Squirrel `setupIcon`, no DMG icon). There's a white flash before mount (no `backgroundColor` or `ready-to-show`). No favicon.
 - `S7.10` ☐ 🟨 No asar. `Phaser.AUTO` crashes without WebGL. Zoom ignores DPR, so 125% and 150% scaling shimmer. A minimized authority client stops simulating AI for everyone.
 - `S7.11` ☐ ⬜ `tsconfig.electron.json` fails typecheck (`esModuleInterop`) and isn't in `npm run typecheck`. Package names mix "waking" and "client". Version 0.0.1 is never shown.
 - `S7.12` ✖ deferred to the UI pass: the font may change; bundle whichever font ships 🟧 Pixelify Sans loads from Google Fonts: offline it falls back to sans-serif, and it's a GDPR issue. Bundle it.
