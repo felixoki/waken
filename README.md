@@ -18,28 +18,61 @@ npm install
 
 This installs dependencies for both client and server workspaces.
 
-### 2. Run development servers
+### 2. Start Postgres and Redis
+
+```bash
+docker compose -f docker-compose.dev.yml up -d
+```
+
+The lobby creates and migrates the schema itself on start.
+
+### 3. Run development servers
 
 ```bash
 npm run dev
 ```
 
-This runs both the server (port 3001) and client (port 3000) concurrently.
+This runs the lobby (port 3100) and the client (port 3000) concurrently. The lobby spawns each world on its own port from 3001 upward.
 
 Alternatively, run them separately:
 
 ```bash
-# Terminal 1 - Server
+# Terminal 1 - Lobby
 npm run dev:server
 
 # Terminal 2 - Client
 npm run dev:client
 ```
 
+For the desktop app instead of the browser client:
+
+```bash
+npm run dev:desktop
+```
+
+## Checks
+
+```bash
+npm run typecheck
+npm test
+npm run verify:story
+npm run verify:maps
+npm run setup:python     # once, for the two Python checks below
+npm run verify:sheets
+npm run verify:tiles
+```
+
 ## Building for production
 
 ```bash
-npm run build
+npm run build            # Browser client
+npm run build:desktop    # Desktop installers
+```
+
+## Local database
+
+```bash
+npm run clear            # Wipe all worlds and players
 ```
 
 ## Server commands
@@ -49,7 +82,10 @@ npm run server:deploy    # Deploy to production
 npm run server:connect   # SSH into server
 npm run server:logs      # View logs
 npm run server:status    # Check status
+npm run server:health    # Check the lobby responds
 npm run server:restart   # Restart server
+npm run server:stop      # Stop server
+npm run server:clear     # Wipe all worlds and players on production
 ```
 
 ## Client target
