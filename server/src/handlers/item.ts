@@ -274,6 +274,14 @@ export const item = {
     }
   },
 
+  sort: (socket: Socket, world: World) => {
+    const player = world.players.getBySocketId(socket.id);
+    if (!player) return;
+
+    player.inventory = handlers.storage.sort(player.inventory);
+    socket.emit(Event.INVENTORY_SYNC, player.inventory);
+  },
+
   drop: (
     data: { index: number; quantity?: number; zone?: SlotZone },
     socket: Socket,

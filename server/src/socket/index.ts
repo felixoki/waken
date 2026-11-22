@@ -149,6 +149,10 @@ export function registerHandlers(io: Server, socket: Socket, world: World) {
         handlers.taming.solidify(data, socket, io, world),
     },
     {
+      event: Event.INVENTORY_SORT,
+      handler: () => handlers.item.sort(socket, world),
+    },
+    {
       event: Event.ITEM_DROP,
       handler: (data: {
         index: number;

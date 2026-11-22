@@ -222,6 +222,12 @@ export function Inventory() {
           );
         })}
       </ul>
+      <button
+        onClick={() => EventBus.emit(Event.INVENTORY_SORT)}
+        className="mt-2 text-sm text-white/50 hover:text-white transition-colors"
+      >
+        Sort
+      </button>
 
       {menu && (
         <ContextMenu

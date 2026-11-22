@@ -24,6 +24,10 @@ import { converter } from "../story/converter.js";
 
 const DRIVERS = new Map<EntityName, ConverterConfig>();
 
+const ORDER = new Map(
+  Object.keys(configs.entities).map((name, i) => [name as EntityName, i]),
+);
+
 for (const [name, definition] of Object.entries(configs.entities)) {
   const component = definition?.components.find(
     (c) => c.name === ComponentName.CONVERTER,
@@ -57,6 +61,23 @@ export const storage = {
       result[empty] = { ...item, quantity: remaining };
 
     return result;
+  },
+
+  sort(slots: (Item | null)[]): (Item | null)[] {
+    const items = slots
+      .filter((s): s is Item => !!s)
+      .sort(
+        (a, b) =>
+          (ORDER.get(a.name) ?? Infinity) - (ORDER.get(b.name) ?? Infinity) ||
+          a.name.localeCompare(b.name) ||
+          (a.soul ?? "").localeCompare(b.soul ?? "") ||
+          b.quantity - a.quantity,
+      );
+
+    return items.reduce<(Item | null)[]>(
+      (result, item) => storage.add(result, item),
+      slots.map(() => null),
+    );
   },
 
   remove(slots: (Item | null)[], item: Item): (Item | null)[] {

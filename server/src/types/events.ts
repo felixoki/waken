@@ -93,6 +93,7 @@ export enum Event {
   HOTBAR_SELECT = "hotbar_select",
   SLOT_MOVE = "slot:move",
   INVENTORY_SYNC = "inventory:sync",
+  INVENTORY_SORT = "inventory:sort",
   HOTBAR_SYNC = "hotbar:sync",
   ROBE_SYNC = "robe:sync",
   PLAYER_ROBE = "player_robe",

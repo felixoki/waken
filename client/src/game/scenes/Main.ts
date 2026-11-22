@@ -1024,6 +1024,10 @@ export class MainScene extends Phaser.Scene {
       this.managers.socket.emit(Event.ITEM_SOLIDIFY, data);
     });
 
+    EventBus.on(Event.INVENTORY_SORT, () => {
+      this.managers.socket.emit(Event.INVENTORY_SORT);
+    });
+
     EventBus.on(
       Event.ITEM_DROP,
       (data: { index: number; quantity?: number; zone?: SlotZone }) => {

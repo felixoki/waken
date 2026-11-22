@@ -16,6 +16,7 @@ import {
   SpellName,
 } from "../types";
 import { MAX_STACK } from "../globals";
+import { configs } from "../configs";
 import { redis } from "../db/redis";
 import { pg } from "../db/postgres";
 
@@ -368,5 +369,59 @@ describe("storage move across zones", () => {
     move(inv(0), inv(0));
 
     assert.deepEqual(player.inventory, [wood(5), null]);
+  });
+});
+
+describe("storage.sort", () => {
+  const order = Object.keys(configs.entities);
+  const potion: Item = {
+    name: EntityName.POTION6,
+    quantity: 1,
+    stackable: true,
+  };
+
+  test("merges stacks and keeps the slot count", () => {
+    const sorted = handlers.storage.sort([
+      wood(30),
+      null,
+      stone(1),
+      wood(40),
+      null,
+    ]);
+
+    assert.equal(sorted.length, 5);
+    assert.equal(
+      sorted
+        .filter((s) => s?.name === EntityName.WOOD)
+        .reduce((n, s) => n + s!.quantity, 0),
+      70,
+    );
+    assert.ok(
+      sorted
+        .filter((s) => s?.name === EntityName.WOOD)
+        .every((s) => s!.quantity <= MAX_STACK),
+    );
+    assert.deepEqual(sorted.slice(-2), [null, null]);
+  });
+
+  test("orders by config position and puts empties last", () => {
+    const sorted = handlers.storage.sort([null, potion, wood(3), stone(1)]);
+    const names = sorted.filter((s): s is Item => !!s).map((s) => s.name);
+
+    assert.deepEqual(
+      names,
+      [...names].sort((a, b) => order.indexOf(a) - order.indexOf(b)),
+    );
+    assert.equal(sorted[3], null);
+  });
+
+  test("keeps souls apart", () => {
+    const sorted = handlers.storage.sort([
+      { ...stone(1), stackable: true, soul: EntityName.WOOD },
+      { ...stone(1), stackable: true, soul: EntityName.POTION6 },
+      null,
+    ]);
+
+    assert.equal(sorted.filter(Boolean).length, 2);
   });
 });
