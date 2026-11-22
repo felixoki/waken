@@ -64,10 +64,10 @@ Inventory, chest and crafter:
 - `S1.18` ✅ 5e5c3dc 🟨 Deposit with `index:-1` never merges into a partial stack, so it fails when the chest has no empty slot (`storage.ts:302`).
 - `S1.19` ✅ 76c64bf 🟨 No quick transfer and no "Deposit all". "Take all" exists since S1.3. Shift-click is taken by the split window, so quick transfer needs another input (Valheim uses right-click). Done as double-click on a slot while a chest is open; a bulk "Deposit all" was decided against.
 - `S1.20` ✅ ee62b56 🟨 Crafter makes one at a time; no "craft N" or "craft max". Recipe tooltips don't show have/need (`Crafter.tsx:89`, `Item.tsx:375`).
-- `S1.21` ◐ 2026-11-22 ⬜ Drop and courier always take the whole stack. No sort. Dragging onto the world does nothing. Hotbar slots have no context menu.
+- `S1.21` ✅ split ⬜ Drop and courier always take the whole stack. No sort. Dragging onto the world does nothing. Hotbar slots have no context menu.
   - `S1.21a` ✅ 3eef2c5 Partial drop and courier: quantity from the split picker or a held split stack.
   - `S1.21b` ✅ ddd03b2 Dragging an item, or a held split stack, onto the world drops it.
-  - `S1.21c` ☐ Sort button: merge stacks, order by group then name, empties last.
+  - `S1.21c` ✅ 9a92db2 Sort button: merge stacks, order by group then name, empties last.
   - `S1.21d` ✖ consume and learn are inventory-only by design; drop from the hotbar is covered by S1.21b Hotbar context menu.
 - `S1.22` ☐ ⬜ Every `STORAGE_SYNC` re-fires `STORAGE_OPEN`, so slots flash empty (`Main.ts:940`, `Storage.tsx:14`).
 - `S1.23` ☐ ⬜ Inventory initialises 24 slots while `INVENTORY_SIZE` is 20 (`Inventory.tsx:23`). Disabled slots all register dnd id `""` (`Item.tsx:64`).
