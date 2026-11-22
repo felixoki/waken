@@ -3,22 +3,25 @@ import { redis } from "./redis.js";
 import { tryCatch } from "../utils/tryCatch.js";
 import {
   EconomyState,
+  EntityConfig,
   EntityName,
+  SavedPlayer,
+  TimeState,
   WeatherState,
   WorldStory,
 } from "../types/index.js";
 
-type PlayerData = {
+export type PlayerData = {
   playerId: string;
   position: { x: number; y: number };
   health: number;
-  data: Record<string, any>;
+  data: SavedPlayer;
 };
 
 type WorldState = {
-  entities: any[];
-  chunks: Record<string, any>;
-  time: Record<string, any>;
+  entities: EntityConfig[];
+  chunks: Record<string, never>;
+  time: TimeState;
   relics: [EntityName, string | null][];
   story: WorldStory;
   economy: EconomyState;

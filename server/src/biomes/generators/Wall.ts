@@ -344,11 +344,11 @@ export class WallGenerator {
       if (!tile) continue;
 
       const props = handlers.generation.parseProperties(tile.properties);
-      const pw = props.width ?? match.placement.width;
-      const ph = props.height ?? match.placement.height;
+      const pw = handlers.generation.numeric(props.width) ?? match.placement.width;
+      const ph = handlers.generation.numeric(props.height) ?? match.placement.height;
       const anchor = {
-        x: props.anchor_x ?? match.placement.anchor.x,
-        y: props.anchor_y ?? match.placement.anchor.y,
+        x: handlers.generation.numeric(props.anchor_x) ?? match.placement.anchor.x,
+        y: handlers.generation.numeric(props.anchor_y) ?? match.placement.anchor.y,
       };
       const baseTile = tile.id - anchor.y * columns - anchor.x;
 

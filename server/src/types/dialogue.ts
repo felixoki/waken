@@ -45,7 +45,7 @@ export enum DialogueEffectName {
 
 export interface DialogueEffect {
   name: DialogueEffectName;
-  params?: Record<string, any>;
+  params?: Record<string, string>;
 }
 
 export interface DialogueNode {

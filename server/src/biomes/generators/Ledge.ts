@@ -68,7 +68,7 @@ export class LedgeGenerator {
         if (!tile) continue;
 
         const props = handlers.generation.parseProperties(tile.properties);
-        const ph = props.height ?? match.placement.height;
+        const ph = handlers.generation.numeric(props.height) ?? match.placement.height;
         const baseTile = tile.id;
 
         data[idx] = firstgid + baseTile;

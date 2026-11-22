@@ -200,7 +200,7 @@ export class MapFactory {
 
         const layerDepth = rendersAbove ? 10000 + depth : depth;
 
-        if (render && texture)
+        if (render && typeof texture?.value === "string")
           this.createStaticLayer(
             scene,
             tilemap,
@@ -320,13 +320,13 @@ export class MapFactory {
 
           rect.setData("threshold", {
             tileY: tile.pixelY,
-            rendersAbove: rendersAbove.value,
+            rendersAbove: rendersAbove.value === true,
           });
 
           thresholds.push({
             body: rect,
             tileY: tile.pixelY,
-            rendersAbove: rendersAbove.value,
+            rendersAbove: rendersAbove.value === true,
             clearance:
               typeof tileClearance === "number" ? tileClearance : undefined,
           });

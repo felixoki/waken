@@ -1,6 +1,6 @@
 import { handlers } from "../../handlers";
 import { TilesetLoader } from "../../loaders/Tileset";
-import { EntityName, SurfaceName } from "../../types";
+import { EntityName, SurfaceName, TiledTileLayer, TiledTileset } from "../../types";
 import { configs } from "../../configs";
 import {
   DUNGEON_CANDLE_CLEARANCE,
@@ -286,7 +286,7 @@ export class MapBuilder {
      * Build fill layers
      */
     let layerId = 1;
-    const tiledLayers: any[] = [];
+    const tiledLayers: TiledTileLayer[] = [];
     const fillSeed = handlers.generation.hash(`${this.seed}-fill`);
 
     const fillOrder: TerrainName[] = [];
@@ -741,7 +741,7 @@ export class MapBuilder {
       new WallGenerator({ width, height }, this.loader).doors(
         this.config.walls,
         gid,
-        tiledLayers.find((l) => l.name === "walls").data,
+        tiledLayers.find((l) => l.name === "walls")!.data,
         doorsBelow,
       );
 
@@ -785,8 +785,8 @@ export class MapBuilder {
       new WallGenerator({ width, height }, this.loader).flatten(
         terrain,
         firstgids.get(this.config.walls)!,
-        tiledLayers.find((l) => l.name === "walls").data,
-        tiledLayers.find((l) => l.name === "walls_above").data,
+        tiledLayers.find((l) => l.name === "walls")!.data,
+        tiledLayers.find((l) => l.name === "walls_above")!.data,
         tiledLayers.find((l) => l.name === "doors_above")?.data,
       );
 
@@ -1193,7 +1193,7 @@ export class MapBuilder {
         const niches = new WallGenerator({ width, height }, this.loader).niches(
           this.config.walls,
           firstgids.get(this.config.walls)!,
-          tiledLayers.find((l) => l.name === "walls").data,
+          tiledLayers.find((l) => l.name === "walls")!.data,
           windows,
           obstacles,
           tileWidth,
@@ -1242,7 +1242,7 @@ export class MapBuilder {
             this.loader,
           ).arches(
             arch,
-            tiledLayers.find((l) => l.name === "walls").data,
+            tiledLayers.find((l) => l.name === "walls")!.data,
             firstgids.get(this.config.walls)!,
             firstgids.get(arch.tileset)!,
             [...fixtures, ...sanctums],
@@ -1298,7 +1298,9 @@ export class MapBuilder {
       const swaps = new Map<number, number>();
 
       for (const tile of this.loader.load(skin.tileset).tiles ?? []) {
-        const of = handlers.generation.parseProperties(tile.properties).skinOf;
+        const of = handlers.generation.numeric(
+          handlers.generation.parseProperties(tile.properties).skinOf,
+        );
         if (of !== undefined) swaps.set(base + of, first + tile.id);
       }
 
@@ -1322,8 +1324,9 @@ export class MapBuilder {
       const options = new Map<number, number[]>();
 
       for (const tile of this.loader.load(variant.tileset).tiles ?? []) {
-        const of = handlers.generation.parseProperties(tile.properties)
-          .variantOf;
+        const of = handlers.generation.numeric(
+          handlers.generation.parseProperties(tile.properties).variantOf,
+        );
         if (of === undefined) continue;
 
         const list = options.get(base + of) ?? [];
@@ -1426,7 +1429,7 @@ export class MapBuilder {
     /**
      * Assemble final map
      */
-    const tilesets: any[] = [];
+    const tilesets: TiledTileset[] = [];
 
     for (const name of tilesetOrder) {
       const ts = this.loader.load(name);
@@ -1469,7 +1472,7 @@ export class MapBuilder {
               {
                 id: layerId++,
                 name: "waterfalls",
-                type: "objectgroup",
+                type: "objectgroup" as const,
                 visible: true,
                 opacity: 1,
                 x: 0,
@@ -1543,7 +1546,7 @@ export class MapBuilder {
     grid: TerrainName[],
     ledges: number[],
     footings: Map<number, number>,
-    tiledLayers: any[],
+    tiledLayers: TiledTileLayer[],
     firstgids: Map<string, number>,
     layerId: number,
   ): number {

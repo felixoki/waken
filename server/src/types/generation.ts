@@ -3,7 +3,12 @@ import { Item } from "./components";
 import { ZoneConfig } from "./zones";
 import type { MapName, SurfaceName } from "./maps";
 import type { AmbienceName } from "./sounds";
-import type { TiledProperty } from "./tiled";
+import type {
+  TiledMap,
+  TiledProperty,
+  TiledTile,
+  TiledTilesetData,
+} from "./tiled";
 import type { MeadowGrade } from "../globals";
 
 export interface Range {
@@ -163,33 +168,9 @@ export interface TileQuery {
   over?: TerrainName;
 }
 
-export interface TileEntry {
-  id: number;
-  animation?: {
-    duration: number;
-    tileid: number;
-  }[];
-  objectgroup?: any;
-  properties?: {
-    name: string;
-    type: string;
-    value: any;
-  }[];
-}
+export type TileEntry = TiledTile;
 
-export interface Tileset {
-  name: string;
-  columns: number;
-  tilecount: number;
-  tilewidth: number;
-  tileheight: number;
-  image: string;
-  imagewidth: number;
-  imageheight: number;
-  margin: number;
-  spacing: number;
-  tiles?: TileEntry[];
-}
+export type Tileset = TiledTilesetData;
 
 export interface NoiseConfig {
   seed?: string;
@@ -296,7 +277,7 @@ export interface SiteConfig {
 }
 
 export interface GeneratedMap {
-  tilemap: any;
+  tilemap: TiledMap;
   spawn: {
     x: number;
     y: number;

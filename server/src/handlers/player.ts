@@ -28,7 +28,7 @@ import { configs } from "../configs/index.js";
 import { World } from "../World.js";
 import { handlers } from "./index.js";
 import { WORLD_ID } from "../server.js";
-import { save } from "../db/save.js";
+import { PlayerData, save } from "../db/save.js";
 import { load } from "../db/load.js";
 import {
   MAX_HEALTH,
@@ -248,7 +248,7 @@ export const player = {
     sleep: player.sleep,
   }),
 
-  snapshot: (player: PlayerConfig, now: number) => ({
+  snapshot: (player: PlayerConfig, now: number): PlayerData => ({
     playerId: player.id,
     position: { x: player.x, y: player.y },
     health: player.health,

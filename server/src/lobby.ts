@@ -101,9 +101,13 @@ const start = (id: string) => {
   const info: World = { child, port, ready, lastActiveAt: Date.now() };
   running.set(id, info);
 
-  child.on("message", (msg: any) => {
-    if (msg?.type === "heartbeat") info.lastActiveAt = Date.now();
-    if (msg?.type === "ready") resolve();
+  child.on("message", (msg: unknown) => {
+    const type =
+      typeof msg === "object" && msg !== null && "type" in msg
+        ? msg.type
+        : undefined;
+    if (type === "heartbeat") info.lastActiveAt = Date.now();
+    if (type === "ready") resolve();
   });
 
   child.on("exit", () => {

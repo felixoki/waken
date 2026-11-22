@@ -1,6 +1,6 @@
 import { fork } from "child_process";
 import { fileURLToPath } from "url";
-import { SurfaceName, TiledProperty } from "../types";
+import { SurfaceName, TiledProperty, TiledValue } from "../types";
 import {
   BiomeConfig,
   BiomeName,
@@ -197,13 +197,16 @@ export const generation = {
     y: tileY * tileH + tileH / 2,
   }),
 
-  parseProperties: (props?: TiledProperty[]): Record<string, any> => {
-    const result: Record<string, any> = {};
+  parseProperties: (props?: TiledProperty[]): Record<string, TiledValue> => {
+    const result: Record<string, TiledValue> = {};
     if (!props) return result;
 
     for (const p of props) result[p.name] = p.value;
     return result;
   },
+
+  numeric: (value: TiledValue | undefined): number | undefined =>
+    typeof value === "number" ? value : undefined,
 
   removeProtrusions: (
     terrain: TerrainName[],

@@ -400,8 +400,8 @@ export class FaceGenerator {
     const piece: FacePiece = {
       gid: this.firstgid(tileset) + entry.id,
       columns: this.loader.load(tileset).columns,
-      height: props.height ?? 1,
-      anchor: props.anchor_y ?? 0,
+      height: handlers.generation.numeric(props.height) ?? 1,
+      anchor: handlers.generation.numeric(props.anchor_y) ?? 0,
     };
 
     this.pieces.set(key, piece);

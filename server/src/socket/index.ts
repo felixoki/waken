@@ -27,7 +27,7 @@ import { NodeId } from "../types/dialogue.js";
 
 type SocketEvent = {
   event: string;
-  handler: (...args: any[]) => void | Promise<void>;
+  handler(...args: unknown[]): void | Promise<void>;
 };
 
 export function registerHandlers(io: Server, socket: Socket, world: World) {

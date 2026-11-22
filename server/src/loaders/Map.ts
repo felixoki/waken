@@ -12,6 +12,7 @@ import {
   SpotName,
   TextureSpawnerConfig,
   TiledMap,
+  TiledObject,
   ZoneConfig,
   ZoneName,
 } from "../types/index.js";
@@ -40,9 +41,9 @@ export class MapLoader {
       for (const obj of layer.objects) {
         if (obj.name !== SPOT) continue;
 
-        const name = obj.properties?.find((p: any) => p.name === "spot")?.value;
-        if (Object.values(SpotName).includes(name))
-          spots.push([name, { map: id, x: obj.x, y: obj.y }]);
+        const value = obj.properties?.find((p) => p.name === "spot")?.value;
+        const name = Object.values(SpotName).find((spot) => spot === value);
+        if (name) spots.push([name, { map: id, x: obj.x, y: obj.y }]);
       }
     }
 
@@ -66,7 +67,7 @@ export class MapLoader {
     return entities;
   }
 
-  private _createEntity(id: MapName, obj: any): EntityConfig | null {
+  private _createEntity(id: MapName, obj: TiledObject): EntityConfig | null {
     const name = EntityName[obj.name.toUpperCase() as keyof typeof EntityName];
 
     if (!name) return null;
@@ -94,16 +95,28 @@ export class MapLoader {
       spawner: this._parseSpawner(obj),
       textureSpawner: this._parseTextureSpawner(obj),
       zone,
-      link: obj.properties?.find((p: any) => p.name === "link")?.value,
-      quantity: obj.properties?.find((p: any) => p.name === "quantity")?.value,
+      link: this._string(obj, "link"),
+      quantity: this._number(obj, "quantity"),
     };
   }
 
-  private _parseContents(obj: any): (Item & { chance: number })[] | undefined {
-    const prop = obj.properties?.find((p: any) => p.name === "contents");
-    if (!prop?.value) return undefined;
+  private _string(obj: TiledObject, name: string): string | undefined {
+    const value = obj.properties?.find((p) => p.name === name)?.value;
+    return typeof value === "string" && value ? value : undefined;
+  }
 
-    const items = JSON.parse(prop.value) as {
+  private _number(obj: TiledObject, name: string): number | undefined {
+    const value = obj.properties?.find((p) => p.name === name)?.value;
+    return typeof value === "number" ? value : undefined;
+  }
+
+  private _parseContents(
+    obj: TiledObject,
+  ): (Item & { chance: number })[] | undefined {
+    const value = this._string(obj, "contents");
+    if (!value) return undefined;
+
+    const items = JSON.parse(value) as {
       name: EntityName;
       quantity: number;
     }[];
@@ -115,23 +128,23 @@ export class MapLoader {
     }));
   }
 
-  private _parseSpawner(obj: any): SpawnerConfig | undefined {
-    const prop = obj.properties?.find((p: any) => p.name === "spawner");
-    return prop?.value ? (JSON.parse(prop.value) as SpawnerConfig) : undefined;
+  private _parseSpawner(obj: TiledObject): SpawnerConfig | undefined {
+    const value = this._string(obj, "spawner");
+    return value ? (JSON.parse(value) as SpawnerConfig) : undefined;
   }
 
-  private _parseTextureSpawner(obj: any): TextureSpawnerConfig | undefined {
-    const prop = obj.properties?.find((p: any) => p.name === "textureSpawner");
-    return prop?.value
-      ? (JSON.parse(prop.value) as TextureSpawnerConfig)
-      : undefined;
+  private _parseTextureSpawner(
+    obj: TiledObject,
+  ): TextureSpawnerConfig | undefined {
+    const value = this._string(obj, "textureSpawner");
+    return value ? (JSON.parse(value) as TextureSpawnerConfig) : undefined;
   }
 
-  private _parseZone(obj: any): ZoneConfig | undefined {
-    const prop = obj.properties?.find((p: any) => p.name === "zone");
-    if (!prop?.value) return undefined;
+  private _parseZone(obj: TiledObject): ZoneConfig | undefined {
+    const value = this._string(obj, "zone");
+    if (!value) return undefined;
 
-    const parsed = JSON.parse(prop.value) as {
+    const parsed = JSON.parse(value) as {
       type?: string;
       fish?: string[];
       width?: number;

@@ -9,7 +9,7 @@ export const broadcast = {
     io: Server,
     room: string,
     event: Event,
-    data: any,
+    data: unknown,
     includeSender = true,
   ) => {
     if (socket) {
@@ -22,7 +22,7 @@ export const broadcast = {
     io: Server,
     world: World,
     event: Event,
-    data: any,
+    data: unknown,
     map: MapName,
     chunkKey: string | null | undefined,
     partyId?: string,
@@ -50,7 +50,7 @@ export const broadcast = {
     socket: Socket,
     world: World,
     event: Event,
-    data: any,
+    data: unknown,
     map: MapName,
     x: number,
     y: number,
@@ -66,7 +66,7 @@ export const broadcast = {
     io: Server,
     partyId: string,
     event: Event,
-    data: any,
+    data: unknown,
     includeSender = true,
   ) => {
     if (includeSender) {

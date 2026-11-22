@@ -32,7 +32,10 @@ export interface SlotReference {
   entityId?: string;
 }
 
-export type SlotRef = { slots: any[]; index: number };
+export type SlotRef = {
+  slots: (Item | Slot | SpellName | null)[];
+  index: number;
+};
 
 export type ZoneHandler = {
   accepts: SlotType | null;

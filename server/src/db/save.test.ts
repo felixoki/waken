@@ -24,7 +24,7 @@ const player = {
   position: { x: 1, y: 2 },
   health: 50,
   data: {},
-};
+} as unknown as Parameters<typeof save.player>[1];
 
 describe("save", () => {
   beforeEach(() => {

@@ -271,7 +271,7 @@ export const party = {
     if (!level) return false;
 
     let spawn: { x: number; y: number };
-    let tilemap: unknown = null;
+    let tilemap: TiledMap | null = null;
     let landmarks: Landmark[] = [];
 
     if (level.biomes) {
@@ -292,7 +292,7 @@ export const party = {
       }
 
       spawn = biome.spawn;
-      world.surfaces.register(level.map, biome.tilemap as TiledMap, data.id);
+      world.surfaces.register(level.map, biome.tilemap, data.id);
       tilemap = biome.tilemap;
       landmarks = biome.entities
         .filter((e) => configs.landmarks.has(e.name))

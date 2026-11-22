@@ -17,6 +17,21 @@ export type SavedEffect = Pick<Effect, "name" | "ownerId" | "absorb"> & {
   remaining: number;
 };
 
+export type SavedPlayer = Pick<
+  PlayerConfig,
+  | "map"
+  | "facing"
+  | "spells"
+  | "inventory"
+  | "hotbar"
+  | "robe"
+  | "active"
+  | "records"
+  | "story"
+  | "mana"
+  | "isDead"
+> & { effects: SavedEffect[] };
+
 export interface PlayerConfig {
   id: string;
   socketId: string;

@@ -167,7 +167,7 @@ export class TileManager {
     for (const data of this.tilemap.layers) {
       const properties = data.properties as TiledProperty[] | undefined;
       const value = properties?.find((p) => p.name === "surface")?.value;
-      const code = SURFACES.indexOf(value) + 1;
+      const code = SURFACES.findIndex((s) => s === value) + 1;
 
       if (!code) continue;
 

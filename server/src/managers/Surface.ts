@@ -73,7 +73,7 @@ export class SurfaceManager {
       const value = water
         ? SurfaceName.WATER
         : layer.properties?.find((p) => p.name === "surface")?.value;
-      const code = SURFACES.indexOf(value) + 1;
+      const code = SURFACES.findIndex((s) => s === value) + 1;
       const deck = layer.properties?.some((p) => p.name === "deck" && p.value === true);
 
       if (deck && cells && layer.data) {
