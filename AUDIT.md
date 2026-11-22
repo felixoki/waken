@@ -66,7 +66,7 @@ Inventory, chest and crafter:
 - `S1.20` ✅ ee62b56 🟨 Crafter makes one at a time; no "craft N" or "craft max". Recipe tooltips don't show have/need (`Crafter.tsx:89`, `Item.tsx:375`).
 - `S1.21` ◐ 2026-11-22 ⬜ Drop and courier always take the whole stack. No sort. Dragging onto the world does nothing. Hotbar slots have no context menu.
   - `S1.21a` ✅ 3eef2c5 Partial drop and courier: quantity from the split picker or a held split stack.
-  - `S1.21b` ☐ Dragging an item, or a held split stack, onto the world drops it.
+  - `S1.21b` ✅ ddd03b2 Dragging an item, or a held split stack, onto the world drops it.
   - `S1.21c` ☐ Sort button: merge stacks, order by group then name, empties last.
   - `S1.21d` ✖ consume and learn are inventory-only by design; drop from the hotbar is covered by S1.21b Hotbar context menu.
 - `S1.22` ☐ ⬜ Every `STORAGE_SYNC` re-fires `STORAGE_OPEN`, so slots flash empty (`Main.ts:940`, `Storage.tsx:14`).
