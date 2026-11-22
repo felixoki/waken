@@ -605,7 +605,7 @@ Electron:
 - `S7.9` ✅ 07021bc 🟨 The installers use the default icon (no Squirrel `setupIcon`, no DMG icon). There's a white flash before mount (no `backgroundColor` or `ready-to-show`). No favicon.
 - `S7.10` ◐ 2026-11-22 🟨 No asar. `Phaser.AUTO` crashes without WebGL. Zoom ignores DPR, so 125% and 150% scaling shimmer. A minimized authority client stops simulating AI for everyone.
   - `S7.10a` ✅ f6c07df asar packaging.
-  - `S7.10b` ☐ WebGL required: check before boot and show a message instead of crashing.
+  - `S7.10b` ✅ dd1e083 WebGL required: check before boot and show a message instead of crashing.
   - `S7.10c` ☐ Render at device pixels so integer zoom holds at 125% and 150% scaling (accepted: a wider view at those scales).
   - `S7.10d` ☐ Hand authority to a visible player when the holder's window is hidden.
 - `S7.11` ☐ ⬜ `tsconfig.electron.json` fails typecheck (`esModuleInterop`) and isn't in `npm run typecheck`. Package names mix "waking" and "client". Version 0.0.1 is never shown.
