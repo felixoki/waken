@@ -3,6 +3,7 @@ import { MapName, PlayerConfig } from "../types/index.js";
 export class PlayerStore {
   private players: Map<string, PlayerConfig> = new Map();
   private bySocketId: Map<string, string> = new Map();
+  public leaving: Map<string, Promise<void>> = new Map();
   
   public regen: number = 0;
 

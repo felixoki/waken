@@ -58,6 +58,16 @@ export const player = {
       const id = playerId || randomUUID();
       let saved = null;
 
+      const live = world.players.get(id);
+      const stale = live?.socketId ? io.sockets.sockets.get(live.socketId) : undefined;
+
+      if (stale && stale.id !== socket.id) {
+        await handlers.player.delete(io, stale, world);
+        stale.disconnect(true);
+      }
+
+      await world.players.leaving.get(id);
+
       if (WORLD_ID && playerId) saved = await load.player(WORLD_ID, playerId);
 
       const inventory: (Item | null)[] =
@@ -181,8 +191,14 @@ export const player = {
 
     handlers.taming.release(player.id, io, world);
 
-    if (WORLD_ID && !configs.maps[player.map].isInstanced)
-      await save.player(WORLD_ID, handlers.player.snapshot(player, Date.now()));
+    if (WORLD_ID && !configs.maps[player.map].isInstanced) {
+      const saving = save.player(WORLD_ID, handlers.player.snapshot(player, Date.now()));
+      world.players.leaving.set(player.id, saving);
+      await saving;
+      world.players.leaving.delete(player.id);
+
+      if (world.players.getBySocketId(socket.id) !== player) return;
+    }
 
     if (player.locked) {
       const entity = world.entities.get(player.locked);
