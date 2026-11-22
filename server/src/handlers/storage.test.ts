@@ -8,9 +8,12 @@ import {
   EntityName,
   Event,
   Item,
+  MapName,
   PlayerConfig,
+  SlotReference,
   SlotType,
   SlotZone,
+  SpellName,
 } from "../types";
 import { MAX_STACK } from "../globals";
 import { redis } from "../db/redis";
@@ -259,5 +262,111 @@ describe("storage withdraw", () => {
 
     assert.deepEqual(ctx.player.inventory, [null]);
     assert.deepEqual(ctx.chest.storing, [wood(5)]);
+  });
+});
+
+describe("storage move across zones", () => {
+  const robe = (): Item => ({ name: EntityName.ROBE1, quantity: 1, stackable: false });
+
+  const ctx = (overrides: Partial<PlayerConfig> = {}, storing: (Item | null)[] = [null, null]) => {
+    const player = {
+      id: "p",
+      map: MapName.VILLAGE,
+      inventory: [null, null],
+      hotbar: [null, null],
+      robe: [null],
+      spells: [SpellName.SHARD, SpellName.SLASH],
+      ...overrides,
+    } as PlayerConfig;
+    const chest = { id: "c", lockedBy: "p", storing } as EntityConfig;
+    const world = {
+      players: { getBySocketId: () => player },
+      entities: { get: () => chest },
+    } as unknown as World;
+    const socket = { id: "s", emit: () => true, to: () => socket } as unknown as Socket;
+
+    const move = (
+      source: SlotReference,
+      target: SlotReference,
+      type = SlotType.ENTITY,
+    ) => handlers.storage.move({ source, target, type }, socket, world);
+
+    return { player, chest, move };
+  };
+
+  const inv = (index: number): SlotReference => ({ zone: SlotZone.INVENTORY, index });
+  const hot = (index: number): SlotReference => ({ zone: SlotZone.HOTBAR, index });
+  const box = (index: number): SlotReference => ({ zone: SlotZone.STORAGE, index, entityId: "c" });
+  const book = (index: number): SlotReference => ({ zone: SlotZone.SPELLBOOK, index });
+  const worn: SlotReference = { zone: SlotZone.ROBE, index: 0 };
+
+  test("inventory into a chest slot, swapping with what is there", () => {
+    const { player, chest, move } = ctx({ inventory: [wood(5), null] }, [stone(1), null]);
+    move(inv(0), box(0));
+
+    assert.deepEqual(player.inventory, [stone(1), null]);
+    assert.deepEqual(chest.storing, [wood(5), null]);
+  });
+
+  test("chest slot into the inventory", () => {
+    const { player, chest, move } = ctx({}, [null, wood(3)]);
+    move(box(1), inv(1));
+
+    assert.deepEqual(player.inventory, [null, wood(3)]);
+    assert.deepEqual(chest.storing, [null, null]);
+  });
+
+  test("a chest the player has not opened is refused", () => {
+    const { player, chest, move } = ctx({ inventory: [wood(5), null] });
+    chest.lockedBy = "other";
+    move(inv(0), box(0));
+
+    assert.deepEqual(player.inventory, [wood(5), null]);
+    assert.deepEqual(chest.storing, [null, null]);
+  });
+
+  test("an item goes onto the hotbar and hotbar slots swap", () => {
+    const { player, move } = ctx({ inventory: [wood(5), null] });
+    move(inv(0), hot(1));
+
+    assert.deepEqual(player.inventory, [null, null]);
+    assert.deepEqual(player.hotbar, [null, { type: SlotType.ENTITY, item: wood(5) }]);
+
+    move(hot(1), hot(0));
+    assert.deepEqual(player.hotbar, [{ type: SlotType.ENTITY, item: wood(5) }, null]);
+  });
+
+  test("a spell is copied from the spellbook once", () => {
+    const { player, move } = ctx();
+    move(book(0), hot(0), SlotType.SPELL);
+    move(book(0), hot(1), SlotType.SPELL);
+
+    assert.deepEqual(player.spells, [SpellName.SHARD, SpellName.SLASH]);
+    assert.deepEqual(player.hotbar, [{ type: SlotType.SPELL, name: SpellName.SHARD }, null]);
+  });
+
+  test("the robe slot takes only robes", () => {
+    const { player, move } = ctx({ inventory: [wood(5), robe()] });
+    move(inv(0), worn);
+    assert.deepEqual(player.robe, [null]);
+
+    move(inv(1), worn);
+    assert.deepEqual(player.robe, [robe()]);
+    assert.deepEqual(player.inventory, [wood(5), null]);
+  });
+
+  test("a spell cannot be dropped into the inventory", () => {
+    const { player, move } = ctx({ hotbar: [{ type: SlotType.SPELL, name: SpellName.SHARD }, null] });
+    move(hot(0), inv(0), SlotType.SPELL);
+
+    assert.deepEqual(player.inventory, [null, null]);
+    assert.deepEqual(player.hotbar[0], { type: SlotType.SPELL, name: SpellName.SHARD });
+  });
+
+  test("dropping a slot onto itself changes nothing", () => {
+    const { player, move } = ctx({ inventory: [wood(5), null] });
+    move(inv(0), inv(0));
+
+    assert.deepEqual(player.inventory, [wood(5), null]);
   });
 });

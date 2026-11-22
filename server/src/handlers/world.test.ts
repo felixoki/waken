@@ -2,12 +2,36 @@ import { after, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { handlers } from "./index";
 import { World } from "../World";
-import { EntityConfig, EntityName, LooseKind, MapName, WeatherName } from "../types";
+import { Server } from "socket.io";
+import {
+  ComponentName,
+  EntityConfig,
+  EntityName,
+  ImprovementName,
+  LooseKind,
+  MapName,
+  StoryFlag,
+  TimePhase,
+  VillageState,
+  WeatherName,
+} from "../types";
+import { configs } from "../configs";
+import { converter } from "../story/converter";
 import { save } from "../db/save";
 import { load } from "../db/load";
 import { redis } from "../db/redis";
 import { pg } from "../db/postgres";
 import { DAY } from "../globals";
+
+const server = () =>
+  ({ emit: () => true, to: () => ({ emit: () => true }) }) as unknown as Server;
+
+const named = (component: ComponentName) =>
+  (Object.keys(configs.entities) as EntityName[]).find((name) =>
+    configs.entities[name]?.components.some((c) => c.name === component),
+  )!;
+
+const plain = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 
 const entity = (id: string, map: MapName, name = EntityName.WOOD): EntityConfig =>
   ({ id, map, name, x: 0, y: 0 }) as EntityConfig;
@@ -238,5 +262,80 @@ describe("world persistence", () => {
     const unknown = await restore("hail");
     assert.equal(unknown.current, WeatherName.CLOUDY);
     assert.equal(unknown.remaining, 0);
+  });
+
+  test("a played world survives save and restore", async () => {
+    const before = new World(server());
+    before.load();
+
+    before.setTime({ days: 3, current: 5000, phase: TimePhase.DAY });
+    const now = converter.clock(before.getTime());
+    before.weather.current = WeatherName.RAIN;
+    before.weather.remaining = 1234;
+    before.story.set(StoryFlag.BARREN_BUCKET);
+    before.story.befriend(EntityName.BLACKSMITH);
+    before.story.setLean(EntityName.BLACKSMITH, 2);
+    before.story.village = VillageState.STRAINED;
+    before.story.cultDays = 2;
+    before.economy.setTier(2);
+    before.economy.improve(ImprovementName.STORAGE);
+    before.economy.meatEaten = true;
+    before.relics.claim(EntityName.SILVER_SWORD, "p1");
+
+    const village = (id: string, name: EntityName, extra: Partial<EntityConfig>) =>
+      before.entities.add(id, {
+        id,
+        name,
+        map: MapName.VILLAGE,
+        x: 100,
+        y: 100,
+        health: 10,
+        maxHealth: 10,
+        createdAt: 0,
+        isLocked: false,
+        ...extra,
+      });
+
+    village("chest", named(ComponentName.STORAGE), {
+      storing: [{ name: EntityName.WOOD, quantity: 12, stackable: true }, null],
+    });
+    village("crop", named(ComponentName.GROWABLE), {
+      crop: { growth: 1, watered: true, plantedAt: now - 900, wateredAt: now - 100, thirstyAt: now - 50 },
+    });
+    village("pet", named(ComponentName.CAPTURABLE), {
+      tame: { isTamed: true, fedAt: now - 300, follows: "p1" },
+    });
+    village("drop", EntityName.WOOD, { loose: LooseKind.DROP, droppedAt: now - 1000, quantity: 3 });
+
+    let saved: unknown;
+    save.world = (async (_: string, state: unknown) => {
+      saved = plain(state);
+    }) as typeof save.world;
+    save.player = (async () => {}) as typeof save.player;
+    await handlers.world.save("w", before);
+
+    load.world = (async () => saved) as unknown as typeof load.world;
+    const after = new World(server());
+    await handlers.world.restore("w", after);
+
+    const reread = new Set([EntityName.ZONE, EntityName.LIGHT]);
+    const kept = (world: World) =>
+      world.entities.all.filter((e) => !reread.has(e.name)).sort((a, b) => a.id.localeCompare(b.id));
+    const count = (world: World, name: EntityName) =>
+      world.entities.all.filter((e) => e.name === name).length;
+
+    assert.deepEqual(plain(kept(after)), plain(kept(before)));
+    assert.equal(count(after, EntityName.ZONE), count(before, EntityName.ZONE));
+    assert.equal(count(after, EntityName.LIGHT), count(before, EntityName.LIGHT));
+    assert.ok(after.dropped.has("drop"));
+    assert.deepEqual(after.getTime(), before.getTime());
+    assert.equal(after.weather.current, WeatherName.RAIN);
+    assert.equal(after.weather.remaining, 1234);
+    assert.deepEqual(after.story.snapshot(), before.story.snapshot());
+    assert.deepEqual(plain(after.economy.state()), plain(before.economy.state()));
+    assert.deepEqual(
+      after.relics.snapshot(() => true),
+      before.relics.snapshot(() => true),
+    );
   });
 });
