@@ -8,6 +8,7 @@ const config: ForgeConfig = {
   packagerConfig: {
     name: "Waken",
     icon: "./public/assets/images/icon",
+    asar: true,
   },
   makers: [
     new MakerSquirrel({
