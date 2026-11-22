@@ -203,6 +203,7 @@ export interface DestructibleConfig {
 
 export interface SwitchConfig {
   trigger: boolean;
+  sound?: { open: SoundName; close: SoundName; rate?: number };
 }
 
 export interface PickableConfig {

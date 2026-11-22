@@ -180,6 +180,8 @@ misc/hit5.ogg	misc	ogg	vorbis	1.07	2	44100	-1.1	-25.1	1790840852
 misc/hit6.ogg	misc	ogg	vorbis	1.07	2	44100	-0.6	-26.2	1790840852
 misc/inventory_close.ogg	misc	ogg	opus	0.41	1	48000	0.0	-23.8	1794169267
 misc/inventory_open.ogg	misc	ogg	opus	1.83	1	48000	0.0	-23.4	1794169133
+misc/lever_pull.ogg	misc	ogg	opus	0.56	1	48000	-2.0	-25.2	1795351999
+misc/lever_push.ogg	misc	ogg	opus	0.71	1	48000	-3.2	-26.3	1795351999
 misc/line_break.ogg	misc	ogg	opus	0.86	1	48000	-1.1	-31.2	1795029641
 misc/lose.ogg	misc	ogg	opus	6.01	1	48000	0.0	-12.6	1794168893
 misc/mine1.ogg	misc	ogg	opus	1.72	1	48000	-2.0	-34.4	1795094160
@@ -192,6 +194,7 @@ misc/mine7.ogg	misc	ogg	opus	0.76	1	48000	-3.0	-30.7	1795094160
 misc/pacify.ogg	misc	ogg	opus	1.61	1	48000	-7.1	-30.6	1795032110
 misc/plop.ogg	misc	ogg	opus	0.76	1	48000	-4.6	-32.9	1795029641
 misc/pop.ogg	misc	ogg	opus	0.06	1	48000	-6.1	-15.5	1794250855
+misc/portcullis.ogg	misc	ogg	opus	1.31	1	48000	-1.9	-22.5	1795351999
 misc/reel1.ogg	misc	ogg	vorbis	2.14	2	44100	-5.8	-29.8	1790795145
 misc/reel2.ogg	misc	ogg	vorbis	2.14	2	44100	-3.1	-28.0	1790795145
 misc/rock_impact.ogg	misc	ogg	opus	0.25	1	48000	-2.1	-20.1	1795076703

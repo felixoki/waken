@@ -25,10 +25,20 @@ export class SwitchComponent extends Component {
     if (this.config.trigger) this.entity.off("pointed", this._request, this);
   }
 
-  set(isOpen: boolean, instant = false): void {
+  set(isOpen: boolean, instant = false, silent = false): void {
     if (isOpen === this.isOpen) return;
 
     this.isOpen = isOpen;
+
+    const sound = this.config.sound;
+    if (sound && !instant && !silent)
+      this.entity.scene.managers.sound.play.sfx(
+        isOpen ? sound.open : sound.close,
+        {
+          position: { x: this.entity.x, y: this.entity.y },
+          rate: sound.rate && sound.rate * (0.95 + Math.random() * 0.1),
+        },
+      );
 
     const key = `${this.entity.name}_tex_anim`;
     const anim = this.entity.scene.anims.get(key);

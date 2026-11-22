@@ -72,14 +72,16 @@ export class EntityManager {
     }
   }
 
-  toggle(id: string, isOpen: boolean): void {
+  toggle(id: string, isOpen: boolean, silent = false): void {
     const queued = this.queue.find((config) => config.id === id);
     if (queued) queued.isOpen = isOpen;
 
     const entity = this.entities.get(id);
     if (!entity) return;
 
-    entity.getComponent<SwitchComponent>(ComponentName.SWITCH)?.set(isOpen);
+    entity
+      .getComponent<SwitchComponent>(ComponentName.SWITCH)
+      ?.set(isOpen, false, silent);
 
     if (!entity.isStatic) return;
 
@@ -282,7 +284,7 @@ export class EntityManager {
     }
 
     if (entity.isStatic) this._registerStatic(entity, config, scene);
-    if (config.isOpen) this.toggle(config.id, true);
+    if (config.isOpen) this.toggle(config.id, true, true);
     handlers.connect.link(this.connected, entity, true);
     handlers.effects.sync(entity, config.effects);
   }

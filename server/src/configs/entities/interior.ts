@@ -599,7 +599,13 @@ export const interior: Partial<Record<EntityName, EntityDefinition>> = {
       },
       { name: ComponentName.POINTABLE },
       { name: ComponentName.HOVERABLE },
-      { name: ComponentName.SWITCH, config: { trigger: true } },
+      {
+        name: ComponentName.SWITCH,
+        config: {
+          trigger: true,
+          sound: { open: SoundName.LEVER_PULL, close: SoundName.LEVER_PUSH },
+        },
+      },
     ],
     states: [],
     behaviors: [],
@@ -639,7 +645,13 @@ export const interior: Partial<Record<EntityName, EntityDefinition>> = {
           autoplay: false,
         },
       },
-      { name: ComponentName.SWITCH, config: { trigger: false } },
+      {
+        name: ComponentName.SWITCH,
+        config: {
+          trigger: false,
+          sound: { open: SoundName.PORTCULLIS, close: SoundName.PORTCULLIS },
+        },
+      },
     ],
     states: [],
     behaviors: [],
@@ -676,7 +688,17 @@ export const interior: Partial<Record<EntityName, EntityDefinition>> = {
           autoplay: false,
         },
       },
-      { name: ComponentName.SWITCH, config: { trigger: false } },
+      {
+        name: ComponentName.SWITCH,
+        config: {
+          trigger: false,
+          sound: {
+            open: SoundName.PORTCULLIS,
+            close: SoundName.PORTCULLIS,
+            rate: 0.85,
+          },
+        },
+      },
     ],
     states: [],
     behaviors: [],
