@@ -23,7 +23,7 @@ import SublevelScene from "./scenes/Sublevel";
 import MapScene from "./scenes/Map";
 
 export const config: Phaser.Types.Core.GameConfig = {
-  type: Phaser.AUTO,
+  type: Phaser.WEBGL,
   parent: "game",
   width: window.innerWidth,
   height: window.innerHeight,

@@ -16,6 +16,13 @@ const LOBBY_URL = (
 
 const PROTOCOL = LOBBY_URL.startsWith("https") ? "https" : "http";
 
+const NO_WEBGL = "Waken needs WebGL. Update your graphics drivers.";
+
+const canvas = document.createElement("canvas");
+const WEBGL = !!(
+  canvas.getContext("webgl") || canvas.getContext("experimental-webgl")
+);
+
 const HEADERS = {
   "Content-Type": "application/json",
   "X-Waken-Version": VERSION,
@@ -68,7 +75,7 @@ export function Menu({ ready }: { ready: () => void }) {
   const [played, setPlayed] = useState(false);
   const [faded, setFaded] = useState(false);
   const [connected, setConnected] = useState(false);
-  const [notice, setNotice] = useState(disconnect.hint);
+  const [notice, setNotice] = useState(WEBGL ? disconnect.hint : NO_WEBGL);
   const [panel, setPanel] = useState<View | null>(null);
   const [panelClosing, setPanelClosing] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -126,6 +133,8 @@ export function Menu({ ready }: { ready: () => void }) {
   const overlay = !!modal || showWorlds || !!panel;
 
   const create = async () => {
+    if (!WEBGL) return setError(NO_WEBGL);
+
     if (!world.trim()) {
       setError("Enter a world name");
       return;
@@ -182,6 +191,8 @@ export function Menu({ ready }: { ready: () => void }) {
   };
 
   const start = async (worldId: string) => {
+    if (!WEBGL) return setError(NO_WEBGL);
+
     setLoading(true);
     setStarting(true);
     setError("");
@@ -206,6 +217,8 @@ export function Menu({ ready }: { ready: () => void }) {
   };
 
   const join = async () => {
+    if (!WEBGL) return setError(NO_WEBGL);
+
     if (!joinId.trim()) {
       setError("Enter a world ID");
       return;
