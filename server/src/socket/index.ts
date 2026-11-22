@@ -149,12 +149,12 @@ export function registerHandlers(io: Server, socket: Socket, world: World) {
     },
     {
       event: Event.ITEM_DROP,
-      handler: (data: { index: number }) =>
+      handler: (data: { index: number; quantity?: number }) =>
         handlers.item.drop(data, socket, world),
     },
     {
       event: Event.ITEM_COURIER,
-      handler: (data: { index: number }) =>
+      handler: (data: { index: number; quantity?: number }) =>
         handlers.item.courier(data, socket, io, world),
     },
     {

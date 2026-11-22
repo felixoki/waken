@@ -63,11 +63,17 @@ interface Pending {
   total: number;
   x: number;
   y: number;
+  then?: (quantity: number) => void;
 }
 
 interface SlotActions {
   holding: boolean;
-  split: (source: DragData, total: number, rect: DOMRect) => void;
+  split: (
+    source: DragData,
+    total: number,
+    rect: DOMRect,
+    then?: (quantity: number) => void,
+  ) => void;
   place: (dropId: string) => void;
   cancel: () => void;
 }
@@ -157,14 +163,23 @@ export function Provider({ children }: { children: ReactNode }) {
   const actions: SlotActions = {
     holding: !!held,
 
-    split: (source, total, rect) => {
+    split: (source, total, rect, then) => {
       setHeld(null);
-      setPending({ source, total, x: rect.left, y: rect.bottom + 6 });
+      setPending({ source, total, x: rect.left, y: rect.bottom + 6, then });
     },
 
     place: (dropId) => {
       setHeld(null);
       if (!held) return;
+
+      if (dropId === ECONOMY_DROP_ID) {
+        if (held.source.zone === SlotZone.INVENTORY)
+          EventBus.emit(Event.ITEM_COURIER, {
+            index: held.source.index,
+            quantity: held.quantity,
+          });
+        return;
+      }
 
       const target = parseDropId(dropId, storageEntityId);
       const { source } = held;
@@ -196,6 +211,8 @@ export function Provider({ children }: { children: ReactNode }) {
     if (!pending) return;
 
     setPending(null);
+    if (pending.then) return pending.then(quantity);
+
     setHeld({
       source: pending.source,
       quantity,

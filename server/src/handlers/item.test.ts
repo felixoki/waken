@@ -144,7 +144,7 @@ describe("item notices", () => {
     assert.deepEqual(notices, [{ kind: NoticeKind.LEDGER, total: 3 }]);
   });
 
-  const courier = (slot: Item, room: number) => {
+  const courier = (slot: Item, room: number, quantity?: number) => {
     const events: Event[] = [];
     const notices: Notice[] = [];
     const socket = {
@@ -164,7 +164,7 @@ describe("item notices", () => {
     handlers.broadcast.economy = () => {};
     handlers.broadcast.store = () => {};
 
-    handlers.item.courier({ index: 0 }, socket, {} as Server, world);
+    handlers.item.courier({ index: 0, quantity }, socket, {} as Server, world);
 
     handlers.broadcast.economy = economy;
     handlers.broadcast.store = store;
@@ -194,6 +194,64 @@ describe("item notices", () => {
       { kind: NoticeKind.WARN, warning: Warning.STORE_FULL },
     ]);
     assert.equal(player.inventory[0]?.quantity, 4);
+  });
+
+  test("courier sends only the chosen quantity", () => {
+    const { notices, player } = courier(
+      { name: EntityName.WOOD, quantity: 10, stackable: true },
+      10,
+      3,
+    );
+
+    assert.deepEqual(notices, [{ kind: NoticeKind.LEDGER, total: 3 }]);
+    assert.equal(player.inventory[0]?.quantity, 7);
+  });
+
+  const drop = (quantity?: number) => {
+    const spilled: Item[] = [];
+    const player = {
+      map: MapName.VILLAGE,
+      inventory: [
+        { name: EntityName.WOOD, quantity: 10, stackable: true },
+        null,
+      ],
+    } as PlayerConfig;
+    const world = {
+      players: { getBySocketId: () => player },
+    } as unknown as World;
+    const socket = { id: "s1", emit: () => {} } as unknown as Socket;
+    const spill = handlers.item.spill;
+    handlers.item.spill = (_player, entry) => {
+      spilled.push(entry);
+    };
+
+    handlers.item.drop({ index: 0, quantity }, socket, world);
+
+    handlers.item.spill = spill;
+
+    return { spilled, player };
+  };
+
+  test("drop spills only the chosen quantity", () => {
+    const { spilled, player } = drop(4);
+
+    assert.deepEqual(
+      spilled.map((s) => s.quantity),
+      [4],
+    );
+    assert.equal(player.inventory[0]?.quantity, 6);
+  });
+
+  test("drop takes the whole stack without a valid quantity", () => {
+    for (const quantity of [undefined, 0, -2, 2.5, 99]) {
+      const { spilled, player } = drop(quantity);
+
+      assert.deepEqual(
+        spilled.map((s) => s.quantity),
+        [10],
+      );
+      assert.equal(player.inventory[0], null);
+    }
   });
 
   test("courier warns when the village has no use for the item", () => {

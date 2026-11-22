@@ -14,7 +14,7 @@ import {
 } from "@server/types";
 import { configs } from "@server/configs";
 import { Item } from "./Item";
-import { ECONOMY_DROP_ID } from "./Provider";
+import { ECONOMY_DROP_ID, useSlotActions } from "./Provider";
 
 type Entry =
   EconomySnapshot["needs"][number]["groups"][number]["items"][number];
@@ -73,6 +73,8 @@ export function Economy() {
   const courier = !!snapshot?.improvements.includes(ImprovementName.COURIER);
   const orders = !!snapshot?.improvements.includes(ImprovementName.ORDERS);
 
+  const slot = useSlotActions();
+
   const { setNodeRef, isOver } = useDroppable({
     id: ECONOMY_DROP_ID,
     disabled: !isOpen || isCovered || !courier,
@@ -116,6 +118,12 @@ export function Economy() {
   return (
     <div
       ref={setNodeRef}
+      onClickCapture={(e) => {
+        if (!slot.holding || !courier) return;
+
+        e.stopPropagation();
+        slot.place(ECONOMY_DROP_ID);
+      }}
       className={`fixed top-4 right-4 w-160 p-4 rounded-lg transition-colors ${
         isOver ? "bg-white/15" : "bg-black/10"
       }`}

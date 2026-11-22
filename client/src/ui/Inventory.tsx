@@ -21,7 +21,7 @@ import { useParty } from "./useParty";
 import { useEscape } from "./escape";
 import { panels, usePanelsOpen } from "./panels";
 import { Item } from "./Item";
-import type { DragData } from "./Provider";
+import { useSlotActions, type DragData } from "./Provider";
 
 export function Inventory() {
   const [items, setItems] = useState<(ItemInterface | null)[]>(
@@ -97,6 +97,8 @@ export function Inventory() {
 
   useEscape(isOpen, () => EventBus.emit(Event.UI_TOGGLE));
 
+  const slot = useSlotActions();
+
   if (!isOpen) return null;
 
   const item = menu !== null ? items[menu.index] : null;
@@ -155,7 +157,16 @@ export function Inventory() {
             if (action === Action.SOLIDIFY)
               EventBus.emit(Event.ITEM_SOLIDIFY, { index: menu!.index });
 
-            if (action === Action.DROP)
+            if (action === Action.DROP && item.quantity > 1) {
+              const index = menu!.index;
+              slot.split(
+                { zone: SlotZone.INVENTORY, index, name: item.name, item },
+                item.quantity,
+                new DOMRect(menu!.x, menu!.y, 0, 0),
+                (quantity) =>
+                  EventBus.emit(Event.ITEM_DROP, { index, quantity }),
+              );
+            } else if (action === Action.DROP)
               EventBus.emit(Event.ITEM_DROP, { index: menu!.index });
 
             setMenu(null);

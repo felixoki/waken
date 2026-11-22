@@ -39,6 +39,7 @@ export const item = {
     socket: Socket,
     io: Server,
     world: World,
+    cap = Infinity,
   ): number => {
     const inventory = handlers.storage.clone(player.inventory);
     let total = 0;
@@ -50,6 +51,7 @@ export const item = {
       const { name, per } = item.ledgered(slot);
       const moved = Math.min(
         slot.quantity,
+        cap,
         Math.floor(world.economy.room(name) / per),
       );
       if (moved <= 0) continue;
@@ -73,8 +75,13 @@ export const item = {
     return total;
   },
 
+  amount: (slot: Item, quantity?: number): number =>
+    quantity !== undefined && Number.isInteger(quantity) && quantity > 0
+      ? Math.min(quantity, slot.quantity)
+      : slot.quantity,
+
   courier: (
-    data: { index: number },
+    data: { index: number; quantity?: number },
     socket: Socket,
     io: Server,
     world: World,
@@ -93,7 +100,16 @@ export const item = {
       return;
     }
 
-    if (item.deposit(player, [data.index], socket, io, world)) {
+    if (
+      item.deposit(
+        player,
+        [data.index],
+        socket,
+        io,
+        world,
+        item.amount(slot, data.quantity),
+      )
+    ) {
       socket.emit(Event.ITEM_COURIER);
       return;
     }
@@ -256,7 +272,11 @@ export const item = {
     }
   },
 
-  drop: (data: { index: number }, socket: Socket, world: World) => {
+  drop: (
+    data: { index: number; quantity?: number },
+    socket: Socket,
+    world: World,
+  ) => {
     const player = world.players.getBySocketId(socket.id);
     if (!player) return;
 
@@ -266,10 +286,14 @@ export const item = {
     if (configs.maps[player.map].isInstanced && configs.relics.has(slot.name))
       return;
 
-    item.spill(player, slot, socket, world);
+    const quantity = item.amount(slot, data.quantity);
+    item.spill(player, { ...slot, quantity }, socket, world);
 
     const inventory = handlers.storage.clone(player.inventory);
-    inventory[data.index] = null;
+    inventory[data.index] =
+      quantity < slot.quantity
+        ? { ...slot, quantity: slot.quantity - quantity }
+        : null;
     player.inventory = inventory;
 
     socket.emit(Event.INVENTORY_SYNC, player.inventory);
