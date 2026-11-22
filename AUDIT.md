@@ -508,7 +508,7 @@ Rule violations:
 - `S5.46` ✅ 5edd6e5 🟨 `any` in the server: socket/index, broadcast, save, lobby, loaders/Map, types/hotbar, tiled, generation, builders/Map.
 - `S5.47` ☐ 🟨 Hidden module state: `beam.ts:26`, `charge.ts:18`, `path.ts:30`, `shaders.ts:12`, `quads.ts:497`, `Bounce.ts:15`, `Farmable.ts:17`, `Storage.ts:8`.
 - `S5.48` ✖ the branches are network ownership (only the owner reports extracts, hits, fishing phases, wake and mana; remote copies take position from input), not local-vs-remote logic; input stays uniform. 🟨 Local, remote and AI branching inside states and spells: Rolling, Felling, Mining, Fishing, Casting, Sleeping, Dead, BLINK moving only the local player, and `Player.ts:133-201`.
-- `S5.49` ☐ 🟨 Comments and TODOs:
+- `S5.49` ✅ b33bf0b 🟨 Comments and TODOs (plus `app/preload.ts`; `npm run verify:comments` now rejects `//` comments and TODOs in client and server):
   - client: `config.ts:82`, `Main.ts:455`, `Casting.ts:68`, `pipelines/Bounce.ts:51` (`//`), `frags/outline.ts`, `ambience.ts`, `vortex.ts`, `components/Bounce.ts:23`, `loaders/Texture.ts:131`
   - server: `combat.ts:366`
 
