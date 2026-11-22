@@ -1,5 +1,6 @@
 {
   "name": "client",
+  "productName": "Waken",
   "version": "0.0.1",
   "type": "module",
   "main": ".vite/build/main.cjs",
