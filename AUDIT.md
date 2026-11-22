@@ -625,7 +625,7 @@ Tooling and repo:
 - `S7.16` ✅ f6c16d7 🟧 No CI. Add typecheck, test, `verify:*` and the vite build.
 - `S7.17` ✅ 520bff3 🟨 No save→restore round-trip test, and no tests for storage.move or reconnect.
 - `S7.18` ✅ 812c89f 🟨 Pin the Python with Pillow for the `verify:sheets` and `verify:tiles` scripts.
-- `S7.19` ☐ 🟨 The README is outdated (it says port 3001; the lobby is 3100).
+- `S7.19` ✅ c458039 🟨 The README is outdated (it says port 3001; the lobby is 3100).
 - `S7.20` ✖ LFS would rewrite history for a solo repo 🟨 Large binaries are tracked; consider LFS.
 - `S7.21` ☐ ⬜ Stale `tiled/_gc/s.tmx`.
 - `S7.22` ☐ ⬜ Move the deploy key out of the repo root and stop deploying as root.
