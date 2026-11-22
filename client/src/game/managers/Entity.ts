@@ -28,6 +28,7 @@ import type { ConnectIndex } from "../handlers/connect";
 type Rect = { x: number; y: number; width: number; height: number };
 
 export class EntityManager {
+  public storage: StorageComponent | null = null;
   private main: MainScene;
   private queue: EntityConfig[] = [];
   private queued: Set<string> = new Set();
@@ -116,7 +117,7 @@ export class EntityManager {
       entity.syncDepth();
     });
 
-    StorageComponent.tick();
+    this.storage?.check();
     PickableComponent.tick();
     HoverableComponent.tick();
     AmbientSoundComponent.tick();

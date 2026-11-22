@@ -1,5 +1,6 @@
 import {
   ComponentName,
+  EntityName,
   Event,
   HotbarDirection,
   Slot,
@@ -15,6 +16,7 @@ export class HotbarComponent extends Component {
   private active: number = 0;
   private entity: Player;
 
+  public seed: EntityName | null = null;
   public name = ComponentName.HOTBAR;
 
   constructor(entity: Player, slots: (Slot | null)[]) {
@@ -26,6 +28,7 @@ export class HotbarComponent extends Component {
 
   attach(): void {
     EventBus.on(Event.HOTBAR_SELECT, this.select, this);
+    EventBus.on(Event.SEEDS_SELECT, this._selectSeed, this);
     this.emit();
   }
 
@@ -41,6 +44,11 @@ export class HotbarComponent extends Component {
 
   detach(): void {
     EventBus.off(Event.HOTBAR_SELECT, this.select, this);
+    EventBus.off(Event.SEEDS_SELECT, this._selectSeed, this);
+  }
+
+  private _selectSeed(seed: EntityName | null): void {
+    if (this.entity.isControllable) this.seed = seed;
   }
 
   emit(): void {

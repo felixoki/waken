@@ -5,8 +5,6 @@ import { RANGE_INTERACTING } from "@server/globals";
 import EventBus from "../EventBus";
 
 export class StorageComponent extends Component {
-  private static active: StorageComponent | null = null;
-
   private entity: Entity;
   private slots: number;
   public readonly sound: StorageConfig["sound"];
@@ -14,13 +12,8 @@ export class StorageComponent extends Component {
 
   public name = ComponentName.STORAGE;
 
-  static close(): void {
-    const active = StorageComponent.active;
-    if (active) EventBus.emit(Event.STORAGE_CLOSE, active.entity.id);
-  }
-
-  static tick(): void {
-    StorageComponent.active?._check();
+  close(): void {
+    EventBus.emit(Event.STORAGE_CLOSE, this.entity.id);
   }
 
   constructor(entity: Entity, config: StorageConfig) {
@@ -42,7 +35,7 @@ export class StorageComponent extends Component {
 
   update(): void {}
 
-  private _check(): void {
+  check(): void {
     const player = this.entity.scene.managers.players.player;
     if (!player) return;
 
@@ -58,7 +51,8 @@ export class StorageComponent extends Component {
   }
 
   detach(): void {
-    if (StorageComponent.active === this) StorageComponent.active = null;
+    const manager = this.entity.scene.managers.entities;
+    if (manager.storage === this) manager.storage = null;
 
     this.entity.off("pointed", this._open, this);
     this.entity.scene.game.events.off(Event.STORAGE_CLOSE, this._close, this);
@@ -70,7 +64,8 @@ export class StorageComponent extends Component {
   }
 
   private _open(): void {
-    if (StorageComponent.active || this.entity.isLocked) return;
+    if (this.entity.scene.managers.entities.storage || this.entity.isLocked)
+      return;
 
     const player = this.entity.scene.managers.players.player;
     if (!player) return;
@@ -91,8 +86,9 @@ export class StorageComponent extends Component {
   }
 
   private _confirm(entityId: string): void {
-    if (entityId !== this.entity.id || StorageComponent.active === this) return;
-    StorageComponent.active = this;
+    const manager = this.entity.scene.managers.entities;
+    if (entityId !== this.entity.id || manager.storage === this) return;
+    manager.storage = this;
 
     if (this.sound)
       this.entity.scene.managers.sound.play.sfx(this.sound.open, {
@@ -106,8 +102,9 @@ export class StorageComponent extends Component {
   private _close(entityId: string): void {
     if (entityId !== this.entity.id) return;
 
-    const wasActive = StorageComponent.active === this;
-    if (wasActive) StorageComponent.active = null;
+    const manager = this.entity.scene.managers.entities;
+    const wasActive = manager.storage === this;
+    if (wasActive) manager.storage = null;
 
     if (wasActive && this.sound)
       this.entity.scene.managers.sound.play.sfx(this.sound.close, {

@@ -16,7 +16,6 @@ import { AnimationComponent } from "../components/Animation";
 import { FollowComponent } from "../components/Follow";
 import { LightComponent } from "../components/Light";
 import { TrailComponent } from "../components/Trail";
-import { StorageComponent } from "../components/Storage";
 import type { MainScene } from "../scenes/Main";
 import type { Scene } from "../scenes/Scene";
 import { Entity } from "../Entity";
@@ -88,6 +87,9 @@ export const player = {
       active: current
         .getComponent<HotbarComponent>(ComponentName.HOTBAR)
         ?.getActive(),
+      seed:
+        current.getComponent<HotbarComponent>(ComponentName.HOTBAR)?.seed ??
+        null,
       robe: current.robe,
       map: current.map,
       scene: current.scene,
@@ -108,6 +110,8 @@ export const player = {
     updated
       .getComponent<HotbarComponent>(ComponentName.HOTBAR)
       ?.setActive(prev.active ?? 0);
+    const hotbar = updated.getComponent<HotbarComponent>(ComponentName.HOTBAR);
+    if (hotbar) hotbar.seed = prev.seed;
 
     updated.setRobe(prev.robe);
 
@@ -350,7 +354,7 @@ export const player = {
     if (!main.managers.players.player) return;
 
     EventBus.emit(Event.ENTITY_DIALOGUE_END);
-    StorageComponent.close();
+    main.managers.entities.storage?.close();
 
     const current = main.managers.players.player;
     if (current.state !== StateName.IDLE && current.state !== StateName.DEAD)

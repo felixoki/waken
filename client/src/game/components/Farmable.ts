@@ -14,11 +14,6 @@ import { Raking } from "../state/Raking";
 import { handlers } from "../handlers";
 import EventBus from "../EventBus";
 
-let selected: EntityName | null = null;
-EventBus.on(Event.SEEDS_SELECT, (seed: EntityName | null) => {
-  selected = seed;
-});
-
 export class FarmableComponent extends Component {
   private entity: Entity;
   private preview: Phaser.GameObjects.Graphics | null = null;
@@ -114,7 +109,7 @@ export class FarmableComponent extends Component {
 
     if (growable) growable.showHint();
 
-    if (tool === EntityName.HOE && !crop && selected) this._showPreview();
+    if (tool === EntityName.HOE && !crop && this._seed()) this._showPreview();
     else this.preview?.setVisible(false);
   }
 
@@ -152,16 +147,22 @@ export class FarmableComponent extends Component {
     this.preview.setVisible(true);
   }
 
-  private _equippedTool(): EntityName | null {
-    const player = this.entity.scene.managers.players.player;
-    if (!player) return null;
+  private _hotbar(): HotbarComponent | undefined {
+    return this.entity.scene.managers.players.player?.getComponent<HotbarComponent>(
+      ComponentName.HOTBAR,
+    );
+  }
 
-    const hotbar = player.getComponent<HotbarComponent>(ComponentName.HOTBAR);
-    const slot = hotbar?.get();
+  private _equippedTool(): EntityName | null {
+    const slot = this._hotbar()?.get();
 
     if (!slot || slot.type !== SlotType.ENTITY) return null;
 
     return slot.item.name;
+  }
+
+  private _seed(): EntityName | null {
+    return this._hotbar()?.seed ?? null;
   }
 
   private _onPointed(): void {
@@ -180,7 +181,7 @@ export class FarmableComponent extends Component {
     }
 
     if (tool === EntityName.HOE) {
-      if (crop || !selected) return;
+      if (crop || !this._seed()) return;
       this._plant(player);
       return;
     }
@@ -206,7 +207,7 @@ export class FarmableComponent extends Component {
     };
 
     const raking = player.states?.get(StateName.RAKING) as Raking | undefined;
-    raking?.setSeed(selected);
+    raking?.setSeed(this._seed());
 
     this._onHoverOut();
 
