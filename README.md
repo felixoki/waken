@@ -6,7 +6,7 @@ The player possesses a rare gift: Sleepwander. They can traverse dimensions with
 
 Beyond the village lie five biomes to explore, home to more than 20 kinds of enemies and two boss arenas. 30 animals roam the wilds, and nine of them can be tamed. Gather over 70 resources and ingredients to craft equipment and potions, and master spells along the way. Plant, mine and fish. Befriend any of the 29 villagers, each with their own needs and routines, and grow the village from tier 1 to tier 5 as a living ecosystem that reacts to every choice you make. There's a full day and night cycle with changing weather, and you can play solo or with friends in multiplayer.
 
-![Waken](client/public/assets/images/hero_mountains.png)
+![Waken](docs/hero_mountains.png)
 
 ## Getting Started
 

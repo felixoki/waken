@@ -6,9 +6,9 @@ const FADE_MS = 300;
 const TIP_MS = 10_000;
 
 const backdrops: Partial<Record<MapName, string>> = {
-  [MapName.FOREST]: "forest_glade.png",
-  [MapName.DUNGEON]: "dungeon_corridor.png",
-  [MapName.TEMPLE]: "dungeon_corridor.png",
+  [MapName.FOREST]: "forest_glade.webp",
+  [MapName.DUNGEON]: "dungeon_corridor.webp",
+  [MapName.TEMPLE]: "dungeon_corridor.webp",
 };
 
 const tips = [
@@ -78,7 +78,7 @@ export function Loading() {
         transition: `opacity ${FADE_MS}ms ease-in-out`,
         pointerEvents: visible ? "auto" : "none",
         backgroundImage: showTips
-          ? `url('./assets/images/${backdrops[map] ?? "forest_glade.png"}')`
+          ? `url('./assets/images/${backdrops[map] ?? "forest_glade.webp"}')`
           : undefined,
       }}
       onTransitionEnd={(e) => {
