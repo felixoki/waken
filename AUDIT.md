@@ -221,7 +221,7 @@ Maps:
   - `S2.31a` ✅ c1b986b Ambience per band: swamp plays Swamp, mountain plays Mountain Peak (`BiomeConfig.ambience`, carried on the band).
   - `S2.31b` ✖ we'll write our own music for swamp and mountain in time; until then they keep the forest tracks.
 - `S2.32` ✅ 19294bf 🟨 Birds play at night. There are no crickets or owls. Cloudy weather has no wind. Snowfall is silent, because rain is suppressed in frost and nothing replaces it. Indoor rain cuts out instead of being muffled.
-- `S2.33` ☐ ⬜ The menu has rain only, no menu music.
+- `S2.33` ✖ rain-only menu ambience is on purpose ⬜ The menu has rain only, no menu music.
 - `S2.42` ☐ 🟨 Village crowd chatter plays at night when nobody is out. The `PEOPLE` emitter loops forever with no schedule or time-of-day check (`AmbientSound.ts:22`, `people.ts:3196`), while the villagers go `AWAY` at night (`schedules.ts`).
 
 Assets:
@@ -402,7 +402,7 @@ Ops and security:
 - `S4.48` ✅ 3fa649a 🟨 A crop can wither without ever showing thirst. Leftover of S4.46 (63385a8): wither is now 2 game days (1 real hour). A crop whose chunk is unloaded for longer (a dream run, another map) catches up on load, becomes thirsty and withers on the same frame (`Growable.ts` `_init`, `_checkDehydration`). Also decide whether 1 real hour is the intended wither time.
 - `S4.49` ☐ ⬜ Saves written before S4.12 (2576372) with health 0 now load as a party wipe (`player.ts` `restore`): inventory cleared and relics freed on the next login. The wipe-on-load is intended for new saves; old ones used to load at full health.
 - `S4.50` ☐ ⬜ Tarro's forge pose diverges between players. From S3.36a (8c86d48): talking to him switches him to idle on every client, but only the map's authority switches him back, and it doesn't resend his state because he hasn't moved (`Entity.ts` `_changed`). The server stores no NPC state (`entity.ts:104`), so late joiners see him idle too (`Main.ts:734`).
-- `S4.51` ☐ ⬜ Animals grow up, breed and lay while the world is down. Maturing (`taming.ts` `mature`, `Maturable.ts`), the breed cooldown (`taming.ts:256`) and laying (`taming.ts:384`, `Layable.ts`) compare `Date.now()` against `createdAt` and `bredAt`, which keep counting offline. Durations are 30 s to 5 min, so after any downtime every young animal is grown and every cooldown is ready at once; nothing is lost. Same class as S4.46 and S4.47: move them to the game clock and rebase on restore.
+- `S4.51` ☐ ⬜ (Felix: a bug) Animals grow up, breed and lay while the world is down. Maturing (`taming.ts` `mature`, `Maturable.ts`), the breed cooldown (`taming.ts:256`) and laying (`taming.ts:384`, `Layable.ts`) compare `Date.now()` against `createdAt` and `bredAt`, which keep counting offline. Durations are 30 s to 5 min, so after any downtime every young animal is grown and every cooldown is ready at once; nothing is lost. Same class as S4.46 and S4.47: move them to the game clock and rebase on restore.
 
 ---
 
@@ -517,7 +517,7 @@ Rule violations:
 
 Dead code:
 - `S5.50` ✅ 1fcd3be 🟨 About 740 of 2,324 lines in `vfx/emitters.ts` have no callers: burning, cold, poisoned, fireWave, bite, fall, impact, butterfly, lightning, grasp, absorb. Their textures go too.
-- `S5.51` ☐ ⬜ `quads.bomb` and `frags/bomb.ts`: the reference fire bomb. Confirm whether it stays.
+- `S5.51` ☐ ⬜ `quads.bomb` and `frags/bomb.ts`: the reference fire bomb. Felix: it goes, remove it (this also settles the bomb half of S5.44).
 - `S5.52` ☐ ⬜ `spikeFrames.ts`: 414 lines of ASCII art.
 - `S5.53` ☐ ⬜ `Chunk.updateFromPlayer`, the empty `client/src/utils/`, the `effects/index.ts` and `vfx/index.ts` barrels, `mergeObstacles`, `isCharging`, chart `REVEALED`.
 - `S5.54` ☐ ⬜ Unreachable branches; about 20 no-op component overrides; unused exports.
@@ -556,7 +556,7 @@ Animation bugs:
 
 Missing polish:
 - `S6.8` ☐ 🟨 No hurt or death frames anywhere: hurt is an alpha flicker, death is a dissolve. The dead player stands idle at 40% alpha. At minimum add a downed pose and a white hit flash.
-- `S6.9` ☐ 🟨 17 damageable farm and village animals have only idle and walk. Heron, bloodgeist, apprentice and hexgeist have no run.
+- `S6.9` ✖ no run cycles planned for these 🟨 17 damageable farm and village animals have only idle and walk. Heron, bloodgeist, apprentice and hexgeist have no run.
 - `S6.10` ☐ 🟨 Recolour-only variants: bellan/bear, wolves, grandmother/wanderer. visitor1 and visitor2 borrow the apprentice and bloodgeist sprites outright.
 - `S6.11` ☐ ⬜ HOUSE2 is unused. The tornado is loaded twice (2 × 4.3 MB).
 
@@ -565,7 +565,7 @@ Maps:
 - `S6.13` ☐ 🟨 Dead `Light` objects in blacksmith, glassblower, herbalist and village. `Key` and `Locked_door` in generated-dungeon.
 - `S6.14` ☐ 🟨 `tavern.tmx:480-486`: 7 bottle tile-objects show in Tiled but not in game.
 - `S6.15` ✅ fefef26 🟨 (fixed by S5.25: Main preloads every map's sheets at boot, so load order no longer matters) The dungeon spawns rat, chicken, rooster and goat without loading their sheets. It works only because the village loaded the sheets first. (The tanner in the tavern is fixed in S3.36a; `schedules.test.ts` now checks scheduled entities.)
-- `S6.16` ☐ 🟨 Visually unfinished: about 6 bare Isles islands (131 detail tiles across the whole map), the sparse Nether, large flat earth patches in the village, the empty windmill interior.
+- `S6.16` ✖ Felix's own map work, not tracked here 🟨 Visually unfinished: about 6 bare Isles islands (131 detail tiles across the whole map), the sparse Nether, large flat earth patches in the village, the empty windmill interior.
 - `S6.17` ☐ ⬜ Empty tile layers in isles and nether. Editor-only layers shipped in `village.json`. helper2 is never placed.
 - `S6.18` ☐ ⬜ windmill uses whole-tile collision only.
 
@@ -605,7 +605,7 @@ Electron:
 - `S7.10` ☐ 🟨 No asar. `Phaser.AUTO` crashes without WebGL. Zoom ignores DPR, so 125% and 150% scaling shimmer. A minimized authority client stops simulating AI for everyone.
 - `S7.11` ☐ ⬜ `tsconfig.electron.json` fails typecheck (`esModuleInterop`) and isn't in `npm run typecheck`. Package names mix "waking" and "client". Version 0.0.1 is never shown.
 - `S7.12` ✖ deferred to the UI pass: the font may change; bundle whichever font ships 🟧 Pixelify Sans loads from Google Fonts: offline it falls back to sans-serif, and it's a GDPR issue. Bundle it.
-- `S7.13` ☐ ⬜ No auto-update and no Steam integration at all. Presence only, not a request.
+- `S7.13` ☐ ⬜ No auto-update and no Steam integration at all. Felix: Steam is the target, done later.
 
 Legal and meta:
 - `S7.14` ◐ 2026-11-11 🟧 No LICENSE or EULA. No license records for third-party packs: CraftPix, Kenney, JC Sounds CC BY, `tiled/_gc`, "Aligned Games". `CREDITS.md` exists since S1.2 and lists the Little Robot Sound Factory library (CC BY 3.0), the ElvGames break sounds and the JC Sounds Nature Ambient Pack and Woodland Music Pack (CC BY 4.0); the rest of the shipped sounds and all art are still unrecorded. Get a written rights transfer for the Fiverr art.
