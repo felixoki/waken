@@ -523,7 +523,7 @@ Dead code:
 - `S5.54` ☐ ⬜ Unreachable branches; about 20 no-op component overrides; unused exports.
 
 Refactor candidates:
-- `S5.55` ☐ 🟨 One `MapScene(name)` class to replace 11 identical scene files, plus Forest, Dungeon and Temple, which duplicate Sublevel.
+- `S5.55` ✅ 61295c4 🟨 One `MapScene(name)` class to replace 11 identical scene files, plus Forest, Dungeon and Temple, which duplicate Sublevel.
 - `S5.56` ☐ 🟨 `Main.ts` (1,332 lines): about 45 identical event→socket passthroughs become a forward table; split the socket handlers by domain; one `loadInstance()` for PARTY_START and SUBLEVEL_START.
 - `S5.57` ☐ 🟨 Split god files:
   - client: `emitters.ts` 2,324; `quads.ts` 1,788; `water.ts` 1,422; `path.ts` 819; `spells.ts` 650; `Fishing.ts` 607
