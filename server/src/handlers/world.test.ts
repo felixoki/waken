@@ -70,6 +70,32 @@ describe("world persistence", () => {
     assert.ok(!added.includes("d"));
   });
 
+  test("restore re-reads map lights instead of trusting the save", async () => {
+    load.world = (async () => ({
+      entities: [entity("v", MapName.VILLAGE), entity("stale", MapName.VILLAGE, EntityName.LIGHT)],
+    })) as unknown as typeof load.world;
+
+    const added = new Map<string, EntityConfig>();
+    const world = {
+      entities: {
+        add: (id: string, config: EntityConfig) => added.set(id, config),
+        spawners: { get: () => undefined },
+      },
+      chunks: { registerEntity: () => {} },
+      dropped: { add: () => {} },
+    } as unknown as World;
+
+    await handlers.world.restore("w", world);
+
+    const lights = [...added.values()].filter((e) => e.name === EntityName.LIGHT);
+    assert.ok(!added.has("stale"));
+    assert.ok(added.has("v"));
+    assert.deepEqual(
+      lights.map((e) => e.map).sort(),
+      [MapName.BLACKSMITH_HOUSE, MapName.GLASSBLOWER_HOUSE, MapName.HERBALIST_HOUSE, MapName.VILLAGE].sort(),
+    );
+  });
+
   test("restore tracks loose items for decay, except relics", async () => {
     load.world = (async () => ({
       entities: [

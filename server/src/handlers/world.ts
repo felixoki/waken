@@ -12,6 +12,8 @@ import { configs } from "../configs/index.js";
 import { handlers } from "./index.js";
 import { converter } from "../story/converter.js";
 
+const REREAD = new Set<EntityName>([EntityName.ZONE, EntityName.LIGHT]);
+
 export const world = {
   restore: async (id: string, world: World): Promise<boolean> => {
     const state = await load.world(id);
@@ -21,7 +23,7 @@ export const world = {
         (entity: EntityConfig) =>
           !!configs.maps[entity.map] &&
           !configs.maps[entity.map].isInstanced &&
-          entity.name !== EntityName.ZONE,
+          !REREAD.has(entity.name),
       );
 
       const loader = new MapLoader();
@@ -34,7 +36,7 @@ export const world = {
         state.entities.push(
           ...loader
             .parseEntities(name as MapName, tilemap)
-            .filter((entity) => entity.name === EntityName.ZONE),
+            .filter((entity) => REREAD.has(entity.name)),
         );
       }
 

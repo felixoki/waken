@@ -45,6 +45,15 @@ const jsonLayers = (map) => {
   return uniq(out);
 };
 
+const ENTITIES = new Set(
+  [
+    ...readFileSync(resolve(ROOT, "server/src/types/entities.ts"), "utf8")
+      .match(/export enum EntityName \{([^}]*)\}/)[1]
+      .matchAll(/^\s*([A-Z0-9_]+) =/gm),
+  ].map((m) => m[1]),
+);
+const MARKERS = new Set(["Spot"]);
+
 const problems = [];
 const claimed = new Set();
 const references = [];
@@ -56,6 +65,15 @@ for (const file of readdirSync(SRC).filter((f) => f.endsWith(".tmx"))) {
   if (/<property name="reference" type="bool" value="true"\/>/.test(xml)) {
     references.push(file);
     continue;
+  }
+
+  const unknown = uniq(
+    [...xml.matchAll(/<object\b[^>]*\bname="([^"]+)"/g)]
+      .map((m) => m[1])
+      .filter((n) => !MARKERS.has(n) && !ENTITIES.has(n.toUpperCase())),
+  );
+  if (unknown.length) {
+    problems.push(file + "  objects that spawn nothing: " + unknown.join(", "));
   }
 
   const target = xml.match(/<export\b[^>]*\btarget="([^"]*)"/)?.[1];

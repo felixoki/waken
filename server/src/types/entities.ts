@@ -362,6 +362,7 @@ export enum EntityName {
   FISH_STAND1 = "fish_stand1",
   FISHWIFE = "fishwife",
   ZONE = "zone",
+  LIGHT = "light",
   CARP = "carp",
   PERCH = "perch",
   PIKE = "pike",
