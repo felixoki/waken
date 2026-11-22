@@ -564,7 +564,7 @@ Maps:
 - `S6.12` ✅ f6c16d7 🟨 `verify:maps` fails on `generated-dungeon*.tmx` and `temple-generated.tmx`: mark them `reference` or delete them.
 - `S6.13` ☐ 🟨 Dead `Light` objects in blacksmith, glassblower, herbalist and village. `Key` and `Locked_door` in generated-dungeon.
 - `S6.14` ☐ 🟨 `tavern.tmx:480-486`: 7 bottle tile-objects show in Tiled but not in game.
-- `S6.15` ☐ 🟨 The dungeon spawns rat, chicken, rooster and goat without loading their sheets. It works only because the village loaded the sheets first. (The tanner in the tavern is fixed in S3.36a; `schedules.test.ts` now checks scheduled entities.)
+- `S6.15` ✅ fefef26 🟨 (fixed by S5.25: Main preloads every map's sheets at boot, so load order no longer matters) The dungeon spawns rat, chicken, rooster and goat without loading their sheets. It works only because the village loaded the sheets first. (The tanner in the tavern is fixed in S3.36a; `schedules.test.ts` now checks scheduled entities.)
 - `S6.16` ☐ 🟨 Visually unfinished: about 6 bare Isles islands (131 detail tiles across the whole map), the sparse Nether, large flat earth patches in the village, the empty windmill interior.
 - `S6.17` ☐ ⬜ Empty tile layers in isles and nether. Editor-only layers shipped in `village.json`. helper2 is never placed.
 - `S6.18` ☐ ⬜ windmill uses whole-tile collision only.
