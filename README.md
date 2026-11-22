@@ -77,6 +77,8 @@ npm run clear            # Wipe all worlds and players
 
 ## Server commands
 
+These need a `waken` host in `~/.ssh/config` pointing at the server with the deploy key.
+
 ```bash
 npm run server:deploy    # Deploy to production
 npm run server:connect   # SSH into server

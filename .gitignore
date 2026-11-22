@@ -8,8 +8,6 @@ out
 .env.local
 .env.production
 ISSUES.md
-ssh
-ssh.pub
 logic
 plans
 wiki
