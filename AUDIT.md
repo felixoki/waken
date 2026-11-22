@@ -126,7 +126,7 @@ System:
 - `S2.7` ✅ b840f5c 🟨 Looping fires all start at seek 0, so the 6 village torches comb-filter. Randomise seek and detune.
 - `S2.8` ✅ 077773b 🟨 `setVolume` doesn't update live loops (reel, charge). There's no master channel. `_load` JSON.parse is unguarded.
 - `S2.9` ✅ dac7a86 🟨 Music queues loop with no gap, so the 58 s `drums_in_the_deep` repeats endlessly (`Sound.ts:188`).
-- `S2.10` ☐ ⬜ ~~Music bypasses the bus and fades~~ (fixed in S0.12). The listener is the player, not the camera. The charge sound doesn't follow the caster. `AmbientSoundConfig` has no `rate`, so calf, bull and goatling can't be pitched. Per-play allocations.
+- `S2.10` ☐ ⬜ ~~Music bypasses the bus and fades~~ (fixed in S0.12). ~~The listener is the player, not the camera~~ (✖ the camera follows the player, inaudible). The charge sound doesn't follow the caster. `AmbientSoundConfig` has no `rate`, so calf, bull and goatling can't be pitched. Per-play allocations.
 
 Entities with no voice at all:
 - `S2.11` ☐ Animals: fox, hare, gosling, sheep, lamb (no sheep asset exists), heron (attack also silent), chick, rat (attack also silent).
@@ -244,7 +244,7 @@ Assets:
   - `S2.39c` ✖ fine without variants for now; the random ±5% rate varies them. Collect, drink, equip, grab, door.
   - `S2.39d` ✖ variants are for the future. Fishing cast and splash.
   - `S2.39e` ✖ variants are for the future. Bear, orc and wanderer idles; bear, boar and wolf slash.
-- `S2.40` ☐ ⬜ `fire.ogg` is a 3.4 s loop.
+- `S2.40` ✖ randomised seek and detune since S2.7 hide the short loop ⬜ `fire.ogg` is a 3.4 s loop.
 - `S2.41` ☐ ⬜ Orphans: `footsteps/stepwater0-7.wav` (1.5 MB). Mixed formats; positional SFX should be mono (stepgrass, mine, rustle, cow and duck idles are mono since S2.36; meteor, shield, absorb life, cast and chop since S2.38).
 
 Sounds to source (the library has no fit; find a pack at the end):
@@ -279,7 +279,7 @@ Progression and references (beyond section 0):
   - shadow wanderer is tier 1
 - `S3.5` ☐ ⬜ Tench can never be stocked, because it converts to fish meat (`needs.ts:133`).
 - `S3.6` ☐ ⬜ Spell pages with no source: shard, slash, revive, meteor shower, bite.
-- `S3.7` ☐ ⬜ `GRASS1` and `PLAYER` have no entity definition.
+- `S3.7` ✖ harmless unless shown to break something ⬜ `GRASS1` and `PLAYER` have no entity definition.
 
 Item data:
 - `S3.8` ✅ 1f34fb4 🟧 Duplicate icons:
@@ -395,12 +395,12 @@ Ops and security:
 - `S4.41` ✖ before Steam: bundled with the S4.40 production setup (domain, Caddy, TLS); DB and Redis ports are loopback-only 🟨 Default `waken:waken` credentials are used as fallbacks, and production runs the dev compose file. TLS from S4.40 lands with the production setup.
 - `S4.42` ✅ 2c30dc8 🟨 `npm start` (`node dist/lobby.js`) is broken: extensionless ESM imports, and `schema.sql` isn't copied.
 - `S4.43` ✅ 1d1b320 🟨 Each world has its own `pg.Pool` of 10, so about 10 worlds exhaust Postgres.
-- `S4.44` ☐ ⬜ World names have no length cap. `DEV_COMMANDS` is inherited by every world. `dev.commands[name]` resolves prototype keys.
+- `S4.44` ☐ ⬜ World names have no length cap. ~~`DEV_COMMANDS` is inherited by every world~~ (✖ cheating not a concern). `dev.commands[name]` resolves prototype keys: check only whether that can crash.
 - `S4.45` ✅ 76eca82 🟨 `load.ts` caches what it read with an unguarded `redis.setex`, so while Redis rejects writes (out of memory) every world boot and player join fails even though Postgres is fine (`load.ts:36,63`). Found in S4.14.
 - `S4.46` ✅ 63385a8 🟨 Crop timers use the wall clock (`Date.now()`) while game time pauses when the world is down, so crops grow and wither offline. `DURATION_CROP_DEHYDRATION` is 24 real hours (48 game days), so withering only ever fires after an absence: every crop waiting for water withers on the first load after a day away (`Growable.ts` `_init`, `_checkDehydration`). Found in S4.16.
 - `S4.47` ✅ 31e4b50 🟧 Loose items decay while the world is down. Regression from S4.15 (47cab33): `decays` now covers every loose item (loot, fish, hive drops, not just spills) and `DROP_LIFETIME` runs on `createdAt` wall-clock time (`item.ts:252`), so a world down for over 10 minutes loses every loose item on the next start, and the first boot after S4.15 despawns all older loot (`world.ts:56`). Spills always did this; S4.15 extended it. Same class as S4.46.
 - `S4.48` ✅ 3fa649a 🟨 A crop can wither without ever showing thirst. Leftover of S4.46 (63385a8): wither is now 2 game days (1 real hour). A crop whose chunk is unloaded for longer (a dream run, another map) catches up on load, becomes thirsty and withers on the same frame (`Growable.ts` `_init`, `_checkDehydration`). Also decide whether 1 real hour is the intended wither time.
-- `S4.49` ☐ ⬜ Saves written before S4.12 (2576372) with health 0 now load as a party wipe (`player.ts` `restore`): inventory cleared and relics freed on the next login. The wipe-on-load is intended for new saves; old ones used to load at full health.
+- `S4.49` ✖ pre-S4.12 saves exist only on the dev machine; no players yet ⬜ Saves written before S4.12 (2576372) with health 0 now load as a party wipe (`player.ts` `restore`): inventory cleared and relics freed on the next login. The wipe-on-load is intended for new saves; old ones used to load at full health.
 - `S4.50` ☐ ⬜ Tarro's forge pose diverges between players. From S3.36a (8c86d48): talking to him switches him to idle on every client, but only the map's authority switches him back, and it doesn't resend his state because he hasn't moved (`Entity.ts` `_changed`). The server stores no NPC state (`entity.ts:104`), so late joiners see him idle too (`Main.ts:734`).
 - `S4.51` ☐ ⬜ (Felix: a bug) Animals grow up, breed and lay while the world is down. Maturing (`taming.ts` `mature`, `Maturable.ts`), the breed cooldown (`taming.ts:256`) and laying (`taming.ts:384`, `Layable.ts`) compare `Date.now()` against `createdAt` and `bredAt`, which keep counting offline. Durations are 30 s to 5 min, so after any downtime every young animal is grown and every cooldown is ready at once; nothing is lost. Same class as S4.46 and S4.47: move them to the game clock and rebase on restore.
 
@@ -518,9 +518,9 @@ Rule violations:
 Dead code:
 - `S5.50` ✅ 1fcd3be 🟨 About 740 of 2,324 lines in `vfx/emitters.ts` have no callers: burning, cold, poisoned, fireWave, bite, fall, impact, butterfly, lightning, grasp, absorb. Their textures go too.
 - `S5.51` ☐ ⬜ `quads.bomb` and `frags/bomb.ts`: the reference fire bomb. Felix: it goes, remove it (this also settles the bomb half of S5.44).
-- `S5.52` ☐ ⬜ `spikeFrames.ts`: 414 lines of ASCII art.
+- `S5.52` ✖ data, no runtime cost, works ⬜ `spikeFrames.ts`: 414 lines of ASCII art.
 - `S5.53` ☐ ⬜ `Chunk.updateFromPlayer`, the empty `client/src/utils/`, the `effects/index.ts` and `vfx/index.ts` barrels, `mergeObstacles`, `isCharging`, chart `REVEALED`.
-- `S5.54` ☐ ⬜ Unreachable branches; about 20 no-op component overrides; unused exports.
+- `S5.54` ✖ churn with no player or performance gain ⬜ Unreachable branches; about 20 no-op component overrides; unused exports.
 
 Refactor candidates:
 - `S5.55` ✅ 61295c4 🟨 One `MapScene(name)` class to replace 11 identical scene files, plus Forest, Dungeon and Temple, which duplicate Sublevel.
@@ -555,7 +555,7 @@ Animation bugs:
 - `S6.7` ☐ ⬜ The player lantern is missing on run, jump and roll, so it pops in and out.
 
 Missing polish:
-- `S6.8` ☐ 🟨 No hurt or death frames anywhere: hurt is an alpha flicker, death is a dissolve. The dead player stands idle at 40% alpha. At minimum add a downed pose and a white hit flash.
+- `S6.8` ✖ players wake, they don't die; the white hit flash was rejected in S5.42a 🟨 No hurt or death frames anywhere: hurt is an alpha flicker, death is a dissolve. The dead player stands idle at 40% alpha. At minimum add a downed pose and a white hit flash.
 - `S6.9` ✖ no run cycles planned for these 🟨 17 damageable farm and village animals have only idle and walk. Heron, bloodgeist, apprentice and hexgeist have no run.
 - `S6.10` ☐ 🟨 Recolour-only variants: bellan/bear, wolves, grandmother/wanderer. visitor1 and visitor2 borrow the apprentice and bloodgeist sprites outright.
 - `S6.11` ☐ ⬜ HOUSE2 is unused. The tornado is loaded twice (2 × 4.3 MB).
@@ -573,7 +573,7 @@ Bloat and orphans:
 - `S6.19` ✅ 36984b5 🟧 `maps/water.json` (8.5 MB) is shipped but not in any config.
 - `S6.20` ✅ b68627d 🟧 `sprites/collection/` (4.3 MB of source art) is copied into every build.
 - `S6.21` ☐ 🟨 `forest_glade.png` and `dungeon_corridor.png` are 4.3 MB each: convert to WebP. `hero_mountains.png` is used only in the README.
-- `S6.22` ☐ ⬜ `ledge_waterfalls.png` is only used by `water.tmx`. Cave, isles and nether have no loading backdrop. `mountains_start.mp4` could be re-encoded. ARCO could be woff2.
+- `S6.22` ☐ ⬜ `ledge_waterfalls.png` is only used by `water.tmx`. Cave, isles and nether have no loading backdrop. ~~`mountains_start.mp4` could be re-encoded. ARCO could be woff2.~~ (✖ tiny savings)
 
 Texture performance:
 - `S6.23` ✖ not relevant enough 🟧 298 textures (about 151 MB RGBA) load at boot, one texture per state. Pack them into atlases and load creature and animal pools per biome.
@@ -600,7 +600,7 @@ Network and accounts: see S0.9, S0.13 and S0.14.
 Electron:
 - `S7.6` ✖ deferred to release: set appBundleId before the first public build, sign only if shipping outside Steam 🟧 No signing or notarization, and no `appBundleId` (`forge.config.ts`).
 - `S7.7` ☐ 🟨 `productName` is missing, so user data, including the player UUID, lives under "client". Set it before release or identities get orphaned.
-- `S7.8` ☐ 🟨 The default menu ships, so DevTools are reachable in production. No `setWindowOpenHandler`, so credit links open Electron windows. No CSP. The `webPreferences` aren't pinned.
+- `S7.8` ☐ 🟨 ~~The default menu ships, so DevTools are reachable in production.~~ (✖ cheating not a concern) No `setWindowOpenHandler`, so credit links open Electron windows. ~~No CSP. The `webPreferences` aren't pinned.~~
 - `S7.9` ☐ 🟨 The installers use the default icon (no Squirrel `setupIcon`, no DMG icon). There's a white flash before mount (no `backgroundColor` or `ready-to-show`). No favicon.
 - `S7.10` ☐ 🟨 No asar. `Phaser.AUTO` crashes without WebGL. Zoom ignores DPR, so 125% and 150% scaling shimmer. A minimized authority client stops simulating AI for everyone.
 - `S7.11` ☐ ⬜ `tsconfig.electron.json` fails typecheck (`esModuleInterop`) and isn't in `npm run typecheck`. Package names mix "waking" and "client". Version 0.0.1 is never shown.
@@ -621,6 +621,6 @@ Tooling and repo:
 - `S7.17` ☐ 🟨 No save→restore round-trip test, and no tests for storage.move or reconnect.
 - `S7.18` ☐ 🟨 Pin the Python with Pillow for the `verify:sheets` and `verify:tiles` scripts.
 - `S7.19` ☐ 🟨 The README is outdated (it says port 3001; the lobby is 3100).
-- `S7.20` ☐ 🟨 Large binaries are tracked; consider LFS.
+- `S7.20` ✖ LFS would rewrite history for a solo repo 🟨 Large binaries are tracked; consider LFS.
 - `S7.21` ☐ ⬜ Stale `tiled/_gc/s.tmx`.
 - `S7.22` ☐ ⬜ Move the deploy key out of the repo root and stop deploying as root.
