@@ -1,22 +1,25 @@
 import { MapName } from "@server/types";
-import { Texture } from "../loaders/Texture";
 import { Scene } from "./Scene";
 import { MapFactory } from "../factory/Map";
+import { Texture } from "../loaders/Texture";
 import { TileManager } from "../managers/Tile";
 
-export class GlassblowerScene extends Scene {
-  constructor() {
-    super(MapName.GLASSBLOWER_HOUSE);
+export default class MapScene extends Scene {
+  private map: MapName;
+
+  constructor(map: MapName) {
+    super(map);
+    this.map = map;
   }
 
   preload() {
-    Texture.load(this, MapName.GLASSBLOWER_HOUSE);
+    Texture.load(this, this.map);
   }
 
   create() {
     super.create();
 
-    const { tilemap, thresholds, colliders } = MapFactory.create(this, MapName.GLASSBLOWER_HOUSE);
+    const { tilemap, thresholds, colliders } = MapFactory.create(this, this.map);
     this.setTiles(new TileManager(tilemap, thresholds, colliders));
     this.physics.world.setBounds(0, 0, tilemap.widthInPixels, tilemap.heightInPixels);
 

@@ -1,8 +1,6 @@
 import Phaser from "phaser";
 import { OutlinePipeline } from "./pipelines/Outline";
 import { MainScene } from "./scenes/Main";
-import VillageScene from "./scenes/Village";
-import { HerbalistScene } from "./scenes/Herbalist";
 import { AmbiencePipeline } from "./pipelines/Ambience";
 import { OccludedLightPipeline } from "./pipelines/Light";
 import { VortexPipeline } from "./pipelines/Vortex";
@@ -20,20 +18,9 @@ import { BlazePipeline } from "./pipelines/Blaze";
 import { StatusPipeline } from "./pipelines/Status";
 import { MeadowPipeline } from "./pipelines/Meadow";
 import { MapName, PipelineName } from "@server/types";
-import { HomeScene } from "./scenes/Home";
-import { BlacksmithScene } from "./scenes/Blacksmith";
-import { MarketHouseScene } from "./scenes/MarketHouse";
-import { TavernScene } from "./scenes/Tavern";
-import { GlassblowerScene } from "./scenes/Glassblower";
-import { FishingHutScene } from "./scenes/FishingHut";
-import { FarmScene } from "./scenes/Farm";
-import { WindmillScene } from "./scenes/Windmill";
-import ForestScene from "./scenes/Forest";
-import DungeonScene from "./scenes/Dungeon";
-import TempleScene from "./scenes/Temple";
 import IslesScene from "./scenes/Isles";
-import NetherScene from "./scenes/Nether";
 import SublevelScene from "./scenes/Sublevel";
+import MapScene from "./scenes/Map";
 
 export const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
@@ -46,22 +33,22 @@ export const config: Phaser.Types.Core.GameConfig = {
   },
   scene: [
     MainScene,
-    VillageScene,
-    HerbalistScene,
-    HomeScene,
-    ForestScene,
-    BlacksmithScene,
-    MarketHouseScene,
-    TavernScene,
-    GlassblowerScene,
-    FishingHutScene,
-    FarmScene,
-    WindmillScene,
-    DungeonScene,
-    TempleScene,
+    new MapScene(MapName.VILLAGE),
+    new MapScene(MapName.HERBALIST_HOUSE),
+    new MapScene(MapName.HOME),
+    new SublevelScene(MapName.FOREST),
+    new MapScene(MapName.BLACKSMITH_HOUSE),
+    new MapScene(MapName.MARKET_HOUSE),
+    new MapScene(MapName.TAVERN),
+    new MapScene(MapName.GLASSBLOWER_HOUSE),
+    new MapScene(MapName.FISHING_HUT),
+    new MapScene(MapName.FARM_HOUSE),
+    new MapScene(MapName.WINDMILL),
+    new SublevelScene(MapName.DUNGEON),
+    new SublevelScene(MapName.TEMPLE),
     new SublevelScene(MapName.CAVE),
     IslesScene,
-    NetherScene,
+    new MapScene(MapName.NETHER),
   ],
   physics: {
     default: "arcade",

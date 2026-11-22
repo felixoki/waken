@@ -24,7 +24,7 @@ import { handlers } from ".";
 import EventBus from "../EventBus";
 import { configs } from "@server/configs";
 import type { Player } from "../Player";
-import ForestScene from "../scenes/Forest";
+import SublevelScene from "../scenes/Sublevel";
 import { DURATION_JUMPING, HEIGHT_JUMPING } from "@server/globals";
 
 const FALL_DURATION = 450;
@@ -154,14 +154,14 @@ export const player = {
       prev.map !== data.map
     )
       main.time.delayedCall(0, () => {
-        (main.scene.get(prev.map) as ForestScene).teardown();
+        (main.scene.get(prev.map) as SublevelScene).teardown();
       });
 
     if (leavingSublevel) {
       main.managers.entities.removeByMap(MapName.FOREST);
 
       main.time.delayedCall(0, () => {
-        (main.scene.get(MapName.FOREST) as ForestScene).teardown();
+        (main.scene.get(MapName.FOREST) as SublevelScene).teardown();
       });
     }
 

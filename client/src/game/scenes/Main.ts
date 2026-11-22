@@ -72,7 +72,6 @@ import type { Entity } from "../Entity";
 import { SoundManager } from "../managers/Sound";
 import { Sound } from "../loaders/Sound";
 import { Texture } from "../loaders/Texture";
-import ForestScene from "./Forest";
 import SublevelScene from "./Sublevel";
 import { Scene } from "./Scene";
 import { disconnect } from "../../ui/disconnect";
@@ -1217,7 +1216,7 @@ export class MainScene extends Phaser.Scene {
         players: PlayerConfig[];
         landmarks: Landmark[];
       }) => {
-        const scene = this.scene.get(data.map) as ForestScene;
+        const scene = this.scene.get(data.map) as SublevelScene;
 
         scene.landmarks = data.landmarks ?? [];
 
