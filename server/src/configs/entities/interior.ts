@@ -2371,6 +2371,116 @@ export const interior: Partial<Record<EntityName, EntityDefinition>> = {
     behaviors: [],
   },
 
+  [EntityName.BOTTLE1]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "interior",
+          tileSize: 16,
+          tiles: [
+            { row: 87, start: 1, end: 1 },
+          ],
+        },
+        key: "bottle1_texture",
+      },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Bottle",
+    },
+  },
+  [EntityName.BOTTLE2]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "interior",
+          tileSize: 16,
+          tiles: [
+            { row: 87, start: 2, end: 2 },
+          ],
+        },
+        key: "bottle2_texture",
+      },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Bottle",
+    },
+  },
+  [EntityName.BOTTLE3]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "interior",
+          tileSize: 16,
+          tiles: [
+            { row: 87, start: 3, end: 3 },
+          ],
+        },
+        key: "bottle3_texture",
+      },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Bottle",
+    },
+  },
+  [EntityName.BOTTLE4]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "interior",
+          tileSize: 16,
+          tiles: [
+            { row: 87, start: 4, end: 4 },
+          ],
+        },
+        key: "bottle4_texture",
+      },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Bottle",
+    },
+  },
+  [EntityName.BOTTLE5]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "interior",
+          tileSize: 16,
+          tiles: [
+            { row: 87, start: 5, end: 5 },
+          ],
+        },
+        key: "bottle5_texture",
+      },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Bottle",
+    },
+  },
   [EntityName.BOWL1]: {
     facing: Direction.DOWN,
     moving: [],

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="22" height="14" tilewidth="16" tileheight="16" infinite="0" nextlayerid="16" nextobjectid="28">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="22" height="14" tilewidth="16" tileheight="16" infinite="0" nextlayerid="16" nextobjectid="35">
  <editorsettings>
   <export target="../client/public/assets/maps/tavern.json" format="json"/>
  </editorsettings>
@@ -484,6 +484,13 @@
   <object id="10" gid="264" x="286.287" y="133.445" width="16" height="16"/>
   <object id="11" gid="288" x="212.037" y="154.466" width="16" height="16"/>
   <object id="12" gid="264" x="44.2122" y="133.445" width="16" height="16"/>
+  <object id="28" name="Bottle1" x="209.188" y="142.058" width="1" height="1"/>
+  <object id="29" name="Bottle4" x="300.39" y="128.835" width="1" height="1"/>
+  <object id="30" name="Bottle3" x="280.047" y="81.0307" width="1" height="1"/>
+  <object id="31" name="Bottle4" x="213.596" y="85.4382" width="1" height="1"/>
+  <object id="32" name="Bottle2" x="294.287" y="125.445" width="1" height="1"/>
+  <object id="33" name="Bottle5" x="220.037" y="146.466" width="1" height="1"/>
+  <object id="34" name="Bottle2" x="52.2122" y="125.445" width="1" height="1"/>
   <object id="15" name="Tavern_Exit" x="176" y="176" width="1" height="1"/>
   <object id="16" name="Citizen4" x="110" y="116" width="1" height="1"/>
   <object id="17" name="Citizen5" x="36" y="124" width="1" height="1"/>

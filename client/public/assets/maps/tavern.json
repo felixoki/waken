@@ -302,6 +302,83 @@
                 }, 
                 {
                  "height":1,
+                 "id":28,
+                 "name":"Bottle1",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":1,
+                 "x":209.188,
+                 "y":142.058
+                }, 
+                {
+                 "height":1,
+                 "id":29,
+                 "name":"Bottle4",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":1,
+                 "x":300.39,
+                 "y":128.835
+                }, 
+                {
+                 "height":1,
+                 "id":30,
+                 "name":"Bottle3",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":1,
+                 "x":280.047,
+                 "y":81.0307
+                }, 
+                {
+                 "height":1,
+                 "id":31,
+                 "name":"Bottle4",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":1,
+                 "x":213.596,
+                 "y":85.4382
+                }, 
+                {
+                 "height":1,
+                 "id":32,
+                 "name":"Bottle2",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":1,
+                 "x":294.287,
+                 "y":125.445
+                }, 
+                {
+                 "height":1,
+                 "id":33,
+                 "name":"Bottle5",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":1,
+                 "x":220.037,
+                 "y":146.466
+                }, 
+                {
+                 "height":1,
+                 "id":34,
+                 "name":"Bottle2",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":1,
+                 "x":52.2122,
+                 "y":125.445
+                }, 
+                {
+                 "height":1,
                  "id":15,
                  "name":"Tavern_Exit",
                  "rotation":0,
@@ -399,7 +476,8 @@
                  "width":1,
                  "x":184,
                  "y":132
-                }, 
+                },
+            
                 {
                  "height":1,
                  "id":23,
@@ -542,7 +620,7 @@
          "y":0
         }],
  "nextlayerid":16,
- "nextobjectid":28,
+ "nextobjectid":35,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",

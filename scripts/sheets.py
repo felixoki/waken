@@ -90,7 +90,7 @@ NO_SHADOW: set[str] = {
     "pebble5",
 }
 NO_SHADOW_FILES = {"crops", "ingredients"}
-NO_SHADOW_PATTERN = re.compile(r"^(bush\d*|glowshroom\d*|reed\d*|cattail\d*|sedge\d*|water_lily\d*|mossy_rock\d*|bog_iron|stalagmite\d*)$")
+NO_SHADOW_PATTERN = re.compile(r"^(bush\d*|glowshroom\d*|reed\d*|cattail\d*|sedge\d*|water_lily\d*|mossy_rock\d*|bog_iron|stalagmite\d*|bottle\d+)$")
 SHADOW_MAX_HEIGHT = 32
 SOLID = 200
 SHADOW = (42, 40, 61, 100)
