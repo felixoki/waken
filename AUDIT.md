@@ -525,7 +525,7 @@ Dead code:
 Refactor candidates:
 - `S5.55` ✅ 61295c4 🟨 One `MapScene(name)` class to replace 11 identical scene files, plus Forest, Dungeon and Temple, which duplicate Sublevel.
 - `S5.56` ✖ code tidiness only, no player-facing gain; not worth it before early access. 🟨 `Main.ts` (1,332 lines): about 45 identical event→socket passthroughs become a forward table; split the socket handlers by domain; one `loadInstance()` for PARTY_START and SUBLEVEL_START.
-- `S5.57` ☐ 🟨 Split god files:
+- `S5.57` ✖ split a file only when a feature change is already working in it; no standalone moves 🟨 Split god files:
   - client: `emitters.ts` 1,417 (was 2,324, S5.50); `quads.ts` 1,788; `water.ts` 1,422; `path.ts` 819; `spells.ts` 650; `Fishing.ts` 607
   - server: `builders/Map.ts` 1,845; `Room.ts` 1,788; `generation.ts` 1,493; `Water.ts` 1,255; `globals.ts` 824; `combat.ts` 810; `player.ts` 624
 - `S5.58` ✖ code tidiness only, no player-facing gain; not worth it before early access. 🟨 Duplicate pairs and groups to merge:
