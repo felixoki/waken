@@ -1,4 +1,4 @@
-import { app, BrowserWindow } from "electron";
+import { app, BrowserWindow, shell } from "electron";
 import path from "path";
 
 declare const MAIN_WINDOW_VITE_DEV_SERVER_URL: string;
@@ -13,6 +13,11 @@ function createWindow() {
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),
     },
+  });
+
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:\/\//.test(url)) shell.openExternal(url);
+    return { action: "deny" };
   });
 
   if (MAIN_WINDOW_VITE_DEV_SERVER_URL)
