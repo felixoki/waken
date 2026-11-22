@@ -505,7 +505,7 @@ Rendering and game feel:
 
 Rule violations:
 - `S5.45` ✅ a86d4f9 🟨 `any` in the client: Main, the four instanced scenes, Socket, Tile, Throwing, Transition, physics, combat, factory/Map.
-- `S5.46` ☐ 🟨 `any` in the server: socket/index, broadcast, save, lobby, loaders/Map, types/hotbar, tiled, generation, builders/Map.
+- `S5.46` ✅ 5edd6e5 🟨 `any` in the server: socket/index, broadcast, save, lobby, loaders/Map, types/hotbar, tiled, generation, builders/Map.
 - `S5.47` ☐ 🟨 Hidden module state: `beam.ts:26`, `charge.ts:18`, `path.ts:30`, `shaders.ts:12`, `quads.ts:497`, `Bounce.ts:15`, `Farmable.ts:17`, `Storage.ts:8`.
 - `S5.48` ☐ 🟨 Local, remote and AI branching inside states and spells: Rolling, Felling, Mining, Fishing, Casting, Sleeping, Dead, BLINK moving only the local player, and `Player.ts:133-201`.
 - `S5.49` ☐ 🟨 Comments and TODOs:
