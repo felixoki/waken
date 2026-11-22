@@ -614,7 +614,7 @@ Legal and meta:
   - `S7.14c` ✅ d37a172 Check that each credited pack's licence allows commercial use in a game, and that the attribution wording matches what it asks for. Gravity Sound added in 841be9c.
   - `S7.14d` ✅ 6e54f00 LICENSE (proprietary, third-party excluded) and EULA decision.
   - `S7.14e` ☐ Written rights transfer for the Fiverr art.
-- `S7.15` ☐ 🟨 No privacy policy (player IDs and IPs are stored).
+- `S7.15` ☐ 🟨 No privacy policy. Deferred to Steam prep. Stored: the client-generated player UUID and saves; no IPs are logged by our code, only possibly by the future host. Bundle Pixelify Sans instead of loading it from Google Fonts (`client/index.html:8`), which sends every player's IP to Google.
 
 Tooling and repo:
 - `S7.16` ✅ f6c16d7 🟧 No CI. Add typecheck, test, `verify:*` and the vite build.
