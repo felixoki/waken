@@ -528,7 +528,7 @@ Refactor candidates:
 - `S5.57` ☐ 🟨 Split god files:
   - client: `emitters.ts` 1,417 (was 2,324, S5.50); `quads.ts` 1,788; `water.ts` 1,422; `path.ts` 819; `spells.ts` 650; `Fishing.ts` 607
   - server: `builders/Map.ts` 1,845; `Room.ts` 1,788; `generation.ts` 1,493; `Water.ts` 1,255; `globals.ts` 824; `combat.ts` 810; `player.ts` 624
-- `S5.58` ☐ 🟨 Duplicate pairs and groups to merge:
+- `S5.58` ✖ code tidiness only, no player-facing gain; not worth it before early access. 🟨 Duplicate pairs and groups to merge:
   - Felling and Mining (identical states); Fellable and Mineable
   - Wander, Patrol and Amble (one roam loop)
   - the timed-state skeleton
