@@ -193,7 +193,7 @@ Silent actions:
 - `S2.24` ◐ 2026-11-08 🟨 Chest open and close; lever, door and temple door; spike trap; forge and mill working loop.
   - `S2.24a` ✅ f226f4d Spike trap plays one of three Trap variants at its position when tripped (`TrapConfig.sound`).
   - `S2.24b` ✅ 9d0081b Chest plays Treasure Chest Open and Close Drawer 1 at its position (`StorageConfig.sound`). The inventory panel stays silent while a storage with its own sound is open, so Tab still plays the inventory sounds.
-  - `S2.24c` ☐ Lever, door and temple door.
+  - `S2.24c` ✅ 2359c08 Lever plays Metal Lever Pull Down 3 and Pull Up 2; both portcullis doors play Mechanism Moving 1 (Traps & Mechanisms 1) at their position, the temple door at 0.85× (`SwitchConfig.sound`). Doors loading already open stay silent.
   - `S2.24d` ☐ Forge and mill working loop.
 - `S2.25` ◐ 2026-11-19 🟨 Mined-out rock crumble (`Main.ts:460` only gates `FELLABLE`). Troll rock and mud throw and impact (`Throwing.ts`). Wanderer and grandmother dash. Grouse, villain and dragon flight.
   - `S2.25a` ✅ a90aff6 Mined-out rocks reuse `RUIN_BREAK`.
