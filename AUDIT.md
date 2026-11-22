@@ -516,7 +516,7 @@ Rule violations:
   - server: `combat.ts:366`
 
 Dead code:
-- `S5.50` ☐ 🟨 About 740 of 2,324 lines in `vfx/emitters.ts` have no callers: burning, cold, poisoned, fireWave, bite, fall, impact, butterfly, lightning, grasp, absorb. Their textures go too.
+- `S5.50` ✅ 1fcd3be 🟨 About 740 of 2,324 lines in `vfx/emitters.ts` have no callers: burning, cold, poisoned, fireWave, bite, fall, impact, butterfly, lightning, grasp, absorb. Their textures go too.
 - `S5.51` ☐ ⬜ `quads.bomb` and `frags/bomb.ts`: the reference fire bomb. Confirm whether it stays.
 - `S5.52` ☐ ⬜ `spikeFrames.ts`: 414 lines of ASCII art.
 - `S5.53` ☐ ⬜ `Chunk.updateFromPlayer`, the empty `client/src/utils/`, the `effects/index.ts` and `vfx/index.ts` barrels, `mergeObstacles`, `isCharging`, chart `REVEALED`.
@@ -526,7 +526,7 @@ Refactor candidates:
 - `S5.55` ✅ 61295c4 🟨 One `MapScene(name)` class to replace 11 identical scene files, plus Forest, Dungeon and Temple, which duplicate Sublevel.
 - `S5.56` ☐ 🟨 `Main.ts` (1,332 lines): about 45 identical event→socket passthroughs become a forward table; split the socket handlers by domain; one `loadInstance()` for PARTY_START and SUBLEVEL_START.
 - `S5.57` ☐ 🟨 Split god files:
-  - client: `emitters.ts` 2,324; `quads.ts` 1,788; `water.ts` 1,422; `path.ts` 819; `spells.ts` 650; `Fishing.ts` 607
+  - client: `emitters.ts` 1,417 (was 2,324, S5.50); `quads.ts` 1,788; `water.ts` 1,422; `path.ts` 819; `spells.ts` 650; `Fishing.ts` 607
   - server: `builders/Map.ts` 1,845; `Room.ts` 1,788; `generation.ts` 1,493; `Water.ts` 1,255; `globals.ts` 824; `combat.ts` 810; `player.ts` 624
 - `S5.58` ☐ 🟨 Duplicate pairs and groups to merge:
   - Felling and Mining (identical states); Fellable and Mineable
