@@ -628,4 +628,6 @@ Tooling and repo:
 - `S7.19` ✅ c458039 🟨 The README is outdated (it says port 3001; the lobby is 3100).
 - `S7.20` ✖ LFS would rewrite history for a solo repo 🟨 Large binaries are tracked; consider LFS.
 - `S7.21` ☐ ⬜ Stale `tiled/_gc/s.tmx`.
-- `S7.22` ☐ ⬜ Move the deploy key out of the repo root and stop deploying as root.
+- `S7.22` ◐ 2026-11-22 ⬜ Move the deploy key out of the repo root and stop deploying as root.
+  - `S7.22a` ✅ 3a89b88 Key moved to `~/.ssh/waken_deploy`, `server:*` scripts use the `waken` host from `~/.ssh/config`.
+  - `S7.22b` ☐ Deploy as a `waken` user instead of root: create the user, hand it `/opt/waken` and pm2, switch the SSH host, then `PermitRootLogin no`.
