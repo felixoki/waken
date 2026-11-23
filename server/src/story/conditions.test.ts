@@ -21,7 +21,7 @@ const context = (overrides: Partial<StoryContext> = {}): StoryContext => ({
   },
   mood: Mood.HAPPY,
   flagged: () => false,
-  carrying: () => false,
+  carrying: () => 0,
   followed: () => false,
   errand: ErrandState.NONE,
   record: () => 0,
@@ -88,25 +88,32 @@ describe("passes", () => {
 
   test("carrying needs every item", () => {
     const when: Condition = {
-      carrying: [EntityName.BREAD, EntityName.MILK],
+      carrying: { [EntityName.BREAD]: 1, [EntityName.MILK]: 1 },
     };
-    const onlyBread = (name: EntityName) => name === EntityName.BREAD;
+    const onlyBread = (name: EntityName) => (name === EntityName.BREAD ? 1 : 0);
 
     assert.equal(
       conditions.passes(when, context({ carrying: onlyBread })),
       false,
     );
     assert.equal(
-      conditions.passes(when, context({ carrying: () => true })),
+      conditions.passes(when, context({ carrying: () => 1 })),
       true,
     );
+  });
+
+  test("carrying needs the full count", () => {
+    const when: Condition = { carrying: { [EntityName.WOOD]: 5 } };
+
+    assert.equal(conditions.passes(when, context({ carrying: () => 4 })), false);
+    assert.equal(conditions.passes(when, context({ carrying: () => 5 })), true);
   });
 
   test("carrying any needs one of the items", () => {
     const when: Condition = {
       carryingAny: [EntityName.BEEF, EntityName.GAME_MEAT],
     };
-    const onlyBeef = (name: EntityName) => name === EntityName.BEEF;
+    const onlyBeef = (name: EntityName) => (name === EntityName.BEEF ? 1 : 0);
 
     assert.equal(conditions.passes(when, context()), false);
     assert.equal(

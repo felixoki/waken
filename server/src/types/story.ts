@@ -113,7 +113,7 @@ export interface Condition {
   mood?: Mood;
   flags?: StoryFlag[];
   unflags?: StoryFlag[];
-  carrying?: EntityName[];
+  carrying?: Partial<Record<EntityName, number>>;
   facts?: Partial<Record<FactName, number>>;
   bond?: Partial<Record<EntityName, number>>;
   within?: { flag: StoryFlag; days: number };

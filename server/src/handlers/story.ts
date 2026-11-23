@@ -58,7 +58,11 @@ export const story = {
       flagged: (flag: StoryFlag) =>
         player.story.flags.includes(flag) || world.story.has(flag),
       carrying: (name: EntityName) =>
-        carried.some((item) => item.name === name || item.soul === name),
+        carried.reduce(
+          (sum, item) =>
+            item.name === name || item.soul === name ? sum + item.quantity : sum,
+          0,
+        ),
       followed: (name: EntityName) => !!story.follower(world, player, name),
       errand: story.errand.state(player),
       record: (fish) => player.records?.[fish] ?? 0,
@@ -86,7 +90,7 @@ export const story = {
     },
     mood: world.economy.getMood(),
     flagged: (flag: StoryFlag) => world.story.has(flag),
-    carrying: () => false,
+    carrying: () => 0,
     followed: () => false,
     errand: ErrandState.NONE,
     record: () => 0,

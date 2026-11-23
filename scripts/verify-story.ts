@@ -102,16 +102,16 @@ const implied = (when: Condition | undefined, known: Condition): boolean =>
         return (known.tier ?? -Infinity) >= (need as number);
       case "flags":
       case "unflags":
-      case "carrying":
       case "fresh":
       case "followed":
         return within(need as string[], known[key] as string[]);
       case "carryingAny":
         return (
-          (known.carrying ?? []).some((name) => (need as string[]).includes(name)) ||
+          Object.keys(known.carrying ?? {}).some((name) => (need as string[]).includes(name)) ||
           (!!known.carryingAny &&
             known.carryingAny.every((name) => (need as string[]).includes(name)))
         );
+      case "carrying":
       case "facts":
       case "bond":
       case "record":
@@ -316,8 +316,17 @@ for (const [name, definition] of Object.entries(configs.entities)) {
   for (const node of nodesOf(dialogue)) {
     reads(node.when);
 
-    for (const effect of node.story ?? [])
+    for (const effect of node.story ?? []) {
       if (effect.name === StoryEffectName.FLAG_SET) written.add(effect.flag);
+
+      if (
+        effect.name === StoryEffectName.ITEM_TAKE &&
+        (node.when?.carrying?.[effect.item] ?? 0) < effect.quantity
+      )
+        problems.push(
+          `${name}: a line takes ${effect.quantity} ${effect.item} but only requires carrying ${node.when?.carrying?.[effect.item] ?? 0}`,
+        );
+    }
   }
 }
 

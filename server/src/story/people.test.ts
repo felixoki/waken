@@ -48,7 +48,7 @@ const context = (options: {
   },
   mood: options.mood ?? Mood.HAPPY,
   flagged: (flag) => options.flags?.includes(flag) ?? false,
-  carrying: (name) => options.carrying?.includes(name) ?? false,
+  carrying: (name) => (options.carrying?.includes(name) ? 1 : 0),
   followed: (name) => options.followed?.includes(name) ?? false,
   errand: ErrandState.NONE,
   record: () => 0,
@@ -87,7 +87,7 @@ describe("ila's tips", () => {
         carrying: [EntityName.SPELL_PAGE_CATCH_SOUL],
       }),
     );
-    assert.equal(node?.when?.carrying?.[0], EntityName.SPELL_PAGE_CATCH_SOUL);
+    assert.equal(node?.when?.carrying?.[EntityName.SPELL_PAGE_CATCH_SOUL], 1);
   });
 
   test("each tip is told once", () => {

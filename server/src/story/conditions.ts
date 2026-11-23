@@ -14,7 +14,7 @@ export interface StoryContext {
   facts: Facts;
   mood: Mood;
   flagged: (flag: StoryFlag) => boolean;
-  carrying: (name: EntityName) => boolean;
+  carrying: (name: EntityName) => number;
   followed: (name: EntityName) => boolean;
   bond: (name: EntityName) => number;
   since: (flag: StoryFlag) => number | undefined;
@@ -51,10 +51,14 @@ export const conditions = {
     for (const flag of when.unflags ?? [])
       if (context.flagged(flag)) failures.push(`flag ${flag} is set`);
 
-    for (const name of when.carrying ?? [])
-      if (!context.carrying(name)) failures.push(`not carrying ${name}`);
+    for (const [name, min] of Object.entries(when.carrying ?? {}) as [
+      EntityName,
+      number,
+    ][])
+      if (context.carrying(name) < min)
+        failures.push(`carrying ${min} ${name} needed, is ${context.carrying(name)}`);
 
-    if (when.carryingAny && !when.carryingAny.some((name) => context.carrying(name)))
+    if (when.carryingAny && !when.carryingAny.some((name) => context.carrying(name) > 0))
       failures.push(`not carrying any of ${when.carryingAny.join(", ")}`);
 
     for (const [fish, min] of Object.entries(when.record ?? {}) as [

@@ -121,7 +121,7 @@ const tip = (
 
   return [
     node,
-    { ...node, salience: 3, when: { ...node.when, carrying: [page] } },
+    { ...node, salience: 3, when: { ...node.when, carrying: { [page]: 1 } } },
   ];
 };
 
@@ -156,7 +156,7 @@ const emyTopics: DialogueChoice[] = [
     text: "I found this.",
     next: EMY_FRAME,
     when: {
-      carrying: [EntityName.OLD_FRAME],
+      carrying: { [EntityName.OLD_FRAME]: 1 },
       unflags: [StoryFlag.EMY_FRAME],
     },
   },
@@ -218,12 +218,12 @@ const lynhaTopics: DialogueChoice[] = [
   {
     text: "Brought you some wood.",
     next: GIFT_WOOD,
-    when: { carrying: [EntityName.WOOD], fresh: [StoryFlag.LYNHA_GIFT] },
+    when: { carrying: { [EntityName.WOOD]: 5 }, fresh: [StoryFlag.LYNHA_GIFT] },
   },
   {
     text: "Brought you some bread.",
     next: GIFT_BREAD,
-    when: { carrying: [EntityName.BREAD], fresh: [StoryFlag.LYNHA_GIFT] },
+    when: { carrying: { [EntityName.BREAD]: 1 }, fresh: [StoryFlag.LYNHA_GIFT] },
   },
 ];
 
@@ -299,7 +299,8 @@ const aubrelTopics: DialogueChoice[] = [
 const aubrelNews = (
   text: string[],
   when: Condition,
-): DialogueNode => ({ text, choices: [{ ref: ChoiceId.GOODBYE }], when });
+  salience = 0,
+): DialogueNode => ({ text, choices: [{ ref: ChoiceId.GOODBYE }], when, salience });
 
 export const people: Partial<Record<EntityName, EntityDefinition>> = {
   [EntityName.HERBALIST]: {
@@ -540,7 +541,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         ],
       },
       [NodeId.QUEST]: {
-        text: "Blue lotus grows where the water sits still, and it loves the moonlight, so search at dusk. Belladonna is different: beautiful, deadly, and it only forgives a careful hand.",
+        text: "Blue lotus grows where the water sits still. Belladonna is different: beautiful, deadly, and it only forgives a careful hand.",
         choices: [
           {
             ref: ChoiceId.GOODBYE,
@@ -707,7 +708,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           choices: [{ ref: ChoiceId.GOODBYE }],
           salience: 1,
           when: {
-            carrying: [EntityName.BUCKET],
+            carrying: { [EntityName.BUCKET]: 1 },
             unflags: [StoryFlag.BARREN_BUCKET],
           },
           story: [
@@ -808,7 +809,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           choices: [{ ref: ChoiceId.GOODBYE }],
           salience: 1,
           when: {
-            carrying: [EntityName.BELLAN_PELT],
+            carrying: { [EntityName.BELLAN_PELT]: 1 },
             unflags: [StoryFlag.TARRO_BELLAN],
           },
           story: [
@@ -1342,7 +1343,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           choices: [{ ref: ChoiceId.GOODBYE }],
           when: {
             flags: [StoryFlag.AURIN_CHARM],
-            carrying: [EntityName.CARVED_CHARM],
+            carrying: { [EntityName.CARVED_CHARM]: 1 },
           },
         },
       ],
@@ -1429,7 +1430,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           text: "Fish again. I gut them all day, I don't want to eat them too.",
           choices: [{ ref: ChoiceId.GOODBYE }],
           salience: 1,
-          when: { craving: true },
+          when: { craving: true, tier: 2 },
         },
       ],
       [NodeId.STORY]: {
@@ -1870,6 +1871,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
             "Fewer travellers this week. The ones who come pay in bread, not coin.",
           ],
           { facts: { [FactName.VILLAGE]: VillageState.STRAINED } },
+          1,
         ),
         ...named(
           "The Almsfolk asked for the back room. I told them it's taken. *glances at the closed door* It isn't.",
@@ -2018,7 +2020,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         text: "*holds the frame for a long time* She kept this by her bed. I thought it was lost. Was she... was she frightened?",
         choices: [{ text: "No. She's at peace now.", next: EMY_PEACE }],
         when: {
-          carrying: [EntityName.OLD_FRAME],
+          carrying: { [EntityName.OLD_FRAME]: 1 },
           unflags: [StoryFlag.EMY_FRAME],
         },
         story: [
@@ -2356,7 +2358,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           ],
           salience: 2,
           when: {
-            carrying: [EntityName.LEFT_BOOT],
+            carrying: { [EntityName.LEFT_BOOT]: 1 },
             unflags: [StoryFlag.MEVY_BOOT],
           },
         },
@@ -2371,7 +2373,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         text: "*snatches it, turns it over, sniffs it* ...It's been in a fox den. Of course it has. Thanks, I suppose.",
         choices: [{ ref: ChoiceId.GOODBYE }],
         when: {
-          carrying: [EntityName.LEFT_BOOT],
+          carrying: { [EntityName.LEFT_BOOT]: 1 },
           unflags: [StoryFlag.MEVY_BOOT],
         },
         story: [
@@ -2485,7 +2487,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           choices: [{ ref: ChoiceId.GOODBYE }],
           salience: 1,
           when: {
-            carrying: [EntityName.MAP],
+            carrying: { [EntityName.MAP]: 1 },
             unflags: [StoryFlag.ESKEN_MAP],
           },
           story: [
@@ -2495,6 +2497,12 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
               scope: StoryScope.PLAYER,
             },
           ],
+        },
+        {
+          text: "A hundred and thirty-one. *taps the chalk* Glimblid says I walk short. We're doing it again at dawn.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 1,
+          when: { flags: [StoryFlag.ESKEN_GLIMBLID] },
         },
       ],
       [NodeId.STORY]: {
@@ -2612,7 +2620,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         text: "Here, I've got a spare hook.",
         next: VALEN_HOOK,
         when: {
-          carrying: [EntityName.FISHING_HOOK],
+          carrying: { [EntityName.FISHING_HOOK]: 1 },
           unflags: [StoryFlag.VALEN_HOOK],
         },
       },
@@ -2675,7 +2683,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         text: "*grabs it* A real one! *turns it over in his hands* I'm going to catch the biggest perch this lake has ever seen.",
         choices: [{ ref: ChoiceId.GOODBYE }],
         when: {
-          carrying: [EntityName.FISHING_HOOK],
+          carrying: { [EntityName.FISHING_HOOK]: 1 },
           unflags: [StoryFlag.VALEN_HOOK],
         },
         story: [
@@ -2982,7 +2990,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           ],
           salience: 2,
           when: {
-            carrying: [EntityName.SILVER_SWORD],
+            carrying: { [EntityName.SILVER_SWORD]: 1 },
             unflags: [StoryFlag.TELLIS_GIVEN, StoryFlag.TELLIS_REFUSED],
           },
         },
@@ -3004,7 +3012,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
           salience: 1,
           when: {
             flags: [StoryFlag.TELLIS_REFUSED],
-            carrying: [EntityName.SILVER_SWORD],
+            carrying: { [EntityName.SILVER_SWORD]: 1 },
           },
         },
         {
@@ -3018,7 +3026,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         text: "*takes it with both hands* I'll not forget this. Here, take this. Don't laugh. Wear it to bed and you'll sleep deeper than you ever have.",
         choices: [{ ref: ChoiceId.GOODBYE }],
         when: {
-          carrying: [EntityName.SILVER_SWORD],
+          carrying: { [EntityName.SILVER_SWORD]: 1 },
           unflags: [StoryFlag.TELLIS_GIVEN, StoryFlag.TELLIS_REFUSED],
         },
         story: [
@@ -3240,7 +3248,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
       [GIFT_WOOD]: {
         text: "*stacks it by the tent* That's tonight sorted. Thank you.",
         choices: [{ ref: ChoiceId.GOODBYE }],
-        when: { carrying: [EntityName.WOOD], fresh: [StoryFlag.LYNHA_GIFT] },
+        when: { carrying: { [EntityName.WOOD]: 5 }, fresh: [StoryFlag.LYNHA_GIFT] },
         story: [
           {
             name: StoryEffectName.ITEM_TAKE,
@@ -3254,7 +3262,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
       [GIFT_BREAD]: {
         text: "Still warm. *breaks it in half* You'll have some too.",
         choices: [{ ref: ChoiceId.GOODBYE }],
-        when: { carrying: [EntityName.BREAD], fresh: [StoryFlag.LYNHA_GIFT] },
+        when: { carrying: { [EntityName.BREAD]: 1 }, fresh: [StoryFlag.LYNHA_GIFT] },
         story: [
           {
             name: StoryEffectName.ITEM_TAKE,
