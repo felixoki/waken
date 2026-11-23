@@ -204,6 +204,12 @@ export const forest: BiomeConfig = {
       group: { min: 0, max: 2, radius: 2 },
     },
     {
+      entities: [EntityName.STAG],
+      terrain: [TerrainName.GRASS, TerrainName.GROUND],
+      count: { min: 1, max: 3 },
+      spacing: 20,
+    },
+    {
       entities: [EntityName.FOX, EntityName.HARE],
       terrain: [TerrainName.GRASS, TerrainName.GROUND],
       count: { min: 5, max: 10 },

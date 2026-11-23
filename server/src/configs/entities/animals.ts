@@ -792,6 +792,61 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
       },
     ],
   },
+  [EntityName.STAG]: {
+    facing: Direction.DOWN,
+    metadata: { displayName: "Stag", rarity: Rarity.RARE },
+    moving: [],
+    maxHealth: 70,
+    speed: 1.4,
+    scale: 1.15,
+    components: [
+      { name: ComponentName.ANIMATION },
+      {
+        name: ComponentName.DAMAGEABLE,
+        config: {
+          loot: [
+            {
+              name: EntityName.GAME_MEAT,
+              quantity: 3,
+              stackable: true,
+              chance: 1,
+            },
+            {
+              name: EntityName.DEER_HIDE,
+              quantity: 2,
+              stackable: true,
+              chance: 1,
+            },
+          ],
+        },
+      },
+      { name: ComponentName.BEHAVIOR_QUEUE },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 14,
+          height: 10,
+          offsetX: 10,
+          offsetY: 20,
+          pushable: false,
+        },
+      },
+      {
+        name: ComponentName.AMBIENT_SOUND,
+        config: { name: SoundName.DEER_IDLE, interval: [6000, 14000] },
+      },
+    ],
+    states: [StateName.IDLE, StateName.WALKING, StateName.RUNNING],
+    behaviors: [
+      {
+        name: BehaviorName.WANDER,
+        config: { radius: 80, idle: { range: [6000, 12000] } },
+      },
+      {
+        name: BehaviorName.FLEE,
+      },
+    ],
+  },
   [EntityName.DOG]: {
     facing: Direction.DOWN,
     moving: [],

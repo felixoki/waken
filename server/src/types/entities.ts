@@ -347,6 +347,7 @@ export enum EntityName {
   CUPBOARD2 = "cupboard2",
   DEER = "deer",
   DEER_HIDE = "deer_hide",
+  STAG = "stag",
   DAFFODIL = "daffodil",
   DOG = "dog",
   DRAGON = "dragon",

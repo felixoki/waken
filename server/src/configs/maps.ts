@@ -494,6 +494,24 @@ const animals: Spritesheet[] = [
     frameHeight: 32,
   },
   {
+    key: "stag-idle",
+    file: "animals/stag_idle.png",
+    frameWidth: 32,
+    frameHeight: 48,
+  },
+  {
+    key: "stag-walking",
+    file: "animals/stag_walking.png",
+    frameWidth: 32,
+    frameHeight: 48,
+  },
+  {
+    key: "stag-running",
+    file: "animals/stag_running.png",
+    frameWidth: 32,
+    frameHeight: 48,
+  },
+  {
     key: "boar-idle",
     file: "animals/boar_idle.png",
     frameWidth: 32,
