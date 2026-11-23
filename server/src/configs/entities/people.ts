@@ -805,12 +805,35 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
       [NodeId.GREETING]: [
         { ref: NodeId.GREETING },
         {
-          text: "*stops scraping* That's Bellan. *quietly* I never thought anyone would.",
+          text: "Nobody sits next to me. *sniffs his sleeve* Can't say I blame them.",
           choices: [{ ref: ChoiceId.GOODBYE }],
           salience: 1,
+          when: { at: { [EntityName.TANNER]: SpotName.TAVERN_TARRO } },
+        },
+        {
+          text: "*stops scraping* That's Bellan. *quietly* I never thought anyone would.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 2,
           when: {
             carrying: { [EntityName.BELLAN_PELT]: 1 },
             unflags: [StoryFlag.TARRO_BELLAN],
+          },
+          story: [
+            {
+              name: StoryEffectName.FLAG_SET,
+              flag: StoryFlag.TARRO_BELLAN,
+              scope: StoryScope.PLAYER,
+            },
+          ],
+        },
+        {
+          text: "*sets his cup down* That's Bellan. *quietly* I never thought anyone would.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 3,
+          when: {
+            carrying: { [EntityName.BELLAN_PELT]: 1 },
+            unflags: [StoryFlag.TARRO_BELLAN],
+            at: { [EntityName.TANNER]: SpotName.TAVERN_TARRO },
           },
           story: [
             {
