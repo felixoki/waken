@@ -1189,7 +1189,11 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
       },
       {
         name: ComponentName.AMBIENT_SOUND,
-        config: { name: SoundName.COW_IDLE, interval: [5000, 12000] },
+        config: {
+          name: SoundName.COW_IDLE,
+          interval: [5000, 12000],
+          rate: 1.25,
+        },
       },
     ],
     states: [StateName.IDLE, StateName.WALKING],
@@ -1251,7 +1255,11 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
       },
       {
         name: ComponentName.AMBIENT_SOUND,
-        config: { name: SoundName.COW_IDLE, interval: [5000, 12000] },
+        config: {
+          name: SoundName.COW_IDLE,
+          interval: [5000, 12000],
+          rate: 0.85,
+        },
       },
     ],
     states: [StateName.IDLE, StateName.WALKING],
@@ -1343,7 +1351,11 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
       },
       {
         name: ComponentName.AMBIENT_SOUND,
-        config: { name: SoundName.GOAT_IDLE, interval: [5000, 12000] },
+        config: {
+          name: SoundName.GOAT_IDLE,
+          interval: [5000, 12000],
+          rate: 1.25,
+        },
       },
     ],
     states: [StateName.IDLE, StateName.WALKING],

@@ -72,6 +72,15 @@ function updateCharge(state: ChargeState): void {
   }
   spawnZone.setTo(0, 0, 4 + 46 * (1 - percent));
   emitter.quantity = Math.round(3 + percent * 6);
+
+  if (state.sound && state.config.charge) {
+    const { volume, pan } = entity.scene.managers.sound.spatial(
+      state.config.charge.sounds.hold,
+      entity,
+    );
+    state.sound.setVolume(volume);
+    state.sound.setPan(pan);
+  }
 }
 
 export const charge = {

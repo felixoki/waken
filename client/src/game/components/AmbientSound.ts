@@ -48,6 +48,7 @@ export class AmbientSoundComponent extends Component {
         position: { x: this.entity.x, y: this.entity.y },
         persist: true,
         scatter: true,
+        rate: this.config.rate,
       });
 
       if (!this.sound) return;
@@ -113,6 +114,9 @@ export class AmbientSoundComponent extends Component {
 
       this.entity.scene.managers.sound.play.sfx(this.config.name, {
         position: { x: this.entity.x, y: this.entity.y },
+        rate: this.config.rate
+          ? this.config.rate * (0.95 + Math.random() * 0.1)
+          : undefined,
       });
 
       this._schedule();

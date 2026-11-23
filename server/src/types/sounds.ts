@@ -174,6 +174,7 @@ export interface AmbientSoundConfig {
   interval?: [number, number];
   loop?: boolean;
   running?: boolean;
+  rate?: number;
 }
 
 export interface AudioConfig {

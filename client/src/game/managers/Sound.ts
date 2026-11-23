@@ -224,6 +224,7 @@ export class SoundManager {
         position?: { x: number; y: number };
         persist?: boolean;
         scatter?: boolean;
+        rate?: number;
       },
     ): Sound | null => {
       const config: SfxConfig =
@@ -260,8 +261,9 @@ export class SoundManager {
         sound.play({
           seek: Math.random() * sound.duration,
           detune: (Math.random() * 2 - 1) * LOOP_DETUNE,
+          rate: opts.rate ?? 1,
         });
-      else sound.play();
+      else sound.play({ rate: opts?.rate ?? 1 });
 
       return sound;
     },
