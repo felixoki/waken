@@ -274,6 +274,11 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Lying down in and getting up from bed: blanket or bedding rustle (S2.22c). Rejected: Equip Armour 1 and 3.
 - Windmill sails turning: wooden creak and whoosh (S2.24e). Rejected: Moving Wheel 1, Mechanism Moving 3.
 - Animal voices (S2.11): sheep and lamb (library sheep_1-2 fit), gosling, chick, heron (idle and attack), fox, hare, rat (idle and attack). Pitched in-game candidates in previews/audit/S2.11 (goose × 1.4, chicken × 1.6, goose × 0.75 / duck × 0.7); nothing for fox, hare or rat.
+- Creature voices (S2.12): bloodgeist1, apprentice, mage, blade, hexgeist, golem, zombie1–3, hog witch.
+- NPC greetings or talk blips for the 31 named NPCs (S2.14). Settings credits "Voices by Sky Rae", but no voice files exist.
+- Own animal sounds instead of borrowed ones (S2.15): pig and piglet (boar), bellan (bear), ibex (goat; the player's jump and land), calf and bull (cow, pitched), goatling (goat, pitched), rooster crow.
+- Own creature sounds instead of borrowed ones (S2.16): ancient and bog troll (troll), grandmother (shadow wanderer, one file), apprentice and hexgeist (bloodgeist_hit), blade (mage_hit), golem attack (player MINE), zombies (goblin dagger whoosh).
+- Own spell sounds instead of borrowed ones (S2.17): meteor shower, hyperbeam, dragon form, bite (sword SLASH); dark wave, hypnic jerk, sunder, delta wave (GRASP); catch soul (shard). absorb_life.ogg and fire_wave.ogg are loaded but never played: check them first.
 - Crop reaching maturity: a soft, natural cue, not a magic chime (S2.26b). Rejected: Glass Chime.
 - Crop withering: a dry crackle or rustle-down (S2.26c).
 - Bee swarm buzz around a hive (S2.26d).
