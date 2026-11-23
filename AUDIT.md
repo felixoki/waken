@@ -71,7 +71,7 @@ Inventory, chest and crafter:
   - `S1.21d` ✖ consume and learn are inventory-only by design; drop from the hotbar is covered by S1.21b Hotbar context menu.
 - `S1.22` ✖ no flash, React 18 batches the two updates; a sync arriving after close reopens the chest, but only within one round trip and harmlessly ⬜ Every `STORAGE_SYNC` re-fires `STORAGE_OPEN`, so slots flash empty (`Main.ts:940`, `Storage.tsx:14`).
 - `S1.23` ✖ 1fad3b7 harmless: the first sync replaces the 24 before the panel opens (initial size now INVENTORY_SIZE), and the `""` ids are all disabled ⬜ Inventory initialises 24 slots while `INVENTORY_SIZE` is 20 (`Inventory.tsx:23`). Disabled slots all register dnd id `""` (`Item.tsx:64`).
-- `S1.24` ☐ ⬜ Status effects show the raw enum name, with no icon or description (`Effects.tsx:68`).
+- `S1.24` ✅ 940a442 ⬜ Status effects show the raw enum name, with no icon or description. Now a display name and a hover description; icons not yet (Felix) (`Effects.tsx:68`).
 
 Panels and input:
 - `S1.25` ✅ 226ba91 🟧 Esc only toggles pause. It never closes a chest, crafter, dialogue, party screen or context menu (`Input.ts:60`).
