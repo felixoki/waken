@@ -273,6 +273,7 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Rake or soil scrape for sowing (S2.39b). Rejected: Dirt Footstep 4, 5, 7, Grass Footstep 1-2.
 - Lying down in and getting up from bed: blanket or bedding rustle (S2.22c). Rejected: Equip Armour 1 and 3.
 - Windmill sails turning: wooden creak and whoosh (S2.24e). Rejected: Moving Wheel 1, Mechanism Moving 3.
+- Animal voices (S2.11): sheep and lamb (library sheep_1-2 fit), gosling, chick, heron (idle and attack), fox, hare, rat (idle and attack). Pitched in-game candidates in previews/audit/S2.11 (goose × 1.4, chicken × 1.6, goose × 0.75 / duck × 0.7); nothing for fox, hare or rat.
 - Crop reaching maturity: a soft, natural cue, not a magic chime (S2.26b). Rejected: Glass Chime.
 - Crop withering: a dry crackle or rustle-down (S2.26c).
 - Bee swarm buzz around a hive (S2.26d).
