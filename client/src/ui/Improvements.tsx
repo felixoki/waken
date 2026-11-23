@@ -13,6 +13,7 @@ export function Improvements() {
   const [tier, setTier] = useState(1);
   const [owned, setOwned] = useState<ImprovementName[]>([]);
   const [canUpgrade, setCanUpgrade] = useState(false);
+  const [capacity, setCapacity] = useState(Infinity);
 
   const ref = useRef<string | undefined>(undefined);
 
@@ -33,6 +34,7 @@ export function Improvements() {
       setTier(snapshot.tier);
       setOwned(snapshot.improvements);
       setCanUpgrade(snapshot.canUpgrade);
+      setCapacity(snapshot.capacity);
     };
 
     EventBus.on(Event.IMPROVEMENTS_OPEN, open);
@@ -66,6 +68,8 @@ export function Improvements() {
     upgrade.requirements.every(
       (req) => (store[req.item] ?? 0) >= req.quantity,
     );
+  const overCapacity =
+    !!upgrade && upgrade.requirements.some((req) => req.quantity > capacity);
 
   return (
     <div className="bg-black/25 rounded-lg p-4 self-start w-80">
@@ -93,6 +97,12 @@ export function Improvements() {
           {!canUpgrade && (
             <p className="text-white/50 text-xs">
               Every villager need must be stocked first
+            </p>
+          )}
+          {overCapacity && (
+            <p className="text-white/50 text-xs">
+              The store holds {capacity} of each good. Build{" "}
+              {configs.improvements[ImprovementName.STORAGE].displayName} first.
             </p>
           )}
           <ul className="flex flex-wrap gap-1">
