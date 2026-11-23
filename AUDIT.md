@@ -300,7 +300,7 @@ Progression and references (beyond section 0):
   - bone is tier 2 but the tier-1 glass recipe uses it
   - heron beak and plume are tier 2
   - shadow wanderer is tier 1
-- `S3.5` ☐ ⬜ Tench can never be stocked, because it converts to fish meat (`needs.ts:133`).
+- `S3.5` ✅ dc2611c ⬜ Tench can never be stocked, because it converts to fish meat (`needs.ts:133`).
 - `S3.6` ☐ ⬜ Spell pages with no source: shard, slash, revive, meteor shower, bite.
 - `S3.7` ✖ harmless unless shown to break something ⬜ `GRASS1` and `PLAYER` have no entity definition.
 
