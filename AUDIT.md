@@ -208,7 +208,14 @@ Silent actions:
   - `S2.25b` ✅ a90aff6 Troll throw: Fantasy SFX sword swing at 0.7× (`THROW`); rock and mud both land with CoMiGo's Impact 01 (`ROCK_IMPACT`).
   - `S2.25c` ✅ a90aff6 Wanderer and grandmother dash: Air Spell 2, trimmed (`DASH`).
   - `S2.25d` ☐ Grouse, villain and dragon flight. No wing flaps in the library (on the source list).
-- `S2.26` ☐ ⬜ Harvest, crop mature, wither; hive swarm buzz; item drop; effect apply; miss and crit.
+- `S2.26` ◐ 2026-11-23 ⬜ Harvest, crop mature, wither; hive swarm buzz; item drop; effect apply; miss and crit.
+  - `S2.26a` ✅ fb880a5 Harvest plays the pickup pop when the server confirms (`ENTITY_HARVEST` echo).
+  - `S2.26b` ☐ Crop mature (on the source list).
+  - `S2.26c` ☐ Wither (on the source list).
+  - `S2.26d` ☐ Hive swarm buzz (on the source list).
+  - `S2.26e` ✅ fb880a5 Item drop plays the pickup pop at rate 0.6, a "blub", when the server confirms (`ITEM_DROP` echo).
+  - `S2.26f` ☐ Effect apply: one sound per effect (burning, cold, poisoned, ...).
+  - `S2.26g` ✖ a miss is obvious without a cue, and crits need no extra sound (Felix).
 - `S2.27` ◐ 2026-11-08 ⬜ All UI: panel open and close, hotbar switch, dialogue advance, menu clicks, location banner.
   - `S2.27a` ✅ 6a98aff Tab inventory open plays Inventory Open 01, cut short on reopen. Adds `Event.SOUND_PLAY` so UI components can play sounds, and `SfxConfig.exclusive`.
   - `S2.27b` ✅ 6ccafdc Tab inventory close plays Inventory Open 00 and stops the open sound (`SfxConfig.stops`).
@@ -266,6 +273,9 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Rake or soil scrape for sowing (S2.39b). Rejected: Dirt Footstep 4, 5, 7, Grass Footstep 1-2.
 - Lying down in and getting up from bed: blanket or bedding rustle (S2.22c). Rejected: Equip Armour 1 and 3.
 - Windmill sails turning: wooden creak and whoosh (S2.24e). Rejected: Moving Wheel 1, Mechanism Moving 3.
+- Crop reaching maturity: a soft, natural cue, not a magic chime (S2.26b). Rejected: Glass Chime.
+- Crop withering: a dry crackle or rustle-down (S2.26c).
+- Bee swarm buzz around a hive (S2.26d).
 
 ---
 
