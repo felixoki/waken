@@ -1741,7 +1741,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
     behaviors: [{ name: BehaviorName.STAY }],
     metadata: {
       name: "Garleas",
-      displayName: "Beverage saler",
+      displayName: "Beverage seller",
       description:
         "A vendor who mixes and sells refreshing drinks for villagers.",
     },
@@ -2284,7 +2284,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
     dialogue: {
       [NodeId.GREETING]: [
         {
-          text: "*grumbles, annoyed* ...I'm kind of busy here. Can't you see that?",
+          text: "*grumbles, annoyed* ...I've work to do here. Can't you see that?",
           choices: [
             {
               ref: ChoiceId.GOODBYE,

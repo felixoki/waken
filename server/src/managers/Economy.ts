@@ -155,7 +155,8 @@ export class EconomyManager {
       if (share <= 0) return;
 
       this.supply.remove(item.name, share);
-      if (MEATS.includes(item.name)) this.meatEaten = true;
+      if (MEATS.includes(item.name) || item.name === EntityName.FISH_MEAT)
+        this.meatEaten = true;
       consumedTotal += share;
 
       if (Math.floor(this.supply.get(item.name)) !== Math.floor(item.available))

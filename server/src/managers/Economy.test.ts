@@ -173,6 +173,24 @@ describe("game time", () => {
 
     assert.equal(supply.get(EntityName.RASPBERRY), 10);
   });
+
+  test("eating fish breaks a meatless streak", () => {
+    const fish = stocked({
+      [EntityName.RASPBERRY]: 10,
+      [EntityName.FISH_MEAT]: 10,
+    });
+    fish.economy.setTier(2);
+    fish.economy.update(DAY);
+    assert.ok(fish.supply.get(EntityName.FISH_MEAT) < 10);
+    assert.equal(fish.economy.meatEaten, true);
+
+    const nuts = stocked({
+      [EntityName.RASPBERRY]: 10,
+      [EntityName.HAZELNUT]: 10,
+    });
+    nuts.economy.update(DAY);
+    assert.equal(nuts.economy.meatEaten, false);
+  });
 });
 
 describe("mood per villager", () => {
