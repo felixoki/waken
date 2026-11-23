@@ -301,7 +301,7 @@ Progression and references (beyond section 0):
   - heron beak and plume are tier 2
   - shadow wanderer is tier 1
 - `S3.5` ✅ dc2611c ⬜ Tench can never be stocked, because it converts to fish meat (`needs.ts:133`).
-- `S3.6` ☐ ⬜ Spell pages with no source: shard, slash, revive, meteor shower, bite.
+- `S3.6` ✖ starting spells (shard, slash, revive), dragon-form attacks (meteor shower, bite) and hyperbeam aren't meant to drop as pages ⬜ Spell pages with no source: shard, slash, revive, meteor shower, bite.
 - `S3.7` ✖ harmless unless shown to break something ⬜ `GRASS1` and `PLAYER` have no entity definition.
 
 Item data:
