@@ -5,7 +5,7 @@ import { configs } from "@server/configs";
 import { TierUpgrade } from "@server/configs/tiers";
 import EventBus from "../game/EventBus";
 import { Item } from "./Item";
-import { useCover } from "./panels";
+import { panels, useCover } from "./panels";
 
 export function Improvements() {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,6 +20,7 @@ export function Improvements() {
 
   useEffect(() => {
     const open = (entityId?: string) => {
+      if (!panels.isOpen()) EventBus.emit(Event.UI_TOGGLE);
       ref.current = entityId;
       setIsOpen(true);
     };

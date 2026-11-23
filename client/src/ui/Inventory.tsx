@@ -58,15 +58,9 @@ export function Inventory() {
       setStorageEntityId(null);
     };
 
-    const onCrafterOpen = () => {
-      if (!panels.isOpen()) EventBus.emit(Event.UI_TOGGLE);
-    };
-
     EventBus.on(Event.INVENTORY_UPDATE, add);
     EventBus.on(Event.STORAGE_OPEN, onStorageOpen);
     EventBus.on(Event.STORAGE_CLOSE, onStorageClose);
-    EventBus.on(Event.CRAFTER_OPEN, onCrafterOpen);
-    EventBus.on(Event.IMPROVEMENTS_OPEN, onCrafterOpen);
     EventBus.on(Event.SPELLS_SYNC, sync);
     EventBus.on(Event.SPELLBOOK_SYNC, sync);
     EventBus.on(Event.SPELL_LEARN_CONFIRM, learn);
@@ -75,8 +69,6 @@ export function Inventory() {
       EventBus.off(Event.INVENTORY_UPDATE, add);
       EventBus.off(Event.STORAGE_OPEN, onStorageOpen);
       EventBus.off(Event.STORAGE_CLOSE, onStorageClose);
-      EventBus.off(Event.CRAFTER_OPEN, onCrafterOpen);
-      EventBus.off(Event.IMPROVEMENTS_OPEN, onCrafterOpen);
       EventBus.off(Event.SPELLS_SYNC, sync);
       EventBus.off(Event.SPELLBOOK_SYNC, sync);
       EventBus.off(Event.SPELL_LEARN_CONFIRM, learn);

@@ -12,7 +12,7 @@ import EventBus from "../game/EventBus";
 import { Item } from "./Item";
 import { Split } from "./Split";
 import { MAX_CRAFT } from "@server/globals";
-import { useCover } from "./panels";
+import { panels, useCover } from "./panels";
 
 interface CrafterData {
   entityId?: string;
@@ -38,6 +38,7 @@ export function Crafter() {
 
   useEffect(() => {
     const open = (payload: CrafterData) => {
+      if (!panels.isOpen()) EventBus.emit(Event.UI_TOGGLE);
       dataRef.current = payload;
       setData(payload);
       setActiveTab(1);
