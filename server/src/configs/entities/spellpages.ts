@@ -126,7 +126,7 @@ export const spellPages: Partial<Record<EntityName, EntityDefinition>> = {
   ),
   [EntityName.SPELL_PAGE_CATCH_SOUL]: page(
     SpellName.CATCH_SOUL,
-    "Spell page: Catch Soul",
+    "Spell page: Catch soul",
     "A gentle page inscribed with rites for soothing a weakened creature's soul.",
   ),
   [EntityName.SPELL_PAGE_GAIN_MOMENTUM]: page(

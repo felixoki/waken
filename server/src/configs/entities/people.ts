@@ -1836,7 +1836,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         name: BehaviorName.STAY,
       },
     ],
-    metadata: { name: "Aubrel" },
+    metadata: { name: "Aubrel", displayName: "Innkeeper" },
     topics: aubrelTopics,
     dialogue: {
       [NodeId.GREETING]: [

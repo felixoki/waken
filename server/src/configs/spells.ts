@@ -431,7 +431,7 @@ export const spells: Record<SpellName, SpellConfig> = {
     metadata: {
       description:
         "A soothing bolt that pacifies a weakened creature so its soul can be caught.",
-      displayName: "Catch Soul",
+      displayName: "Catch soul",
       icon: { spritesheet: "items", row: 39, col: 6 },
     },
   },
