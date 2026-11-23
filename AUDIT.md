@@ -133,7 +133,7 @@ System:
 - `S2.7` ✅ b840f5c 🟨 Looping fires all start at seek 0, so the 6 village torches comb-filter. Randomise seek and detune.
 - `S2.8` ✅ 077773b 🟨 `setVolume` doesn't update live loops (reel, charge). There's no master channel. `_load` JSON.parse is unguarded.
 - `S2.9` ✅ dac7a86 🟨 Music queues loop with no gap, so the 58 s `drums_in_the_deep` repeats endlessly (`Sound.ts:188`).
-- `S2.10` ☐ ⬜ ~~Music bypasses the bus and fades~~ (fixed in S0.12). ~~The listener is the player, not the camera~~ (✖ the camera follows the player, inaudible). The charge sound doesn't follow the caster. `AmbientSoundConfig` has no `rate`, so calf, bull and goatling can't be pitched. Per-play allocations.
+- `S2.10` ✅ 8db5d1e ⬜ ~~Music bypasses the bus and fades~~ (fixed in S0.12). ~~The listener is the player, not the camera~~ (✖ the camera follows the player, inaudible). ~~The charge sound doesn't follow the caster. `AmbientSoundConfig` has no `rate`, so calf, bull and goatling can't be pitched.~~ (8db5d1e: rates 1.25, 0.85, 1.25) ~~Per-play allocations~~ (✖ per sound, not per frame; the per-frame part is S5.32).
 
 Entities with no voice at all:
 - `S2.11` ☐ Animals: fox, hare, gosling, sheep, lamb (no sheep asset exists), heron (attack also silent), chick, rat (attack also silent).
@@ -146,8 +146,8 @@ Entities that borrow another's sound:
   - pig and piglet use boar
   - bellan uses bear
   - ibex uses goat, plus the player's jump and land
-  - calf and bull use cow
-  - goatling uses goat
+  - calf and bull use cow (pitched 1.25 and 0.85 since S2.10)
+  - goatling uses goat (pitched 1.25 since S2.10)
   - rooster uses chicken (no crow)
 - `S2.16` ☐ Creatures:
   - ancient troll and bog troll use troll
