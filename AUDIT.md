@@ -326,9 +326,9 @@ Dialogue (flagged only; text is yours to write):
 - `S3.19` ✅ 37799a2 ⬜ Esken is unchanged after ESKEN_GLIMBLID. Fishwife's "Fish again…" can fire at tier 1. Odda's "dusk" lotus hint has no time gating. Lynha's gift checks for any wood but takes 5. Aubrel's rumour never replaces the report.
 - `S3.20` ✅ 085c014 ⬜ "Beverage saler" typo. Ennor's "kind of busy". MEATS excludes fish meat, so fish never break Aurin's streak.
 - `S3.21` ✅ 65454dd 🟨 Planned but missing: Garleas sleeps through and Malie's thanks (so Malie's quest never resolves), Faire's goats, Glimblid sad about the ducks, Aunne's cult-bread line. Smaller ones are listed in the report. Faire mentions the goats where she stands; she doesn't move to them.
-- `S3.36` ◐ 2026-11-20 🟨 Tarro (`TANNER`) at the tavern (`TAVERN_TARRO`, `schedules.ts:42`):
+- `S3.36` ✅ aeed362 🟨 Tarro (`TANNER`) at the tavern (`TAVERN_TARRO`, `schedules.ts:42`):
   - `S3.36a` ✅ 8c86d48 He uses the wrong sprite there. Now a standing idle there and a `WORKING` scraping pose only in the blacksmith house.
-  - `S3.36b` ☐ His dialogue is the same as in the village, with nothing specific to the tavern.
+  - `S3.36b` ✅ aeed362 His dialogue is the same as in the village, with nothing specific to the tavern.
 - `S3.37` ✅ 1a29ee8 🟨 `npm test` fails: "garleas never says he slept well" (`people.test.ts:135`) still expects "closed my eyes" in the HAPPY greeting. Regression from S3.14 (bd6dc2d), which moved the line to SLEEPLESS and left the test unchanged.
 
 Economy:
