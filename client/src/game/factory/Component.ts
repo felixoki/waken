@@ -41,6 +41,7 @@ import { FeedableComponent } from "../components/Feedable";
 import { MaturableComponent } from "../components/Maturable";
 import { LayableComponent } from "../components/Layable";
 import { MilkableComponent } from "../components/Milkable";
+import { ShearableComponent } from "../components/Shearable";
 import { ButcherableComponent } from "../components/Butcherable";
 import { ZoneComponent } from "../components/Zone";
 import { SleepableComponent } from "../components/Sleepable";
@@ -168,6 +169,9 @@ export class ComponentFactory {
           break;
         case ComponentName.MILKABLE:
           comp = new MilkableComponent(entity, component.config);
+          break;
+        case ComponentName.SHEARABLE:
+          comp = new ShearableComponent(entity, component.config);
           break;
         case ComponentName.BUTCHERABLE:
           comp = new ButcherableComponent(entity);

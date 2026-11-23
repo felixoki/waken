@@ -672,6 +672,16 @@ export class MainScene extends Phaser.Scene {
     );
 
     this.managers.socket.on(
+      Event.ENTITY_SHEAR,
+      (data: { id: string; shornAt: number }) => {
+        const entity = this.managers.entities.entities.get(data.id);
+        if (!entity) return;
+
+        entity.tame.shornAt = data.shornAt;
+      },
+    );
+
+    this.managers.socket.on(
       Event.ENTITY_CAPTURE,
       (data: { id: string; x: number; y: number }) => {
         const entity = this.managers.entities.entities.get(data.id);
@@ -915,6 +925,10 @@ export class MainScene extends Phaser.Scene {
 
     this.game.events.on(Event.ENTITY_MILK, (data: { id: string }) => {
       this.managers.socket.emit(Event.ENTITY_MILK, data);
+    });
+
+    this.game.events.on(Event.ENTITY_SHEAR, (data: { id: string }) => {
+      this.managers.socket.emit(Event.ENTITY_SHEAR, data);
     });
 
     this.game.events.on(Event.ENTITY_BUTCHER, (data: { id: string }) => {

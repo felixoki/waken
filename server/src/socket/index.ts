@@ -244,6 +244,11 @@ export function registerHandlers(io: Server, socket: Socket, world: World) {
         handlers.taming.milk(data, socket, io, world),
     },
     {
+      event: Event.ENTITY_SHEAR,
+      handler: (data: { id: string }) =>
+        handlers.taming.shear(data, socket, io, world),
+    },
+    {
       event: Event.ENTITY_BUTCHER,
       handler: (data: { id: string }) =>
         handlers.taming.butcher(data, socket, io, world),

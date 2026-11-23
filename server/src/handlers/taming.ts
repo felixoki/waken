@@ -485,6 +485,57 @@ export const taming = {
     });
   },
 
+  shear: (data: { id: string }, socket: Socket, io: Server, world: World) => {
+    const player = world.players.getBySocketId(socket.id);
+    const target = world.entities.get(data.id);
+
+    if (!player || !target || !target.tame?.isTamed) return;
+
+    const shearable = configs.entities[target.name]?.components.find(
+      (c): c is Extract<ComponentConfig, { name: ComponentName.SHEARABLE }> =>
+        c.name === ComponentName.SHEARABLE,
+    )?.config;
+    if (!shearable) return;
+
+    const equipped = player.hotbar[player.active];
+    if (
+      equipped?.type !== SlotType.ENTITY ||
+      equipped.item.name !== EntityName.SHEARS
+    )
+      return;
+
+    const now = Date.now();
+    if (target.tame.shornAt && now - target.tame.shornAt < shearable.cooldown)
+      return;
+
+    const item = {
+      name: shearable.wool,
+      quantity: shearable.quantity,
+      stackable: true,
+    };
+    if (!handlers.storage.fits(player.inventory, item)) return;
+
+    player.inventory = handlers.storage.add(player.inventory, item);
+    socket.emit(Event.INVENTORY_SYNC, player.inventory);
+    handlers.broadcast.notice(socket, {
+      kind: NoticeKind.ITEM,
+      name: item.name,
+      quantity: item.quantity,
+    });
+
+    world.entities.update(target.id, {
+      tame: { ...target.tame, shornAt: now },
+    });
+
+    const key = world.chunks.getChunkByEntity(target.id);
+    const room = key ? `chunk:${key}` : socket.id;
+
+    handlers.broadcast.room(socket, io, room, Event.ENTITY_SHEAR, {
+      id: target.id,
+      shornAt: now,
+    });
+  },
+
   butcher: (
     data: { id: string },
     socket: Socket,

@@ -665,6 +665,12 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
               ],
             },
             {
+              tier: 3,
+              output: EntityName.SHEARS,
+              quantity: 1,
+              ingredients: [{ item: EntityName.IRON1, quantity: 2 }],
+            },
+            {
               tier: 2,
               output: EntityName.FISHING_ROD,
               quantity: 1,

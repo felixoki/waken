@@ -321,6 +321,32 @@ export const equipment: Partial<Record<EntityName, EntityDefinition>> = {
       weight: 0.8,
     },
   },
+  [EntityName.SHEARS]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [{ row: 42, start: 16, end: 16 }],
+        },
+        key: "shears_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Shears",
+      description: "Spring-handled iron blades. Hold them to shear a tamed sheep for wool.",
+      icon: { spritesheet: "items", row: 42, col: 16 },
+      weight: 0.5,
+    },
+  },
   [EntityName.AXE]: {
     facing: Direction.DOWN,
     moving: [],

@@ -70,6 +70,7 @@ export enum Event {
   ENTITY_MATURE = "entity_mature",
   ENTITY_LAY = "entity_lay",
   ENTITY_MILK = "entity_milk",
+  ENTITY_SHEAR = "entity_shear",
   ENTITY_BUTCHER = "entity_butcher",
   ENTITY_FISH = "entity:fish",
   FISHING_WEIGH = "fishing:weigh",

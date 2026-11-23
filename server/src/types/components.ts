@@ -31,6 +31,7 @@ export enum ComponentName {
   MATURABLE = "maturable",
   LAYABLE = "layable",
   MILKABLE = "milkable",
+  SHEARABLE = "shearable",
   BUTCHERABLE = "butcherable",
   FELLABLE = "fellable",
   HIVE = "hive",
@@ -84,6 +85,7 @@ export type ComponentConfig =
   | { name: ComponentName.MATURABLE; config: MaturableConfig }
   | { name: ComponentName.LAYABLE; config: LayableConfig }
   | { name: ComponentName.MILKABLE; config: MilkableConfig }
+  | { name: ComponentName.SHEARABLE; config: ShearableConfig }
   | { name: ComponentName.BUTCHERABLE }
   | { name: ComponentName.FELLABLE; config: ExtractableConfig }
   | { name: ComponentName.MINEABLE; config: ExtractableConfig }
@@ -164,6 +166,12 @@ export interface LayableConfig {
 
 export interface MilkableConfig {
   milk: EntityName;
+  cooldown: number;
+}
+
+export interface ShearableConfig {
+  wool: EntityName;
+  quantity: number;
   cooldown: number;
 }
 

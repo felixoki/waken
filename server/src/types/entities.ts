@@ -54,6 +54,7 @@ export interface TameState {
   fedAt?: number;
   bredAt?: number;
   milkedAt?: number;
+  shornAt?: number;
   follows?: string;
   settled?: boolean;
 }
@@ -392,6 +393,7 @@ export enum EntityName {
   WOOL = "wool",
   BUCKET = "bucket",
   BUTCHERS_KNIFE = "butchers_knife",
+  SHEARS = "shears",
   GRAPE = "grape",
   GRAPE_PLANT = "grape_plant",
   GRAPE_SEED = "grape_seed",

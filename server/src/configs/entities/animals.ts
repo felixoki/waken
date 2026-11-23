@@ -1412,6 +1412,10 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
         config: { milk: EntityName.MILK, cooldown: 2 * DAY },
       },
       {
+        name: ComponentName.SHEARABLE,
+        config: { wool: EntityName.WOOL, quantity: 3, cooldown: 3 * DAY },
+      },
+      {
         name: ComponentName.BODY,
         config: {
           width: 14,
