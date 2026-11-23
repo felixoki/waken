@@ -8,15 +8,30 @@ interface BossData {
   maxHealth: number;
 }
 
+const DRAIN_MS = 1200;
+
 export function Boss() {
   const [boss, setBoss] = useState<BossData | null>(null);
 
   useEffect(() => {
-    const handler = (data: BossData | null) => setBoss(data);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const handler = (data: BossData | null) => {
+      clearTimeout(timer);
+      timer = undefined;
+      setBoss(data);
+
+      if (data && data.health <= 0)
+        timer = setTimeout(() => {
+          timer = undefined;
+          setBoss(null);
+        }, DRAIN_MS);
+    };
 
     EventBus.on(Event.BOSS_UPDATE, handler);
 
     return () => {
+      clearTimeout(timer);
       EventBus.off(Event.BOSS_UPDATE, handler);
     };
   }, []);

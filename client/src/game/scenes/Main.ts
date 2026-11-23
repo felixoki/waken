@@ -450,6 +450,12 @@ export class MainScene extends Phaser.Scene {
       if (entity) {
         entity.health = 0;
 
+        if (
+          entity.name === EntityName.VILLAIN &&
+          entity.map === this.managers.players.player?.map
+        )
+          entity.scene.managers.interface.defeat(entity.maxHealth);
+
         const damageable = entity.getComponent<DamageableComponent>(
           ComponentName.DAMAGEABLE,
         );

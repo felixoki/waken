@@ -34,22 +34,34 @@ export function Stats() {
   return (
     <div className="flex flex-col gap-3">
       <div
-        className="h-7 bg-gray-800 rounded-md overflow-hidden"
+        className="relative h-7 bg-gray-800 rounded-md overflow-hidden"
         style={{ width: `${(maxHealth / MAX_HEALTH) * 22.5}rem`, transition: "width 0.4s ease" }}
       >
         <div
           className="h-full bg-green-600 rounded"
           style={{ width: `${(health / maxHealth) * 100}%`, transition: "width 0.4s ease" }}
         />
+        <span
+          className="absolute inset-y-0 right-2 flex items-center text-sm text-white/85 font-mono"
+          style={{ textShadow: "0 1px 2px rgba(0,0,0,0.8)" }}
+        >
+          {Math.ceil(health)} / {maxHealth}
+        </span>
       </div>
       <div
-        className="h-7 bg-gray-800 rounded-md overflow-hidden"
+        className="relative h-7 bg-gray-800 rounded-md overflow-hidden"
         style={{ width: `${(maxMana / MAX_MANA) * 22.5}rem`, transition: "width 0.4s ease" }}
       >
         <div
           className="h-full bg-blue-600 rounded"
           style={{ width: `${(mana / maxMana) * 100}%`, transition: "width 0.4s ease" }}
         />
+        <span
+          className="absolute inset-y-0 right-2 flex items-center text-sm text-white/85 font-mono"
+          style={{ textShadow: "0 1px 2px rgba(0,0,0,0.8)" }}
+        >
+          {Math.ceil(mana)} / {maxMana}
+        </span>
       </div>
     </div>
   );

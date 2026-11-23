@@ -121,6 +121,19 @@ export class InterfaceManager {
     EventBus.emit(Event.ENTITIES_MOVE, positions);
   }
 
+  defeat(maxHealth: number): void {
+    const boss = this.boss;
+    boss.visible = false;
+    boss.health = -1;
+    boss.maxHealth = -1;
+
+    EventBus.emit(Event.BOSS_UPDATE, {
+      name: configs.entities[EntityName.VILLAIN]?.metadata?.name ?? "",
+      health: 0,
+      maxHealth,
+    });
+  }
+
   private _boss(villain: Villain | null): void {
     const visible =
       !!villain &&
