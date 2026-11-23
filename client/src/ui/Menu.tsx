@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import SocketManager from "../game/managers/Socket";
 import { tryCatch } from "@server/utils/tryCatch";
-import { VERSION, WORLD_FULL } from "@server/globals";
+import { VERSION, WORLD_FULL, WORLD_NAME_MAX } from "@server/globals";
 import { MenuOverlay } from "./MenuOverlay";
 import { useMenuAmbience } from "./useMenuAmbience";
 import { GlassTitle } from "./GlassTitle";
@@ -71,6 +71,11 @@ export function Menu({ ready }: { ready: () => void }) {
   const [modal, setModal] = useState<Modal>(null);
   const [closing, setClosing] = useState<Closing>(null);
   const [starting, setStarting] = useState(false);
+  const [startingId, setStartingId] = useState<string | null>(null);
+  const [editing, setEditing] = useState<{ id: string; name: string } | null>(
+    null,
+  );
+  const [confirming, setConfirming] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
   const [played, setPlayed] = useState(false);
   const [faded, setFaded] = useState(false);
@@ -100,6 +105,7 @@ export function Menu({ ready }: { ready: () => void }) {
     setError(message);
     setLoading(false);
     setStarting(false);
+    setStartingId(null);
     setPlaying(false);
     setPlayed(false);
     setFaded(false);
@@ -129,6 +135,10 @@ export function Menu({ ready }: { ready: () => void }) {
   useEscape(!!modal && !closing && !starting, closeModal);
   useEscape(showWorlds && !closing && !starting, closeWorlds);
   useEscape(!!panel && !panelClosing, closePanel);
+  useEscape(!!editing || !!confirming, () => {
+    setEditing(null);
+    setConfirming(null);
+  });
 
   const overlay = !!modal || showWorlds || !!panel;
 
@@ -195,6 +205,9 @@ export function Menu({ ready }: { ready: () => void }) {
 
     setLoading(true);
     setStarting(true);
+    setStartingId(worldId);
+    setEditing(null);
+    setConfirming(null);
     setError("");
 
     const result = await tryCatch(
@@ -214,6 +227,54 @@ export function Menu({ ready }: { ready: () => void }) {
     if (dataResult.error) return fail("Failed to parse response");
 
     connect(dataResult.data.host, dataResult.data.port);
+  };
+
+  const rename = async () => {
+    if (!editing) return;
+
+    const name = editing.name.trim();
+    if (!name) return setError("Enter a world name");
+
+    const current = worlds.find((w) => w.id === editing.id);
+    if (current?.name === name) return setEditing(null);
+
+    const result = await tryCatch(
+      fetch(`${LOBBY_URL}/worlds/${editing.id}`, {
+        method: "PATCH",
+        headers: HEADERS,
+        body: JSON.stringify({ playerId, name }),
+      }),
+    );
+
+    if (result.error) return setError("Can't reach the lobby");
+    if (!result.data.ok)
+      return setError(await refused(result.data, "Failed to rename world"));
+
+    setWorlds((prev) =>
+      prev.map((w) => (w.id === editing.id ? { ...w, name } : w)),
+    );
+    setEditing(null);
+    setError("");
+  };
+
+  const remove = async (worldId: string) => {
+    if (confirming !== worldId) return setConfirming(worldId);
+
+    setConfirming(null);
+
+    const result = await tryCatch(
+      fetch(
+        `${LOBBY_URL}/worlds/${worldId}?playerId=${encodeURIComponent(playerId)}`,
+        { method: "DELETE", headers: HEADERS },
+      ),
+    );
+
+    if (result.error) return setError("Can't reach the lobby");
+    if (!result.data.ok)
+      return setError(await refused(result.data, "Failed to remove world"));
+
+    setWorlds((prev) => prev.filter((w) => w.id !== worldId));
+    setError("");
   };
 
   const join = async () => {
@@ -455,7 +516,24 @@ export function Menu({ ready }: { ready: () => void }) {
                           key={w.id}
                           className="border-b border-white/5 hover:bg-white/5"
                         >
-                          <td className="py-4 px-4 text-lg">{w.name}</td>
+                          <td className="py-4 px-4 text-lg">
+                            {editing?.id === w.id ? (
+                              <input
+                                type="text"
+                                value={editing.name}
+                                maxLength={WORLD_NAME_MAX}
+                                onChange={(e) =>
+                                  setEditing({ id: w.id, name: e.target.value })
+                                }
+                                onKeyDown={(e) => e.key === "Enter" && rename()}
+                                onBlur={() => setEditing(null)}
+                                autoFocus
+                                className="w-full rounded-lg bg-white/10 px-3 py-1 text-white outline-none focus:bg-white/15"
+                              />
+                            ) : (
+                              w.name
+                            )}
+                          </td>
                           <td className="py-4 px-4 text-white/50">
                             {new Date(w.created_at).toLocaleDateString()}
                           </td>
@@ -471,12 +549,42 @@ export function Menu({ ready }: { ready: () => void }) {
                               >
                                 Copy ID
                               </button>
+                              {w.owner_id === playerId && (
+                                <button
+                                  onClick={() => {
+                                    setConfirming(null);
+                                    setEditing({ id: w.id, name: w.name });
+                                  }}
+                                  disabled={loading}
+                                  className="text-white/40 hover:text-white/70 disabled:opacity-50 transition-colors"
+                                >
+                                  Rename
+                                </button>
+                              )}
+                              <button
+                                onClick={() => remove(w.id)}
+                                onBlur={() =>
+                                  setConfirming((id) => (id === w.id ? null : id))
+                                }
+                                disabled={loading}
+                                className={`${
+                                  confirming === w.id
+                                    ? "text-red-300 hover:text-red-200"
+                                    : "text-white/40 hover:text-white/70"
+                                } disabled:opacity-50 transition-colors`}
+                              >
+                                {confirming === w.id
+                                  ? "Sure?"
+                                  : w.owner_id === playerId
+                                    ? "Delete"
+                                    : "Leave"}
+                              </button>
                               <button
                                 onClick={() => start(w.id)}
                                 disabled={loading}
                                 className="rounded-xl bg-white/15 px-6 py-2 hover:bg-white/25 disabled:opacity-50 transition-colors"
                               >
-                                {loading ? "Starting..." : "Play"}
+                                {startingId === w.id ? "Starting..." : "Play"}
                               </button>
                             </div>
                           </td>
@@ -511,6 +619,7 @@ export function Menu({ ready }: { ready: () => void }) {
                   <input
                     type="text"
                     placeholder="World name"
+                    maxLength={WORLD_NAME_MAX}
                     value={world}
                     onChange={(e) => setWorld(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && create()}

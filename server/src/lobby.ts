@@ -6,12 +6,14 @@ import { fileURLToPath } from "url";
 import { LOBBY_PORT, DATABASE_URL, REDIS_URL } from "./server.js";
 import { randomUUID } from "crypto";
 import { pg } from "./db/postgres.js";
+import { redis } from "./db/redis.js";
 import { migrate } from "./db/migrate.js";
 import {
   HEARTBEAT_INTERVAL,
   MAX_WORLDS,
   VERSION,
   WORLD_INACTIVITY_TIMEOUT,
+  WORLD_NAME_MAX,
 } from "./globals.js";
 import { tryCatch } from "./utils/tryCatch.js";
 
@@ -31,7 +33,7 @@ app.use(express.json());
 
 app.use((req, res, next) => {
   res.header("Access-Control-Allow-Origin", "*");
-  res.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.header("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS");
   res.header("Access-Control-Allow-Headers", "Content-Type, X-Waken-Version");
 
   if (req.method === "OPTIONS") return res.sendStatus(200);
@@ -54,6 +56,29 @@ const getEntryPath = () => {
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const named = (value: unknown) => {
+  const name = String(value ?? "").trim();
+  return name.length > 0 && name.length <= WORLD_NAME_MAX ? name : null;
+};
+
+const stop = (id: string) => {
+  const world = running.get(id);
+  if (!world) return Promise.resolve();
+
+  return new Promise<void>((resolve) => {
+    world.child.once("exit", () => resolve());
+    world.child.kill("SIGTERM");
+  });
+};
+
+const owner = async (worldId: string) => {
+  const result = await pg.query<{ owner_id: string }>(
+    "SELECT owner_id FROM worlds WHERE id = $1",
+    [worldId],
+  );
+  return result.rows[0]?.owner_id ?? null;
+};
 
 const start = (id: string) => {
   const existing = running.get(id);
@@ -134,9 +159,13 @@ app.use("/worlds", (req, res, next) => {
 
 app.post("/worlds", async (req, res) => {
   const playerId = String(req.body.playerId || "");
-  const name = String(req.body.name || "default");
+  const name = named(req.body.name);
 
   if (!playerId) return res.status(400).json({ error: "Missing playerId" });
+  if (!name)
+    return res
+      .status(400)
+      .json({ error: `World names are 1 to ${WORLD_NAME_MAX} characters` });
   if (running.size >= MAX_WORLDS)
     return res.status(503).json({ error: "Server full" });
 
@@ -256,6 +285,106 @@ app.post("/worlds/:id/join", async (req, res) => {
   }
 
   res.json({ worldId, host: host(req), port: world.port });
+});
+
+app.patch("/worlds/:id", async (req, res) => {
+  const worldId = req.params.id;
+  const playerId = String(req.body.playerId || "");
+  const name = named(req.body.name);
+
+  if (!playerId) return res.status(400).json({ error: "Missing playerId" });
+  if (!name)
+    return res
+      .status(400)
+      .json({ error: `World names are 1 to ${WORLD_NAME_MAX} characters` });
+  if (!UUID.test(worldId))
+    return res.status(404).json({ error: "World not found" });
+
+  const { data: ownerId, error } = await tryCatch(owner(worldId));
+
+  if (error) {
+    console.error("PATCH /worlds/:id failed:", error);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+
+  if (!ownerId) return res.status(404).json({ error: "World not found" });
+  if (ownerId !== playerId)
+    return res.status(403).json({ error: "Only the owner can rename" });
+
+  const { error: updateError } = await tryCatch(
+    pg.query("UPDATE worlds SET name = $1 WHERE id = $2", [name, worldId]),
+  );
+
+  if (updateError) {
+    console.error("PATCH /worlds/:id failed:", updateError);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+
+  res.json({ name });
+});
+
+app.delete("/worlds/:id", async (req, res) => {
+  const worldId = req.params.id;
+  const playerId = String(req.query.playerId || "");
+
+  if (!playerId) return res.status(400).json({ error: "Missing playerId" });
+  if (!UUID.test(worldId))
+    return res.status(404).json({ error: "World not found" });
+
+  const { data: ownerId, error } = await tryCatch(owner(worldId));
+
+  if (error) {
+    console.error("DELETE /worlds/:id failed:", error);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+
+  if (!ownerId) return res.status(404).json({ error: "World not found" });
+
+  if (ownerId !== playerId) {
+    const { error: leaveError } = await tryCatch(
+      (async () => {
+        await pg.query(
+          "DELETE FROM world_members WHERE world_id = $1 AND player_id = $2",
+          [worldId, playerId],
+        );
+        await pg.query(
+          "DELETE FROM player_data WHERE world_id = $1 AND player_id = $2",
+          [worldId, playerId],
+        );
+        await redis.del(`player:${worldId}:${playerId}`);
+      })(),
+    );
+
+    if (leaveError) {
+      console.error("DELETE /worlds/:id failed:", leaveError);
+      return res.status(500).json({ error: "Internal server error" });
+    }
+
+    return res.json({ left: true });
+  }
+
+  await stop(worldId);
+
+  const { error: deleteError } = await tryCatch(
+    (async () => {
+      const members = await pg.query<{ player_id: string }>(
+        "SELECT player_id FROM world_members WHERE world_id = $1",
+        [worldId],
+      );
+      await pg.query("DELETE FROM worlds WHERE id = $1", [worldId]);
+      await redis.del(
+        `world:${worldId}`,
+        ...members.rows.map((m) => `player:${worldId}:${m.player_id}`),
+      );
+    })(),
+  );
+
+  if (deleteError) {
+    console.error("DELETE /worlds/:id failed:", deleteError);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+
+  res.json({ deleted: true });
 });
 
 const reaper = setInterval(() => {

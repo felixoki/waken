@@ -678,6 +678,7 @@ export const HOTBAR_SIZE = 7;
 export const HOTBAR_WHEEL_STEP = 50;
 export const INVENTORY_SIZE = 20;
 export const INVENTORY_MAX_SIZE = 30;
+export const WORLD_NAME_MAX = 32;
 
 /** Directions */
 export const DIRECTIONS_CARDINAL = [
