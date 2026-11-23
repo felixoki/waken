@@ -8,7 +8,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-LIBRARY = "/Users/felixoconnor/Documents/private/sprites/sounds"
+LIBRARY = "/Users/felixoconnor/Documents/private/craftpix/sounds"
 GAME = "client/public/assets/sounds"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "sounds")

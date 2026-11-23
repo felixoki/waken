@@ -138,7 +138,7 @@ System:
 Entities with no voice at all:
 - `S2.11` ☐ Animals: fox, hare, gosling, sheep, lamb (no sheep asset exists), heron (attack also silent), chick, rat (attack also silent).
 - `S2.12` ☐ Creatures: bloodgeist1, apprentice, mage, blade, hexgeist, golem, zombie1–3, hog witch.
-- `S2.13` ☐ **Bosses: Villain and Dragon have no voice, roar or idle.**
+- `S2.13` ✖ moved to the DEVLOG backlog **Bosses: Villain and Dragon have no voice, roar or idle.**
 - `S2.14` ☐ All 31 named NPCs: no greeting or talk blip. Settings credits "Voices by Sky Rae", but no voice files exist.
 
 Entities that borrow another's sound:

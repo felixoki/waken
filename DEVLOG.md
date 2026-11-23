@@ -914,6 +914,7 @@
 - Uses for bear fat, glowshroom and wolf fang (S3.24): they drop but nothing consumes them; they only sit in the store
 - Local worlds (S7.3): Electron main starts the built lobby on localhost (ELECTRON_RUN_AS_NODE) and kills it on quit; storage split into Postgres+Redis online and JSON files in userData locally, with a version field; menu shows Local worlds next to Online worlds; localhost only, no LAN. Needs productName first (S7.7) and the server outside asar (S7.10)
 - Database backups (S7.4c): nightly compressed pg_dump on the VPS from cron, keep 14 days, plus an `npm run server:backup` that triggers it over ssh; check first whether Postgres runs in Docker or on the host
+- Boss voices (S2.13): dragon roar as the Dragon form cast sound (replacing SLASH, also part of S2.17) and an idle growl every 6–14 s while in dragon form (AmbientSound added and removed by `DragonEffect`). Candidates in previews/audit/S2.13/listen.html (Dragon_Growl_00/01 from Fantasy Sound Library, no licence file; GS1_Beast and Monster Sound Effects 4 growls from Universal Sound Effects). Villain's human voice: nothing in the library yet
 - Ideas
   - Remove among player collisions
   - Behavior among animals, i.e. hunt

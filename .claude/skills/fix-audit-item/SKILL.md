@@ -206,7 +206,7 @@ Felix; add it to AUDIT.md as a new ID at the end of its section only if he agree
 
 ## Sound
 
-The private library is `/Users/felixoconnor/Documents/private/sprites/sounds`
+The private library is `/Users/felixoconnor/Documents/private/craftpix/sounds`
 (about 3,000 files in wav, ogg and mp3, 1.3 GB, organised by pack). Don't browse
 it with `ls`. Search the index:
 
