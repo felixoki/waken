@@ -172,14 +172,10 @@ export class GrowableComponent extends Component {
 
     const needsWater = this.needsWater();
 
-    const cam = this.entity.scene.cameras.main;
-    const x = (this.entity.x - cam.worldView.x) * cam.zoom;
-    const y = (this.entity.y - cam.worldView.y) * cam.zoom;
-
     EventBus.emit(Event.TOOLTIP_TOGGLE, {
       text: needsWater ? "Needs water" : "Healthy",
-      x,
-      y,
+      x: this.entity.x,
+      y: this.entity.y,
     });
   }
 

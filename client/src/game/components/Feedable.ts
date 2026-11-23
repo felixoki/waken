@@ -76,9 +76,7 @@ export class FeedableComponent extends Component {
       !!this.entity.tame?.fedAt &&
       Date.now() - this.entity.tame.fedAt < this.config.duration;
 
-    const cam = this.entity.scene.cameras.main;
-    const x = Math.round((this.entity.x - cam.worldView.x) * cam.zoom);
-    const y = Math.round((this.entity.y - cam.worldView.y) * cam.zoom);
+    const { x, y } = this.entity;
     const text = fed ? "Happy" : "Hungry";
 
     const shown = this.shown;

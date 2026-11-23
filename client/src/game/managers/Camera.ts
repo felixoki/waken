@@ -1,6 +1,12 @@
 import { GAME_HEIGHT, GAME_WIDTH } from "@server/globals";
+import { Event } from "@server/types";
 import { Entity } from "../Entity";
 import { Scene } from "../scenes/Scene";
+import EventBus from "../EventBus";
+
+export type CameraView = { x: number; y: number; zoom: number };
+
+const view: CameraView = { x: NaN, y: NaN, zoom: NaN };
 
 export class CameraManager {
   private camera: Phaser.Cameras.Scene2D.Camera;
@@ -11,6 +17,23 @@ export class CameraManager {
   constructor(scene: Scene) {
     this.scene = scene;
     this.camera = scene.cameras.main;
+    scene.game.events.on(Phaser.Core.Events.POST_RENDER, this._broadcast, this);
+  }
+
+  private _broadcast(): void {
+    if (!this.scene.sys.isActive()) return;
+
+    const player = this.scene.managers.players.player;
+    if (!player || player.map !== this.scene.scene.key) return;
+
+    const { worldView, zoom } = this.camera;
+    if (view.x === worldView.x && view.y === worldView.y && view.zoom === zoom)
+      return;
+
+    view.x = worldView.x;
+    view.y = worldView.y;
+    view.zoom = zoom;
+    EventBus.emit(Event.CAMERA_VIEW, view);
   }
 
   follow(target: Entity): void {
@@ -78,18 +101,12 @@ export class CameraManager {
     return this.camera.getWorldPoint(x, y);
   }
 
-  getScreenPosition(
-    x: number,
-    y: number,
-    entity: Entity,
-  ): { x: number; y: number } {
-    return {
-      x: this.camera.centerX + (x - entity.x) * this.camera.zoom,
-      y: this.camera.centerY + (y - entity.y) * this.camera.zoom,
-    };
-  }
-
   destroy(): void {
+    this.scene.game.events.off(
+      Phaser.Core.Events.POST_RENDER,
+      this._broadcast,
+      this,
+    );
     if (this.resize) this.scene.scale.off("resize", this.resize);
     this.resize = undefined;
   }

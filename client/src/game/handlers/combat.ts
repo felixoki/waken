@@ -28,7 +28,6 @@ import { handlers } from ".";
 import type { Collidable } from "./physics";
 import EventBus from "../EventBus";
 import { vfx } from "../vfx";
-import type { Scene } from "../scenes/Scene";
 
 export const combat = {
   blocked: (entity: Entity): Warning.SACRED | undefined => {
@@ -240,32 +239,21 @@ export const combat = {
     const damage = entity.health - health;
     const player = entity.scene.managers.players.player;
 
-    if (player && damage > 0) {
-      const camera = (entity.scene as Scene).cameraManager;
-
-      if (camera) {
-        const pos = camera.getScreenPosition(entity.x, entity.y, player);
-
-        EventBus.emit(Event.DAMAGE_NUMBER, {
-          x: pos.x,
-          y: pos.y - 40,
-          damage,
-          isCritical,
-        });
-      }
-    }
+    if (player && damage > 0)
+      EventBus.emit(Event.DAMAGE_NUMBER, {
+        x: entity.x,
+        y: entity.y,
+        damage,
+        isCritical,
+      });
   },
 
   resist: (entity: Entity) => {
-    const player = entity.scene.managers.players.player;
-    const camera = (entity.scene as Scene).cameraManager;
-    if (!player || !camera) return;
-
-    const pos = camera.getScreenPosition(entity.x, entity.y, player);
+    if (!entity.scene.managers.players.player) return;
 
     EventBus.emit(Event.DAMAGE_NUMBER, {
-      x: pos.x,
-      y: pos.y - 40,
+      x: entity.x,
+      y: entity.y,
       label: "Resisted",
     });
   },

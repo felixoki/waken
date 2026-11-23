@@ -121,6 +121,7 @@ export enum Event {
   ENTITIES_MOVE = "entities_move",
   BOSS_UPDATE = "boss_update",
   DAMAGE_NUMBER = "damage_number",
+  CAMERA_VIEW = "camera_view",
 
   /** Sleep */
   PLAYER_SLEEP = "player_sleep",
