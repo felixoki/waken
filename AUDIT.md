@@ -102,7 +102,7 @@ Settings, menus and connection:
 - `S1.39` ✅ 8552ceb 🟨 `connect_error` isn't handled, so a refused connection waits 10 s before "timed out" (`Menu.tsx:182`). All errors read "Failed to …".
 - `S1.50` ✅ 730c62f 🟧 New worlds fail with "Couldn't reach the world server". Regression from S1.39: the lobby replies with the port as soon as it forks the world (`lobby.ts` POST `/worlds`, `/start`, `/join`), the world only listens ~0.5 s later (`index.ts`), and since 8552ceb the menu aborts on the first `connect_error` instead of letting socket.io retry. Found in play. Each failed attempt leaves a stray world in the list.
 - `S1.40` ✅ b520a8a 🟨 "Quit" is `location.reload()`. There's no quit to desktop, and the main menu has no Quit, Settings or Credits (`Settings.tsx:184`, `Menu.tsx:263`).
-- `S1.41` ☐ ⬜ Worlds can't be deleted or renamed. The shared `loading` flag shows "Starting…" on every row.
+- `S1.41` ✅ 49674a6 ⬜ Worlds can't be deleted or renamed. The shared `loading` flag shows "Starting…" on every row.
 - `S1.42` ✅ 9e6010e ⬜ The Controls list leaves out hotbar click. (Attack / interact and Demolish rows added in S1.4.)
 - `S1.49` ✅ 9e6010e 🟧 The Controls screen needs a redesign. It's too crowded, and at times it breaks (`Settings.tsx`). Found in play. 18 rows in one column filled the screen up to the Back button, and "Move stack to or from a chest" wrapped. Now three grouped columns.
 
@@ -402,7 +402,7 @@ Ops and security:
 - `S4.41` ✖ before Steam: bundled with the S4.40 production setup (domain, Caddy, TLS); DB and Redis ports are loopback-only 🟨 Default `waken:waken` credentials are used as fallbacks, and production runs the dev compose file. TLS from S4.40 lands with the production setup.
 - `S4.42` ✅ 2c30dc8 🟨 `npm start` (`node dist/lobby.js`) is broken: extensionless ESM imports, and `schema.sql` isn't copied.
 - `S4.43` ✅ 1d1b320 🟨 Each world has its own `pg.Pool` of 10, so about 10 worlds exhaust Postgres.
-- `S4.44` ☐ ⬜ World names have no length cap. ~~`DEV_COMMANDS` is inherited by every world~~ (✖ cheating not a concern). `dev.commands[name]` resolves prototype keys: check only whether that can crash.
+- `S4.44` ☐ ⬜ ~~World names have no length cap~~ (1 to 32 since S1.41, 49674a6). ~~`DEV_COMMANDS` is inherited by every world~~ (✖ cheating not a concern). `dev.commands[name]` resolves prototype keys: check only whether that can crash.
 - `S4.45` ✅ 76eca82 🟨 `load.ts` caches what it read with an unguarded `redis.setex`, so while Redis rejects writes (out of memory) every world boot and player join fails even though Postgres is fine (`load.ts:36,63`). Found in S4.14.
 - `S4.46` ✅ 63385a8 🟨 Crop timers use the wall clock (`Date.now()`) while game time pauses when the world is down, so crops grow and wither offline. `DURATION_CROP_DEHYDRATION` is 24 real hours (48 game days), so withering only ever fires after an absence: every crop waiting for water withers on the first load after a day away (`Growable.ts` `_init`, `_checkDehydration`). Found in S4.16.
 - `S4.47` ✅ 31e4b50 🟧 Loose items decay while the world is down. Regression from S4.15 (47cab33): `decays` now covers every loose item (loot, fish, hive drops, not just spills) and `DROP_LIFETIME` runs on `createdAt` wall-clock time (`item.ts:252`), so a world down for over 10 minutes loses every loose item on the next start, and the first boot after S4.15 despawns all older loot (`world.ts:56`). Spills always did this; S4.15 extended it. Same class as S4.46.
