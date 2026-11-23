@@ -336,7 +336,7 @@ Economy:
 - `S3.23` ✅ a11befe 🟨 Needs drain 0.5 per group per day, so a full store lasts about 80 game days. Needs are not a real sink.
 - `S3.24` ✅ 14ad6a2 🟨 Many raw goods have no consumer: wolf fang, bear fat, fungus, glowshroom, lily, down, ore. Fungus and lily now go into The Further; down (beds) and ore (forge) were already used. Bear fat, glowshroom and wolf fang have no intended use yet: DEVLOG backlog.
 - `S3.25` ✅ de79f56 ⬜ Wool comes only from killing sheep, so 30 for tier 4 is a grind.
-- `S3.26` ☐ ⬜ 2→3 needs 100 wood, above the base cap of 50. Nothing tells the player Storage is needed first.
+- `S3.26` ✅ 03665c6 ⬜ 2→3 needs 100 wood, above the base cap of 50. Nothing tells the player Storage is needed first.
 
 Discoverability:
 - `S3.27` ✖ deferred to DEVLOG backlog: tutorial grandma at Home 🟧 No tutorial or hints at all. Nothing explains sleeping, the party lobby, that draughts only work in the lobby and the Nightcap's depth bonus (both now in tooltips, S3.29a), bookkeeper hand-ins, or soulstones.
