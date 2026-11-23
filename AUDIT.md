@@ -214,7 +214,7 @@ Silent actions:
   - `S2.26c` ☐ Wither (on the source list).
   - `S2.26d` ☐ Hive swarm buzz (on the source list).
   - `S2.26e` ✅ fb880a5 Item drop plays the pickup pop at rate 0.6, a "blub", when the server confirms (`ITEM_DROP` echo).
-  - `S2.26f` ☐ Effect apply: one sound per effect (burning, cold, poisoned, ...).
+  - `S2.26f` ✖ effects need no sound when they start (Felix).
   - `S2.26g` ✖ a miss is obvious without a cue, and crits need no extra sound (Felix).
 - `S2.27` ◐ 2026-11-08 ⬜ All UI: panel open and close, hotbar switch, dialogue advance, menu clicks, location banner.
   - `S2.27a` ✅ 6a98aff Tab inventory open plays Inventory Open 01, cut short on reopen. Adds `Event.SOUND_PLAY` so UI components can play sounds, and `SfxConfig.exclusive`.
