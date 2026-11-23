@@ -15,7 +15,7 @@ import {
 } from "@server/types";
 import EventBus from "../game/EventBus";
 import { configs } from "@server/configs";
-import { INVENTORY_MAX_SIZE } from "@server/globals";
+import { INVENTORY_MAX_SIZE, INVENTORY_SIZE } from "@server/globals";
 import { ContextMenu, ContextMenuAction } from "./ContextMenu";
 import { useParty } from "./useParty";
 import { useEscape } from "./escape";
@@ -25,7 +25,7 @@ import { useSlotActions, type DragData } from "./Provider";
 
 export function Inventory() {
   const [items, setItems] = useState<(ItemInterface | null)[]>(
-    Array(24).fill(null),
+    Array(INVENTORY_SIZE).fill(null),
   );
   const isOpen = usePanelsOpen();
   const [storageEntityId, setStorageEntityId] = useState<string | null>(null);
