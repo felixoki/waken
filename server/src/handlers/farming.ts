@@ -69,6 +69,7 @@ export const farming = {
     );
 
     handlers.item.give(player, growable.config.yield, socket, world);
+    socket.emit(Event.ENTITY_HARVEST, { entityId: data.entityId });
   },
 
   water: (data: { id: string }, socket: Socket, _io: Server, world: World) => {

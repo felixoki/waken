@@ -304,6 +304,7 @@ export const item = {
 
     const quantity = item.amount(slot, data.quantity);
     item.spill(player, { ...slot, quantity }, socket, world);
+    socket.emit(Event.ITEM_DROP);
 
     const rest =
       quantity < slot.quantity

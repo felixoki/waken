@@ -853,6 +853,16 @@ export class MainScene extends Phaser.Scene {
       this.managers.socket.emit(Event.ENTITY_HARVEST, data);
     });
 
+    this.managers.socket.on(Event.ENTITY_HARVEST, () => {
+      this.managers.sound.play.sfx(SoundName.PICKUP);
+    });
+
+    this.managers.socket.on(Event.ITEM_DROP, () => {
+      this.managers.sound.play.sfx(SoundName.PICKUP, {
+        rate: 0.6 * (0.95 + Math.random() * 0.1),
+      });
+    });
+
     this.game.events.on(Event.ENTITY_FISH, (data: FishCatch) => {
       this.managers.socket.emit(Event.ENTITY_FISH, data);
     });
