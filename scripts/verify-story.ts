@@ -359,8 +359,13 @@ for (const [name, rules] of Object.entries(configs.schedules))
 
 const firstTier = new Map<string, number>();
 for (const need of configs.needs)
-  for (const { item, tier } of need.items)
+  for (const { item, tier } of need.items) {
     firstTier.set(item, Math.min(firstTier.get(item) ?? tier, tier));
+
+    const fish = (configs.fish as Record<string, { meat?: number }>)[item];
+    if (fish?.meat)
+      problems.push(`needs.ts: ${item} is deposited as fish meat, so its slot can never be stocked`);
+  }
 
 for (const [name, definition] of Object.entries(configs.entities))
   for (const component of definition.components) {

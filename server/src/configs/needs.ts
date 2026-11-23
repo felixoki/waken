@@ -130,7 +130,6 @@ export const needs: NeedConfig[] = [
       { item: EntityName.IBEX_HORN, tier: 3, group: GroupName.ANIMAL_PARTS },
       { item: EntityName.SHADOW_WANDERER, tier: 1, group: GroupName.RARE },
       { item: EntityName.CAVEFISH, tier: 2, group: GroupName.RARE },
-      { item: EntityName.TENCH, tier: 2, group: GroupName.RARE },
       { item: EntityName.ANCIENT_TROLL_HEART, tier: 3, group: GroupName.RARE },
       { item: EntityName.BELLAN_PELT, tier: 3, group: GroupName.RARE },
       { item: EntityName.WANDERERS_CLOTH, tier: 1, group: GroupName.RARE },
