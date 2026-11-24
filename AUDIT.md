@@ -411,14 +411,14 @@ Performance:
   - `S4.38b` ✖ measured 1.7 ms (isles) once per dream start; surface grids are cached Map JSON re-read in `party.enter` for fixed maps.
   - `S4.38c` ✖ measured 0.25 ms (114 KB of entities) per 30 s autosave The world is stringified for Postgres and again for Redis.
   - `S4.38d` ✅ a743776 Empty chunk sets were left behind on remove and move, so every dream or cave run added a few hundred keys for the life of the world and slowed later prefix scans.
-- `S4.39` ☐ ⬜ 60 Hz spawner and texture ticks, and a 60 Hz tick overall where 10–20 Hz would do.
+- `S4.39` ✖ measured: the whole tick is 0.06 ms (0.4 % of a core) with 642 entities; lowering the rate would cost timer precision for no gain ⬜ 60 Hz spawner and texture ticks, and a 60 Hz tick overall where 10–20 Hz would do.
 
 Ops and security:
 - `S4.40` ✖ before Steam: needs a domain. TLS via a Caddy proxy with path-routed worlds; CORS `*` is harmless (no credentials) 🟧 CORS is `*`, and the server runs plain HTTP/WS to a hard-coded IP (`.env.production`, `Menu.tsx:12`).
 - `S4.41` ✖ before Steam: bundled with the S4.40 production setup (domain, Caddy, TLS); DB and Redis ports are loopback-only 🟨 Default `waken:waken` credentials are used as fallbacks, and production runs the dev compose file. TLS from S4.40 lands with the production setup.
 - `S4.42` ✅ 2c30dc8 🟨 `npm start` (`node dist/lobby.js`) is broken: extensionless ESM imports, and `schema.sql` isn't copied.
 - `S4.43` ✅ 1d1b320 🟨 Each world has its own `pg.Pool` of 10, so about 10 worlds exhaust Postgres.
-- `S4.44` ☐ ⬜ ~~World names have no length cap~~ (1 to 32 since S1.41, 49674a6). ~~`DEV_COMMANDS` is inherited by every world~~ (✖ cheating not a concern). `dev.commands[name]` resolves prototype keys: check only whether that can crash.
+- `S4.44` ✅ d7c4507 ⬜ ~~World names have no length cap~~ (1 to 32 since S1.41, 49674a6). ~~`DEV_COMMANDS` is inherited by every world~~ (✖ cheating not a concern). `dev.commands[name]` resolves prototype keys: `valueOf` crashed the world, because the socket wrapper let synchronous throws from any handler escape `tryCatch`. Both fixed.
 - `S4.45` ✅ 76eca82 🟨 `load.ts` caches what it read with an unguarded `redis.setex`, so while Redis rejects writes (out of memory) every world boot and player join fails even though Postgres is fine (`load.ts:36,63`). Found in S4.14.
 - `S4.46` ✅ 63385a8 🟨 Crop timers use the wall clock (`Date.now()`) while game time pauses when the world is down, so crops grow and wither offline. `DURATION_CROP_DEHYDRATION` is 24 real hours (48 game days), so withering only ever fires after an absence: every crop waiting for water withers on the first load after a day away (`Growable.ts` `_init`, `_checkDehydration`). Found in S4.16.
 - `S4.47` ✅ 31e4b50 🟧 Loose items decay while the world is down. Regression from S4.15 (47cab33): `decays` now covers every loose item (loot, fish, hive drops, not just spills) and `DROP_LIFETIME` runs on `createdAt` wall-clock time (`item.ts:252`), so a world down for over 10 minutes loses every loose item on the next start, and the first boot after S4.15 despawns all older loot (`world.ts:56`). Spills always did this; S4.15 extended it. Same class as S4.46.
