@@ -41,7 +41,12 @@ export const dev = {
   ) => {
     if (!DEV_COMMANDS) return;
 
-    const command: Command | undefined = dev.commands[data.name];
+    const command: Command | undefined = Object.prototype.hasOwnProperty.call(
+      dev.commands,
+      data.name,
+    )
+      ? dev.commands[data.name]
+      : undefined;
     if (!command) return dev.fail(socket, `unknown command "${data.name}"`);
 
     command((data.args ?? []).map(String), socket, io, world);
@@ -166,7 +171,10 @@ export const dev = {
       }
 
       const loader = new MapLoader();
-      const entities = loader.parseEntities(map, loader.load(configs.maps[map].json));
+      const entities = loader.parseEntities(
+        map,
+        loader.load(configs.maps[map].json),
+      );
 
       for (const entity of entities) {
         entity.tame = handlers.taming.native(entity);
@@ -246,20 +254,18 @@ export const dev = {
       if (!dialogue) return dev.fail(socket, `${entity.name} has no dialogue`);
 
       const context = handlers.story.context(world, player, entity.name);
-      const lines = [
-        `why: ${entity.name} (bond ${context.bond(entity.name)})`,
-      ];
+      const lines = [`why: ${entity.name} (bond ${context.bond(entity.name)})`];
 
       for (const [nodeId, def] of Object.entries(dialogue)) {
         if ("ref" in def) continue;
 
-        const nodes: DialogueNode[] = (Array.isArray(def) ? def : [def]).flatMap(
-          (entry) => {
-            const resolved =
-              "ref" in entry ? handlers.dialogue.resolve.ref(entry) : entry;
-            return resolved ? [resolved] : [];
-          },
-        );
+        const nodes: DialogueNode[] = (
+          Array.isArray(def) ? def : [def]
+        ).flatMap((entry) => {
+          const resolved =
+            "ref" in entry ? handlers.dialogue.resolve.ref(entry) : entry;
+          return resolved ? [resolved] : [];
+        });
         const served = conditions.pick(nodes, context);
 
         for (const node of nodes) {
@@ -281,7 +287,8 @@ export const dev = {
       const entity = player?.locked && world.entities.get(player.locked);
       const value = Number(amount);
       if (!player || !entity) return dev.fail(socket, "talk to someone first");
-      if (!Number.isInteger(value)) return dev.fail(socket, "bond needs a number");
+      if (!Number.isInteger(value))
+        return dev.fail(socket, "bond needs a number");
 
       player.story.bond[entity.name] = 0;
       handlers.story.bond(player, entity.name, value, world);
@@ -328,7 +335,11 @@ export const dev = {
         (c) => c.name === ComponentName.FELLABLE,
       );
 
-      if (!player || fellable?.name !== ComponentName.FELLABLE || !fellable.config.hive)
+      if (
+        !player ||
+        fellable?.name !== ComponentName.FELLABLE ||
+        !fellable.config.hive
+      )
         return dev.fail(socket, `"${name}" can't carry a hive`);
 
       const maxHealth = configs.entities[name]?.maxHealth ?? MAX_HEALTH;

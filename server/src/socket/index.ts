@@ -376,7 +376,7 @@ export function registerHandlers(io: Server, socket: Socket, world: World) {
 
   events.forEach(({ event, handler }) => {
     socket.on(event, async (...args) => {
-      const { error } = await tryCatch(Promise.resolve(handler(...args)));
+      const { error } = await tryCatch((async () => handler(...args))());
 
       if (error)
         console.error(`Error handling event "${event}": ${error.message}`);
