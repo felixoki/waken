@@ -140,6 +140,10 @@ export class Entity extends Phaser.GameObjects.Sprite {
     }
   }
 
+  resync(): void {
+    this.lastInput = null;
+  }
+
   syncDepth(): void {
     const depthY = Math.round(this.y);
     if (depthY === this.depthY) return;

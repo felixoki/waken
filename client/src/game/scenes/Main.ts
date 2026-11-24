@@ -800,6 +800,7 @@ export class MainScene extends Phaser.Scene {
 
         entity.isLocked = true;
         entity.moving = [];
+        entity.resync();
 
         if (entity.state !== StateName.IDLE)
           entity.transitionTo(StateName.IDLE);

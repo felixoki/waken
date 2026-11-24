@@ -1,4 +1,6 @@
 import {
+  BehaviorConfig,
+  BehaviorName,
   ComponentName,
   EntityConfig,
   EntityDefinition,
@@ -62,7 +64,19 @@ export class Factory {
 
     if (!hasTexture && !hasAnimation) entity.setVisible(false);
 
-    entity.transitionTo(StateName.IDLE);
+    const stay = definition.behaviors?.find(
+      (b): b is Extract<BehaviorConfig, { name: BehaviorName.STAY }> =>
+        b.name === BehaviorName.STAY,
+    )?.config;
+    const pose =
+      stay &&
+      !definition.isLocked &&
+      stay.map === definition.map &&
+      states.has(stay.state)
+        ? stay.state
+        : StateName.IDLE;
+
+    entity.transitionTo(pose);
 
     if (definition.behaviors && definition.behaviors.length) {
       const behaviorQueue = entity.getComponent<BehaviorQueue>(
