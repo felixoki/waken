@@ -80,10 +80,17 @@ io.on("connection", (socket) => {
   registerHandlers(io, socket, world);
 });
 
+let saving = false;
+
 if (WORLD_ID)
   intervals.push(
     setInterval(async () => {
+      if (saving) return;
+      saving = true;
+
       const { error } = await tryCatch(handlers.world.save(WORLD_ID, world));
+      saving = false;
+
       if (error) console.error("Autosave failed:", error);
       else io.emit(Event.WORLD_SAVED);
     }, AUTOSAVE_INTERVAL),
