@@ -652,7 +652,7 @@ Electron:
 - `S7.11` ☐ ⬜ `tsconfig.electron.json` fails typecheck (`esModuleInterop`) and isn't in `npm run typecheck`. Package names mix "waking" and "client". Version 0.0.1 is never shown.
   - `S7.11a` ✅ 9475a18 `tsconfig.electron.json` passes (`esModuleInterop`, matching the Vite build) and runs in `npm run typecheck`.
   - `S7.11b` ☐ Package names: root `waking`, `client`, `server`. Felix names them.
-  - `S7.11c` ☐ Show version 0.0.1 somewhere, or leave it hidden. Felix decides where.
+  - `S7.11c` ✅ 83611504 Show version 0.0.1 somewhere, or leave it hidden. Felix decides where.
 - `S7.12` ✖ deferred to the UI pass: the font may change; bundle whichever font ships 🟧 Pixelify Sans loads from Google Fonts: offline it falls back to sans-serif, and it's a GDPR issue. Bundle it.
 - `S7.13` ☐ ⬜ No auto-update and no Steam integration at all. Felix: Steam is the target, done later.
 
