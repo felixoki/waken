@@ -1,48 +1,74 @@
 import { CHUNK_PIXEL_SIZE, CHUNK_ACTIVATION_RADIUS } from "@server/globals";
 import { MapName } from "@server/types";
 
-export class ChunkManager {
-  private active = new Set<string>();
-  private lastKeys = "";
+export type ChunkPosition = { map: MapName; x: number; y: number };
 
-  updateFromPlayer(map: MapName, x: number, y: number): boolean {
-    return this.updateFromPositions([{ map, x, y }]);
-  }
+const OFFSET = 32768;
+const SPAN = 65536;
+
+export class ChunkManager {
+  private active = new Map<MapName, Set<number>>();
+  private maps: MapName[] = [];
+  private keys: number[] = [];
+  private count = -1;
 
   updateFromPositions(
-    positions: { map: MapName; x: number; y: number }[],
+    positions: ChunkPosition[],
+    count = positions.length,
   ): boolean {
-    const keys = positions
-      .map((p) => {
-        const cx = Math.floor(p.x / CHUNK_PIXEL_SIZE);
-        const cy = Math.floor(p.y / CHUNK_PIXEL_SIZE);
-        return `${p.map}:${cx}:${cy}`;
-      })
-      .sort()
-      .join("|");
+    let same = count === this.count;
 
-    if (keys === this.lastKeys) return false;
-    this.lastKeys = keys;
+    for (let i = 0; i < count; i++) {
+      const p = positions[i];
+      const key = this._key(
+        Math.floor(p.x / CHUNK_PIXEL_SIZE),
+        Math.floor(p.y / CHUNK_PIXEL_SIZE),
+      );
 
-    this.active.clear();
+      if (this.maps[i] !== p.map || this.keys[i] !== key) same = false;
+      this.maps[i] = p.map;
+      this.keys[i] = key;
+    }
+
+    this.count = count;
+    if (same) return false;
+
+    for (const chunks of this.active.values()) chunks.clear();
     const r = CHUNK_ACTIVATION_RADIUS;
 
-    for (const p of positions) {
+    for (let i = 0; i < count; i++) {
+      const p = positions[i];
       const cx = Math.floor(p.x / CHUNK_PIXEL_SIZE);
       const cy = Math.floor(p.y / CHUNK_PIXEL_SIZE);
 
+      let chunks = this.active.get(p.map);
+      if (!chunks) {
+        chunks = new Set();
+        this.active.set(p.map, chunks);
+      }
+
       for (let dy = -r; dy <= r; dy++)
         for (let dx = -r; dx <= r; dx++)
-          this.active.add(`${p.map}:${cx + dx}:${cy + dy}`);
+          chunks.add(this._key(cx + dx, cy + dy));
     }
 
     return true;
   }
 
   isActive(map: MapName, x: number, y: number): boolean {
-    const cx = Math.floor(x / CHUNK_PIXEL_SIZE);
-    const cy = Math.floor(y / CHUNK_PIXEL_SIZE);
+    return (
+      this.active
+        .get(map)
+        ?.has(
+          this._key(
+            Math.floor(x / CHUNK_PIXEL_SIZE),
+            Math.floor(y / CHUNK_PIXEL_SIZE),
+          ),
+        ) ?? false
+    );
+  }
 
-    return this.active.has(`${map}:${cx}:${cy}`);
+  private _key(cx: number, cy: number): number {
+    return (cx + OFFSET) * SPAN + cy + OFFSET;
   }
 }

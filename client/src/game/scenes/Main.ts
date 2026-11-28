@@ -66,7 +66,7 @@ import { Fishing } from "../state/Fishing";
 import { vfx } from "../vfx";
 import { DaycycleManager } from "../managers/Daycycle";
 import { WeatherManager } from "../managers/Weather";
-import { ChunkManager } from "../managers/Chunk";
+import { ChunkManager, ChunkPosition } from "../managers/Chunk";
 import { BuildManager } from "../managers/Build";
 import type { Entity } from "../Entity";
 import { SoundManager } from "../managers/Sound";
@@ -117,6 +117,7 @@ export class MainScene extends Phaser.Scene {
   public daycycleManager!: DaycycleManager;
   public weatherManager!: WeatherManager;
   public chunkManager!: ChunkManager;
+  private positions: ChunkPosition[] = [];
   public soundManager!: SoundManager;
   public buildManager!: BuildManager;
   public socketManager = SocketManager;
@@ -192,14 +193,13 @@ export class MainScene extends Phaser.Scene {
     const player = this.managers.players.player;
 
     if (player) {
-      const positions = [{ map: player.map, x: player.x, y: player.y }];
+      let count = this._position(0, player);
 
       if (player.isAuthority)
         for (const other of this.managers.players.others.values())
-          if (other.map === player.map)
-            positions.push({ map: other.map, x: other.x, y: other.y });
+          if (other.map === player.map) count = this._position(count, other);
 
-      this.managers.chunks.updateFromPositions(positions);
+      this.managers.chunks.updateFromPositions(this.positions, count);
     }
 
     this.managers.players.update();
@@ -207,6 +207,19 @@ export class MainScene extends Phaser.Scene {
     this.managers.build.update();
     this.managers.daycycle.update(delta);
     this.managers.weather.update(delta);
+  }
+
+  private _position(index: number, source: ChunkPosition): number {
+    const slot = this.positions[index];
+
+    if (slot) {
+      slot.map = source.map;
+      slot.x = source.x;
+      slot.y = source.y;
+    } else
+      this.positions[index] = { map: source.map, x: source.x, y: source.y };
+
+    return index + 1;
   }
 
   private _registerEvents(): void {

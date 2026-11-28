@@ -212,7 +212,8 @@ export class Scene extends Phaser.Scene {
     this.interfaceManager.update();
 
     const { width, height } = this.cameras.main;
-    this.light.setSize(width, height);
+    if (this.light.width !== width || this.light.height !== height)
+      this.light.setSize(width, height);
 
     if (this.indoor || !this.ambience) return;
 

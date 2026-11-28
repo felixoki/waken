@@ -97,8 +97,12 @@ export class CameraManager {
     out.y = (y - worldView.y) * zoom;
   }
 
-  getWorldPoint(x: number, y: number): Phaser.Math.Vector2 {
-    return this.camera.getWorldPoint(x, y);
+  getWorldPoint(
+    x: number,
+    y: number,
+    out?: Phaser.Math.Vector2,
+  ): Phaser.Math.Vector2 {
+    return this.camera.getWorldPoint(x, y, out);
   }
 
   destroy(): void {

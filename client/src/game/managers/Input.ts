@@ -14,7 +14,7 @@ export class InputManager {
   private digits: (Key | null)[] = [];
   private wheel: number = 0;
   private esc: Key;
-  private pointer: { x: number; y: number } = { x: 0, y: 0 };
+  private pointer = new Phaser.Math.Vector2();
   private target?: { x: number; y: number };
   private pointerdown: boolean = false;
   private left: boolean = false;
@@ -80,11 +80,11 @@ export class InputManager {
 
     if (this.scene.input.activePointer) {
       const pointer = this.scene.input.activePointer;
-      const point = this.scene.cameraManager.getWorldPoint(
+      this.scene.cameraManager.getWorldPoint(
         pointer.x,
         pointer.y,
+        this.pointer,
       );
-      this.pointer = { x: point.x, y: point.y };
     }
   }
 
