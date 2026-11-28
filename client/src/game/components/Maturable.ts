@@ -24,8 +24,8 @@ export class MaturableComponent extends Component {
     const player = this.entity.scene.managers.players.player;
     if (!player?.isAuthority) return;
 
-    const createdAt = this.entity.createdAt ?? Date.now();
-    if (Date.now() - createdAt < this.config.duration) return;
+    const now = this.entity.scene.managers.daycycle.now;
+    if (now - this.entity.createdAt < this.config.duration) return;
 
     this.matured = true;
 

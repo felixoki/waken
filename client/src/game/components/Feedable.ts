@@ -74,7 +74,8 @@ export class FeedableComponent extends Component {
   private _refresh(): void {
     const fed =
       !!this.entity.tame?.fedAt &&
-      Date.now() - this.entity.tame.fedAt < this.config.duration;
+      this.entity.scene.managers.daycycle.now - this.entity.tame.fedAt <
+        this.config.duration;
 
     const { x, y } = this.entity;
     const text = fed ? "Happy" : "Hungry";

@@ -22,6 +22,9 @@ const filled = (free: number): (Item | null)[] =>
       : null,
   );
 
+const NOW = 10 * DAY;
+const time = { days: 10, current: 0 };
+
 const setup = (options: {
   tool?: EntityName;
   tamed?: boolean;
@@ -58,6 +61,7 @@ const setup = (options: {
         Object.assign(sheep, patch),
     },
     chunks: { getChunkByEntity: () => null },
+    getTime: () => time,
   } as unknown as World;
   const socket = {
     emit: () => {},
@@ -106,7 +110,7 @@ describe("shearing", () => {
   });
 
   test("waits out the cooldown", () => {
-    const { shear, wool } = setup({ shornAt: Date.now() - DAY });
+    const { shear, wool } = setup({ shornAt: NOW - DAY });
 
     shear();
 
@@ -114,7 +118,7 @@ describe("shearing", () => {
   });
 
   test("grows back after the cooldown", () => {
-    const { shear, wool } = setup({ shornAt: Date.now() - 3 * DAY });
+    const { shear, wool } = setup({ shornAt: NOW - 3 * DAY });
 
     shear();
 
@@ -128,5 +132,59 @@ describe("shearing", () => {
 
     assert.equal(wool(), 0);
     assert.equal(sheep.tame?.shornAt, undefined);
+  });
+});
+
+describe("taming clock", () => {
+  test("maturing counts game time, not wall-clock time", () => {
+    const lamb = {
+      id: "l",
+      name: EntityName.LAMB,
+      map: MapName.VILLAGE,
+      x: 0,
+      y: 0,
+      createdAt: NOW - 10_000,
+      tame: { isTamed: true },
+    } as EntityConfig;
+    let removed = false;
+    const world = {
+      entities: {
+        get: () => lamb,
+        remove: () => {
+          removed = true;
+        },
+      },
+      getTime: () => time,
+    } as unknown as World;
+
+    handlers.taming.mature(
+      { id: lamb.id },
+      {} as Socket,
+      {} as Server,
+      world,
+    );
+
+    assert.equal(removed, false);
+  });
+
+  test("rebase clamps wall-clock stamps from old saves to the game clock", () => {
+    const wall = 1_800_000_000_000;
+    const entity = {
+      id: "c",
+      name: EntityName.COW,
+      map: MapName.VILLAGE,
+      x: 0,
+      y: 0,
+      createdAt: wall,
+      tame: { isTamed: true, fedAt: wall, bredAt: NOW - 5, milkedAt: wall },
+    } as EntityConfig;
+
+    handlers.taming.rebase(entity, NOW);
+
+    assert.equal(entity.createdAt, NOW);
+    assert.equal(entity.tame?.fedAt, NOW);
+    assert.equal(entity.tame?.bredAt, NOW - 5);
+    assert.equal(entity.tame?.milkedAt, NOW);
+    assert.equal(entity.tame?.shornAt, undefined);
   });
 });

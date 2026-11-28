@@ -16,6 +16,7 @@ import { handlers } from ".";
 import { MAX_HEALTH } from "../globals";
 import { randomUUID } from "crypto";
 import { tryCatch } from "../utils/tryCatch.js";
+import { converter } from "../story/converter.js";
 
 export const sublevel = {
   enter: async (
@@ -94,7 +95,7 @@ export const sublevel = {
           y: e.y,
           health,
           maxHealth: health,
-          createdAt: Date.now(),
+          createdAt: converter.clock(world.getTime()),
           isLocked: false,
           loot: e.loot,
           zone: e.zone,

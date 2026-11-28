@@ -48,6 +48,7 @@ export const world = {
           entity.anchor ??= { map: entity.map, x: entity.x, y: entity.y };
 
         entity.tame = handlers.taming.native(entity);
+        handlers.taming.rebase(entity, now);
         entity.crop = handlers.farming.rebase(entity, now);
         entity.isLocked = false;
         entity.lockedBy = undefined;

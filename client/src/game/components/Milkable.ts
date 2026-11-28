@@ -56,7 +56,11 @@ export class MilkableComponent extends Component {
       return;
 
     const milkedAt = this.entity.tame.milkedAt;
-    if (milkedAt && Date.now() - milkedAt < this.config.cooldown) return;
+    if (
+      milkedAt &&
+      this.entity.scene.managers.daycycle.now - milkedAt < this.config.cooldown
+    )
+      return;
 
     const dx = this.entity.x - player.x;
     const dy = this.entity.y - player.y;

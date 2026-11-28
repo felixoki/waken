@@ -22,6 +22,7 @@ import { handlers } from ".";
 import { MAX_HEALTH, RELIC_CHANCE } from "../globals.js";
 import { tryCatch } from "../utils/tryCatch.js";
 import { MapLoader } from "../loaders/Map.js";
+import { converter } from "../story/converter.js";
 
 export const party = {
   lives: (id: string, world: World): boolean => {
@@ -320,7 +321,7 @@ export const party = {
           y: biomeEntity.y,
           health: maxHealth,
           maxHealth,
-          createdAt: Date.now(),
+          createdAt: converter.clock(world.getTime()),
           isLocked: false,
           loot: biomeEntity.loot,
           zone: biomeEntity.zone,

@@ -24,10 +24,12 @@ export class LayableComponent extends Component {
     if (!player?.isAuthority) return;
     if (!this.entity.tame?.isTamed) return;
 
-    const now = Date.now();
-    const last = this.entity.tame.bredAt ?? this.entity.createdAt ?? now;
+    const clock = this.entity.scene.managers.daycycle.now;
+    const last = this.entity.tame.bredAt ?? this.entity.createdAt;
 
-    if (now - last < this.config.cooldown) return;
+    if (clock - last < this.config.cooldown) return;
+
+    const now = Date.now();
     if (now - this.lastEmit < 3000) return;
 
     this.lastEmit = now;

@@ -41,7 +41,7 @@ export const entity = {
     const config: EntityConfig = {
       ...data,
       id: randomUUID(),
-      createdAt: Date.now(),
+      createdAt: converter.clock(world.getTime()),
       isLocked: false,
     };
 

@@ -89,7 +89,7 @@ export class MapLoader {
         configs.entities[name]?.dialogue || configs.schedules[name]
           ? { map: id, x, y }
           : undefined,
-      createdAt: Date.now(),
+      createdAt: 0,
       isLocked: false,
       loot: this._parseContents(obj),
       spawner: this._parseSpawner(obj),

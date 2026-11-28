@@ -56,7 +56,11 @@ export class ShearableComponent extends Component {
       return;
 
     const shornAt = this.entity.tame.shornAt;
-    if (shornAt && Date.now() - shornAt < this.config.cooldown) return;
+    if (
+      shornAt &&
+      this.entity.scene.managers.daycycle.now - shornAt < this.config.cooldown
+    )
+      return;
 
     const dx = this.entity.x - player.x;
     const dy = this.entity.y - player.y;

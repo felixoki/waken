@@ -15,6 +15,7 @@ import { World } from "../World";
 import { configs } from "../configs";
 import { handlers } from ".";
 import { RANGE_CAPTURE } from "../globals";
+import { converter } from "../story/converter.js";
 
 export const taming = {
   capturable: (name: EntityName): CapturableConfig | undefined =>
@@ -27,6 +28,18 @@ export const taming = {
     configs.maps[entity.map]?.isSacred && taming.capturable(entity.name)
       ? { ...entity.tame, isTamed: true }
       : entity.tame,
+
+  rebase: (entity: EntityConfig, now: number): void => {
+    entity.createdAt = Math.min(entity.createdAt ?? now, now);
+    if (!entity.tame) return;
+
+    const tame = { ...entity.tame };
+    for (const key of ["fedAt", "bredAt", "milkedAt", "shornAt"] as const) {
+      const at = tame[key];
+      if (at !== undefined && at > now) tame[key] = now;
+    }
+    entity.tame = tame;
+  },
 
   pacify: (entity: EntityConfig, socket: Socket, io: Server, world: World) => {
     if (entity.tame?.isPacified || entity.tame?.isTamed) return;
@@ -206,7 +219,8 @@ export const taming = {
 
     if (
       target.tame?.fedAt &&
-      Date.now() - target.tame.fedAt < feedable.config.duration
+      converter.clock(world.getTime()) - target.tame.fedAt <
+        feedable.config.duration
     )
       return;
 
@@ -230,7 +244,7 @@ export const taming = {
     player.hotbar = hotbar;
     socket.emit(Event.HOTBAR_SYNC, player.hotbar);
 
-    const fedAt = Date.now();
+    const fedAt = converter.clock(world.getTime());
     world.entities.update(target.id, {
       tame: { ...target.tame, fedAt, ...(follows && { follows: player.id }) },
     });
@@ -253,7 +267,7 @@ export const taming = {
     );
     if (!breedable || breedable.name !== ComponentName.BREEDABLE) return;
 
-    const now = Date.now();
+    const now = converter.clock(world.getTime());
     const onCooldown = (tame?: TameState) =>
       !!tame?.bredAt && now - tame.bredAt < breedable.config.cooldown;
 
@@ -323,8 +337,8 @@ export const taming = {
     if (!maturable || maturable.name !== ComponentName.MATURABLE) return;
 
     if (
-      !target.createdAt ||
-      Date.now() - target.createdAt < maturable.config.duration
+      converter.clock(world.getTime()) - target.createdAt <
+      maturable.config.duration
     )
       return;
 
@@ -381,7 +395,7 @@ export const taming = {
     if (!layable || layable.name !== ComponentName.LAYABLE) return;
     if (!feedable || feedable.name !== ComponentName.FEEDABLE) return;
 
-    const now = Date.now();
+    const now = converter.clock(world.getTime());
 
     if (
       !target.tame.fedAt ||
@@ -457,7 +471,7 @@ export const taming = {
     )
       return;
 
-    const now = Date.now();
+    const now = converter.clock(world.getTime());
     if (target.tame.milkedAt && now - target.tame.milkedAt < milkable.cooldown)
       return;
 
@@ -504,7 +518,7 @@ export const taming = {
     )
       return;
 
-    const now = Date.now();
+    const now = converter.clock(world.getTime());
     if (target.tame.shornAt && now - target.tame.shornAt < shearable.cooldown)
       return;
 
