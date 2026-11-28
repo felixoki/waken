@@ -444,7 +444,6 @@ export enum EntityName {
   HOST = "host",
   HOUSE1 = "house1",
   HOUSE1_EXIT = "house1_exit",
-  HOUSE2 = "house2",
   IBEX = "ibex",
   IBEX_HORN = "ibex_horn",
   IRON1 = "iron1",

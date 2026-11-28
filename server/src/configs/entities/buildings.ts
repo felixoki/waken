@@ -307,36 +307,6 @@ export const buildings: Partial<Record<EntityName, EntityDefinition>> = {
     states: [],
     behaviors: [],
   },
-  [EntityName.HOUSE2]: {
-    facing: Direction.DOWN,
-    moving: [],
-    components: [
-      {
-        name: ComponentName.TEXTURE,
-        config: {
-          spritesheet: "buildings",
-          tileSize: 16,
-          tiles: [
-            { row: 72, start: 11, end: 18 },
-            { row: 73, start: 11, end: 18 },
-            { row: 74, start: 11, end: 18 },
-            { row: 75, start: 11, end: 18 },
-            { row: 76, start: 11, end: 18 },
-            { row: 77, start: 11, end: 18 },
-            { row: 78, start: 11, end: 18 },
-            { row: 79, start: 11, end: 18 },
-          ],
-        },
-        key: "house2_texture",
-      },
-      {
-        name: ComponentName.BODY,
-        config: { width: 112, height: 48, offsetX: 8, offsetY: 48, static: true },
-      },
-    ],
-    states: [],
-    behaviors: [],
-  },
   [EntityName.BLACKSMITH_HOUSE]: {
     facing: Direction.DOWN,
     moving: [],
