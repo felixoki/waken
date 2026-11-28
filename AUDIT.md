@@ -348,7 +348,7 @@ Discoverability:
   - `S3.29b` ✖ no hint on purpose: you stumble upon her. Grandmother hint: say where to find her (forest dream, "Faded wanderer"). Felix writes the line.
 
 Suggested verifier rules:
-- `S3.30` ☐ Sources must be reachable at or below their tier, accounting for unlocks and tools. Seeds already have a source-exists check (`seeds.test.ts`); tier and unlock reachability is still open.
+- `S3.30` ✅ 923999b Sources must be reachable at or below their tier, accounting for unlocks and tools. verify:story checks every needs.ts item (crafted draughts open maps; tools gate extraction; village animals only via the knife).
 - `S3.31` ☐ Recipe tier must be at least the ingredients' tier.
 - `S3.32` ✅ 8b45351 Tier requirements must fit within the store cap.
 - `S3.33` ✅ 252931f Greetings must cover every mood. Shared lines in `configs/dialogue.ts` are checked too since 5c783d9.
