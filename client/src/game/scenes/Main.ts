@@ -526,6 +526,7 @@ export class MainScene extends Phaser.Scene {
       );
       if (pickable?.absorb(done)) return;
 
+      entity.removeComponent(ComponentName.BOUNCE);
       vfx.shaders.stretch(entity, done);
     });
 
