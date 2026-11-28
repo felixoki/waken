@@ -189,7 +189,7 @@ Silent actions:
   - `S2.21g` ✅ feb8d71 Butcher: Kenney knife slice, played as the knife is used.
 - `S2.22` ◐ 2026-11-09 🟨 Sleep, wake, Sleepwander enter and exit, villain cutscene. No boss music.
   - `S2.22a` ✅ f952ed7 Boss music: Woodland Music boss theme, intro loops through the conversation, main loop from the fight, outro after the kill.
-  - `S2.22b` ✅ 3d03549 Sleepwander enter and exit: Magical Chime 2 and 1 (Brewing and Alchemy). `DREAM_ENTER` plays on arriving from a normal map; `DREAM_EXIT` replaces `DOOR` when leaving an instanced map, and the Lose jingle stops it on a wipe.
+  - `S2.22b` ✅ 3d03549 Sleepwander enter and exit: Magical Chime 2 and 1 (Brewing and Alchemy). `DREAM_ENTER` plays on arriving from a normal map; `DREAM_EXIT` replaces `DOOR` when leaving an instanced map, and the Lose jingle stops it on a wipe. Both chimes removed again in S2.43; transitions play `DOOR`.
   - `S2.22c` ☐ Sleep and wake (on the source list).
   - `S2.22d` ✖ villain cutscene: the boss intro music already starts with it (S2.22a).
 - `S2.23` ◐ 2026-11-18 🟨 Errand hand-in, spell learn, build place and destroy. (Tier up and improvement play `ACHIEVEMENT` since S1.2.)
@@ -259,6 +259,8 @@ Assets:
   - `S2.39d` ✖ variants are for the future. Fishing cast and splash.
   - `S2.39e` ✖ variants are for the future. Bear, orc and wanderer idles; bear, boar and wolf slash.
 - `S2.40` ✖ randomised seek and detune since S2.7 hide the short loop ⬜ `fire.ogg` is a 3.4 s loop.
+- `S2.43` ✅ 0953fc7 ⬜ Felix: remove the Sleepwander enter and exit chimes again (`DREAM_ENTER`, `DREAM_EXIT` from S2.22b).
+- `S2.44` ◐ 2026-11-28 ⬜ Felix: PICKUP should play only on a manual pickup, not when loot (kills, felling, fishing) flies to the player by itself.
 - `S2.41` ☐ ⬜ Orphans: `footsteps/stepwater0-7.wav` (1.5 MB). Mixed formats; positional SFX should be mono (stepgrass, mine, rustle, cow and duck idles are mono since S2.36; meteor, shield, absorb life, cast and chop since S2.38).
 
 Sounds to source (the library has no fit; find a pack at the end):
