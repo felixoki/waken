@@ -14,7 +14,11 @@ export default class SublevelScene extends Scene {
 
   preload() {
     configs.maps[this.map].spritesheets.forEach((sheet) => {
-      if (!this.textures.exists(sheet.key))
+      if (this.textures.exists(sheet.key)) return;
+
+      if (sheet.image)
+        this.load.image(sheet.key, `assets/sprites/${sheet.file}`);
+      else
         this.load.spritesheet(sheet.key, `assets/sprites/${sheet.file}`, {
           frameWidth: sheet.frameWidth || 64,
           frameHeight: sheet.frameHeight || 64,

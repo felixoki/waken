@@ -55,4 +55,5 @@ export interface Spritesheet {
   frameWidth?: number;
   frameHeight?: number;
   asTileset?: boolean;
+  image?: boolean;
 }

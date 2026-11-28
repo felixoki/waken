@@ -151,8 +151,8 @@ const player: Spritesheet[] = [
 ];
 
 const entities: Spritesheet[] = [
-  { key: "beehive", file: "effects/beehive.png" },
-  { key: "bee", file: "effects/bee.png" },
+  { key: "beehive", file: "effects/beehive.png", image: true },
+  { key: "bee", file: "effects/bee.png", image: true },
   {
     key: WATER_CAUSTIC_TEXTURE,
     file: "tiles/water_caustics.png",
@@ -1084,8 +1084,8 @@ const creatures: Spritesheet[] = [
     frameWidth: 112,
     frameHeight: 112,
   },
-  { key: "troll_throwing_rock", file: "creatures/troll_throwing_rock.png" },
-  { key: "bog_troll_mud", file: "creatures/bog_troll_mud.png" },
+  { key: "troll_throwing_rock", file: "creatures/troll_throwing_rock.png", image: true },
+  { key: "bog_troll_mud", file: "creatures/bog_troll_mud.png", image: true },
 ];
 
 export const maps: Record<MapName, MapConfig> = {

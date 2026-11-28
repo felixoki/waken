@@ -13,10 +13,13 @@ export class Texture {
           continue;
 
         queued.add(sheet.key);
-        scene.load.spritesheet(sheet.key, `assets/sprites/${sheet.file}`, {
-          frameWidth: sheet.frameWidth || 64,
-          frameHeight: sheet.frameHeight || 64,
-        });
+        if (sheet.image)
+          scene.load.image(sheet.key, `assets/sprites/${sheet.file}`);
+        else
+          scene.load.spritesheet(sheet.key, `assets/sprites/${sheet.file}`, {
+            frameWidth: sheet.frameWidth || 64,
+            frameHeight: sheet.frameHeight || 64,
+          });
       }
   }
 
@@ -134,7 +137,14 @@ export class Texture {
      * Tilesets and spritesheets
      */
     config.spritesheets.forEach((spritesheet) => {
-      if (!scene.textures.exists(spritesheet.key))
+      if (scene.textures.exists(spritesheet.key)) return;
+
+      if (spritesheet.image)
+        scene.load.image(
+          spritesheet.key,
+          `assets/sprites/${spritesheet.file}`,
+        );
+      else
         scene.load.spritesheet(
           spritesheet.key,
           `assets/sprites/${spritesheet.file}`,
