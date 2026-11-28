@@ -353,7 +353,7 @@ Suggested verifier rules:
 - `S3.32` ✅ 8b45351 Tier requirements must fit within the store cap.
 - `S3.33` ✅ 252931f Greetings must cover every mood.
 - `S3.34` ✅ 20a5558 No duplicate icons without a whitelist.
-- `S3.35` ☐ Biome spawns must be included in the map's sheets.
+- `S3.35` ✅ fa15168 Biome spawns must have a sheet for each animated state in some map (`spawns.test.ts`). Not per map: `MainScene.preload` loads every map's sheets at startup, so the dungeon's rats and pen animals use the Forest and Village sheets.
 
 ---
 
