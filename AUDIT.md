@@ -470,7 +470,14 @@ Bugs:
   - `S5.21a` ✅ 634672f Throwing targets the nearest player, not the attack target (`Throwing.ts:67`).
   - `S5.21b` ✅ 06e49b9 Flying snaps z to 0 in one frame (`Flying.ts:66`).
   - `S5.21c` ✅ f47d213 An animal fleeing a disconnected player despawns in view.
-- `S5.22` ☐ ⬜ Socket `init` leaks when called while connecting (the `off("connect")` half is fixed in S1.39). Camera `dash` overlaps. Daycycle and weather tweens aren't killed before new ones. `Main.ts:539` uses the wrong tween manager. WAKE_REQUEST is handled on two buses. ~~`createdAt ?? Date.now()` never falls back.~~ (dbb4f36, S4.51) Trap timers grow without bound. The hard-coded depth bands break at y ≈ 9000.
+- `S5.22` ✅ 85ad69f ⬜ Client lifecycle grab bag. ~~`createdAt ?? Date.now()` never falls back.~~ (dbb4f36, S4.51)
+  - `S5.22a` ✖ unreachable: `init`'s only caller is `Menu.tsx`, whose buttons stay disabled while connecting; abort disconnects. Socket `init` leaks when called while connecting (the `off("connect")` half is fixed in S1.39).
+  - `S5.22b` ✖ unreachable: only blink dashes, and its 400 ms cast lock outlasts the 260 ms dash. Camera `dash` overlaps.
+  - `S5.22c` ✖ no visible effect: the newer tween always ends last, weather changes are ≥ 3 min apart, the lantern resets its light every frame. Daycycle and weather tweens aren't killed before new ones.
+  - `S5.22d` ✖ MainScene never sleeps, so its tweens run. `ENTITY_CAPTURE` (`Main.ts:697`) uses MainScene's tween manager.
+  - `S5.22e` ✖ separate emitters, each source sends one wake. WAKE_REQUEST is handled on `game.events` and `EventBus`.
+  - `S5.22f` ✅ 85ad69f Trap timers grow without bound: each trip now replaces the three timers.
+  - `S5.22g` ✅ 85ad69f The hard-coded depth bands break at y ≈ 9000: the forest map is 8704 px tall with swamp and mountain unlocked, so meteors (`AIR_DEPTH`) fell behind entities in the south swamp. `AIR_DEPTH` is now 100000.
 
 Performance:
 - `S5.23` ✅ dff1c41 🟧 No send-rate cap: input is emitted on every frame (60–144 Hz) per player and per authority AI (`Player.ts:203`, `Entity.ts:127`).
