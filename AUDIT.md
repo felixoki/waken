@@ -666,7 +666,7 @@ Tooling and repo:
 - `S7.18` ✅ 812c89f 🟨 Pin the Python with Pillow for the `verify:sheets` and `verify:tiles` scripts.
 - `S7.19` ✅ c458039 🟨 The README is outdated (it says port 3001; the lobby is 3100).
 - `S7.20` ✖ LFS would rewrite history for a solo repo 🟨 Large binaries are tracked; consider LFS.
-- `S7.21` ☐ ⬜ Stale `tiled/_gc/s.tmx`.
+- `S7.21` ✅ ff7d1d3 ⬜ Stale `tiled/_gc/s.tmx`. The pack images stay as source art.
 - `S7.22` ✅ 3974bbb ⬜ Move the deploy key out of the repo root and stop deploying as root.
   - `S7.22a` ✅ 3a89b88 Key moved to `~/.ssh/waken_deploy`, `server:*` scripts use the `waken` host from `~/.ssh/config`.
   - `S7.22b` ✅ 3974bbb Lobby and deploys run as the `waken` user (pm2-waken.service, owns `server/` and `client/`; compose files and `.env` stay root). `server:clear` goes through the root-owned `/usr/local/bin/waken-clear` with a single sudo rule. Password login is off. Root keeps key-only login for admin work (`waken-root` host), by Felix's choice.
