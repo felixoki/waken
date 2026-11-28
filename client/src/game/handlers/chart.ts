@@ -7,7 +7,6 @@ import type { Scene } from "../scenes/Scene";
 import type { MainScene } from "../scenes/Main";
 
 const RADIUS = 9;
-const REVEALED = true;
 
 const COLORS: Record<TerrainName, number> = {
   [TerrainName.VOID]: 0x1f2937,
@@ -70,11 +69,6 @@ export const chart = {
 
     const seen = new Uint8Array(terrain.length);
     const pixels = new Uint32Array(terrain.length);
-
-    if (REVEALED) {
-      seen.fill(1);
-      for (let i = 0; i < terrain.length; i++) pixels[i] = PALETTE[terrain[i]];
-    }
 
     return {
       width,

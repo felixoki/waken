@@ -193,25 +193,6 @@ export const path = {
     return waypoints;
   },
 
-  mergeObstacles: (
-    collisions: number[][],
-    obstacles: Array<{ x: number; y: number; width: number; height: number }>,
-  ): number[][] => {
-    const grid = collisions.map((row) => [...row]);
-
-    obstacles.forEach(({ x, y, width, height }) => {
-      for (let dy = 0; dy < height; dy++) {
-        for (let dx = 0; dx < width; dx++) {
-          if (grid[y + dy]?.[x + dx] !== undefined) {
-            grid[y + dy][x + dx] = 1;
-          }
-        }
-      }
-    });
-
-    return grid;
-  },
-
   find: (
     grid: number[][],
     start: { x: number; y: number },
