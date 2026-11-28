@@ -500,12 +500,14 @@ export class MainScene extends Phaser.Scene {
     this.managers.socket.on(
       Event.ENTITY_PICKED,
       (data: { id: string; taken: number; left: number }) => {
-        if (data.taken > 0) this.managers.sound.play.sfx(SoundName.PICKUP);
-
-        this.managers.entities.entities
+        const pickable = this.managers.entities.entities
           .get(data.id)
-          ?.getComponent<PickableComponent>(ComponentName.PICKABLE)
-          ?.release(data.left > 0);
+          ?.getComponent<PickableComponent>(ComponentName.PICKABLE);
+
+        if (data.taken > 0 && !pickable?.isPulling)
+          this.managers.sound.play.sfx(SoundName.PICKUP);
+
+        pickable?.release(data.left > 0);
       },
     );
 
