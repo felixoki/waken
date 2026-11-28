@@ -343,9 +343,9 @@ Economy:
 Discoverability:
 - `S3.27` ✖ deferred to DEVLOG backlog: tutorial grandma at Home 🟧 No tutorial or hints at all. Nothing explains sleeping, the party lobby, that draughts only work in the lobby and the Nightcap's depth bonus (both now in tooltips, S3.29a), bookkeeper hand-ins, or soulstones.
 - `S3.28` ✅ 64ae5b2 🟧 Lonna's quartz hint sent players to mine cave veins, but the pickaxe is tier 2 (`people.ts:1174`). Tier 1 quartz comes from cave chests and swamp goblins, and nothing said so.
-- `S3.29` ◐ 2026-11-20 🟨 Draught and Nightcap descriptions never mention dream depth. The grandmother (15%, once per world) has no hint.
+- `S3.29` ✅ 997aad2 🟨 Draught and Nightcap descriptions never mention dream depth. The grandmother (15%, once per world) has no hint.
   - `S3.29a` ✅ 997aad2 Draught tooltips name where dreams reach and that they are drunk in the party lobby; the Nightcap shows "Dream depth +1".
-  - `S3.29b` ☐ Grandmother hint: say where to find her (forest dream, "Faded wanderer"). Felix writes the line.
+  - `S3.29b` ✖ no hint on purpose: you stumble upon her. Grandmother hint: say where to find her (forest dream, "Faded wanderer"). Felix writes the line.
 
 Suggested verifier rules:
 - `S3.30` ☐ Sources must be reachable at or below their tier, accounting for unlocks and tools. Seeds already have a source-exists check (`seeds.test.ts`); tier and unlock reachability is still open.
