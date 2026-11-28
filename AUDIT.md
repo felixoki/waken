@@ -512,7 +512,13 @@ Performance:
   - `S5.31f` ✖ can't reproduce: overlay objects share texture, depth and pipeline, so Phaser batches them One draw per overlay sprite.
   - `S5.31g` ✖ stale: the bite VFX was rewritten and uses 9 spike timers plus 2 BITE creates 63 timers.
   - `S5.31h` ✖ the villain's dragon transform plays once per boss fight `transform` issues a fillRect per particle per frame.
-- `S5.32` ☐ ⬜ Many per-frame allocations: Chunk keys, `getWorldPoint`, Input spreads, `light.setSize`, weather and daycycle filters, AmbientSound spatial. The details are in the agent report; ask if you want it.
+- `S5.32` ✅ 1eaebd0 ⬜ Many per-frame allocations: Chunk keys, `getWorldPoint`, Input spreads, `light.setSize`, weather and daycycle filters, AmbientSound spatial.
+  - `S5.32a` ✅ 1eaebd0 Chunk keys: active chunks are numeric keys in a set per map, `isActive` does no string work, and the per-frame positions array is reused.
+  - `S5.32b` ✅ 1eaebd0 `getWorldPoint` writes into the input manager's pointer vector.
+  - `S5.32c` ✅ 1eaebd0 `light.setSize` runs only when the camera size changes.
+  - `S5.32d` ✖ the input copies are small and short-lived; reusing them would mean mutating remote input in place. Input spreads in `Entity.update` and `_getInput`.
+  - `S5.32e` ✖ not per frame: weather looks up scenes only on a weather change or strike, daycycle only when the tint changes. Weather and daycycle filters.
+  - `S5.32f` ✖ two small objects per loop per frame, about ten loops. AmbientSound spatial.
 
 Rendering and game feel:
 - `S5.33` ✅ be3c16c 🟧 The fixed 60 Hz Arcade step has no interpolation, so it judders on 120 Hz displays (`config.ts:66`).
@@ -552,7 +558,7 @@ Dead code:
 - `S5.50` ✅ 1fcd3be 🟨 About 740 of 2,324 lines in `vfx/emitters.ts` have no callers: burning, cold, poisoned, fireWave, bite, fall, impact, butterfly, lightning, grasp, absorb. Their textures go too.
 - `S5.51` ✅ 60e1246 ⬜ `quads.bomb` and `frags/bomb.ts`: the reference fire bomb. Felix: it goes, remove it (this also settles the bomb half of S5.44).
 - `S5.52` ✖ data, no runtime cost, works ⬜ `spikeFrames.ts`: 414 lines of ASCII art.
-- `S5.53` ☐ ⬜ `Chunk.updateFromPlayer`, the empty `client/src/utils/`, the `effects/index.ts` and `vfx/index.ts` barrels, `mergeObstacles`, `isCharging`, chart `REVEALED`.
+- `S5.53` ☐ ⬜ ~~`Chunk.updateFromPlayer`~~ (removed in 1eaebd0, S5.32a), the empty `client/src/utils/`, the `effects/index.ts` and `vfx/index.ts` barrels, `mergeObstacles`, `isCharging`, chart `REVEALED`.
 - `S5.54` ✖ churn with no player or performance gain ⬜ Unreachable branches; about 20 no-op component overrides; unused exports.
 
 Refactor candidates:
