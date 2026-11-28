@@ -527,7 +527,7 @@ Rendering and game feel:
   - `S5.42e` ✅ b71d776 Sway is in screen space.
   - `S5.42f` ✖ not found: melee has no trail effect and nothing lunges Melee trails are left behind on lunge.
 - `S5.43` ✅ 5b7ad4d 🟨 Health-bar and effect depth: ~~`vfx/texture.ts:28` `setDepth(y)` without the 1000 base~~ (fixed in S5.34b). `transform` stacks Vortex pipelines, including for offscreen casters.
-- `S5.44` ☐ ⬜ `frags/spikes.ts` pixel-snaps and posterizes, and `bomb.ts` dithers. Both conflict with the smooth-VFX rule. Six frags use mediump with world coordinates.
+- `S5.44` ☐ ⬜ `frags/spikes.ts` pixel-snaps and posterizes, ~~and `bomb.ts` dithers~~ (removed in 60e1246, S5.51). It conflicts with the smooth-VFX rule. Six frags use mediump with world coordinates.
 
 Rule violations:
 - `S5.45` ✅ a86d4f9 🟨 `any` in the client: Main, the four instanced scenes, Socket, Tile, Throwing, Transition, physics, combat, factory/Map.
@@ -543,7 +543,7 @@ Rule violations:
 
 Dead code:
 - `S5.50` ✅ 1fcd3be 🟨 About 740 of 2,324 lines in `vfx/emitters.ts` have no callers: burning, cold, poisoned, fireWave, bite, fall, impact, butterfly, lightning, grasp, absorb. Their textures go too.
-- `S5.51` ☐ ⬜ `quads.bomb` and `frags/bomb.ts`: the reference fire bomb. Felix: it goes, remove it (this also settles the bomb half of S5.44).
+- `S5.51` ✅ 60e1246 ⬜ `quads.bomb` and `frags/bomb.ts`: the reference fire bomb. Felix: it goes, remove it (this also settles the bomb half of S5.44).
 - `S5.52` ✖ data, no runtime cost, works ⬜ `spikeFrames.ts`: 414 lines of ASCII art.
 - `S5.53` ☐ ⬜ `Chunk.updateFromPlayer`, the empty `client/src/utils/`, the `effects/index.ts` and `vfx/index.ts` barrels, `mergeObstacles`, `isCharging`, chart `REVEALED`.
 - `S5.54` ✖ churn with no player or performance gain ⬜ Unreachable branches; about 20 no-op component overrides; unused exports.
