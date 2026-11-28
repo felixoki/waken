@@ -349,7 +349,7 @@ Discoverability:
 
 Suggested verifier rules:
 - `S3.30` ✅ 923999b Sources must be reachable at or below their tier, accounting for unlocks and tools. verify:story checks every needs.ts item (crafted draughts open maps; tools gate extraction; village animals only via the knife).
-- `S3.31` ☐ Recipe tier must be at least the ingredients' tier.
+- `S3.31` ✅ 4158b16 Recipe tier must be at least the ingredients' tier.
 - `S3.32` ✅ 8b45351 Tier requirements must fit within the store cap.
 - `S3.33` ✅ 252931f Greetings must cover every mood. Shared lines in `configs/dialogue.ts` are checked too since 5c783d9.
 - `S3.34` ✅ 20a5558 No duplicate icons without a whitelist.
