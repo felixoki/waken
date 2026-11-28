@@ -20,6 +20,7 @@ import { DROP_LIFETIME, INVENTORY_MAX_SIZE } from "../globals.js";
 import { World } from "../World";
 import { handlers } from ".";
 import { configs } from "../configs/index.js";
+import { wasted } from "../utils/consumable.js";
 
 export const item = {
   ledgered: (slot: Item): { name: EntityName; per: number } => {
@@ -349,6 +350,7 @@ export const item = {
     if (!slot) return;
 
     const config = consumable.config as ConsumableConfig;
+    if (wasted(config, player)) return;
 
     if (config.unlock !== undefined) {
       if (configs.maps[player.map].isInstanced) return;

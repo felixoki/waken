@@ -4,6 +4,7 @@ import { Server, Socket } from "socket.io";
 import { handlers } from "./index";
 import { World } from "../World";
 import {
+  ComponentName,
   EntityName,
   Event,
   EntityConfig,
@@ -20,6 +21,7 @@ import {
 } from "../types";
 import { DAY, DROP_LIFETIME, INVENTORY_SIZE } from "../globals";
 import { configs } from "../configs";
+import { wasted } from "../utils/consumable";
 import { redis } from "../db/redis";
 import { pg } from "../db/postgres";
 
@@ -427,5 +429,43 @@ describe("item notices", () => {
 
     assert.deepEqual(removed, ["old"]);
     assert.deepEqual([...world.dropped], ["new"]);
+  });
+});
+
+describe("wasted consumables", () => {
+  const full = { health: 100, maxHealth: 100, mana: 100, maxMana: 100 };
+  const hurt = { ...full, health: 50 };
+  const drained = { ...full, mana: 50 };
+
+  const of = (name: EntityName) => {
+    const component = configs.entities[name]?.components.find(
+      (c) => c.name === ComponentName.CONSUMABLE,
+    );
+    assert.ok(component?.name === ComponentName.CONSUMABLE);
+    return component.config;
+  };
+
+  test("health potions need missing health", () => {
+    for (const name of [EntityName.POTION2, EntityName.POTION3]) {
+      assert.equal(wasted(of(name), full), true);
+      assert.equal(wasted(of(name), drained), true);
+      assert.equal(wasted(of(name), hurt), false);
+    }
+  });
+
+  test("the mana potion also counts its regain", () => {
+    assert.equal(wasted(of(EntityName.POTION1), full), true);
+    assert.equal(wasted(of(EntityName.POTION1), drained), false);
+    assert.equal(wasted(of(EntityName.POTION1), hurt), false);
+  });
+
+  test("consumables without a restore are never wasted", () => {
+    for (const name of [
+      EntityName.SOUP_OF_THE_HIKER,
+      EntityName.POTION4,
+      EntityName.SMELLING_SALTS,
+      EntityName.BACKPACK,
+    ])
+      assert.equal(wasted(of(name), full), false);
   });
 });

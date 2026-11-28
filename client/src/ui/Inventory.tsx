@@ -15,7 +15,13 @@ import {
 } from "@server/types";
 import EventBus from "../game/EventBus";
 import { configs } from "@server/configs";
-import { INVENTORY_MAX_SIZE, INVENTORY_SIZE } from "@server/globals";
+import { wasted } from "@server/utils/consumable";
+import {
+  INVENTORY_MAX_SIZE,
+  INVENTORY_SIZE,
+  MAX_HEALTH,
+  MAX_MANA,
+} from "@server/globals";
 import { ContextMenu, ContextMenuAction } from "./ContextMenu";
 import { useParty } from "./useParty";
 import { useEscape } from "./escape";
@@ -38,6 +44,7 @@ export function Inventory() {
   } | null>(null);
   const [known, setKnown] = useState<SpellName[]>([]);
   const { party, inRealm } = useParty();
+  const vitals = useVitals();
 
   useEffect(() => {
     const add = (items: (ItemInterface | null)[]) => setItems(items);
@@ -110,7 +117,9 @@ export function Inventory() {
                 ? "Only in a dream"
                 : consumable?.slots && items.length >= INVENTORY_MAX_SIZE
                   ? "Your pack can't get any bigger"
-                  : undefined;
+                  : consumable && wasted(consumable, vitals)
+                    ? "Nothing to restore"
+                    : undefined;
         const gated = reason !== undefined;
 
         const spell = action === Action.LEARN ? getSpell(item.name) : null;
@@ -277,6 +286,37 @@ function isSolidifiable(soul: EntityName): boolean {
       c.name === ComponentName.CAPTURABLE,
   );
   return capturable?.config.solidifiable !== false;
+}
+
+function useVitals() {
+  const [vitals, setVitals] = useState({
+    health: MAX_HEALTH,
+    maxHealth: MAX_HEALTH,
+    mana: MAX_MANA,
+    maxMana: MAX_MANA,
+  });
+
+  useEffect(() => {
+    const track = (key: keyof typeof vitals) => (value: number) =>
+      setVitals((prev) =>
+        prev[key] === value ? prev : { ...prev, [key]: value },
+      );
+
+    const listeners = [
+      [Event.PLAYER_HEALTH, track("health")],
+      [Event.PLAYER_MAX_HEALTH, track("maxHealth")],
+      [Event.PLAYER_MANA, track("mana")],
+      [Event.PLAYER_MAX_MANA, track("maxMana")],
+    ] as const;
+
+    for (const [event, listener] of listeners) EventBus.on(event, listener);
+
+    return () => {
+      for (const [event, listener] of listeners) EventBus.off(event, listener);
+    };
+  }, []);
+
+  return vitals;
 }
 
 function getConsumable(name: EntityName): ConsumableConfig | undefined {
