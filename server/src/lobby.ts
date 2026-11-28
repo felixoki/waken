@@ -135,7 +135,8 @@ const start = (id: string) => {
     if (type === "ready") resolve();
   });
 
-  child.on("exit", () => {
+  child.on("exit", (code, signal) => {
+    if (code !== 0) console.error("World exited", { id, port, code, signal });
     running.delete(id);
     release(port);
     reject(new Error("World exited before it was ready"));
