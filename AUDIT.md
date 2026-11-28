@@ -590,7 +590,7 @@ Animation bugs:
 - `S6.2` ✅ 7df8833 🟧 Herbalist and blacksmith rows are ordered D, L, R, U instead of D, U, L, R, and the up row has 2 of 6 frames. Hidden today only by STAY.
 - `S6.3` ✖ not reproducible: the human cast is hidden behind the transform effect; dragon casts and flying use the dragon skin sheets 🟧 The Villain has CASTING and FLYING states with no sheets, so the boss freezes on its last frame while casting.
 - `S6.4` ✅ b3430a0 🟨 citizen12's right row faces left. citizen9 idle plays 6 of 12 frames. ~~Hexgeist casting is identical in all 4 directions.~~ (✖ no art for other directions) ~~Apprentice walking uses the idle sheet.~~ (✖ no walk art exists)
-- `S6.5` ☐ ⬜ Bookkeeper and helper1/2 have down only, which causes empty-anim warnings. About 22 NPCs have blank up, left and right idle rows, protected only by STAY: trim them or add a verifier rule.
+- `S6.5` ✖ the STAY workaround is fine: every down-only NPC stays facing down ⬜ Bookkeeper and helper1/2 have down only, which causes empty-anim warnings. About 22 NPCs have blank up, left and right idle rows, protected only by STAY: trim them or add a verifier rule.
 - `S6.6` ✅ 792606e ⬜ `beehive`, `bee`, `troll_throwing_rock` and `bog_troll_mud` are loaded with the default 64×64 frame, giving 0 frames.
 - `S6.7` ✖ on purpose: no lantern on run, jump and roll ⬜ The player lantern is missing on run, jump and roll, so it pops in and out.
 
