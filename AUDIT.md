@@ -613,7 +613,9 @@ Bloat and orphans:
 - `S6.19` ✅ 36984b5 🟧 `maps/water.json` (8.5 MB) is shipped but not in any config.
 - `S6.20` ✅ b68627d 🟧 `sprites/collection/` (4.3 MB of source art) is copied into every build.
 - `S6.21` ✅ 0c0fb86 🟨 `forest_glade.png` and `dungeon_corridor.png` are 4.3 MB each: convert to WebP. `hero_mountains.png` is used only in the README.
-- `S6.22` ☐ ⬜ `ledge_waterfalls.png` is only used by `water.tmx`. Cave, isles and nether have no loading backdrop. ~~`mountains_start.mp4` could be re-encoded. ARCO could be woff2.~~ (✖ tiny savings)
+- `S6.22` ☐ ⬜ ~~`mountains_start.mp4` could be re-encoded. ARCO could be woff2.~~ (✖ tiny savings)
+  - `S6.22a` ✖ 3.6 KB, still used by the reference `water.tmx` and registered in `tiles.py`. `ledge_waterfalls.png` is only used by `water.tmx`.
+  - `S6.22b` ☐ Art: cave, isles and nether have no loading backdrop and fall back to `forest_glade.webp` (`Loading.tsx:8`). Needs three new paintings in the style of `forest_glade` and `dungeon_corridor`; then one line each in `backdrops`.
 
 Texture performance:
 - `S6.23` ✖ not relevant enough 🟧 298 textures (about 151 MB RGBA) load at boot, one texture per state. Pack them into atlases and load creature and animal pools per biome.
