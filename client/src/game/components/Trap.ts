@@ -39,7 +39,7 @@ export class TrapComponent extends Component {
         position: { x: this.entity.x, y: this.entity.y },
       });
 
-    this.timers.push(
+    this.timers = [
       scene.time.delayedCall(config.delay, () => {
         const body = this.entity.body as Phaser.Physics.Arcade.Body | null;
         const x = body ? body.center.x : this.entity.x;
@@ -57,22 +57,16 @@ export class TrapComponent extends Component {
           true,
         );
       }),
-    );
-
-    this.timers.push(
       scene.time.delayedCall(config.delay + config.duration, () => {
         this.entity.anims.playReverse(this.animKey);
       }),
-    );
-
-    this.timers.push(
       scene.time.delayedCall(
         config.delay + config.duration + config.cooldown,
         () => {
           this.armed = true;
         },
       ),
-    );
+    ];
   };
 
   update(): void {}
