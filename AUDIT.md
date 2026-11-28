@@ -598,7 +598,7 @@ Missing polish:
 - `S6.8` ✖ players wake, they don't die; the white hit flash was rejected in S5.42a 🟨 No hurt or death frames anywhere: hurt is an alpha flicker, death is a dissolve. The dead player stands idle at 40% alpha. At minimum add a downed pose and a white hit flash.
 - `S6.9` ✖ no run cycles planned for these 🟨 17 damageable farm and village animals have only idle and walk. Heron, bloodgeist, apprentice and hexgeist have no run.
 - `S6.10` ✖ fine as they are 🟨 Recolour-only variants: bellan/bear, wolves, grandmother/wanderer. visitor1 and visitor2 borrow the apprentice and bloodgeist sprites outright.
-- `S6.11` ☐ ⬜ HOUSE2 is unused. The tornado is loaded twice (2 × 4.3 MB).
+- `S6.11` ✅ 8f994d5 ⬜ HOUSE2 is unused (removed). ~~The tornado is loaded twice (2 × 4.3 MB).~~ (4db752c, S6.25)
 
 Maps:
 - `S6.12` ✅ f6c16d7 🟨 `verify:maps` fails on `generated-dungeon*.tmx` and `temple-generated.tmx`: mark them `reference` or delete them.
