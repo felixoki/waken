@@ -606,7 +606,7 @@ Maps:
 - `S6.14` ✅ dad50d1 🟨 `tavern.tmx:480-486`: 7 bottle tile-objects show in Tiled but not in game.
 - `S6.15` ✅ fefef26 🟨 (fixed by S5.25: Main preloads every map's sheets at boot, so load order no longer matters) The dungeon spawns rat, chicken, rooster and goat without loading their sheets. It works only because the village loaded the sheets first. (The tanner in the tavern is fixed in S3.36a; `schedules.test.ts` now checks scheduled entities.)
 - `S6.16` ✖ Felix's own map work, not tracked here 🟨 Visually unfinished: about 6 bare Isles islands (131 detail tiles across the whole map), the sparse Nether, large flat earth patches in the village, the empty windmill interior.
-- `S6.17` ☐ ⬜ ~~Empty tile layers in isles and nether.~~ (3419f83) Editor-only layers shipped in `village.json`. helper2 is never placed.
+- `S6.17` ☐ ⬜ ~~Empty tile layers in isles and nether.~~ (3419f83) ~~Editor-only layers shipped in `village.json`.~~ (✖ the texture stamps that show entities in Tiled; the client skips them) helper2 is never placed.
 - `S6.18` ☐ ⬜ windmill uses whole-tile collision only.
 
 Bloat and orphans:
