@@ -362,12 +362,7 @@ export const player = {
     main.managers.players.player.isLocked = true;
     main.managers.players.player.isTransitioning = true;
 
-    if (
-      configs.maps[current.map].isInstanced &&
-      !configs.maps[data.map].isInstanced
-    )
-      main.managers.sound.play.sfx(SoundName.DREAM_EXIT, { direct: true });
-    else main.managers.sound.play.sfx(SoundName.DOOR);
+    main.managers.sound.play.sfx(SoundName.DOOR);
 
     handlers.ui.backdrop.show();
 

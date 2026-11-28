@@ -494,11 +494,7 @@ export const sounds = {
     },
     [SoundName.ACHIEVEMENT]: { volume: 0.6, folder: "misc" },
     [SoundName.COLLECT]: { volume: 0.6, folder: "misc" },
-    [SoundName.LOSE]: {
-      volume: 0.35,
-      folder: "misc",
-      stops: [SoundName.DREAM_EXIT],
-    },
+    [SoundName.LOSE]: { volume: 0.35, folder: "misc" },
     [SoundName.RIVER]: { volume: 0.8, folder: "water" },
     [SoundName.LAKE]: { volume: 0.8, folder: "water" },
     [SoundName.WATERFALL]: { volume: 0.8, folder: "water" },
@@ -526,8 +522,6 @@ export const sounds = {
       stops: [SoundName.CHEST_OPEN],
     },
     [SoundName.DOOR]: { volume: 0.6, folder: "misc" },
-    [SoundName.DREAM_ENTER]: { volume: 0.6, folder: "misc" },
-    [SoundName.DREAM_EXIT]: { volume: 0.6, folder: "misc" },
     [SoundName.LEVER_PULL]: { volume: 0.55, folder: "misc", exclusive: true },
     [SoundName.LEVER_PUSH]: {
       volume: 0.55,

@@ -25,8 +25,6 @@ License: commercial license from the asset pack; credit to pegonthetrack & ELVGa
 | `client/public/assets/sounds/misc/ruin_break.ogg` | `GS1_Spell_EarthPunch.wav` (Game Sound Effects 1) | Mixed to mono, re-encoded as Opus |
 | `client/public/assets/sounds/misc/chest_open.ogg` | `GS2_Treasure_Chest_Open.wav` (Game Sound Effects 2) | Mixed to mono, re-encoded as Opus |
 | `client/public/assets/sounds/misc/chest_close.ogg` | `Close Drawer - 1.wav` (Loot & Inventory SFX Pack 1) | Mixed to mono, re-encoded as Opus |
-| `client/public/assets/sounds/misc/dream_enter.ogg` | `Magical Chime - 2.wav` (Brewing and Alchemy) | Mixed to mono, trimmed to 3.3 s, +12 dB, re-encoded as Opus |
-| `client/public/assets/sounds/misc/dream_exit.ogg` | `Magical Chime - 1.wav` (Brewing and Alchemy) | Mixed to mono, trimmed to 3.7 s, re-encoded as Opus |
 | `client/public/assets/sounds/misc/lever_pull.ogg` | `Metal Lever - Pull Down - 3.wav` (Traps & Mechanisms SFX Pack 1) | Mixed to mono, trimmed to 0.55 s, re-encoded as Opus |
 | `client/public/assets/sounds/misc/lever_push.ogg` | `Metal Lever - Pull Up - 2.wav` (Traps & Mechanisms SFX Pack 1) | Mixed to mono, trimmed to 0.7 s, re-encoded as Opus |
 | `client/public/assets/sounds/misc/portcullis.ogg` | `Mechanism Moving - 1.wav` (Traps & Mechanisms SFX Pack 1) | Mixed to mono, trimmed to 1.3 s, re-encoded as Opus |

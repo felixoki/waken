@@ -164,8 +164,6 @@ misc/dissolve2.ogg	misc	ogg	vorbis	1.40	2	44100	-7.2	-33.5	1794251173
 misc/dissolve3.ogg	misc	ogg	vorbis	1.40	2	44100	-7.8	-33.1	1794251173
 misc/dissolve4.ogg	misc	ogg	vorbis	1.40	2	44100	-6.0	-34.9	1794251173
 misc/door.ogg	misc	ogg	opus	1.01	2	48000	0.0	-19.4	1781721639
-misc/dream_enter.ogg	misc	ogg	opus	3.31	1	48000	-6.4	-24.6	1795351555
-misc/dream_exit.ogg	misc	ogg	opus	3.71	1	48000	-8.3	-25.2	1795351555
 misc/drink.ogg	misc	ogg	opus	0.49	2	48000	-0.2	-18.1	1781721639
 misc/equip.ogg	misc	ogg	opus	0.76	2	48000	-0.1	-21.2	1781721639
 misc/errand.ogg	misc	ogg	opus	2.21	1	48000	-10.2	-26.4	1795033008
