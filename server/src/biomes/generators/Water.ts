@@ -16,7 +16,7 @@ import {
   WATER_RIVERS,
   WATERFALL_LIP,
 } from "../../globals";
-import { ComponentName, EntityName, FishName, TextureConfig, ZoneName } from "../../types";
+import { ComponentName, EntityName, TextureConfig, ZoneName } from "../../types";
 import { Entity, TerrainName } from "../../types/generation";
 import { MarshGenerator } from "./Marsh";
 
@@ -130,11 +130,6 @@ const SHORE = [
 const UNDERS = 3;
 const STRETCH = 24;
 const LEAP = 4;
-const FISH: Record<Exclude<WaterKind, "creek">, FishName[]> = {
-  lake: [FishName.PERCH, FishName.CARP, FishName.PIKE],
-  river: [FishName.PERCH, FishName.PIKE],
-  marsh: [FishName.TENCH, FishName.PIKE],
-};
 const RIM = 51;
 const BASES = [147, 162];
 const FOOTED = [15, 16, 63, 64, 72, 73, 78, 147, 162, 195];
@@ -478,7 +473,7 @@ export class WaterGenerator {
       }
 
       for (const [key, cells] of groups) {
-        const fish = FISH[key < 0 ? body.kind : "river"];
+        const fish = configs.waterFish[key < 0 ? body.kind : "river"];
         let x0 = width;
         let y0 = height;
         let x1 = 0;

@@ -46,3 +46,9 @@ export const fish: Record<FishName, FishConfig> = {
     swim: { row: 4, frames: 8, ms: 130 },
   },
 };
+
+export const waterFish: Record<"lake" | "river" | "marsh", FishName[]> = {
+  lake: [FishName.PERCH, FishName.CARP, FishName.PIKE],
+  river: [FishName.PERCH, FishName.PIKE],
+  marsh: [FishName.TENCH, FishName.PIKE],
+};

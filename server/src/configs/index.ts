@@ -4,7 +4,7 @@ import { COMMON_CHOICES, COMMON_NODES } from "./dialogue.js";
 import { cancels, effects, interactions } from "./effects.js";
 import { entities } from "./entities/index.js";
 import { errandRewards, errands } from "./errands.js";
-import { fish } from "./fish.js";
+import { fish, waterFish } from "./fish.js";
 import { improvements } from "./improvements.js";
 import { maps } from "./maps.js";
 import { needs } from "./needs.js";
@@ -60,6 +60,7 @@ export const configs = {
   errands,
   errandRewards,
   fish,
+  waterFish,
   improvements,
   interactions,
   cancels,

@@ -1,7 +1,13 @@
 import { configs } from "../server/src/configs";
 import { MapLoader } from "../server/src/loaders/Map";
+import { cave, dungeon, forest, mountain, swamp, temple } from "../server/src/configs/biomes";
+import { entrances } from "../server/src/configs/entrances";
+import { levels } from "../server/src/configs/levels";
+import { seeds } from "../server/src/types/farming";
+import { BiomeConfig, BiomeName } from "../server/src/types/generation";
 import {
   AWAY,
+  BuildableConfig,
   ChoiceId,
   ComponentName,
   Condition,
@@ -12,6 +18,8 @@ import {
   DialogueNode,
   DialogueReference,
   EntityDefinition,
+  EntityName,
+  FishName,
   MapName,
   Mood,
   NodeId,
@@ -398,6 +406,226 @@ for (const [name, definition] of Object.entries(configs.entities))
             `${name}: ${recipe.output} is tier ${recipe.tier} but ${item} is first available at tier ${tier}`,
           );
       }
+  }
+
+type Source = { tier: number; via: string };
+
+const entityNames = new Set<string>(Object.values(EntityName));
+const isEntity = (value: unknown): value is EntityName =>
+  typeof value === "string" && entityNames.has(value);
+
+const obtained = new Map<EntityName, Source>();
+const present = new Map<EntityName, Source>();
+const wild = new Map<EntityName, Source>();
+const opened = new Map<MapName, Source>();
+const brewed = new Map<EntityName, number>();
+let changed = true;
+
+const improve = <K>(map: Map<K, Source>, key: K, tier: number, via: string) => {
+  if (!Number.isFinite(tier) || (map.get(key)?.tier ?? Infinity) <= tier) return;
+  map.set(key, { tier, via });
+  changed = true;
+};
+
+const tierOf = (item: EntityName) => obtained.get(item)?.tier ?? Infinity;
+const obtain = (item: EntityName, tier: number, via: string) => improve(obtained, item, tier, via);
+const place = (entity: EntityName, tier: number, via: string, sacred = true) => {
+  improve(present, entity, tier, via);
+  if (!sacred) improve(wild, entity, tier, via);
+};
+const open = (map: MapName, tier: number, via: string) => improve(opened, map, tier, via);
+const gated = (tier: number, ...tools: EntityName[]) => Math.max(tier, ...tools.map(tierOf));
+const tools = (...names: EntityName[]) => ` with ${names.join(" and ")}`;
+
+const draughts = (Object.entries(configs.entities) as [EntityName, EntityDefinition][]).flatMap(
+  ([name, definition]) =>
+    definition.components.flatMap((component) =>
+      component.name === ComponentName.CONSUMABLE && component.config.unlock !== undefined
+        ? [{ name, unlock: component.config.unlock }]
+        : [],
+    ),
+);
+
+const unlockTier = (unlock: number) =>
+  unlock <= 0
+    ? 1
+    : Math.min(
+        ...draughts
+          .filter((draught) => draught.unlock >= unlock)
+          .map((draught) => brewed.get(draught.name) ?? Infinity),
+      );
+
+const fishItem = (fish: FishName) => fish as string as EntityName;
+
+const catchFish = (fish: FishName, tier: number, via: string) =>
+  obtain(fishItem(fish), gated(tier, EntityName.FISHING_ROD), `caught in ${via}${tools(EntityName.FISHING_ROD)}`);
+
+const walk = (value: unknown, tier: number, via: string, sacred = false): void => {
+  if (Array.isArray(value)) {
+    for (const entry of value) walk(entry, tier, via, sacred);
+    return;
+  }
+  if (isEntity(value)) {
+    place(value, tier, via, sacred);
+    return;
+  }
+  if (!value || typeof value !== "object") return;
+
+  const record = value as Record<string, unknown>;
+  const at = typeof record.requires === "number" ? Math.max(tier, unlockTier(record.requires)) : tier;
+  const item = isEntity(record.name) && typeof record.quantity === "number";
+  if (item) obtain(record.name as EntityName, at, `loot in ${via}`);
+
+  for (const [key, entry] of Object.entries(record)) {
+    if (key === "name" && item) continue;
+    if (key === "fish" && Array.isArray(entry)) {
+      for (const fish of entry as FishName[]) catchFish(fish, at, via);
+      continue;
+    }
+    walk(entry, at, via, sacred);
+  }
+};
+
+const biomes = new Map<BiomeName, BiomeConfig>(
+  [forest, swamp, mountain, cave, dungeon, temple].map((biome) => [biome.id, biome]),
+);
+
+const visit = (id: BiomeName, tier: number) => {
+  const biome = biomes.get(id);
+  if (!biome) {
+    problems.push(`levels: biome ${id} has no config in the verifier`);
+    return;
+  }
+  walk(biome, tier, id);
+  walk(entrances, tier, id);
+  const { lake, river, marsh } = configs.waterFish;
+  const waters = biome.water ? [...lake, ...river] : biome.marsh ? marsh : [];
+  for (const fish of waters) catchFish(fish, tier, id);
+  if (biome.marsh) walk(EntityName.HERON, tier, id);
+  if (biome.walls) walk([EntityName.CANDLES1, EntityName.CANDLES2, EntityName.CANDLES3], tier, id);
+};
+
+const tmx = new Map<MapName, ReturnType<MapLoader["parseEntities"]>>();
+const placedIn = (map: MapName) => {
+  const json = configs.maps[map].json;
+  if (!json) return [];
+  if (!tmx.has(map)) tmx.set(map, loader.parseEntities(map, loader.load(json)));
+  return tmx.get(map) ?? [];
+};
+
+open(MapName.VILLAGE, 1, "start");
+
+for (let pass = 0; changed && pass < 50; pass++) {
+  changed = false;
+
+  for (const level of levels) {
+    const tier = unlockTier(level.requires ?? 0);
+    open(level.map, tier, `dream depth ${level.depth}`);
+    for (const slot of level.biomes ?? [])
+      visit(slot.biome, unlockTier(Math.max(level.requires ?? 0, slot.requires ?? 0)));
+  }
+
+  for (const [map, { tier }] of opened) {
+    const biome = configs.maps[map].biome;
+    if (biome) visit(biome, tier);
+    for (const entity of placedIn(map)) walk(entity, tier, map, !!configs.maps[map].isSacred);
+  }
+
+  for (const [name, { tier, via }] of present) {
+    const definition = configs.entities[name];
+    if (!definition) continue;
+    const at = `${name} in ${via}`;
+    const butchered = definition.components.some((c) => c.name === ComponentName.BUTCHERABLE);
+
+    for (const component of definition.components)
+      switch (component.name) {
+        case ComponentName.PICKABLE:
+          obtain(component.config?.item ?? name, tier, `picked up: ${at}`);
+          break;
+        case ComponentName.DAMAGEABLE: {
+          const hunted = wild.get(name);
+          for (const loot of component.config?.loot ?? []) {
+            if (hunted) obtain(loot.name, hunted.tier, `killed: ${name} in ${hunted.via}`);
+            if (butchered)
+              obtain(loot.name, gated(tier, EntityName.BUTCHERS_KNIFE), `butchered: ${at}${tools(EntityName.BUTCHERS_KNIFE)}`);
+          }
+          break;
+        }
+        case ComponentName.STORAGE:
+          for (const loot of component.config.loot ?? []) obtain(loot.name, tier, `stored in ${at}`);
+          break;
+        case ComponentName.FELLABLE:
+        case ComponentName.MINEABLE: {
+          const tool = component.name === ComponentName.FELLABLE ? EntityName.AXE : EntityName.PICKAXE;
+          const { drop, bonus, hive } = component.config;
+          for (const item of [drop, bonus]) if (item) obtain(item.name, gated(tier, tool), `${component.name}: ${at}${tools(tool)}`);
+          if (hive) obtain(EntityName.HONEY, gated(tier, tool, EntityName.SMOKER), `hive on ${at}${tools(tool, EntityName.SMOKER)}`);
+          break;
+        }
+        case ComponentName.MILKABLE:
+          obtain(component.config.milk, gated(tier, EntityName.BUCKET), `milked: ${at}${tools(EntityName.BUCKET)}`);
+          break;
+        case ComponentName.SHEARABLE:
+          obtain(component.config.wool, gated(tier, EntityName.SHEARS), `sheared: ${at}${tools(EntityName.SHEARS)}`);
+          break;
+        case ComponentName.LAYABLE:
+          obtain(component.config.egg, tier, `laid: ${at}`);
+          break;
+        case ComponentName.CAPTURABLE:
+          obtain(component.config.soul, gated(tier, EntityName.SOULSTONE), `soul caught: ${at}${tools(EntityName.SOULSTONE)}`);
+          break;
+        case ComponentName.GROWABLE:
+          for (const item of component.config.yield) obtain(item.name, tier, `harvested: ${at}`);
+          break;
+        case ComponentName.CRAFTER:
+          for (const recipe of component.config.recipes) {
+            const crafted = Math.max(tier, recipe.tier, ...recipe.ingredients.map(({ item }) => tierOf(item)));
+            obtain(recipe.output, crafted, `${name} recipe, tier ${recipe.tier}`);
+            if (Number.isFinite(crafted) && crafted < (brewed.get(recipe.output) ?? Infinity)) {
+              brewed.set(recipe.output, crafted);
+              changed = true;
+            }
+          }
+          break;
+        case ComponentName.CONVERTER: {
+          const { inputs, output } = component.config;
+          obtain(output.item, Math.max(tier, ...inputs.map(({ item }) => tierOf(item))), `converted: ${at}`);
+          break;
+        }
+        case ComponentName.TRANSITION:
+          open(component.config.to, tier, at);
+          break;
+      }
+
+    for (const node of nodesOf(definition.dialogue ?? {}))
+      for (const effect of node.story ?? [])
+        if (effect.name === StoryEffectName.ITEM_GIVE)
+          obtain(effect.item, Math.max(tier, node.when?.tier ?? 1), `given by ${name}`);
+  }
+
+  for (const [seed, plant] of Object.entries(seeds) as [EntityName, EntityName][]) {
+    const watered = configs.entities[plant]?.components.some(
+      (c) => c.name === ComponentName.GROWABLE && c.config.needsWater,
+    );
+    const needed = watered ? [EntityName.HOE, EntityName.WATERING_CAN] : [EntityName.HOE];
+    place(plant, gated(tierOf(seed), ...needed), `planted from ${seed}${tools(...needed)}`);
+  }
+
+  for (const [name, config] of Object.entries(configs.buildable) as [EntityName, BuildableConfig][])
+    place(name, gated(Math.max(1, ...config.cost.map(({ item }) => tierOf(item))), EntityName.HAMMER), "built");
+
+  for (const reward of configs.errandRewards) obtain(reward.item, reward.tier, "errand reward");
+
+  for (const [fish, config] of Object.entries(configs.fish) as [FishName, (typeof configs.fish)[FishName]][])
+    if (config.meat) obtain(EntityName.FISH_MEAT, tierOf(fishItem(fish)), `${fish} handed in`);
+}
+
+for (const need of configs.needs)
+  for (const { item, tier } of need.items) {
+    const source = obtained.get(item);
+    if (!source) problems.push(`needs.ts: ${item} is tier ${tier} but has no source`);
+    else if (source.tier > tier)
+      problems.push(`needs.ts: ${item} is tier ${tier} but first obtainable at tier ${source.tier} (${source.via})`);
   }
 
 if (problems.length) {
