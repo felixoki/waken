@@ -558,7 +558,7 @@ Dead code:
 - `S5.50` ✅ 1fcd3be 🟨 About 740 of 2,324 lines in `vfx/emitters.ts` have no callers: burning, cold, poisoned, fireWave, bite, fall, impact, butterfly, lightning, grasp, absorb. Their textures go too.
 - `S5.51` ✅ 60e1246 ⬜ `quads.bomb` and `frags/bomb.ts`: the reference fire bomb. Felix: it goes, remove it (this also settles the bomb half of S5.44).
 - `S5.52` ✖ data, no runtime cost, works ⬜ `spikeFrames.ts`: 414 lines of ASCII art.
-- `S5.53` ☐ ⬜ ~~`Chunk.updateFromPlayer`~~ (removed in 1eaebd0, S5.32a), the empty `client/src/utils/`, the `effects/index.ts` and `vfx/index.ts` barrels, `mergeObstacles`, `isCharging`, chart `REVEALED`.
+- `S5.53` ✅ 1d4884d ⬜ ~~`Chunk.updateFromPlayer`~~ (removed in 1eaebd0, S5.32a), ~~the empty `client/src/utils/`~~ (untracked, removed locally), ~~the `effects/index.ts` barrel~~, `vfx/index.ts` (✖ not dead: it builds the `vfx` namespace), ~~`mergeObstacles`~~, ~~`isCharging`~~ (removed in e07d383, S5.47a), ~~chart `REVEALED`~~ (fog of war is on: the chart fills in as you walk each run).
 - `S5.54` ✖ churn with no player or performance gain ⬜ Unreachable branches; about 20 no-op component overrides; unused exports.
 
 Refactor candidates:
