@@ -93,6 +93,7 @@ export interface SpellConfig {
     falloff: number;
   };
   chargePercent?: number;
+  transform?: boolean;
   animation?: {
     key: string;
     frameCount: number;

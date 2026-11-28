@@ -356,6 +356,7 @@ export const spells: Record<SpellName, SpellConfig> = {
     knockback: 0,
     mana: 0,
     duration: 1500,
+    transform: true,
     animation: {
       key: "transforming",
       frameCount: 18,

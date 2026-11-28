@@ -78,7 +78,7 @@ export class Casting implements State {
       ComponentName.ANIMATION,
     );
 
-    if (config.name === SpellName.DRAGON_FORM) {
+    if (config.transform) {
       vfx.emitters.transform(entity);
       entity.flash?.stop();
       entity.flash = undefined;
