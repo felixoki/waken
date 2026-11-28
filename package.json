@@ -1,7 +1,7 @@
 {
-  "name": "waking",
+  "name": "waken",
   "version": "0.0.1",
-  "description": "waking",
+  "description": "Waken",
   "private": true,
   "workspaces": [
     "client",
