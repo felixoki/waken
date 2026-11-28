@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Phaser from "phaser";
 import { ChannelName, Event } from "@server/types";
-import { HOTBAR_SIZE } from "@server/globals";
+import { HOTBAR_SIZE, VERSION } from "@server/globals";
 import { ArrowLeft } from "lucide-react";
 import EventBus from "../game/EventBus";
 import { loadVolume } from "../game/managers/Sound";
@@ -301,6 +301,9 @@ export function MenuViews({ view }: { view: View }) {
               className="w-4 h-4 accent-white/60"
             />
           </label>
+          <span className="absolute bottom-6 text-white/30 text-sm">
+            v{VERSION}
+          </span>
         </div>
       )}
 
