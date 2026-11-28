@@ -351,7 +351,7 @@ Suggested verifier rules:
 - `S3.30` ☐ Sources must be reachable at or below their tier, accounting for unlocks and tools. Seeds already have a source-exists check (`seeds.test.ts`); tier and unlock reachability is still open.
 - `S3.31` ☐ Recipe tier must be at least the ingredients' tier.
 - `S3.32` ✅ 8b45351 Tier requirements must fit within the store cap.
-- `S3.33` ✅ 252931f Greetings must cover every mood.
+- `S3.33` ✅ 252931f Greetings must cover every mood. Shared lines in `configs/dialogue.ts` are checked too since 5c783d9.
 - `S3.34` ✅ 20a5558 No duplicate icons without a whitelist.
 - `S3.35` ✅ fa15168 Biome spawns must have a sheet for each animated state in some map (`spawns.test.ts`). Not per map: `MainScene.preload` loads every map's sheets at startup, so the dungeon's rats and pen animals use the Forest and Village sheets.
 
