@@ -44,7 +44,6 @@ void main(void) {
 
   {
     vec2 raw = p;
-    p = floor(p) + 0.5;
     e = vec2(p.x, p.y / SQUASH);
     rn = length(e) / R;
     ang = atan(e.y, e.x);
@@ -52,7 +51,7 @@ void main(void) {
     float wake = band(-uLead, 0.05, uAge);
     float edge = 1.15 + (fbm(dir * 1.7 + uSeed) - 0.5) * 0.30;
     float shade = smoothstep(edge, edge - 0.45, rn + (fbm(e * 0.08 + uSeed) - 0.5) * 0.25) * wake * fade;
-    paint(col, alpha, vec3(0.055, 0.045, 0.060), floor(shade * 3.0 + 0.5) / 3.0 * 0.40);
+    paint(col, alpha, vec3(0.055, 0.045, 0.060), shade * 0.40);
     float lit = band(-0.02, 0.10, uAge) * (1.0 - band(0.42, 0.75, uAge));
     float flare = 0.85 + 0.15 * sin(uTime * 37.0) * sin(uTime * 23.0 + 1.7);
     vec2 sp = vec2(raw.x, (raw.y + R * 0.08) / SQUASH);
@@ -71,18 +70,18 @@ void main(void) {
     float gaps = smoothstep(0.40, 0.52, noise(e * 0.11 + uSeed * 2.0)) * smoothstep(0.28, 0.40, noise(e * 0.30 - uSeed));
     float rough = noise(e * 0.22 + uSeed * 3.0);
     float width = 0.45 * (0.45 + 1.3 * rough * rough);
-    float line = step(dist, 0.55) * step(0.5, reach * gaps) * fade;
+    float line = smoothstep(0.75, 0.35, dist) * smoothstep(0.35, 0.65, reach * gaps) * fade;
     float hot = clamp(1.0 - band(0.25, 1.30, uAge), 0.0, 1.0);
-    float flick = step(0.35, noise(vec2(rn * 9.0, floor(uTime * 8.0) + uSeed)));
+    float flick = smoothstep(0.25, 0.45, noise(vec2(rn * 9.0, uTime * 8.0 + uSeed)));
     float heat = 0.40 + 0.40 * hot * (0.6 + 0.4 * flick);
-    vec3 lc = hot > 0.15 ? ember(floor(heat * 4.0) / 4.0) : vec3(0.040, 0.030, 0.035);
+    vec3 lc = mix(vec3(0.040, 0.030, 0.035), ember(heat), smoothstep(0.05, 0.25, hot));
     paint(col, alpha, lc, line);
 
     vec2 cw = raw / R;
     cw += (vec2(fbm(cw * 3.0 + uSeed), fbm(cw * 3.0 - uSeed)) - 0.5) * 0.35;
     float cr = seams(vec2(cw.x * 3.0, cw.y / SQUASH * 3.0) + uSeed * 5.0);
     float split = band(-0.01, 0.12, uAge);
-    float zone = smoothstep(0.95 * split, 0.55 * split, length(vec2(raw.x, raw.y / SQUASH)) / R + (noise(cw * 5.0) - 0.5) * 0.25);
+    float zone = smoothstep(0.95 * max(split, 0.001), 0.55 * max(split, 0.001), length(vec2(raw.x, raw.y / SQUASH)) / R + (noise(cw * 5.0) - 0.5) * 0.25) * step(0.001, split);
     float open = smoothstep(0.52, 0.64, noise(cw * vec2(5.0, 8.0) + uSeed * 7.0));
     float glowT = 1.0 - band(0.55, 1.45, uAge);
     float core = smoothstep(0.045, 0.015, cr) * zone * open * fade;
