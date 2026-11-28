@@ -351,8 +351,8 @@ Suggested verifier rules:
 - `S3.30` ☐ Sources must be reachable at or below their tier, accounting for unlocks and tools. Seeds already have a source-exists check (`seeds.test.ts`); tier and unlock reachability is still open.
 - `S3.31` ☐ Recipe tier must be at least the ingredients' tier.
 - `S3.32` ✅ 8b45351 Tier requirements must fit within the store cap.
-- `S3.33` ☐ Greetings must cover every mood.
-- `S3.34` ☐ No duplicate icons without a whitelist.
+- `S3.33` ✅ 252931f Greetings must cover every mood.
+- `S3.34` ✅ 20a5558 No duplicate icons without a whitelist.
 - `S3.35` ☐ Biome spawns must be included in the map's sheets.
 
 ---
