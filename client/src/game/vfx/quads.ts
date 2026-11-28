@@ -5,7 +5,6 @@ import { getTideFrag } from "../pipelines/frags/tide";
 import { getWardFrag } from "../pipelines/frags/ward";
 import { getNovaFrag } from "../pipelines/frags/nova";
 import { getSunderFrag } from "../pipelines/frags/sunder";
-import { getBombFrag } from "../pipelines/frags/bomb";
 import { getStormFrag } from "../pipelines/frags/storm";
 import { getSwellFrag } from "../pipelines/frags/swell";
 import { getScorchFrag } from "../pipelines/frags/scorch";
@@ -138,26 +137,6 @@ const SUNDER: QuadDefinition = {
     "uGlow",
     "uWave",
     "uShaft",
-    "uFade",
-  ],
-};
-
-const BOMB: QuadDefinition = {
-  key: "quad_bomb",
-  width: 460,
-  height: 400,
-  frag: getBombFrag,
-  uniforms: [
-    "uTime",
-    "uSeed",
-    "uGround",
-    "uLayer",
-    "uRadius",
-    "uCharge",
-    "uBlast",
-    "uGrow",
-    "uRise",
-    "uScorch",
     "uFade",
   ],
 };
@@ -476,7 +455,6 @@ const GALE_GROUND = 105;
 const STORM_GROUND = 100;
 const STORM_AFTER = 2600;
 const ARC_LIFE = 240;
-const BOMB_GROUND = 170;
 const SUNDER_GROUND = 220;
 
 const WAVE_TRAVEL = 420;
@@ -1218,87 +1196,6 @@ export const quads = {
     scene.time.delayedCall(3600, () => {
       sparks.destroy();
       shards.destroy();
-    });
-  },
-
-  bomb: (
-    scene: Scene,
-    x: number,
-    y: number,
-    radius: number,
-    onBlast?: () => void,
-  ) => {
-    const layers = stack(scene, BOMB, x, y, BOMB_GROUND, [
-      999,
-      depth.at(y, EFFECT_DEPTH_BIAS),
-    ]);
-    const blast = once(onBlast);
-
-    const embers = scene.add.particles(x, y, "particle_circle", {
-      tint: [0xffb43c, 0xff7a1f, 0xffe08a],
-      alpha: { start: 1, end: 0 },
-      scale: { start: 0.07, end: 0.01 },
-      x: { min: -radius * 0.8, max: radius * 0.8 },
-      y: { min: -radius * 0.45, max: radius * 0.45 },
-      speedY: { min: -60, max: -15 },
-      speedX: { min: -20, max: 20 },
-      lifespan: { min: 300, max: 800 },
-      frequency: 40,
-      blendMode: "ADD",
-    });
-    embers.setDepth(depth.at(y, EFFECT_GLOW_BIAS));
-
-    const sparks = scene.add.particles(x, y, "particle_circle", {
-      tint: [0xffd27a, 0xff8a2a],
-      alpha: { start: 1, end: 0 },
-      scale: { start: 0.05, end: 0.01 },
-      x: { min: -radius, max: radius },
-      y: { min: -radius * 0.55, max: radius * 0.55 },
-      speed: { min: 25, max: 90 },
-      angle: { min: 180, max: 360 },
-      gravityY: 60,
-      lifespan: { min: 180, max: 420 },
-      frequency: 55,
-      blendMode: "ADD",
-    });
-    sparks.setDepth(depth.at(y, EFFECT_GLOW_BIAS));
-
-    const debris = scene.add.particles(x, y, "particle_square", {
-      tint: [0xf2c9a0, 0xff9a4d, 0x4d2a1a],
-      alpha: { start: 1, end: 0.3 },
-      scale: { start: 0.16, end: 0.05 },
-      rotate: { min: 0, max: 360 },
-      speed: { min: 90, max: 260 },
-      angle: { min: 200, max: 340 },
-      gravityY: 380,
-      lifespan: { min: 400, max: 900 },
-      emitting: false,
-    });
-    debris.setDepth(depth.at(y, EFFECT_GLOW_BIAS));
-
-    play(scene, BOMB, layers, 2600, (ms, put) => {
-      const rel = ms - 520;
-
-      put("uRadius", radius);
-      put("uCharge", rel < 0 ? cubic(ms / 420) : 1 - clamp(rel / 90));
-      put("uBlast", rel < 0 ? 0 : clamp(rel / 50) * (1 - clamp((rel - 180) / 380)));
-      put("uGrow", cubic(rel / 260));
-      put("uRise", cubic(rel / 320));
-      put("uScorch", clamp((rel - 160) / 260));
-      put("uFade", clamp((ms - 1700) / 900));
-
-      if (rel < 0) return;
-
-      blast();
-      if (rel < 60) debris.explode(14);
-      if (rel > 500) embers.stop();
-      if (rel > 300) sparks.stop();
-    });
-
-    scene.time.delayedCall(3600, () => {
-      embers.destroy();
-      sparks.destroy();
-      debris.destroy();
     });
   },
 

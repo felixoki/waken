@@ -1,6 +1,6 @@
 ---
 name: spell-vfx
-description: Build or refine a spell visual effect for Waken from a reference image, using a fragment shader on a world-space quad plus particles, iterated side by side against the reference. Use when the user wants a new spell effect, links concept art or a clip and says "like this", asks to get an existing spell (Dark wave, Hypnic jerk, Sunder, the unused fire bomb and water effects) closer to a reference, or wants a spell's look changed. Covers reading the reference, the offline render loop, wiring into quads.ts and the spell handler, and registering a new spell.
+description: Build or refine a spell visual effect for Waken from a reference image, using a fragment shader on a world-space quad plus particles, iterated side by side against the reference. Use when the user wants a new spell effect, links concept art or a clip and says "like this", asks to get an existing spell (Dark wave, Hypnic jerk, Sunder, the unused water effects) closer to a reference, or wants a spell's look changed. Covers reading the reference, the offline render loop, wiring into quads.ts and the spell handler, and registering a new spell.
 ---
 
 # Spell VFX from a reference
@@ -79,7 +79,7 @@ Hard-edged solid objects (ice crystals) were also rejected after several tries.
   the whole life. Keep time-driven motion slow and unsynchronised; fixed patterns must not
   slide or shimmer.
 - True 3D (domes, orbs, volumes) is done by tracing a ray per pixel against a sphere, as
-  in `tide.ts` and `bomb.ts`. It is the most expensive technique; warn about frame rate.
+  in `tide.ts`. It is the most expensive technique; warn about frame rate.
 - Project rule: no comments in the code.
 
 ## Render loop
