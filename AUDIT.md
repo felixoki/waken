@@ -650,6 +650,9 @@ Electron:
   - `S7.10c` ✅ 4bbc68a Render at device pixels so integer zoom holds at 125% and 150% scaling (only the fractional part of the ratio; 100% and 200% unchanged; 125% now matches a native 1600×900 screen at zoom 3).
   - `S7.10d` ✅ 5637008 Hand authority to a visible player when the holder's window is hidden.
 - `S7.11` ☐ ⬜ `tsconfig.electron.json` fails typecheck (`esModuleInterop`) and isn't in `npm run typecheck`. Package names mix "waking" and "client". Version 0.0.1 is never shown.
+  - `S7.11a` ✅ 9475a18 `tsconfig.electron.json` passes (`esModuleInterop`, matching the Vite build) and runs in `npm run typecheck`.
+  - `S7.11b` ☐ Package names: root `waking`, `client`, `server`. Felix names them.
+  - `S7.11c` ☐ Show version 0.0.1 somewhere, or leave it hidden. Felix decides where.
 - `S7.12` ✖ deferred to the UI pass: the font may change; bundle whichever font ships 🟧 Pixelify Sans loads from Google Fonts: offline it falls back to sans-serif, and it's a GDPR issue. Bundle it.
 - `S7.13` ☐ ⬜ No auto-update and no Steam integration at all. Felix: Steam is the target, done later.
 
