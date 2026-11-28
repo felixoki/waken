@@ -57,7 +57,7 @@ Silent failures (no feedback today):
 - `S1.13` ✅ 5dee3d2 🟨 Wrong tool: the rock or tree just becomes non-interactive. It should show "Needs a pickaxe" (`Mineable.ts:43`, `Fellable.ts:37`).
 - `S1.14` ✅ 48963b8 🟨 No mana, or casting in a sacred map (`Casting.ts:98`, `combat.ts:38`).
 - `S1.15` ✅ df325ab 🟨 Courier deposit into a full store plays COLLECT anyway (`item.ts:61`, `Main.ts:849`).
-- `S1.16` ☐ ⬜ Food plays DRINK. Health potions can be drunk at full health (`item.ts:236`, `Main.ts:836`).
+- `S1.16` ✅ e8381da ⬜ ~~Food plays DRINK.~~ (left to S2.18c) Health potions can be drunk at full health (`item.ts:236`, `Main.ts:836`).
 - `S1.17` ✅ c4e0258 ⬜ Build panel with no hammer, or on a non-build map: no hint (`Build.ts:41`).
 
 Inventory, chest and crafter:
