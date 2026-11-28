@@ -123,6 +123,36 @@ for (const file of readdirSync(SRC).filter((f) => f.endsWith(".tmx"))) {
   if (drift.length) {
     problems.push(file + "  STALE, exports to " + rel(out) + "\n     " + drift.join("\n     "));
   }
+
+  const shaped = new Set();
+  for (const tileset of map.tilesets ?? [])
+    for (const tile of tileset.tiles ?? [])
+      if (tile.objectgroup?.objects?.length) shaped.add(tileset.firstgid + tile.id);
+
+  const walk = (layers) =>
+    (layers ?? []).flatMap((l) => (l.layers ? walk(l.layers) : [l]));
+
+  for (const layer of walk(map.layers)) {
+    const props = layer.properties ?? [];
+
+    const typed = props
+      .filter((p) => p.type === "string" && /^(true|false|-?\d+(\.\d+)?)$/.test(p.value))
+      .map((p) => p.name + '="' + p.value + '"');
+    if (typed.length)
+      problems.push(
+        file + "  layer " + layer.name + " has string properties the game reads as bool or number: " +
+          typed.join(", ") + ". In Tiled: set the property type",
+      );
+
+    if (!out.startsWith(MAPS) || layer.type !== "tilelayer" || !Array.isArray(layer.data)) continue;
+    if (!props.some((p) => p.name === "collides" && p.value === true)) continue;
+
+    const used = layer.data.filter((g) => g);
+    if (used.length && !used.some((g) => shaped.has(g & 0x1fffffff)))
+      problems.push(
+        file + "  layer " + layer.name + " collides, but none of its tiles has a collision shape, so nothing blocks",
+      );
+  }
 }
 
 /** JSON in the maps dir that no tmx exports to. Dead, or hand-edited. */
