@@ -566,6 +566,7 @@ Refactor candidates:
 - `S5.60` ✅ ca10686 🟧 Bears warn the moment they spot you and charge 1.8 s later whatever you do: no chance to back off (`Attack.ts:88`). They should stand off, warn when you come close, and charge only if you keep coming, stay, or hit them.
 - `S5.61` ✅ 6e76e7a 🟧 Chests replay the open animation on every drop or take: each `STORAGE_SYNC` fires `STORAGE_CONFIRM`, and `_confirm` plays the animation whether or not the chest is already open (`components/Storage.ts:93`). Found in play.
 - `S5.62` ☐ ⬜ The generic Casting state special-cases one spell: `if (config.name === SpellName.DRAGON_FORM)` hides the caster and plays the transform VFX (`Casting.ts:81`). Move it to a `SpellConfig` flag so Casting never names a spell. Found when removing its `@todo` in S5.49.
+- `S5.63` ✅ 6e788a1 🟨 Picking up an item and then running through it plays both the stretch and the bounce: the item keeps its `BOUNCE` component during the 600 ms stretch, so `ENTITY_OVERLAP` swaps the stretch pipeline for a bounce slot (`components/Bounce.ts:25`, `Main.ts:529`). Found in play.
 
 ---
 
