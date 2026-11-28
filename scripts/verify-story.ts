@@ -337,6 +337,15 @@ for (const [id, entry] of Object.entries(configs.dialogue.choices))
         `shared reply ${id} "${label(choice.text)}" has no next and nothing that closes the dialogue`,
       );
 
+for (const [id, lines] of Object.entries(configs.dialogue.nodes))
+  for (const line of lines) {
+    const silent = MOODS.filter((mood) => !moods(line.text).includes(mood));
+    if (silent.length)
+      problems.push(
+        `shared line [${id}] changes with mood but has no text for ${silent.join(", ")}`,
+      );
+  }
+
 const SET_BY_CODE = new Set<StoryFlag>([
   StoryFlag.ED_TAR_KNOWN,
   StoryFlag.GRANDMOTHER_FREED,
