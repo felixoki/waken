@@ -74,6 +74,11 @@ export const sounds = {
       folder: "misc",
       variants: ["bite1", "bite2", "bite3", "bite4"],
     },
+    [SoundName.FISHING_HOOK]: {
+      volume: 0.5,
+      folder: "misc",
+      variants: ["hook1", "hook2"],
+    },
     [SoundName.FISHING_REEL]: {
       volume: 0.4,
       folder: "misc",

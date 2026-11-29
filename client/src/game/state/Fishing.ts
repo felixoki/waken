@@ -231,9 +231,10 @@ export class Fishing implements State {
   private _apply(entity: Entity, data: FishingSync): void {
     if (data.phase === FishingPhase.BITE && this.phase === FishingPhase.WAITING)
       this._startBite(entity);
-    else if (data.phase === FishingPhase.REELING)
+    else if (data.phase === FishingPhase.REELING) {
       this.phase = FishingPhase.REELING;
-    else if (data.phase === FishingPhase.CATCHING)
+      this._playHook(entity);
+    } else if (data.phase === FishingPhase.CATCHING)
       this._catch(entity, data.fish ?? null);
   }
 
@@ -459,6 +460,12 @@ export class Fishing implements State {
     );
   }
 
+  private _playHook(entity: Entity): void {
+    entity.scene.managers.sound.play.sfx(SoundName.FISHING_HOOK, {
+      position: { x: this.bobberX, y: this.bobberY },
+    });
+  }
+
   private _hook(entity: Entity): void {
     this._clearTimers();
 
@@ -475,9 +482,7 @@ export class Fishing implements State {
 
     (entity as Player).inputManager?.setCapture(true);
 
-    entity.scene.managers.sound.play.sfx(SoundName.WATER, {
-      position: { x: entity.x, y: entity.y },
-    });
+    this._playHook(entity);
 
     EventBus.emit(Event.FISHING_MINIGAME_START, {
       bar: this.reel.difficulty.bar,

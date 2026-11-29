@@ -80,6 +80,7 @@ export enum SoundName {
   TREE_FALL = "tree_fall",
   FISHING_CAST = "fishing_cast",
   FISHING_BITE = "fishing_bite",
+  FISHING_HOOK = "fishing_hook",
   FISHING_REEL = "fishing_reel",
   FISHING_SPLASH = "fishing_splash",
   FISHING_ESCAPE = "fishing_escape",

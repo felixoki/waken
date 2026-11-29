@@ -186,6 +186,8 @@ misc/hit3.ogg	misc	ogg	vorbis	0.86	2	44100	-0.7	-26.7	1790840852
 misc/hit4.ogg	misc	ogg	vorbis	0.86	2	44100	-0.1	-22.3	1790840852
 misc/hit5.ogg	misc	ogg	vorbis	1.07	2	44100	-1.1	-25.1	1790840852
 misc/hit6.ogg	misc	ogg	vorbis	1.07	2	44100	-0.6	-26.2	1790840852
+misc/hook1.ogg	misc	ogg	opus	0.36	1	48000	-0.5	-22.8	1795980730
+misc/hook2.ogg	misc	ogg	opus	0.32	1	48000	-0.3	-24.8	1795980730
 misc/inventory_close.ogg	misc	ogg	opus	0.41	1	48000	0.0	-23.8	1794169267
 misc/inventory_open.ogg	misc	ogg	opus	1.83	1	48000	0.0	-23.4	1794169133
 misc/lever_pull.ogg	misc	ogg	opus	0.56	1	48000	-2.0	-25.2	1795351999
