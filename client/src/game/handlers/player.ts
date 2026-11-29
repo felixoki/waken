@@ -362,7 +362,8 @@ export const player = {
     main.managers.players.player.isLocked = true;
     main.managers.players.player.isTransitioning = true;
 
-    main.managers.sound.play.sfx(SoundName.DOOR);
+    main.managers.sound.play.sfx(main.transitionSound ?? SoundName.DOOR);
+    main.transitionSound = undefined;
 
     handlers.ui.backdrop.show();
 

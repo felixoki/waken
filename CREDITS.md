@@ -46,6 +46,9 @@ License: unconfirmed; the pack has no licence file. Confirm before release.
 |---|---|---|
 | `client/public/assets/sounds/misc/forge.ogg` | `campfire_2.wav` | Mixed to mono, 0.5 s crossfaded loop seam, re-encoded as Opus |
 
+**Footsteps** (library folder `steps`), author and source unconfirmed. Used for the stone-steps and climb transition sounds.
+License: unconfirmed; the pack has no licence file. Confirm before release.
+
 **Nature Ambient Pack Vol 1** by JC Sounds.
 Source: https://jcsounds.itch.io/natureambientsfxvol1 and https://opengameart.org/node/180349
 License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ (attribution: "Credit: JC Sounds")

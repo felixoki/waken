@@ -550,6 +550,9 @@ export const sounds = {
       stops: [SoundName.CHEST_OPEN],
     },
     [SoundName.DOOR]: { volume: 0.6, folder: "misc" },
+    [SoundName.PORTAL]: { volume: 0.5, folder: "misc" },
+    [SoundName.STONE_STEPS]: { volume: 0.6, folder: "misc" },
+    [SoundName.CLIMB]: { volume: 0.6, folder: "misc" },
     [SoundName.LEVER_PULL]: { volume: 0.55, folder: "misc", exclusive: true },
     [SoundName.LEVER_PUSH]: {
       volume: 0.55,

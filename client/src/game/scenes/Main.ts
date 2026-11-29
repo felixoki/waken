@@ -125,6 +125,7 @@ export class MainScene extends Phaser.Scene {
   public chart?: Chart;
   private joining?: ReturnType<typeof setTimeout>;
   private dropped = { removed: [] as string[], deactivated: [] as string[] };
+  public transitionSound?: SoundName;
 
   constructor() {
     super("main");
@@ -389,6 +390,7 @@ export class MainScene extends Phaser.Scene {
 
       player.isLocked = false;
       player.isTransitioning = false;
+      this.transitionSound = undefined;
       EventBus.emit(Event.FADE_IN);
     });
 
@@ -413,16 +415,21 @@ export class MainScene extends Phaser.Scene {
         this.managers.socket.emit(Event.PLAYER_INPUT, data);
     });
 
-    this.game.events.on(Event.PLAYER_TRANSITION, (data: Transition) => {
-      const player = this.managers.players.player;
-      if (!player) return;
+    this.game.events.on(
+      Event.PLAYER_TRANSITION,
+      ({ sound, ...data }: Transition & { sound?: SoundName }) => {
+        const player = this.managers.players.player;
+        if (!player) return;
 
-      if (player.state !== StateName.IDLE) player.transitionTo(StateName.IDLE);
-      player.isLocked = true;
-      player.isTransitioning = true;
+        this.transitionSound = sound;
 
-      this.managers.socket.emit(Event.PLAYER_TRANSITION, data);
-    });
+        if (player.state !== StateName.IDLE) player.transitionTo(StateName.IDLE);
+        player.isLocked = true;
+        player.isTransitioning = true;
+
+        this.managers.socket.emit(Event.PLAYER_TRANSITION, data);
+      },
+    );
 
     /**
      * Entities

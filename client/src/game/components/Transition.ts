@@ -99,6 +99,7 @@ export class TransitionComponent extends Component {
       x: this.config.x,
       y: this.config.y,
       from: this.entity.id,
+      sound: this.config.sound,
     });
 
     this.entity.scene.time.delayedCall(1000, () => {

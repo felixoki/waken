@@ -263,6 +263,7 @@ export interface TransitionConfig {
   height: number;
   offsetX: number;
   offsetY: number;
+  sound?: SoundName;
 }
 
 export interface TextureAnimationConfig {
