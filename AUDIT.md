@@ -170,7 +170,7 @@ Entities that borrow another's sound:
   - `S2.18a` ☐ weather thunder uses the spell `LIGHTNING_STRIKE`
   - `S2.18b` ✅ ea49c19 hooking a fish played the watering-can pour; now `FISHING_HOOK` (Fishing SFX Pack Bobber Lands in Water 1-2) at the bobber, heard by remote players too
   - `S2.18c` ☐ eating plays DRINK
-  - `S2.18d` ☐ every transition plays DOOR: well, ladder, portal, caves
+  - `S2.18d` ✅ 02c254c every transition played DOOR; doors keep it, the portal plays Spell Water 1 (`PORTAL`), cave, dungeon and temple entrances and the cave exit play stone steps with an echo (`STONE_STEPS`), ladders, the cloud ladder and the dream well play a wood climb (`CLIMB`), via `TransitionConfig.sound`. Server-started transitions (party entry, run end, wipe) keep DOOR
   - `S2.18e` ✅ e75277d ruins break with `MINE`; now `RUIN_BREAK` (GS1 Earth Punch)
   - `S2.18f` ✅ 26e1b6c bowls break with `WOOD_BREAK`; the bowl is a clay planter, so it now plays `VASES_BREAK`
 
