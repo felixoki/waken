@@ -136,7 +136,12 @@ System:
 - `S2.10` ✅ 8db5d1e ⬜ ~~Music bypasses the bus and fades~~ (fixed in S0.12). ~~The listener is the player, not the camera~~ (✖ the camera follows the player, inaudible). ~~The charge sound doesn't follow the caster. `AmbientSoundConfig` has no `rate`, so calf, bull and goatling can't be pitched.~~ (8db5d1e: rates 1.25, 0.85, 1.25) ~~Per-play allocations~~ (✖ per sound, not per frame; the per-frame part is S5.32).
 
 Entities with no voice at all:
-- `S2.11` ☐ Animals: fox, hare, gosling, sheep, lamb (no sheep asset exists), heron (attack also silent), chick, rat (attack also silent).
+- `S2.11` ✅ 4d54c81 Animals: fox, hare, gosling, sheep, lamb (no sheep asset exists), heron (attack also silent), chick, rat (attack also silent).
+  - `S2.11a` ✅ 4d54c81 Sheep: Animals pack `sheep_1-2` (`SHEEP_IDLE`, replaces the goat bleat); lamb plays it at rate 1.3.
+  - `S2.11b` ✅ 4d54c81 Gosling plays `GOOSE_IDLE` at 1.4, chick plays `CHICKEN_IDLE` at 1.6.
+  - `S2.11c` ✅ 4d54c81 Heron: the goose pitched to 0.75, baked into `HERON_IDLE` (3 variants) and a louder `HERON_SLASH`.
+  - `S2.11d` ✅ 4d54c81 Rat: qubodup's squeaky rat (pain and death as `RAT_IDLE`, attack as `RAT_SLASH`), −11 dB. Source and licence unconfirmed (CREDITS.md).
+  - `S2.11e` ✖ fox and hare stay silent (Felix).
 - `S2.12` ☐ Creatures: bloodgeist1, apprentice, mage, blade, hexgeist, golem, zombie1–3, hog witch.
 - `S2.13` ✖ moved to the DEVLOG backlog **Bosses: Villain and Dragon have no voice, roar or idle.**
 - `S2.14` ☐ All 31 named NPCs: no greeting or talk blip. Settings credits "Voices by Sky Rae", but no voice files exist.
@@ -275,7 +280,6 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Rake or soil scrape for sowing (S2.39b). Rejected: Dirt Footstep 4, 5, 7, Grass Footstep 1-2.
 - Lying down in and getting up from bed: blanket or bedding rustle (S2.22c). Rejected: Equip Armour 1 and 3.
 - Windmill sails turning: wooden creak and whoosh (S2.24e). Rejected: Moving Wheel 1, Mechanism Moving 3.
-- Animal voices (S2.11): sheep and lamb (library sheep_1-2 fit), gosling, chick, heron (idle and attack), fox, hare, rat (idle and attack). Pitched in-game candidates in previews/audit/S2.11 (goose × 1.4, chicken × 1.6, goose × 0.75 / duck × 0.7); nothing for fox, hare or rat.
 - Creature voices (S2.12): bloodgeist1, apprentice, mage, blade, hexgeist, golem, zombie1–3, hog witch.
 - NPC greetings or talk blips for the 31 named NPCs (S2.14). Settings credits "Voices by Sky Rae", but no voice files exist.
 - Own animal sounds instead of borrowed ones (S2.15): pig and piglet (boar), bellan (bear), ibex (goat; the player's jump and land), calf and bull (cow, pitched), goatling (goat, pitched), rooster crow.
