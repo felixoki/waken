@@ -979,6 +979,14 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
           pushable: false,
         },
       },
+      {
+        name: ComponentName.AMBIENT_SOUND,
+        config: {
+          name: SoundName.GOOSE_IDLE,
+          interval: [5000, 12000],
+          rate: 1.4,
+        },
+      },
     ],
     states: [StateName.IDLE, StateName.WALKING],
     behaviors: [
@@ -1427,7 +1435,7 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
       },
       {
         name: ComponentName.AMBIENT_SOUND,
-        config: { name: SoundName.GOAT_IDLE, interval: [5000, 12000] },
+        config: { name: SoundName.SHEEP_IDLE, interval: [5000, 12000] },
       },
     ],
     states: [StateName.IDLE, StateName.WALKING],
@@ -1464,7 +1472,11 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
       },
       {
         name: ComponentName.AMBIENT_SOUND,
-        config: { name: SoundName.GOAT_IDLE, interval: [5000, 12000] },
+        config: {
+          name: SoundName.SHEEP_IDLE,
+          interval: [5000, 12000],
+          rate: 1.3,
+        },
       },
     ],
     states: [StateName.IDLE, StateName.WALKING],
@@ -1519,6 +1531,10 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
           pushable: false,
         },
       },
+      {
+        name: ComponentName.AMBIENT_SOUND,
+        config: { name: SoundName.HERON_IDLE, interval: [5000, 12000] },
+      },
     ],
     states: [
       StateName.IDLE,
@@ -1531,6 +1547,7 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
         weapon: WeaponName.SLASH,
         damage: { type: DamageType.PIERCING, amount: 90 },
         range: 45,
+        sound: SoundName.HERON_SLASH,
       },
     ],
     behaviors: [
@@ -1687,6 +1704,14 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
           pushable: false,
         },
       },
+      {
+        name: ComponentName.AMBIENT_SOUND,
+        config: {
+          name: SoundName.CHICKEN_IDLE,
+          interval: [5000, 12000],
+          rate: 1.6,
+        },
+      },
     ],
     states: [StateName.IDLE, StateName.WALKING],
     behaviors: [
@@ -1762,6 +1787,10 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
           pushable: false,
         },
       },
+      {
+        name: ComponentName.AMBIENT_SOUND,
+        config: { name: SoundName.RAT_IDLE, interval: [5000, 12000] },
+      },
     ],
     states: [
       StateName.IDLE,
@@ -1776,6 +1805,7 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
         damage: { type: DamageType.PIERCING, amount: 8 },
         effects: [[EffectName.POISONED, 6000, 0.25]],
         range: 30,
+        sound: SoundName.RAT_SLASH,
       },
     ],
     behaviors: [

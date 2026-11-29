@@ -30,6 +30,15 @@ License: commercial license from the asset pack; credit to pegonthetrack & ELVGa
 | `client/public/assets/sounds/misc/portcullis.ogg` | `Mechanism Moving - 1.wav` (Traps & Mechanisms SFX Pack 1) | Mixed to mono, trimmed to 1.3 s, re-encoded as Opus |
 | `client/public/assets/sounds/misc/millstone.ogg` | `Pestle & Mortar Grinding - 6.wav` (Brewing and Alchemy) | Mixed to mono, re-encoded as Opus |
 
+**Squeaky rat sounds** by qubodup (files `qubodupSqueakyRatPain.ogg`, `qubodupSqueakyRatDeath.ogg`, `qubodupSqueakyRatAttack.ogg`).
+Source: unconfirmed, believed OpenGameArt. License: unconfirmed. Confirm before release.
+
+| File in game | Original | Changes |
+|---|---|---|
+| `client/public/assets/sounds/animals/rat_idle1.ogg` | `qubodupSqueakyRatPain.ogg` | −11 dB, re-encoded as Opus |
+| `client/public/assets/sounds/animals/rat_idle2.ogg` | `qubodupSqueakyRatDeath.ogg` | −11 dB, re-encoded as Opus |
+| `client/public/assets/sounds/animals/rat_slash.ogg` | `qubodupSqueakyRatAttack.ogg` | −11 dB, re-encoded as Opus |
+
 **RPG sounds** (library folder `jute-dh-rpgsounds`), author and source unconfirmed.
 License: unconfirmed; the pack has no licence file. Confirm before release.
 

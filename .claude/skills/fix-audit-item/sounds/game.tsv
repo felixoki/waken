@@ -47,6 +47,15 @@ animals/goose_idle2.ogg	animals	ogg	opus	0.31	2	48000	-10.0	-23.5	1781721008
 animals/goose_idle3.ogg	animals	ogg	opus	0.93	2	48000	-5.9	-19.7	1781721008
 animals/grouse_idle1.ogg	animals	ogg	opus	1.14	2	48000	-4.7	-23.2	1781721008
 animals/grouse_idle2.ogg	animals	ogg	opus	1.24	2	48000	-2.7	-19.3	1781721008
+animals/heron_idle1.ogg	animals	ogg	opus	0.93	1	48000	-2.7	-16.2	1795980032
+animals/heron_idle2.ogg	animals	ogg	opus	0.40	1	48000	-9.8	-23.5	1795980032
+animals/heron_idle3.ogg	animals	ogg	opus	1.24	1	48000	-5.9	-19.7	1795980032
+animals/heron_slash.ogg	animals	ogg	opus	0.93	1	48000	-0.2	-13.6	1795980032
+animals/rat_idle1.ogg	animals	ogg	opus	0.16	1	48000	-11.8	-22.9	1795980024
+animals/rat_idle2.ogg	animals	ogg	opus	0.41	1	48000	-10.7	-22.5	1795980024
+animals/rat_slash.ogg	animals	ogg	opus	0.20	1	48000	-11.3	-19.7	1795980024
+animals/sheep_idle1.ogg	animals	ogg	opus	1.36	1	48000	-6.6	-20.2	1795980032
+animals/sheep_idle2.ogg	animals	ogg	opus	1.05	1	48000	-7.4	-20.1	1795980032
 animals/wolf_idle1.ogg	animals	ogg	opus	1.36	2	48000	-6.7	-24.4	1786780813
 animals/wolf_idle2.ogg	animals	ogg	opus	1.52	2	48000	-7.3	-27.1	1786780813
 animals/wolf_slash.ogg	animals	ogg	opus	2.64	2	48000	-1.2	-27.2	1786780813

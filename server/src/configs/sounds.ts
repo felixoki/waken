@@ -482,6 +482,29 @@ export const sounds = {
       folder: "animals",
       variants: ["dog_idle1", "dog_idle2", "dog_idle3", "dog_idle4"],
     },
+    [SoundName.SHEEP_IDLE]: {
+      volume: 0.5,
+      folder: "animals",
+      variants: ["sheep_idle1", "sheep_idle2"],
+    },
+    [SoundName.HERON_IDLE]: {
+      volume: 0.5,
+      folder: "animals",
+      variants: ["heron_idle1", "heron_idle2", "heron_idle3"],
+    },
+    [SoundName.HERON_SLASH]: {
+      volume: 0.5,
+      folder: "animals",
+    },
+    [SoundName.RAT_IDLE]: {
+      volume: 0.5,
+      folder: "animals",
+      variants: ["rat_idle1", "rat_idle2"],
+    },
+    [SoundName.RAT_SLASH]: {
+      volume: 0.5,
+      folder: "animals",
+    },
     [SoundName.GOOSE_IDLE]: {
       volume: 0.5,
       folder: "animals",

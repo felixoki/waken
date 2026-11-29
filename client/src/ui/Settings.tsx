@@ -135,6 +135,10 @@ const credits = [
         href: "https://opengameart.org/content/fantasy-sound-effects-library",
       },
       {
+        name: "qubodup",
+        source: "Squeaky rat sounds",
+      },
+      {
         name: "CelesteVidal",
         source: "freesound.org, freesound_community from Pixabay",
         href: "https://freesound.org/people/CelesteVidal/sounds/501064/",
