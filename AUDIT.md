@@ -168,7 +168,7 @@ Entities that borrow another's sound:
   - `absorb_life.ogg` and `fire_wave.ogg` are loaded but never played
 - `S2.18` ◐ 2026-11-08 World:
   - `S2.18a` ☐ weather thunder uses the spell `LIGHTNING_STRIKE`
-  - `S2.18b` ☐ a fish bite plays the watering-can pour
+  - `S2.18b` ✅ ea49c19 hooking a fish played the watering-can pour; now `FISHING_HOOK` (Fishing SFX Pack Bobber Lands in Water 1-2) at the bobber, heard by remote players too
   - `S2.18c` ☐ eating plays DRINK
   - `S2.18d` ☐ every transition plays DOOR: well, ladder, portal, caves
   - `S2.18e` ✅ e75277d ruins break with `MINE`; now `RUIN_BREAK` (GS1 Earth Punch)
