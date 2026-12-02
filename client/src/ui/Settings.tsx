@@ -125,6 +125,11 @@ const credits = [
         href: "https://comigo.itch.io/bleeps-n-bloops",
       },
       {
+        name: "Jordan Irwin",
+        source: "Bee, CC0",
+        href: "https://opengameart.org/users/antumdeluge",
+      },
+      {
         name: "lentikula",
         source: "Healing Spell Impacts, CC0",
         href: "https://lentikula.itch.io/healing-spell-impacts",

@@ -64,6 +64,11 @@ export const sounds = {
       folder: "misc",
       variants: ["tree_fall1", "tree_fall2", "tree_fall3"],
     },
+    [SoundName.BEE_SWARM]: {
+      volume: 0.6,
+      folder: "misc",
+      variants: ["bee_swarm"],
+    },
     [SoundName.FISHING_CAST]: {
       volume: 0.5,
       folder: "misc",

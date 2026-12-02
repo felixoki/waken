@@ -144,6 +144,7 @@ footsteps/stepwater7.ogg	footsteps	ogg	opus	0.76	1	48000	-2.8	-22.2	1793734437
 footsteps/stepwater7.wav	footsteps	wav	pcm_s24le	0.75	2	44100	-0.0	-26.6	1793733495
 footsteps/stepwater8.ogg	footsteps	ogg	opus	0.76	1	48000	-0.7	-24.4	1793734437
 misc/achievement.ogg	misc	ogg	opus	3.57	1	48000	0.0	-17.4	1794168271
+misc/bee_swarm.ogg	misc	ogg	opus	2.47	1	48000	-6.3	-18.4	1796244848
 misc/bite1.ogg	misc	ogg	opus	0.86	1	48000	-0.8	-31.4	1794250868
 misc/bite2.ogg	misc	ogg	opus	0.54	1	48000	-1.4	-28.8	1794250869
 misc/bite3.ogg	misc	ogg	opus	0.65	1	48000	-2.2	-25.6	1794250869

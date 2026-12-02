@@ -89,6 +89,14 @@ License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
 Source: https://kenney.nl/assets/rpg-audio
 License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
 
+**Bee** by Jordan Irwin (AntumDeluge).
+Source: https://opengameart.org/users/antumdeluge
+License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/ (the download also included a CC BY 3.0 licence; credited either way)
+
+| File in game | Original | Changes |
+|---|---|---|
+| `client/public/assets/sounds/misc/bee_swarm.ogg` | `bee.wav` | Mixed to mono, +6 dB, fade in and out, re-encoded as Opus |
+
 **Bleeps and Bloops** by Cosmo Myzrail Gorynych (CoMiGo).
 Source: https://comigo.itch.io/bleeps-n-bloops
 License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/

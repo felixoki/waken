@@ -613,8 +613,15 @@ export class MainScene extends Phaser.Scene {
 
         if (data.felled) {
           const { scene, x, y } = entity;
-          if (data.swarm)
-            entity.getComponent<HiveComponent>(ComponentName.HIVE)?.swarm();
+          const hive = data.swarm
+            ? entity.getComponent<HiveComponent>(ComponentName.HIVE)
+            : undefined;
+          if (hive) {
+            hive.swarm();
+            this.managers.sound.play.sfx(SoundName.BEE_SWARM, {
+              position: hive.position,
+            });
+          }
           if (entity.getComponent(ComponentName.FELLABLE))
             this.managers.sound.play.sfx(SoundName.TREE_FALL, {
               position: { x, y },

@@ -81,6 +81,7 @@ export enum SoundName {
   WATER = "water",
   CHOP = "chop",
   TREE_FALL = "tree_fall",
+  BEE_SWARM = "bee_swarm",
   FISHING_CAST = "fishing_cast",
   FISHING_BITE = "fishing_bite",
   FISHING_HOOK = "fishing_hook",
