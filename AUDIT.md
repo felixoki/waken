@@ -213,10 +213,10 @@ Silent actions:
   - `S2.25b` ✅ a90aff6 Troll throw: Fantasy SFX sword swing at 0.7× (`THROW`); rock and mud both land with CoMiGo's Impact 01 (`ROCK_IMPACT`).
   - `S2.25c` ✅ a90aff6 Wanderer and grandmother dash: Air Spell 2, trimmed (`DASH`).
   - `S2.25d` ☐ Grouse, villain and dragon flight. No wing flaps in the library (on the source list).
-- `S2.26` ◐ 2026-11-23 ⬜ Harvest, crop mature, wither; hive swarm buzz; item drop; effect apply; miss and crit.
+- `S2.26` ✅ ff13fea ⬜ Harvest, crop mature, wither; hive swarm buzz; item drop; effect apply; miss and crit.
   - `S2.26a` ✅ fb880a5 Harvest plays the pickup pop when the server confirms (`ENTITY_HARVEST` echo).
-  - `S2.26b` ☐ Crop mature (on the source list).
-  - `S2.26c` ☐ Wither (on the source list).
+  - `S2.26b` ✖ crop maturing needs no sound (Felix).
+  - `S2.26c` ✖ withering needs no sound (Felix).
   - `S2.26d` ✅ ff13fea Felling a hive tree plays a bee buzz at the hive (`BEE_SWARM`, ViBo Projects' Bee, CC BY 3.0).
   - `S2.26e` ✅ fb880a5 Item drop plays the pickup pop at rate 0.6, a "blub", when the server confirms (`ITEM_DROP` echo).
   - `S2.26f` ✖ effects need no sound when they start (Felix).
@@ -285,8 +285,6 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Own animal sounds instead of borrowed ones (S2.15): pig and piglet (boar), bellan (bear), ibex (goat; the player's jump and land), calf and bull (cow, pitched), goatling (goat, pitched), rooster crow.
 - Own creature sounds instead of borrowed ones (S2.16): ancient and bog troll (troll), grandmother (shadow wanderer, one file), apprentice and hexgeist (bloodgeist_hit), blade (mage_hit), golem attack (player MINE), zombies (goblin dagger whoosh).
 - Own spell sounds instead of borrowed ones (S2.17): meteor shower, hyperbeam, dragon form, bite (sword SLASH); dark wave, hypnic jerk, sunder, delta wave (GRASP); catch soul (shard). absorb_life.ogg and fire_wave.ogg are loaded but never played: check them first.
-- Crop reaching maturity: a soft, natural cue, not a magic chime (S2.26b). Rejected: Glass Chime.
-- Crop withering: a dry crackle or rustle-down (S2.26c).
 
 ---
 
