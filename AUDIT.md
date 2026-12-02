@@ -217,7 +217,7 @@ Silent actions:
   - `S2.26a` ✅ fb880a5 Harvest plays the pickup pop when the server confirms (`ENTITY_HARVEST` echo).
   - `S2.26b` ☐ Crop mature (on the source list).
   - `S2.26c` ☐ Wither (on the source list).
-  - `S2.26d` ✅ ff13fea Felling a hive tree plays a bee buzz at the hive (`BEE_SWARM`, Jordan Irwin's Bee, CC0).
+  - `S2.26d` ✅ ff13fea Felling a hive tree plays a bee buzz at the hive (`BEE_SWARM`, ViBo Projects' Bee, CC BY 3.0).
   - `S2.26e` ✅ fb880a5 Item drop plays the pickup pop at rate 0.6, a "blub", when the server confirms (`ITEM_DROP` echo).
   - `S2.26f` ✖ effects need no sound when they start (Felix).
   - `S2.26g` ✖ a miss is obvious without a cue, and crits need no extra sound (Felix).

@@ -89,9 +89,9 @@ License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
 Source: https://kenney.nl/assets/rpg-audio
 License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
 
-**Bee** by Jordan Irwin (AntumDeluge).
-Source: https://opengameart.org/users/antumdeluge
-License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/ (the download also included a CC BY 3.0 licence; credited either way)
+**Bee** by ViBo Projects (imadeit on OpenGameArt, https://vibo-projects.itch.io/).
+Source: https://opengameart.org/users/imadeit
+License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/ (the licence file shipped with the download)
 
 | File in game | Original | Changes |
 |---|---|---|

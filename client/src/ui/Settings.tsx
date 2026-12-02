@@ -125,9 +125,9 @@ const credits = [
         href: "https://comigo.itch.io/bleeps-n-bloops",
       },
       {
-        name: "Jordan Irwin",
-        source: "Bee, CC0",
-        href: "https://opengameart.org/users/antumdeluge",
+        name: "ViBo Projects",
+        source: "Bee, CC BY 3.0",
+        href: "https://opengameart.org/users/imadeit",
       },
       {
         name: "lentikula",
