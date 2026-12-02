@@ -217,7 +217,7 @@ Silent actions:
   - `S2.26a` ✅ fb880a5 Harvest plays the pickup pop when the server confirms (`ENTITY_HARVEST` echo).
   - `S2.26b` ☐ Crop mature (on the source list).
   - `S2.26c` ☐ Wither (on the source list).
-  - `S2.26d` ☐ Hive swarm buzz (on the source list).
+  - `S2.26d` ✅ ff13fea Felling a hive tree plays a bee buzz at the hive (`BEE_SWARM`, Jordan Irwin's Bee, CC0).
   - `S2.26e` ✅ fb880a5 Item drop plays the pickup pop at rate 0.6, a "blub", when the server confirms (`ITEM_DROP` echo).
   - `S2.26f` ✖ effects need no sound when they start (Felix).
   - `S2.26g` ✖ a miss is obvious without a cue, and crits need no extra sound (Felix).
@@ -287,7 +287,6 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Own spell sounds instead of borrowed ones (S2.17): meteor shower, hyperbeam, dragon form, bite (sword SLASH); dark wave, hypnic jerk, sunder, delta wave (GRASP); catch soul (shard). absorb_life.ogg and fire_wave.ogg are loaded but never played: check them first.
 - Crop reaching maturity: a soft, natural cue, not a magic chime (S2.26b). Rejected: Glass Chime.
 - Crop withering: a dry crackle or rustle-down (S2.26c).
-- Bee swarm buzz around a hive (S2.26d).
 
 ---
 
