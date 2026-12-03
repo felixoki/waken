@@ -228,7 +228,7 @@ Silent actions:
   - `S2.27b` ✅ 6ccafdc Tab inventory close plays Inventory Open 00 and stops the open sound (`SfxConfig.stops`).
   - `S2.27d` ✅ 6a98aff Chest, crafter and improvements panels open and close: already covered. The chest plays its own open and close sounds (S2.24b); crafter, improvements and the other storages open the inventory panel, which plays the Tab open and close sounds (S2.27a, S2.27b).
   - `S2.27c` ✖ closed by Felix Hotbar switch, dialogue advance, menu clicks, location banner.
-- `S2.28` ☐ ⬜ DRINK plays before the server confirms, so it plays even when the action is rejected. (PICKUP waits for `ENTITY_PICKED` since S1.5; COLLECT waits for the `CRAFTER_CRAFT` and `ITEM_COURIER` echoes since S1.9 and S1.15.)
+- `S2.28` ✅ a82c500 ⬜ DRINK plays before the server confirms, so it plays even when the action is rejected. (PICKUP waits for `ENTITY_PICKED` since S1.5; COLLECT waits for the `CRAFTER_CRAFT` and `ITEM_COURIER` echoes since S1.9 and S1.15.)
 
 Maps:
 - `S2.29` ✅ 3cfbf5a 🟧 Isles, Nether and Cave have no music and no ambience. `CAVE_DRIP` and `DUNGEON_DRONE` from `plans/sound.md` were never added. Dungeon and temple share `CANALS`.
@@ -243,7 +243,7 @@ Maps:
   - `S2.31b` ✖ we'll write our own music for swamp and mountain in time; until then they keep the forest tracks.
 - `S2.32` ✅ 19294bf 🟨 Birds play at night. There are no crickets or owls. Cloudy weather has no wind. Snowfall is silent, because rain is suppressed in frost and nothing replaces it. Indoor rain cuts out instead of being muffled.
 - `S2.33` ✖ rain-only menu ambience is on purpose ⬜ The menu has rain only, no menu music.
-- `S2.42` ☐ 🟨 Village crowd chatter plays at night when nobody is out. The `PEOPLE` emitter loops forever with no schedule or time-of-day check (`AmbientSound.ts:22`, `people.ts:3196`), while the villagers go `AWAY` at night (`schedules.ts`).
+- `S2.42` ✅ 5049505 🟨 Village crowd chatter plays at night when nobody is out. The `PEOPLE` emitter loops forever with no schedule or time-of-day check (`AmbientSound.ts:22`, `people.ts:3196`), while the villagers go `AWAY` at night (`schedules.ts`).
 
 Assets:
 - `S2.34` ✅ 5f43fad 🟧 `pop.ogg` (pickup) averages −6.7 dB, the loudest one-shot in the game. `bite1-4` (the key fishing cue) sit at −36 to −42 dB, probably inaudible.
