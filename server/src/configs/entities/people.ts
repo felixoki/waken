@@ -3395,6 +3395,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         config: {
           name: SoundName.PEOPLE,
           loop: true,
+          running: true,
         },
       },
     ],

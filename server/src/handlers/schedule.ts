@@ -3,6 +3,7 @@ import { World } from "../World";
 import {
   Condition,
   EntityConfig,
+  EntityName,
   Event,
   Mood,
   Placement,
@@ -12,7 +13,7 @@ import { conditions } from "../story/conditions.js";
 import { configs } from "../configs/index.js";
 import { timetable } from "../story/schedule.js";
 import { handlers } from ".";
-import { DAY } from "../globals.js";
+import { CROWD_MIN, DAY } from "../globals.js";
 
 export const schedule = {
   apply: (world: World, io: Server): boolean => {
@@ -52,7 +53,40 @@ export const schedule = {
       entity.placement = key;
     }
 
+    schedule.crowd(world, io);
+
     return pending;
+  },
+
+  crowd: (world: World, io: Server) => {
+    const all = world.entities.all;
+
+    for (const entity of all) {
+      if (entity.name !== EntityName.PEOPLE) continue;
+
+      let out = 0;
+      for (const other of all)
+        if (
+          configs.schedules[other.name] &&
+          other.anchor &&
+          !other.away &&
+          other.map === entity.map
+        )
+          out++;
+
+      const running = out >= CROWD_MIN;
+      if (!!entity.running === running) continue;
+
+      entity.running = running;
+      handlers.broadcast.entity(
+        io,
+        world,
+        Event.ENTITY_RUN,
+        { id: entity.id, running },
+        entity.map,
+        world.chunks.getChunkByEntity(entity.id),
+      );
+    }
   },
 
   key: (placement: Placement): string =>
