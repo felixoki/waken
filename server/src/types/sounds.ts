@@ -112,7 +112,7 @@ export enum SoundName {
   HYPNIC_JERK = "hypnic_jerk",
   DELTA_WAVE = "delta_wave",
   HYPERBEAM = "hyperbeam",
-  FIRE_WAVE = "fire_wave",
+  BITE = "bite",
   CATCH_SOUL = "catch_soul",
   CATCH_SOUL_HIT = "catch_soul_hit",
   PEOPLE = "people",

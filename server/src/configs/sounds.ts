@@ -325,9 +325,10 @@ export const sounds = {
       volume: 0.6,
       folder: "spells",
     },
-    [SoundName.FIRE_WAVE]: {
-      volume: 0.7,
+    [SoundName.BITE]: {
+      volume: 0.6,
       folder: "spells",
+      variants: ["bite1", "bite2", "bite3"],
     },
     [SoundName.CATCH_SOUL]: {
       volume: 0.7,

@@ -396,7 +396,7 @@ export const spells: Record<SpellName, SpellConfig> = {
   },
   [SpellName.BITE]: {
     name: SpellName.BITE,
-    sounds: { cast: SoundName.SLASH },
+    sounds: { cast: SoundName.BITE },
     damage: { type: DamageType.PHYSICAL, amount: 45 },
     knockback: 120,
     mana: 0,
