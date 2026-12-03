@@ -166,7 +166,7 @@ Entities that borrow another's sound:
   - `S2.17b` ✅ dd51120 hyperbeam played the sword `SLASH` on every 150 ms tick; now the Mana Drain mid loop (Fantasy SFX Pack Vol 1, JC Sounds) while channelling, via `SpellConfig.sounds.loop`, following the caster.
   - `S2.17c` ✅ 782522c dragon form used `SLASH`; now Spell Water 1 (`PORTAL`), by choice.
   - `S2.17d` ✅ 782522c catch soul hit used the shard hit; now Healing Spell Impact 7 (`CATCH_SOUL_HIT`). `absorb_life.ogg` removed.
-  - `S2.17e` ☐ bite uses the sword `SLASH`. It is a fiery spike area, not a jaw bite; candidates in `previews/audit/S2.17/listen.html` (h2), `fire_wave.ogg` among them (remove it if not picked).
+  - `S2.17e` ✅ e0929b1 bite used the sword `SLASH`; it is a fiery spike area, so now three variants of rippling earth spikes (Earth Spell Impact 1, 2, 4, 5 cuts, pitch falling) over Fire Spell Impact 1 and 4 (lentikula, CC0). `fire_wave.ogg` removed.
   - `S2.17f` ☐ meteor shower cast uses the sword `SLASH` (each meteor has its own `METEOR`). Monster 34 Growl was suggested as an occasional dragon-form sound instead.
 - `S2.18` ◐ 2026-11-08 World:
   - `S2.18a` ☐ weather thunder uses the spell `LIGHTNING_STRIKE`
@@ -284,7 +284,7 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Windmill sails turning: wooden creak and whoosh (S2.24e). Rejected: Moving Wheel 1, Mechanism Moving 3.
 - Own animal sounds instead of borrowed ones (S2.15): pig and piglet (boar), bellan (bear), ibex (goat; the player's jump and land), calf and bull (cow, pitched), goatling (goat, pitched), rooster crow.
 - Own creature sounds instead of borrowed ones (S2.16): ancient and bog troll (troll), grandmother (shadow wanderer, one file), apprentice and hexgeist (bloodgeist_hit), blade (mage_hit), golem attack (player MINE), zombies (goblin dagger whoosh).
-- Own spell sounds instead of borrowed ones (S2.17): meteor shower and bite (sword SLASH). fire_wave.ogg is loaded but never played: check it first.
+- Own spell sounds instead of borrowed ones (S2.17): meteor shower cast (sword SLASH).
 
 ---
 
