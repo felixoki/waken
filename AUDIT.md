@@ -161,11 +161,13 @@ Entities that borrow another's sound:
   - blade uses mage_hit
   - golem attacks with the player's `MINE` pickaxe sound
   - zombies use the goblin dagger whoosh
-- `S2.17` ☐ Spells:
-  - meteor shower, hyperbeam, dragon form and bite all use the sword `SLASH`
-  - dark wave, hypnic jerk, sunder and delta wave all use `GRASP`, and no Grasp spell exists
-  - catch soul uses the shard sounds
-  - `absorb_life.ogg` and `fire_wave.ogg` are loaded but never played
+- `S2.17` ◐ 2026-12-03 Spells:
+  - `S2.17a` ✅ 782522c dark wave, hypnic jerk, sunder and delta wave all used `GRASP` (no Grasp spell exists). Now dark wave Wind Attack Spell 1, hypnic jerk Dark Attack Spell 2, sunder keeps the Grasp sound as `SUNDER`, delta wave Spell Water 2.
+  - `S2.17b` ✅ 782522c hyperbeam played the sword `SLASH` on every 150 ms tick; now a seamless Laser Beam 1 loop (lentikula, CC0) while channelling, via `SpellConfig.sounds.loop`, following the caster.
+  - `S2.17c` ✅ 782522c dragon form used `SLASH`; now Spell Water 1 (`PORTAL`), by choice.
+  - `S2.17d` ✅ 782522c catch soul hit used the shard hit; now Healing Spell Impact 7 (`CATCH_SOUL_HIT`). `absorb_life.ogg` removed.
+  - `S2.17e` ☐ bite uses the sword `SLASH`. It is a fiery spike area, not a jaw bite; candidates in `previews/audit/S2.17/listen.html` (h2), `fire_wave.ogg` among them (remove it if not picked).
+  - `S2.17f` ☐ meteor shower cast uses the sword `SLASH` (each meteor has its own `METEOR`). Monster 34 Growl was suggested as an occasional dragon-form sound instead.
 - `S2.18` ◐ 2026-11-08 World:
   - `S2.18a` ☐ weather thunder uses the spell `LIGHTNING_STRIKE`
   - `S2.18b` ✅ ea49c19 hooking a fish played the watering-can pour; now `FISHING_HOOK` (Fishing SFX Pack Bobber Lands in Water 1-2) at the bobber, heard by remote players too
@@ -282,7 +284,7 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Windmill sails turning: wooden creak and whoosh (S2.24e). Rejected: Moving Wheel 1, Mechanism Moving 3.
 - Own animal sounds instead of borrowed ones (S2.15): pig and piglet (boar), bellan (bear), ibex (goat; the player's jump and land), calf and bull (cow, pitched), goatling (goat, pitched), rooster crow.
 - Own creature sounds instead of borrowed ones (S2.16): ancient and bog troll (troll), grandmother (shadow wanderer, one file), apprentice and hexgeist (bloodgeist_hit), blade (mage_hit), golem attack (player MINE), zombies (goblin dagger whoosh).
-- Own spell sounds instead of borrowed ones (S2.17): meteor shower, hyperbeam, dragon form, bite (sword SLASH); dark wave, hypnic jerk, sunder, delta wave (GRASP); catch soul (shard). absorb_life.ogg and fire_wave.ogg are loaded but never played: check them first.
+- Own spell sounds instead of borrowed ones (S2.17): meteor shower and bite (sword SLASH). fire_wave.ogg is loaded but never played: check it first.
 
 ---
 
