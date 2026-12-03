@@ -191,7 +191,7 @@ export const spells: Record<SpellName, SpellConfig> = {
   },
   [SpellName.METEOR_SHOWER]: {
     name: SpellName.METEOR_SHOWER,
-    sounds: { cast: SoundName.SLASH },
+    sounds: {},
     damage: { type: DamageType.BURNING, amount: 45 },
     knockback: 80,
     mana: 25,
