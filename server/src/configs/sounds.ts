@@ -322,7 +322,7 @@ export const sounds = {
       folder: "spells",
     },
     [SoundName.HYPERBEAM]: {
-      volume: 0.4,
+      volume: 0.6,
       folder: "spells",
     },
     [SoundName.FIRE_WAVE]: {
