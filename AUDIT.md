@@ -142,9 +142,9 @@ Entities with no voice at all:
   - `S2.11c` ✅ 4d54c81 Heron: the goose pitched to 0.75, baked into `HERON_IDLE` (3 variants) and a louder `HERON_SLASH`.
   - `S2.11d` ✅ 4d54c81 Rat: qubodup's squeaky rat (pain and death as `RAT_IDLE`, attack as `RAT_SLASH`), −11 dB. Source and licence unconfirmed (CREDITS.md).
   - `S2.11e` ✖ fox and hare stay silent (Felix).
-- `S2.12` ☐ Creatures: bloodgeist1, apprentice, mage, blade, hexgeist, golem, zombie1–3, hog witch.
+- `S2.12` ✖ closed by Felix Creatures: bloodgeist1, apprentice, mage, blade, hexgeist, golem, zombie1–3, hog witch.
 - `S2.13` ✖ moved to the DEVLOG backlog **Bosses: Villain and Dragon have no voice, roar or idle.**
-- `S2.14` ☐ All 31 named NPCs: no greeting or talk blip. Settings credits "Voices by Sky Rae", but no voice files exist.
+- `S2.14` ✖ closed by Felix All 31 named NPCs: no greeting or talk blip. Settings credits "Voices by Sky Rae", but no voice files exist.
 
 Entities that borrow another's sound:
 - `S2.15` ☐ Animals:
@@ -221,11 +221,11 @@ Silent actions:
   - `S2.26e` ✅ fb880a5 Item drop plays the pickup pop at rate 0.6, a "blub", when the server confirms (`ITEM_DROP` echo).
   - `S2.26f` ✖ effects need no sound when they start (Felix).
   - `S2.26g` ✖ a miss is obvious without a cue, and crits need no extra sound (Felix).
-- `S2.27` ◐ 2026-11-08 ⬜ All UI: panel open and close, hotbar switch, dialogue advance, menu clicks, location banner.
+- `S2.27` ✅ 6ccafdc ⬜ All UI: panel open and close, hotbar switch, dialogue advance, menu clicks, location banner.
   - `S2.27a` ✅ 6a98aff Tab inventory open plays Inventory Open 01, cut short on reopen. Adds `Event.SOUND_PLAY` so UI components can play sounds, and `SfxConfig.exclusive`.
   - `S2.27b` ✅ 6ccafdc Tab inventory close plays Inventory Open 00 and stops the open sound (`SfxConfig.stops`).
   - `S2.27d` ✅ 6a98aff Chest, crafter and improvements panels open and close: already covered. The chest plays its own open and close sounds (S2.24b); crafter, improvements and the other storages open the inventory panel, which plays the Tab open and close sounds (S2.27a, S2.27b).
-  - `S2.27c` ☐ Hotbar switch, dialogue advance, menu clicks, location banner.
+  - `S2.27c` ✖ closed by Felix Hotbar switch, dialogue advance, menu clicks, location banner.
 - `S2.28` ☐ ⬜ DRINK plays before the server confirms, so it plays even when the action is rejected. (PICKUP waits for `ENTITY_PICKED` since S1.5; COLLECT waits for the `CRAFTER_CRAFT` and `ITEM_COURIER` echoes since S1.9 and S1.15.)
 
 Maps:
@@ -280,8 +280,6 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Rake or soil scrape for sowing (S2.39b). Rejected: Dirt Footstep 4, 5, 7, Grass Footstep 1-2.
 - Lying down in and getting up from bed: blanket or bedding rustle (S2.22c). Rejected: Equip Armour 1 and 3.
 - Windmill sails turning: wooden creak and whoosh (S2.24e). Rejected: Moving Wheel 1, Mechanism Moving 3.
-- Creature voices (S2.12): bloodgeist1, apprentice, mage, blade, hexgeist, golem, zombie1–3, hog witch.
-- NPC greetings or talk blips for the 31 named NPCs (S2.14). Settings credits "Voices by Sky Rae", but no voice files exist.
 - Own animal sounds instead of borrowed ones (S2.15): pig and piglet (boar), bellan (bear), ibex (goat; the player's jump and land), calf and bull (cow, pitched), goatling (goat, pitched), rooster crow.
 - Own creature sounds instead of borrowed ones (S2.16): ancient and bog troll (troll), grandmother (shadow wanderer, one file), apprentice and hexgeist (bloodgeist_hit), blade (mage_hit), golem attack (player MINE), zombies (goblin dagger whoosh).
 - Own spell sounds instead of borrowed ones (S2.17): meteor shower, hyperbeam, dragon form, bite (sword SLASH); dark wave, hypnic jerk, sunder, delta wave (GRASP); catch soul (shard). absorb_life.ogg and fire_wave.ogg are loaded but never played: check them first.
