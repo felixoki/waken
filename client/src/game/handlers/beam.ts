@@ -22,12 +22,22 @@ export interface BeamState {
   tipX: number;
   tipY: number;
   fling: { x: number; y: number };
+  sound: Phaser.Sound.WebAudioSound | null;
 }
 
 function updateBeam(state: BeamState): void {
   const { entity, config, beam, chip, spark } = state;
   const channel = config.channel!;
   const scene = entity.scene;
+
+  if (state.sound && config.sounds.loop) {
+    const { volume, pan } = scene.managers.sound.spatial(
+      config.sounds.loop,
+      entity,
+    );
+    state.sound.setVolume(volume);
+    state.sound.setPan(pan);
+  }
   const now = scene.time.now;
 
   const target = entity.target || { x: entity.x + 1, y: entity.y };
@@ -151,6 +161,11 @@ export const beam = {
       tipX: entity.x,
       tipY: entity.y,
       fling,
+      sound: config.sounds.loop
+        ? scene.managers.sound.play.loop(config.sounds.loop, {
+            position: { x: entity.x, y: entity.y },
+          })
+        : null,
     };
 
     const player = scene.managers.players.get(entity.id);
@@ -163,6 +178,9 @@ export const beam = {
   stop: (state: BeamState): void => {
     const scene = state.entity.scene;
     scene.events.off("update", state.updateListener);
+
+    state.sound?.stop();
+    state.sound?.destroy();
 
     const { beam: quad, chip, spark } = state;
 

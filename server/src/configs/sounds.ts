@@ -305,12 +305,24 @@ export const sounds = {
       volume: 0.7,
       folder: "spells",
     },
-    [SoundName.GRASP]: {
+    [SoundName.SUNDER]: {
       volume: 0.7,
       folder: "spells",
     },
-    [SoundName.ABSORB_LIFE]: {
-      volume: 0.7,
+    [SoundName.DARK_WAVE]: {
+      volume: 0.6,
+      folder: "spells",
+    },
+    [SoundName.HYPNIC_JERK]: {
+      volume: 0.4,
+      folder: "spells",
+    },
+    [SoundName.DELTA_WAVE]: {
+      volume: 0.9,
+      folder: "spells",
+    },
+    [SoundName.HYPERBEAM]: {
+      volume: 0.4,
       folder: "spells",
     },
     [SoundName.FIRE_WAVE]: {
@@ -319,6 +331,10 @@ export const sounds = {
     },
     [SoundName.CATCH_SOUL]: {
       volume: 0.7,
+      folder: "spells",
+    },
+    [SoundName.CATCH_SOUL_HIT]: {
+      volume: 0.5,
       folder: "spells",
     },
 

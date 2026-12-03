@@ -81,8 +81,8 @@ Source: https://gravity-sound.itch.io/crowd-ambience (purchased on itch.io)
 |---|---|---|
 | `client/public/assets/sounds/ambience/people1.ogg` | `Crowd_1.wav` | Re-encoded |
 
-**Healing Spell Impacts** by lentikula.
-Source: https://lentikula.itch.io/healing-spell-impacts
+**Healing Spell Impacts** and **Sci-Fi Weapon Shots** by lentikula.
+Source: https://lentikula.itch.io/healing-spell-impacts, https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0
 License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
 
 **RPG Audio** by Kenney.

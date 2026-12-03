@@ -107,10 +107,14 @@ export enum SoundName {
   HEAL_PARTY = "heal_party",
   ILLUMINATE = "illuminate",
   GREASE = "grease",
-  GRASP = "grasp",
-  ABSORB_LIFE = "absorb_life",
+  SUNDER = "sunder",
+  DARK_WAVE = "dark_wave",
+  HYPNIC_JERK = "hypnic_jerk",
+  DELTA_WAVE = "delta_wave",
+  HYPERBEAM = "hyperbeam",
   FIRE_WAVE = "fire_wave",
   CATCH_SOUL = "catch_soul",
+  CATCH_SOUL_HIT = "catch_soul_hit",
   PEOPLE = "people",
 }
 

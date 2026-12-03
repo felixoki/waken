@@ -248,7 +248,7 @@ export const spells: Record<SpellName, SpellConfig> = {
   },
   [SpellName.HYPERBEAM]: {
     name: SpellName.HYPERBEAM,
-    sounds: { cast: SoundName.SLASH },
+    sounds: { loop: SoundName.HYPERBEAM },
     damage: { type: DamageType.PHYSICAL, amount: 12 },
     knockback: 0,
     mana: 4,
@@ -265,7 +265,7 @@ export const spells: Record<SpellName, SpellConfig> = {
   },
   [SpellName.DARK_WAVE]: {
     name: SpellName.DARK_WAVE,
-    sounds: { cast: SoundName.GRASP },
+    sounds: { cast: SoundName.DARK_WAVE },
     damage: { type: DamageType.COLD, amount: 55 },
     knockback: 140,
     mana: 25,
@@ -280,7 +280,7 @@ export const spells: Record<SpellName, SpellConfig> = {
   },
   [SpellName.HYPNIC_JERK]: {
     name: SpellName.HYPNIC_JERK,
-    sounds: { cast: SoundName.GRASP },
+    sounds: { cast: SoundName.HYPNIC_JERK },
     damage: { type: DamageType.PHYSICAL, amount: 60 },
     knockback: 160,
     mana: 30,
@@ -295,7 +295,7 @@ export const spells: Record<SpellName, SpellConfig> = {
   },
   [SpellName.SUNDER]: {
     name: SpellName.SUNDER,
-    sounds: { cast: SoundName.GRASP },
+    sounds: { cast: SoundName.SUNDER },
     damage: { type: DamageType.PHYSICAL, amount: 120 },
     knockback: 60,
     mana: 70,
@@ -310,7 +310,7 @@ export const spells: Record<SpellName, SpellConfig> = {
   },
   [SpellName.DELTA_WAVE]: {
     name: SpellName.DELTA_WAVE,
-    sounds: { cast: SoundName.GRASP },
+    sounds: { cast: SoundName.DELTA_WAVE },
     damage: { type: DamageType.COLD, amount: 30 },
     knockback: 240,
     mana: 40,
@@ -351,7 +351,7 @@ export const spells: Record<SpellName, SpellConfig> = {
   },
   [SpellName.DRAGON_FORM]: {
     name: SpellName.DRAGON_FORM,
-    sounds: { cast: SoundName.SLASH },
+    sounds: { cast: SoundName.PORTAL },
     damage: { type: DamageType.PHYSICAL, amount: 0 },
     knockback: 0,
     mana: 0,
@@ -424,7 +424,7 @@ export const spells: Record<SpellName, SpellConfig> = {
     mana: 15,
     speed: 250,
     range: 300,
-    sounds: { cast: SoundName.CATCH_SOUL, impact: SoundName.SHARD_HIT },
+    sounds: { cast: SoundName.CATCH_SOUL, impact: SoundName.CATCH_SOUL_HIT },
     hitbox: {
       width: 10,
       height: 10,

@@ -100,7 +100,7 @@ export interface SpellConfig {
     frameRate: number;
     repeat: number;
   };
-  sounds: { cast?: SoundName; impact?: SoundName };
+  sounds: { cast?: SoundName; impact?: SoundName; loop?: SoundName };
   metadata?: SpellMetadata;
 }
 
