@@ -384,6 +384,7 @@ export const item = {
       ];
 
     socket.emit(Event.INVENTORY_SYNC, player.inventory);
+    socket.emit(Event.ITEM_CONSUME, { name: data.name });
 
     if (config.wake) handlers.party.leave(socket, io, world, true);
 

@@ -459,6 +459,39 @@ describe("wasted consumables", () => {
     assert.equal(wasted(of(EntityName.POTION1), hurt), false);
   });
 
+  const consume = (health: number) => {
+    const events: Event[] = [];
+    const player = {
+      id: "p",
+      map: MapName.VILLAGE,
+      ...full,
+      health,
+      inventory: [{ name: EntityName.POTION2, quantity: 1, stackable: true }],
+    } as PlayerConfig;
+    const socket = {
+      emit: (event: Event) => events.push(event),
+      to: () => ({ emit: () => {} }),
+    } as unknown as Socket;
+    const world = {
+      players: {
+        get: () => player,
+        getBySocketId: () => player,
+        update: (_: string, patch: Partial<PlayerConfig>) =>
+          Object.assign(player, patch),
+      },
+      affected: new Set<string>(),
+    } as unknown as World;
+    const io = { to: () => ({ emit: () => {} }) } as unknown as Server;
+
+    handlers.item.consume({ name: EntityName.POTION2 }, socket, io, world);
+    return events;
+  };
+
+  test("consuming confirms to the drinker only when it went through", () => {
+    assert.ok(!consume(100).includes(Event.ITEM_CONSUME));
+    assert.ok(consume(50).includes(Event.ITEM_CONSUME));
+  });
+
   test("consumables without a restore are never wasted", () => {
     for (const name of [
       EntityName.SOUP_OF_THE_HIKER,

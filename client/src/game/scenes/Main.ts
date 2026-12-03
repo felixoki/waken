@@ -1078,6 +1078,9 @@ export class MainScene extends Phaser.Scene {
 
     EventBus.on(Event.ITEM_CONSUME, (data: { name: string }) => {
       this.managers.socket.emit(Event.ITEM_CONSUME, data);
+    });
+
+    this.managers.socket.on(Event.ITEM_CONSUME, () => {
       this.managers.sound.play.sfx(SoundName.DRINK);
     });
 
