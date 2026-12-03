@@ -163,7 +163,7 @@ Entities that borrow another's sound:
   - zombies use the goblin dagger whoosh
 - `S2.17` ◐ 2026-12-03 Spells:
   - `S2.17a` ✅ 782522c dark wave, hypnic jerk, sunder and delta wave all used `GRASP` (no Grasp spell exists). Now dark wave Wind Attack Spell 1, hypnic jerk Dark Attack Spell 2, sunder keeps the Grasp sound as `SUNDER`, delta wave Spell Water 2.
-  - `S2.17b` ✅ 782522c hyperbeam played the sword `SLASH` on every 150 ms tick; now a seamless Laser Beam 1 loop (lentikula, CC0) while channelling, via `SpellConfig.sounds.loop`, following the caster.
+  - `S2.17b` ✅ dd51120 hyperbeam played the sword `SLASH` on every 150 ms tick; now the Mana Drain mid loop (Fantasy SFX Pack Vol 1, JC Sounds) while channelling, via `SpellConfig.sounds.loop`, following the caster.
   - `S2.17c` ✅ 782522c dragon form used `SLASH`; now Spell Water 1 (`PORTAL`), by choice.
   - `S2.17d` ✅ 782522c catch soul hit used the shard hit; now Healing Spell Impact 7 (`CATCH_SOUL_HIT`). `absorb_life.ogg` removed.
   - `S2.17e` ☐ bite uses the sword `SLASH`. It is a fiery spike area, not a jaw bite; candidates in `previews/audit/S2.17/listen.html` (h2), `fire_wave.ogg` among them (remove it if not picked).
