@@ -147,14 +147,14 @@ Entities with no voice at all:
 - `S2.14` ✖ closed by Felix All 31 named NPCs: no greeting or talk blip. Settings credits "Voices by Sky Rae", but no voice files exist.
 
 Entities that borrow another's sound:
-- `S2.15` ☐ Animals:
+- `S2.15` ✖ borrowed sounds are fine (Felix) Animals:
   - pig and piglet use boar
   - bellan uses bear
   - ibex uses goat, plus the player's jump and land
   - calf and bull use cow (pitched 1.25 and 0.85 since S2.10)
   - goatling uses goat (pitched 1.25 since S2.10)
   - rooster uses chicken (no crow)
-- `S2.16` ☐ Creatures:
+- `S2.16` ✖ borrowed sounds are fine (Felix) Creatures:
   - ancient troll and bog troll use troll
   - grandmother uses shadow wanderer (a single file)
   - apprentice and hexgeist use bloodgeist_hit
@@ -282,8 +282,6 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Rake or soil scrape for sowing (S2.39b). Rejected: Dirt Footstep 4, 5, 7, Grass Footstep 1-2.
 - Lying down in and getting up from bed: blanket or bedding rustle (S2.22c). Rejected: Equip Armour 1 and 3.
 - Windmill sails turning: wooden creak and whoosh (S2.24e). Rejected: Moving Wheel 1, Mechanism Moving 3.
-- Own animal sounds instead of borrowed ones (S2.15): pig and piglet (boar), bellan (bear), ibex (goat; the player's jump and land), calf and bull (cow, pitched), goatling (goat, pitched), rooster crow.
-- Own creature sounds instead of borrowed ones (S2.16): ancient and bog troll (troll), grandmother (shadow wanderer, one file), apprentice and hexgeist (bloodgeist_hit), blade (mage_hit), golem attack (player MINE), zombies (goblin dagger whoosh).
 
 ---
 
