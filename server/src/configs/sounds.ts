@@ -60,7 +60,7 @@ export const sounds = {
       ],
     },
     [SoundName.TREE_FALL]: {
-      volume: 0.6,
+      volume: 0.68,
       folder: "misc",
       variants: ["tree_fall1", "tree_fall2", "tree_fall3"],
     },
