@@ -1080,9 +1080,21 @@ export class MainScene extends Phaser.Scene {
       this.managers.socket.emit(Event.ITEM_CONSUME, data);
     });
 
-    this.managers.socket.on(Event.ITEM_CONSUME, () => {
-      this.managers.sound.play.sfx(SoundName.DRINK);
-    });
+    this.managers.socket.on(
+      Event.ITEM_CONSUME,
+      (data: { name: EntityName }) => {
+        const consumable = configs.entities[data.name]?.components.find(
+          (c) => c.name === ComponentName.CONSUMABLE,
+        );
+        if (
+          consumable?.name === ComponentName.CONSUMABLE &&
+          consumable.config.slots
+        )
+          return;
+
+        this.managers.sound.play.sfx(SoundName.DRINK);
+      },
+    );
 
     EventBus.on(Event.ITEM_SOLIDIFY, (data: { index: number }) => {
       this.managers.socket.emit(Event.ITEM_SOLIDIFY, data);
