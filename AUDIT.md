@@ -171,7 +171,7 @@ Entities that borrow another's sound:
 - `S2.18` ◐ 2026-11-08 World:
   - `S2.18a` ✅ 4aa21ec weather thunder used the spell `LIGHTNING_STRIKE` slowed down; now `THUNDER`, four claps (Universal Sound Effects Rain & Thunder, Nature Ambient Pack Heavy Thunderstorm), pitched 1.0 near to 0.85 far
   - `S2.18b` ✅ ea49c19 hooking a fish played the watering-can pour; now `FISHING_HOOK` (Fishing SFX Pack Bobber Lands in Water 1-2) at the bobber, heard by remote players too
-  - `S2.18c` ☐ eating plays DRINK
+  - `S2.18c` ✅ 22580a7 every consumable played DRINK; no food is consumable (potions, soup, smelling salts keep it), the backpack is now silent
   - `S2.18d` ✅ 02c254c every transition played DOOR; doors keep it, the portal plays Spell Water 1 (`PORTAL`), cave, dungeon and temple entrances and the cave exit play stone steps with an echo (`STONE_STEPS`), ladders, the cloud ladder and the dream well play a wood climb (`CLIMB`), via `TransitionConfig.sound`. Server-started transitions (party entry, run end, wipe) keep DOOR
   - `S2.18e` ✅ e75277d ruins break with `MINE`; now `RUIN_BREAK` (GS1 Earth Punch)
   - `S2.18f` ✅ 26e1b6c bowls break with `WOOD_BREAK`; the bowl is a clay planter, so it now plays `VASES_BREAK`
