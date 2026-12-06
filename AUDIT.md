@@ -191,13 +191,13 @@ Silent actions:
   - `S2.21b` ✅ 6f17e15 Resist: the animal's own voice, 15% faster.
   - `S2.21c` ✅ feb8d71 Capture reuses `CATCH_SOUL` as the creature shrinks into the Soulstone.
   - `S2.21d` ✅ 6f17e15 Feed: the animal's own voice with the hearts. An eating sound could replace it later (on the source list).
-  - `S2.21e` ☐ Milk. Rejected: Pour Liquid 1-3 (on the source list).
+  - `S2.21e` ✖ closed by Felix Milk. Rejected: Pour Liquid 1-3 (on the source list).
   - `S2.21f` ✅ 6f17e15 Lay: the animal's own voice (the chicken clucks).
   - `S2.21g` ✅ feb8d71 Butcher: Kenney knife slice, played as the knife is used.
 - `S2.22` ◐ 2026-11-09 🟨 Sleep, wake, Sleepwander enter and exit, villain cutscene. No boss music.
   - `S2.22a` ✅ f952ed7 Boss music: Woodland Music boss theme, intro loops through the conversation, main loop from the fight, outro after the kill.
   - `S2.22b` ✅ 3d03549 Sleepwander enter and exit: Magical Chime 2 and 1 (Brewing and Alchemy). `DREAM_ENTER` plays on arriving from a normal map; `DREAM_EXIT` replaces `DOOR` when leaving an instanced map, and the Lose jingle stops it on a wipe. Both chimes removed again in S2.43; transitions play `DOOR`.
-  - `S2.22c` ☐ Sleep and wake (on the source list).
+  - `S2.22c` ✖ closed by Felix Sleep and wake (on the source list).
   - `S2.22d` ✖ villain cutscene: the boss intro music already starts with it (S2.22a).
 - `S2.23` ◐ 2026-11-18 🟨 Errand hand-in, spell learn, build place and destroy. (Tier up and improvement play `ACHIEVEMENT` since S1.2.)
   - `S2.23a` ✅ 89295c6 Errand hand-in: Achievement - Trophy 18 (Universal Sound Effects), trimmed, on a new `ERRAND_FINISH` event.
@@ -274,13 +274,11 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Roll: body or cloth tumble (S2.20a). Rejected: dagger swing, GS2 and UI swish.
 - Swim stroke and water entry, also for landing in water from a jump (S2.20b). Rejected: UI2 splash, slowed water footsteps.
 - Eating or munching, for feeding animals (S2.21d, optional: the voice plays for now).
-- Milking into a pail (S2.21e). Rejected: Pour Liquid 1-3.
 - Learning a spell (S2.23b). Rejected: Skill 1, Spell Buff 3 and 4, Buff Spell 3.
 - Wing flaps for grouse, villain and dragon flight (S2.25d).
 - Tavern crowd: lively, fun, laughter (S2.30b). Rejected: Crowd Ambience 1-20 (mild talking).
 - Landing thud on a jump (S2.39b). Rejected: GS2 Fall 1-2, Dirt Footstep 1, jute fall.
 - Rake or soil scrape for sowing (S2.39b). Rejected: Dirt Footstep 4, 5, 7, Grass Footstep 1-2.
-- Lying down in and getting up from bed: blanket or bedding rustle (S2.22c). Rejected: Equip Armour 1 and 3.
 - Windmill sails turning: wooden creak and whoosh (S2.24e). Rejected: Moving Wheel 1, Mechanism Moving 3.
 
 ---
