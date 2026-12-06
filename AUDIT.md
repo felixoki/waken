@@ -169,7 +169,7 @@ Entities that borrow another's sound:
   - `S2.17e` ✅ e0929b1 bite used the sword `SLASH`; it is a fiery spike area, so now three variants of rippling earth spikes (Earth Spell Impact 1, 2, 4, 5 cuts, pitch falling) over Fire Spell Impact 1 and 4 (lentikula, CC0). `fire_wave.ogg` removed.
   - `S2.17f` ✅ a5c71ce meteor shower cast used the sword `SLASH`; now no cast sound, each meteor's own `METEOR` carries it.
 - `S2.18` ◐ 2026-11-08 World:
-  - `S2.18a` ☐ weather thunder uses the spell `LIGHTNING_STRIKE`
+  - `S2.18a` ✅ 4aa21ec weather thunder used the spell `LIGHTNING_STRIKE` slowed down; now `THUNDER`, four claps (Universal Sound Effects Rain & Thunder, Nature Ambient Pack Heavy Thunderstorm), pitched 1.0 near to 0.85 far
   - `S2.18b` ✅ ea49c19 hooking a fish played the watering-can pour; now `FISHING_HOOK` (Fishing SFX Pack Bobber Lands in Water 1-2) at the bobber, heard by remote players too
   - `S2.18c` ☐ eating plays DRINK
   - `S2.18d` ✅ 02c254c every transition played DOOR; doors keep it, the portal plays Spell Water 1 (`PORTAL`), cave, dungeon and temple entrances and the cave exit play stone steps with an echo (`STONE_STEPS`), ladders, the cloud ladder and the dream well play a wood climb (`CLIMB`), via `TransitionConfig.sound`. Server-started transitions (party entry, run end, wipe) keep DOOR
