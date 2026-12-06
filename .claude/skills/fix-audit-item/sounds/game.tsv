@@ -303,3 +303,7 @@ spells/sunder.ogg	spells	ogg	vorbis	4.71	2	48000	-6.5	-26.3	1790796051
 water/lake.ogg	water	ogg	opus	30.01	1	48000	-4.7	-28.1	1794172964
 water/river.ogg	water	ogg	opus	30.01	1	48000	-1.9	-23.0	1794172963
 water/waterfall.ogg	water	ogg	opus	30.01	1	48000	-6.1	-19.9	1794172963
+weather/thunder1.ogg	weather	ogg	opus	5.51	1	48000	-1.6	-14.9	1796585238
+weather/thunder2.ogg	weather	ogg	opus	4.51	1	48000	-1.9	-15.0	1796585238
+weather/thunder3.ogg	weather	ogg	opus	5.51	1	48000	-1.5	-14.3	1796585238
+weather/thunder4.ogg	weather	ogg	opus	6.51	1	48000	-2.2	-19.7	1796585238

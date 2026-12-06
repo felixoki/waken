@@ -379,6 +379,11 @@ export const sounds = {
       volume: 0.7,
       folder: "spells",
     },
+    [SoundName.THUNDER]: {
+      volume: 0.4,
+      folder: "weather",
+      variants: ["thunder1", "thunder2", "thunder3", "thunder4"],
+    },
     [SoundName.METEOR]: {
       volume: 0.4,
       folder: "spells",

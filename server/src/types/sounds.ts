@@ -29,6 +29,7 @@ export enum SoundName {
   HURT_SHADOWS = "hurt_shadows",
   FIZZLE = "fizzle",
   LIGHTNING_STRIKE = "lightning_strike",
+  THUNDER = "thunder",
   METEOR = "meteor",
   SHIELD = "shield",
   BEAR_IDLE = "bear_idle",

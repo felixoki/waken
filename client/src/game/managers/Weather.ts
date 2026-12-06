@@ -458,7 +458,7 @@ export class WeatherManager {
 
   private _thunder(distance: number, closeness: number): void {
     this.scene.time.delayedCall(distance * STRIKE_THUNDER_DELAY, () => {
-      this.scene.managers.sound.play.sfx(SoundName.LIGHTNING_STRIKE, {
+      this.scene.managers.sound.play.sfx(SoundName.THUNDER, {
         volume: STRIKE_THUNDER_VOLUME * (0.25 + closeness * 0.75),
         rate:
           STRIKE_THUNDER_RATE_FAR +
