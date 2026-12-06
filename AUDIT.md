@@ -268,7 +268,7 @@ Assets:
 - `S2.40` ✖ randomised seek and detune since S2.7 hide the short loop ⬜ `fire.ogg` is a 3.4 s loop.
 - `S2.43` ✅ 0953fc7 ⬜ Felix: remove the Sleepwander enter and exit chimes again (`DREAM_ENTER`, `DREAM_EXIT` from S2.22b).
 - `S2.44` ✅ 07110c6 ⬜ Felix: PICKUP should play only on a manual pickup, not when loot (kills, felling, fishing) flies to the player by itself.
-- `S2.41` ☐ ⬜ Orphans: `footsteps/stepwater0-7.wav` (1.5 MB). Mixed formats; positional SFX should be mono (stepgrass, mine, rustle, cow and duck idles are mono since S2.36; meteor, shield, absorb life, cast and chop since S2.38).
+- `S2.41` ✅ 4eb2212 ⬜ Orphans: `footsteps/stepwater0-7.wav` (1.5 MB). Mixed formats; positional SFX should be mono (stepgrass, mine, rustle, cow and duck idles are mono since S2.36; meteor, shield, absorb life, cast and chop since S2.38).
 
 Sounds to source (the library has no fit; find a pack at the end):
 - Roll: body or cloth tumble (S2.20a). Rejected: dagger swing, GS2 and UI swish.
