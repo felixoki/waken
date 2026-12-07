@@ -90,7 +90,13 @@ import {
   type WaterPalette,
 } from "@server/globals";
 import type { MeadowBlend } from "./meadow";
-import { BehaviorName, ComponentName, EntityName, PipelineName } from "@server/types";
+import {
+  BehaviorName,
+  ComponentName,
+  EntityName,
+  PipelineName,
+  SoundName,
+} from "@server/types";
 import type { BehaviorQueue } from "../components/BehaviorQueue";
 import { configs } from "@server/configs";
 import type { Scene } from "../scenes/Scene";
@@ -775,6 +781,7 @@ export const water = {
     delta: number,
   ) => {
     let wading = state.sinks.get(entity.id);
+    const fresh = !wading;
 
     if (!wading) {
       wading = {
@@ -799,9 +806,15 @@ export const water = {
       wading.feet =
         (body.bottom - (entity.y - entity.displayOriginY * scale)) / scale;
 
+    const was = wading.swimming;
     wading.swimming = wading.swimming
       ? distance > SWIM_EXIT
       : distance >= SWIM_DEPTH;
+
+    if (wading.swimming && !was && !fresh && entity.z <= 0)
+      (entity.scene as Scene).managers.sound.play.sfx(SoundName.SPLASH_LAND, {
+        position: { x: body.center.x, y: body.bottom },
+      });
 
     const shallow = Math.min(SINK_MAX, Math.round(wading.feet * SINK_RATIO));
     const deep = Math.max(shallow, Math.round(wading.feet * SWIM_RATIO));
