@@ -246,6 +246,11 @@ export const sounds = {
       volume: 0.2,
       folder: "footsteps",
     },
+    [SoundName.SPLASH_LAND]: {
+      volume: 0.45,
+      folder: "footsteps",
+      variants: ["splash_land1", "splash_land2"],
+    },
     [SoundName.GOBLIN_IDLE]: {
       volume: 0.7,
       folder: "creatures",

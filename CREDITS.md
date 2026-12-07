@@ -39,6 +39,15 @@ Source: unconfirmed, believed OpenGameArt. License: unconfirmed. Confirm before 
 | `client/public/assets/sounds/animals/rat_idle2.ogg` | `qubodupSqueakyRatDeath.ogg` | −11 dB, re-encoded as Opus |
 | `client/public/assets/sounds/animals/rat_slash.ogg` | `qubodupSqueakyRatAttack.ogg` | −11 dB, re-encoded as Opus |
 
+**Water splashes** by Michel Baradari, submitted by qubodup.
+Source: https://opengameart.org/content/water-splashes
+License: unconfirmed (the page blocks automated reading). Confirm before release.
+
+| File in game | Original | Changes |
+|---|---|---|
+| `client/public/assets/sounds/footsteps/splash_land1.ogg` | `splash1.wav` | +2.5 dB, re-encoded as Opus |
+| `client/public/assets/sounds/footsteps/splash_land2.ogg` | `splash2.wav` | Re-encoded as Opus |
+
 **RPG sounds** (library folder `jute-dh-rpgsounds`), author and source unconfirmed.
 License: unconfirmed; the pack has no licence file. Confirm before release.
 

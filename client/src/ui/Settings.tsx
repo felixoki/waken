@@ -144,6 +144,11 @@ const credits = [
         source: "Squeaky rat sounds",
       },
       {
+        name: "Michel Baradari",
+        source: "Water splashes",
+        href: "https://opengameart.org/content/water-splashes",
+      },
+      {
         name: "CelesteVidal",
         source: "freesound.org, freesound_community from Pixabay",
         href: "https://freesound.org/people/CelesteVidal/sounds/501064/",

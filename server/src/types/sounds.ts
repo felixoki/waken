@@ -8,6 +8,7 @@ export enum SoundName {
   DISSOLVE = "dissolve",
   JUMP = "jump",
   LAND = "land",
+  SPLASH_LAND = "splash_land",
   GOBLIN_IDLE = "goblin_idle",
   GOBLIN_SLASH = "goblin_slash",
   ORC_IDLE = "orc_idle",

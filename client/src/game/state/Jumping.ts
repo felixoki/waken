@@ -3,7 +3,11 @@ import { State } from "./State";
 import { Entity } from "../Entity";
 import { AnimationComponent } from "../components/Animation";
 import { handlers } from "../handlers";
-import { DURATION_JUMPING, HEIGHT_JUMPING } from "@server/globals";
+import {
+  DURATION_JUMPING,
+  HEIGHT_JUMPING,
+  SINK_START,
+} from "@server/globals";
 import { configs } from "@server/configs";
 
 export class Jumping implements State {
@@ -68,9 +72,10 @@ export class Jumping implements State {
     });
 
     this.timer = entity.scene.time.delayedCall(DURATION_JUMPING, () => {
-      entity.scene.managers.sound.play.sfx(SoundName.LAND, {
-        position: { x: entity.x, y: entity.y },
-      });
+      entity.scene.managers.sound.play.sfx(
+        this._wet(entity) ? SoundName.SPLASH_LAND : SoundName.LAND,
+        { position: { x: entity.x, y: entity.y } },
+      );
       this.exit(entity);
     });
   }
@@ -101,5 +106,18 @@ export class Jumping implements State {
 
     const reset = entity.states?.get(StateName.IDLE);
     if (reset) reset.enter(entity);
+  }
+
+  private _wet(entity: Entity): boolean {
+    const state = entity.scene.water;
+    const body = entity.body as Phaser.Physics.Arcade.Body | null;
+    if (!state || !body) return false;
+
+    const x = body.center.x;
+    const y = body.bottom;
+    return (
+      handlers.water.at(state, x, y) > 0 &&
+      handlers.water.smooth(state, x, y) > SINK_START
+    );
   }
 }
