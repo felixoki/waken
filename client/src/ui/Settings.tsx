@@ -145,7 +145,7 @@ const credits = [
       },
       {
         name: "Michel Baradari",
-        source: "Water splashes",
+        source: "Water splashes, free with credit",
         href: "https://opengameart.org/content/water-splashes",
       },
       {

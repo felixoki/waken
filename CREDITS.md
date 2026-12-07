@@ -41,7 +41,7 @@ Source: unconfirmed, believed OpenGameArt. License: unconfirmed. Confirm before 
 
 **Water splashes** by Michel Baradari, submitted by qubodup.
 Source: https://opengameart.org/content/water-splashes
-License: none stated on the page, only the author's name. Ask the author or replace before release.
+License: free to use with credit to the sound designer, in Michel's words on the Cube forum (27.07.2009): "The sounds are free to use. If you want to use it for another project, just refer to the sounddesigner (me)." http://cubeengine.com/forum.php4?action=display_thread&thread_id=2164
 
 | File in game | Original | Changes |
 |---|---|---|
