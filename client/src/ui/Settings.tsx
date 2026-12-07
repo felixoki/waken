@@ -141,7 +141,8 @@ const credits = [
       },
       {
         name: "qubodup",
-        source: "Squeaky rat sounds",
+        source: "Squeaky rat, CC0",
+        href: "https://opengameart.org/content/squeaky-rat",
       },
       {
         name: "Michel Baradari",

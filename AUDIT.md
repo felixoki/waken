@@ -140,7 +140,7 @@ Entities with no voice at all:
   - `S2.11a` ✅ 4d54c81 Sheep: Animals pack `sheep_1-2` (`SHEEP_IDLE`, replaces the goat bleat); lamb plays it at rate 1.3.
   - `S2.11b` ✅ 4d54c81 Gosling plays `GOOSE_IDLE` at 1.4, chick plays `CHICKEN_IDLE` at 1.6.
   - `S2.11c` ✅ 4d54c81 Heron: the goose pitched to 0.75, baked into `HERON_IDLE` (3 variants) and a louder `HERON_SLASH`.
-  - `S2.11d` ✅ 4d54c81 Rat: qubodup's squeaky rat (pain and death as `RAT_IDLE`, attack as `RAT_SLASH`), −11 dB. Source and licence unconfirmed (CREDITS.md).
+  - `S2.11d` ✅ 4d54c81 Rat: qubodup's squeaky rat (pain and death as `RAT_IDLE`, attack as `RAT_SLASH`), −11 dB. OpenGameArt, CC0.
   - `S2.11e` ✖ fox and hare stay silent (Felix).
 - `S2.12` ✖ closed by Felix Creatures: bloodgeist1, apprentice, mage, blade, hexgeist, golem, zombie1–3, hog witch.
 - `S2.13` ✖ moved to the DEVLOG backlog **Bosses: Villain and Dragon have no voice, roar or idle.**
