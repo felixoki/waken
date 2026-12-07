@@ -41,7 +41,7 @@ Source: unconfirmed, believed OpenGameArt. License: unconfirmed. Confirm before 
 
 **Water splashes** by Michel Baradari, submitted by qubodup.
 Source: https://opengameart.org/content/water-splashes
-License: unconfirmed (the page blocks automated reading). Confirm before release.
+License: none stated on the page, only the author's name. Ask the author or replace before release.
 
 | File in game | Original | Changes |
 |---|---|---|
