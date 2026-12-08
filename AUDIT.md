@@ -262,7 +262,7 @@ Assets:
   - collect, door, drink, equip, grab
   - bear, orc and wanderer idles; bear, boar and wolf slash
   - `S2.39a` ✖ the pop is a signature sound with no match in the library; the random ±5% rate already varies it. Pickup.
-  - `S2.39b` ✅ fa4f1e7 Land, sow, water. Watering has a second variant (Pour Liquid 1); land and sow have no fit in the library and are listed under "Sounds to source".
+  - `S2.39b` ✅ fa4f1e7 Land, sow, water. Watering has a second variant (Pour Liquid 1); Land plays two soft footfalls since 5fb4a23 (Kenney's 50 RPG sound effects, CC0, 3 pairings). Sow has no fit in the library and is listed under "Sounds to source".
   - `S2.39c` ✖ fine without variants for now; the random ±5% rate varies them. Collect, drink, equip, grab, door.
   - `S2.39d` ✖ variants are for the future. Fishing cast and splash.
   - `S2.39e` ✖ variants are for the future. Bear, orc and wanderer idles; bear, boar and wolf slash.
@@ -274,7 +274,6 @@ Assets:
 Sounds to source (the library has no fit; find a pack at the end):
 - Eating or munching, for feeding animals (S2.21d, optional: the voice plays for now).
 - Wing flaps for villain and dragon flight (S2.25d). Large wings flap fits the grouse; it may do for these too.
-- Landing thud on a jump (S2.39b). Rejected: GS2 Fall 1-2, Dirt Footstep 1, jute fall.
 - Rake or soil scrape for sowing (S2.39b). Rejected: Dirt Footstep 4, 5, 7, Grass Footstep 1-2.
 
 ---
