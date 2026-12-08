@@ -1254,7 +1254,8 @@ export class MainScene extends Phaser.Scene {
 
       if (
         notice.kind === NoticeKind.TIER ||
-        notice.kind === NoticeKind.IMPROVEMENT
+        notice.kind === NoticeKind.IMPROVEMENT ||
+        notice.kind === NoticeKind.SPELL
       )
         this.managers.sound.play.sfx(SoundName.ACHIEVEMENT, { rate: 1 });
     });
