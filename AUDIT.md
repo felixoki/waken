@@ -182,7 +182,7 @@ Silent actions:
   - `S2.19b` ✖ players wake up, they don't die; no sound on going down (the Player Death sting was removed in 3530151).
   - `S2.19c` ✖ the revived player needs no sound of their own; the Revive spell sound covers it.
 - `S2.20` ☐ 🟨 Roll; swim strokes and water entry, including landing in water from a jump; falling into a hole; a missed fish.
-  - `S2.20a` ☐ Roll. Candidates so far rejected (dagger swing, GS2 and UI swish).
+  - `S2.20a` ✅ 3904d5d Roll plays Kenney's cloth3 (`ROLL`, 50 RPG sound effects, CC0). Rejected before: dagger swing, GS2 and UI swish.
   - `S2.20b` ✅ 347ea12 Landing in water from a jump plays a splash instead of `LAND` (`SPLASH_LAND`, Michel Baradari's water splashes, 2 variants). Swim strokes and water entry split into S2.20e.
   - `S2.20c` ✅ 9b4e6e0 Falling into a hole plays a wind gust (`FALL`, Magic and Spells 2 `Spell_Wind_1`, trimmed).
   - `S2.20d` ✅ 9b4e6e0 An escaped fish plays Line Break (`FISHING_ESCAPE`); a missed bite plays a plop (`FISHING_MISS`). Clicking before a bite stays silent.
@@ -272,7 +272,6 @@ Assets:
 - `S2.41` ✅ 4eb2212 ⬜ Orphans: `footsteps/stepwater0-7.wav` (1.5 MB). Mixed formats; positional SFX should be mono (stepgrass, mine, rustle, cow and duck idles are mono since S2.36; meteor, shield, absorb life, cast and chop since S2.38).
 
 Sounds to source (the library has no fit; find a pack at the end):
-- Roll: body or cloth tumble (S2.20a). Rejected: dagger swing, GS2 and UI swish.
 - Eating or munching, for feeding animals (S2.21d, optional: the voice plays for now).
 - Wing flaps for villain and dragon flight (S2.25d). Large wings flap fits the grouse; it may do for these too.
 - Landing thud on a jump (S2.39b). Rejected: GS2 Fall 1-2, Dirt Footstep 1, jute fall.
