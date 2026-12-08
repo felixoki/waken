@@ -200,9 +200,9 @@ Silent actions:
   - `S2.22b` ✅ 3d03549 Sleepwander enter and exit: Magical Chime 2 and 1 (Brewing and Alchemy). `DREAM_ENTER` plays on arriving from a normal map; `DREAM_EXIT` replaces `DOOR` when leaving an instanced map, and the Lose jingle stops it on a wipe. Both chimes removed again in S2.43; transitions play `DOOR`.
   - `S2.22c` ✖ closed by Felix Sleep and wake (on the source list).
   - `S2.22d` ✖ villain cutscene: the boss intro music already starts with it (S2.22a).
-- `S2.23` ◐ 2026-11-18 🟨 Errand hand-in, spell learn, build place and destroy. (Tier up and improvement play `ACHIEVEMENT` since S1.2.)
+- `S2.23` ✅ b966dd1 🟨 Errand hand-in, spell learn, build place and destroy. (Tier up and improvement play `ACHIEVEMENT` since S1.2.)
   - `S2.23a` ✅ 89295c6 Errand hand-in: Achievement - Trophy 18 (Universal Sound Effects), trimmed, on a new `ERRAND_FINISH` event.
-  - `S2.23b` ☐ Spell learn. Rejected: Skill 1, Spell Buff 3 and 4, Buff Spell 3 (on the source list).
+  - `S2.23b` ✅ b966dd1 Spell learn plays `ACHIEVEMENT`, like tier up and improvement.
   - `S2.23c` ✅ b8d0676 Build place: wood_slam_01 from `100-CC0-wood-metal-SFX`. That pack has no licence file and isn't credited yet: confirm its author and source (believed rubberduck's "100 CC0 metal and wood SFX" on OpenGameArt).
   - `S2.23d` ✅ 89295c6 Build destroy reuses `WOOD_BREAK`.
 - `S2.24` ◐ 2026-11-08 🟨 Chest open and close; lever, door and temple door; spike trap; forge and mill working loop.
@@ -274,7 +274,6 @@ Assets:
 Sounds to source (the library has no fit; find a pack at the end):
 - Roll: body or cloth tumble (S2.20a). Rejected: dagger swing, GS2 and UI swish.
 - Eating or munching, for feeding animals (S2.21d, optional: the voice plays for now).
-- Learning a spell (S2.23b). Rejected: Skill 1, Spell Buff 3 and 4, Buff Spell 3.
 - Wing flaps for villain and dragon flight (S2.25d). Large wings flap fits the grouse; it may do for these too.
 - Landing thud on a jump (S2.39b). Rejected: GS2 Fall 1-2, Dirt Footstep 1, jute fall.
 - Rake or soil scrape for sowing (S2.39b). Rejected: Dirt Footstep 4, 5, 7, Grass Footstep 1-2.
