@@ -251,6 +251,11 @@ export const sounds = {
       folder: "footsteps",
       variants: ["splash_land1", "splash_land2"],
     },
+    [SoundName.SWIM_STROKE]: {
+      volume: 0.2,
+      folder: "footsteps",
+      variants: ["swim_stroke1", "swim_stroke2", "swim_stroke3"],
+    },
     [SoundName.GOBLIN_IDLE]: {
       volume: 0.7,
       folder: "creatures",

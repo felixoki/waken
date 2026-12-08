@@ -236,11 +236,16 @@ export class Player extends Entity {
       this.stepAccumulator -= FOOTSTEP_DISTANCE;
 
       const wading = this.scene.water?.sinks.get(this.id);
-      if (wading?.swimming) return;
-
       const position = this.isControllable
         ? undefined
         : { x: this.x, y: this.y };
+
+      if (wading?.swimming) {
+        this.scene.managers.sound.play.sfx(SoundName.SWIM_STROKE, {
+          position,
+        });
+        return;
+      }
 
       if (wading && wading.depth > WADE_STEP_DEPTH) {
         this.scene.managers.sound.play.sfx(SoundName.FOOTSTEP_WATER, {

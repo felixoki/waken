@@ -186,7 +186,7 @@ Silent actions:
   - `S2.20b` ✅ 347ea12 Landing in water from a jump plays a splash instead of `LAND` (`SPLASH_LAND`, Michel Baradari's water splashes, 2 variants). Swim strokes and water entry split into S2.20e.
   - `S2.20c` ✅ 9b4e6e0 Falling into a hole plays a wind gust (`FALL`, Magic and Spells 2 `Spell_Wind_1`, trimmed).
   - `S2.20d` ✅ 9b4e6e0 An escaped fish plays Line Break (`FISHING_ESCAPE`); a missed bite plays a plop (`FISHING_MISS`). Clicking before a bite stays silent.
-  - `S2.20e` ☐ Swim strokes. Candidates so far rejected (UI2 splash, slowed water footsteps). Walking into swimming depth plays the S2.20b splash since 1feb38a.
+  - `S2.20e` ✅ ac8ce91 Swim strokes: the swirl tail of both water-landing splashes, hit cut off, lowpassed at 1.8 kHz (3 variants, `SWIM_STROKE`), one per footstep distance while swimming, 10 dB under the entry splash. Walking into swimming depth plays the S2.20b splash since 1feb38a.
 - `S2.21` ◐ 2026-11-18 🟨 Pacify, resist, capture, feed, milk, lay, butcher.
   - `S2.21a` ✅ feb8d71 Pacify: Healing Spell Impact 15 (lentikula, CC0), trimmed.
   - `S2.21b` ✅ 6f17e15 Resist: the animal's own voice, 15% faster.
@@ -273,7 +273,6 @@ Assets:
 
 Sounds to source (the library has no fit; find a pack at the end):
 - Roll: body or cloth tumble (S2.20a). Rejected: dagger swing, GS2 and UI swish.
-- Swim stroke (S2.20e). Rejected: UI2 splash, slowed water footsteps.
 - Eating or munching, for feeding animals (S2.21d, optional: the voice plays for now).
 - Learning a spell (S2.23b). Rejected: Skill 1, Spell Buff 3 and 4, Buff Spell 3.
 - Wing flaps for grouse, villain and dragon flight (S2.25d).
