@@ -1,5 +1,6 @@
 import {
   ComponentName,
+  SoundName,
   StateName,
   Trigger,
   TriggerName,
@@ -32,6 +33,9 @@ export class Rolling implements State {
 
     handlers.combat.recover(entity);
     handlers.move.getVelocity(entity, SPEED_ROLLING * entity.speed);
+    entity.scene.managers.sound.play.sfx(SoundName.ROLL, {
+      position: { x: entity.x, y: entity.y },
+    });
 
     this.timer = entity.scene.time.delayedCall(DURATION_ROLLING, () => {
       this.exit(entity);

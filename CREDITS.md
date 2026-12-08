@@ -110,6 +110,14 @@ License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
 Source: https://kenney.nl/assets/rpg-audio
 License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
 
+**50 RPG sound effects** by Kenney.
+Source: https://opengameart.org/content/50-rpg-sound-effects
+License: CC0 1.0 (license.txt in the download)
+
+| File in game | Original | Changes |
+|---|---|---|
+| `client/public/assets/sounds/misc/roll.ogg` | `cloth3.ogg` | Mixed to mono, level-matched, re-encoded as Opus |
+
 **Bee** by ViBo Projects (imadeit on OpenGameArt, https://vibo-projects.itch.io/).
 Source: https://opengameart.org/users/imadeit
 License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/ (the licence file shipped with the download)

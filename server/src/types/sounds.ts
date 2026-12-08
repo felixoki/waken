@@ -100,6 +100,7 @@ export enum SoundName {
   THROW = "throw",
   ROCK_IMPACT = "rock_impact",
   DASH = "dash",
+  ROLL = "roll",
   GROUSE_FLIGHT = "grouse_flight",
   MINE = "mine",
   WOOD_BREAK = "wood_break",
