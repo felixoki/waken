@@ -13,6 +13,8 @@ Severity: 🟥 blocker · 🟧 high · 🟨 medium · ⬜ low. ✔ = I verified 
 
 Status: ☐ open · ◐ claimed (date) · ✅ done (commit) · ✖ won't fix (reason). Work items with the `fix-audit-item` skill. IDs are permanent: never renumber.
 
+Finished on 8.12.2026: every finding is done or closed. Follow-ups go to the DEVLOG backlog.
+
 ---
 
 ## 0. Fix first
@@ -90,9 +92,9 @@ Panels and input:
 Dialogue and party:
 - `S1.32` ✖ click-only by design: numbered replies and Enter felt wrong 🟨 Dialogue is mouse-only: no number keys or Enter. Esc closes it since S1.25 (`Dialogue.tsx:110`).
 - `S1.33` ✅ 2e5bc23 ⬜ A choice with no `next` and no END keeps the panel open (`Dialogue.tsx:46`). Add a verifier rule.
-- `S1.34` ◐ 2026-11-14 🟨 The party list shows UUID prefixes because there are no display names. Start is disabled with no reason given, and there's no ready indicator (`Party.tsx:45,132`).
+- `S1.34` ✅ e160838 🟨 The party list shows UUID prefixes because there are no display names. Start is disabled with no reason given, and there's no ready indicator (`Party.tsx:45,132`).
   - `S1.34a` ✅ e160838 Ready dot per member and a reason under a disabled Start.
-  - `S1.34b` ☐ Display names instead of UUID prefixes (party list, lobby list, join and leave toasts). Names come later.
+  - `S1.34b` ✖ moved to the DEVLOG backlog (Felix) Display names instead of UUID prefixes (party list, lobby list, join and leave toasts). Names come later.
 
 Settings, menus and connection:
 - `S1.35` ✖ the game is always 1280×720 by design 🟧 The window is fixed 1280×720 with `resizable:false`. No fullscreen and no saved size (`app/main.ts:9`).
@@ -187,7 +189,7 @@ Silent actions:
   - `S2.20c` ✅ 9b4e6e0 Falling into a hole plays a wind gust (`FALL`, Magic and Spells 2 `Spell_Wind_1`, trimmed).
   - `S2.20d` ✅ 9b4e6e0 An escaped fish plays Line Break (`FISHING_ESCAPE`); a missed bite plays a plop (`FISHING_MISS`). Clicking before a bite stays silent.
   - `S2.20e` ✅ 72d2157 Swim strokes: the swirl tail of both water-landing splashes, hit cut off, lowpassed at 1.8 kHz (3 variants, `SWIM_STROKE`), one per footstep distance while swimming, 10 dB under the entry splash. Walking into swimming depth plays the S2.20b splash since 1feb38a.
-- `S2.21` ◐ 2026-11-18 🟨 Pacify, resist, capture, feed, milk, lay, butcher.
+- `S2.21` ✅ 6f17e15 🟨 Pacify, resist, capture, feed, milk, lay, butcher.
   - `S2.21a` ✅ feb8d71 Pacify: Healing Spell Impact 15 (lentikula, CC0), trimmed.
   - `S2.21b` ✅ 6f17e15 Resist: the animal's own voice, 15% faster.
   - `S2.21c` ✅ feb8d71 Capture reuses `CATCH_SOUL` as the creature shrinks into the Soulstone.
@@ -195,7 +197,7 @@ Silent actions:
   - `S2.21e` ✖ closed by Felix Milk. Rejected: Pour Liquid 1-3 (on the source list).
   - `S2.21f` ✅ 6f17e15 Lay: the animal's own voice (the chicken clucks).
   - `S2.21g` ✅ feb8d71 Butcher: Kenney knife slice, played as the knife is used.
-- `S2.22` ◐ 2026-11-09 🟨 Sleep, wake, Sleepwander enter and exit, villain cutscene. No boss music.
+- `S2.22` ✅ 3d03549 🟨 Sleep, wake, Sleepwander enter and exit, villain cutscene. No boss music.
   - `S2.22a` ✅ f952ed7 Boss music: Woodland Music boss theme, intro loops through the conversation, main loop from the fight, outro after the kill.
   - `S2.22b` ✅ 3d03549 Sleepwander enter and exit: Magical Chime 2 and 1 (Brewing and Alchemy). `DREAM_ENTER` plays on arriving from a normal map; `DREAM_EXIT` replaces `DOOR` when leaving an instanced map, and the Lose jingle stops it on a wipe. Both chimes removed again in S2.43; transitions play `DOOR`.
   - `S2.22c` ✖ closed by Felix Sleep and wake (on the source list).
@@ -205,17 +207,17 @@ Silent actions:
   - `S2.23b` ✅ b966dd1 Spell learn plays `ACHIEVEMENT`, like tier up and improvement.
   - `S2.23c` ✅ b8d0676 Build place: wood_slam_01 from `100-CC0-wood-metal-SFX`. That pack has no licence file and isn't credited yet: confirm its author and source (believed rubberduck's "100 CC0 metal and wood SFX" on OpenGameArt).
   - `S2.23d` ✅ 89295c6 Build destroy reuses `WOOD_BREAK`.
-- `S2.24` ◐ 2026-11-08 🟨 Chest open and close; lever, door and temple door; spike trap; forge and mill working loop.
+- `S2.24` ✅ b90d8a9 🟨 Chest open and close; lever, door and temple door; spike trap; forge and mill working loop.
   - `S2.24a` ✅ f226f4d Spike trap plays one of three Trap variants at its position when tripped (`TrapConfig.sound`).
   - `S2.24b` ✅ 9d0081b Chest plays Treasure Chest Open and Close Drawer 1 at its position (`StorageConfig.sound`). The inventory panel stays silent while a storage with its own sound is open, so Tab still plays the inventory sounds.
   - `S2.24c` ✅ 2359c08 Lever plays Metal Lever Pull Down 3 and Pull Up 2; both portcullis doors play Mechanism Moving 1 (Traps & Mechanisms 1) at their position, the temple door at 0.85× (`SwitchConfig.sound`). Doors loading already open stay silent.
   - `S2.24d` ✅ b90d8a9 Forge loops jute `campfire_2` (licence unconfirmed, see CREDITS.md). The millstone grinds quietly inside the windmill while the hopper runs (`ENTITY_RUN`, `AmbientSoundConfig.running`).
   - `S2.24e` ✖ closed by Felix for now. Windmill sails turning. Rejected: Moving Wheel 1, Mechanism Moving 3.
-- `S2.25` ◐ 2026-11-19 🟨 Mined-out rock crumble (`Main.ts:460` only gates `FELLABLE`). Troll rock and mud throw and impact (`Throwing.ts`). Wanderer and grandmother dash. Grouse, villain and dragon flight.
+- `S2.25` ✅ bc78c4e 🟨 Mined-out rock crumble (`Main.ts:460` only gates `FELLABLE`). Troll rock and mud throw and impact (`Throwing.ts`). Wanderer and grandmother dash. Grouse, villain and dragon flight.
   - `S2.25a` ✅ a90aff6 Mined-out rocks reuse `RUIN_BREAK`.
   - `S2.25b` ✅ a90aff6 Troll throw: Fantasy SFX sword swing at 0.7× (`THROW`); rock and mud both land with CoMiGo's Impact 01 (`ROCK_IMPACT`).
   - `S2.25c` ✅ a90aff6 Wanderer and grandmother dash: Air Spell 2, trimmed (`DASH`).
-  - `S2.25d` ☐ Grouse, villain and dragon flight. Grouse take-off plays a burst of three flaps since 0b2a9a4 (`GROUSE_FLIGHT`, Large wings flap by dave.des, CC0, 1.45×, set as `flight` on the definition). Dragon form plays the same flap slowed to 0.72× since bc78c4e (`DRAGON_FLIGHT`, looked up by skin, cooldown 3.6 s). Villain left; tuned previews in `previews/audit/S2.25d`.
+  - `S2.25d` ✅ bc78c4e Grouse, villain and dragon flight. Grouse take-off plays a burst of three flaps since 0b2a9a4 (`GROUSE_FLIGHT`, Large wings flap by dave.des, CC0, 1.45×, set as `flight` on the definition). Dragon form plays the same flap slowed to 0.72× since bc78c4e (`DRAGON_FLIGHT`, looked up by skin, cooldown 3.6 s). Villain flight closed by Felix; tuned previews in `previews/audit/S2.25d`.
 - `S2.26` ✅ ff13fea ⬜ Harvest, crop mature, wither; hive swarm buzz; item drop; effect apply; miss and crit.
   - `S2.26a` ✅ fb880a5 Harvest plays the pickup pop when the server confirms (`ENTITY_HARVEST` echo).
   - `S2.26b` ✖ crop maturing needs no sound (Felix).
@@ -273,7 +275,6 @@ Assets:
 
 Sounds to source (the library has no fit; find a pack at the end):
 - Eating or munching, for feeding animals (S2.21d, optional: the voice plays for now).
-- Wing flaps for villain flight (S2.25d). Large wings flap fits the grouse and dragon; it may do for the villain too.
 
 ---
 
@@ -603,9 +604,9 @@ Bloat and orphans:
 - `S6.19` ✅ 36984b5 🟧 `maps/water.json` (8.5 MB) is shipped but not in any config.
 - `S6.20` ✅ b68627d 🟧 `sprites/collection/` (4.3 MB of source art) is copied into every build.
 - `S6.21` ✅ 0c0fb86 🟨 `forest_glade.png` and `dungeon_corridor.png` are 4.3 MB each: convert to WebP. `hero_mountains.png` is used only in the README.
-- `S6.22` ☐ ⬜ ~~`mountains_start.mp4` could be re-encoded. ARCO could be woff2.~~ (✖ tiny savings)
+- `S6.22` ✖ ⬜ ~~`mountains_start.mp4` could be re-encoded. ARCO could be woff2.~~ (✖ tiny savings)
   - `S6.22a` ✖ 3.6 KB, still used by the reference `water.tmx` and registered in `tiles.py`. `ledge_waterfalls.png` is only used by `water.tmx`.
-  - `S6.22b` ☐ Art: cave, isles and nether have no loading backdrop and fall back to `forest_glade.webp` (`Loading.tsx:8`). Needs three new paintings in the style of `forest_glade` and `dungeon_corridor`; then one line each in `backdrops`.
+  - `S6.22b` ✖ moved to the DEVLOG backlog (Felix) Art: cave, isles and nether have no loading backdrop and fall back to `forest_glade.webp` (`Loading.tsx:8`). Needs three new paintings in the style of `forest_glade` and `dungeon_corridor`; then one line each in `backdrops`.
 
 Texture performance:
 - `S6.23` ✖ not relevant enough 🟧 298 textures (about 151 MB RGBA) load at boot, one texture per state. Pack them into atlases and load creature and animal pools per biome.
@@ -644,7 +645,7 @@ Electron:
   - `S7.11b` ✅ ccb72c4 Package names: root `waking`, `client`, `server`. Felix names them.
   - `S7.11c` ✅ 83611504 Show version 0.0.1 somewhere, or leave it hidden. Felix decides where.
 - `S7.12` ✖ deferred to the UI pass: the font may change; bundle whichever font ships 🟧 Pixelify Sans loads from Google Fonts: offline it falls back to sans-serif, and it's a GDPR issue. Bundle it.
-- `S7.13` ☐ ⬜ No auto-update and no Steam integration at all. Felix: Steam is the target, done later.
+- `S7.13` ✖ moved to the DEVLOG backlog (Felix) ⬜ No auto-update and no Steam integration at all. Felix: Steam is the target, done later.
 
 Legal and meta:
 - `S7.14` ✅ 6e54f00 🟧 No LICENSE or EULA. No license records for third-party packs: CraftPix, Kenney, JC Sounds CC BY, `tiled/_gc`, "Aligned Games". `CREDITS.md` exists since S1.2 and lists the Little Robot Sound Factory library (CC BY 3.0), the ElvGames break sounds and the JC Sounds Nature Ambient Pack and Woodland Music Pack (CC BY 4.0); the rest of the shipped sounds and all art are still unrecorded. Get a written rights transfer for the Fiverr art.
