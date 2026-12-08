@@ -215,7 +215,7 @@ Silent actions:
   - `S2.25a` ✅ a90aff6 Mined-out rocks reuse `RUIN_BREAK`.
   - `S2.25b` ✅ a90aff6 Troll throw: Fantasy SFX sword swing at 0.7× (`THROW`); rock and mud both land with CoMiGo's Impact 01 (`ROCK_IMPACT`).
   - `S2.25c` ✅ a90aff6 Wanderer and grandmother dash: Air Spell 2, trimmed (`DASH`).
-  - `S2.25d` ☐ Grouse, villain and dragon flight. Grouse take-off plays a burst of three flaps since 0b2a9a4 (`GROUSE_FLIGHT`, Large wings flap by dave.des, CC0, 1.45×, set as `flight` on the definition). Villain and dragon left; tuned previews in `previews/audit/S2.25d`.
+  - `S2.25d` ☐ Grouse, villain and dragon flight. Grouse take-off plays a burst of three flaps since 0b2a9a4 (`GROUSE_FLIGHT`, Large wings flap by dave.des, CC0, 1.45×, set as `flight` on the definition). Dragon form plays the same flap slowed to 0.72× since bc78c4e (`DRAGON_FLIGHT`, looked up by skin, cooldown 3.6 s). Villain left; tuned previews in `previews/audit/S2.25d`.
 - `S2.26` ✅ ff13fea ⬜ Harvest, crop mature, wither; hive swarm buzz; item drop; effect apply; miss and crit.
   - `S2.26a` ✅ fb880a5 Harvest plays the pickup pop when the server confirms (`ENTITY_HARVEST` echo).
   - `S2.26b` ✖ crop maturing needs no sound (Felix).
@@ -273,7 +273,7 @@ Assets:
 
 Sounds to source (the library has no fit; find a pack at the end):
 - Eating or munching, for feeding animals (S2.21d, optional: the voice plays for now).
-- Wing flaps for villain and dragon flight (S2.25d). Large wings flap fits the grouse; it may do for these too.
+- Wing flaps for villain flight (S2.25d). Large wings flap fits the grouse and dragon; it may do for the villain too.
 
 ---
 
@@ -647,12 +647,12 @@ Electron:
 - `S7.13` ☐ ⬜ No auto-update and no Steam integration at all. Felix: Steam is the target, done later.
 
 Legal and meta:
-- `S7.14` ◐ 2026-11-11 🟧 No LICENSE or EULA. No license records for third-party packs: CraftPix, Kenney, JC Sounds CC BY, `tiled/_gc`, "Aligned Games". `CREDITS.md` exists since S1.2 and lists the Little Robot Sound Factory library (CC BY 3.0), the ElvGames break sounds and the JC Sounds Nature Ambient Pack and Woodland Music Pack (CC BY 4.0); the rest of the shipped sounds and all art are still unrecorded. Get a written rights transfer for the Fiverr art.
+- `S7.14` ✅ 6e54f00 🟧 No LICENSE or EULA. No license records for third-party packs: CraftPix, Kenney, JC Sounds CC BY, `tiled/_gc`, "Aligned Games". `CREDITS.md` exists since S1.2 and lists the Little Robot Sound Factory library (CC BY 3.0), the ElvGames break sounds and the JC Sounds Nature Ambient Pack and Woodland Music Pack (CC BY 4.0); the rest of the shipped sounds and all art are still unrecorded. Get a written rights transfer for the Fiverr art.
   - `S7.14a` ✖ not needed: crediting each author is enough, no per-file provenance. Sound provenance: every shipped sound traced to pack, original and changes in CREDITS.md.
   - `S7.14b` ✖ not needed: CraftPix and Ngan Nguyen are credited, no per-sheet mapping. Art records: CraftPix packs mapped to shipped sheets and tilesets, Fiverr art, `tiled/_gc`, the dragon.
   - `S7.14c` ✅ d37a172 Check that each credited pack's licence allows commercial use in a game, and that the attribution wording matches what it asks for. Gravity Sound added in 841be9c.
   - `S7.14d` ✅ 6e54f00 LICENSE (proprietary, third-party excluded) and EULA decision.
-  - `S7.14e` ☐ Written rights transfer for the Fiverr art.
+  - `S7.14e` ✖ not needed: Fiverr's terms already transfer the rights (Felix). Written rights transfer for the Fiverr art.
 - `S7.15` ✖ privacy policy deferred to Steam prep; the font is bundled since fab69fc 🟨 No privacy policy. Stored: the client-generated player UUID and saves; no IPs are logged by our code, only possibly by the future host. ~~Bundle Pixelify Sans instead of loading it from Google Fonts (`client/index.html:8`), which sends every player's IP to Google.~~
 
 Tooling and repo:
