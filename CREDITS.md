@@ -48,6 +48,17 @@ License: free to use with credit to the sound designer, in Michel's words on the
 |---|---|---|
 | `client/public/assets/sounds/footsteps/splash_land1.ogg` | `splash1.wav` | +2.5 dB, re-encoded as Opus |
 | `client/public/assets/sounds/footsteps/splash_land2.ogg` | `splash2.wav` | Re-encoded as Opus |
+| `client/public/assets/sounds/footsteps/swim_stroke1.ogg` | `splash1.wav` | Tail only (0.2–0.6 s), lowpass 1.8 kHz, re-encoded as Opus |
+| `client/public/assets/sounds/footsteps/swim_stroke2.ogg` | `splash2.wav` | Tail only (0.3–0.7 s), lowpass 1.8 kHz, re-encoded as Opus |
+| `client/public/assets/sounds/footsteps/swim_stroke3.ogg` | `splash2.wav` | Tail only (0.7–1.1 s), lowpass 1.8 kHz, re-encoded as Opus |
+
+**Large wings flap**, made from "fast simple chop 5" by dave.des on Freesound.
+Source: https://freesound.org/s/127197/
+License: CC0.
+
+| File in game | Original | Changes |
+|---|---|---|
+| `client/public/assets/sounds/creatures/grouse_flight.ogg` | `wings_flap_large.ogg` | 1.45× speed, highpass 250 Hz, −6 dB under DASH, re-encoded as Opus |
 
 **RPG sounds** (library folder `jute-dh-rpgsounds`), author and source unconfirmed.
 License: unconfirmed; the pack has no licence file. Confirm before release.

@@ -144,6 +144,10 @@ export const sounds = {
       folder: "misc",
       variants: ["dash"],
     },
+    [SoundName.GROUSE_FLIGHT]: {
+      volume: 0.4,
+      folder: "creatures",
+    },
     [SoundName.MINE]: {
       volume: 0.5,
       folder: "misc",

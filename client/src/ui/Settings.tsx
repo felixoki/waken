@@ -150,6 +150,11 @@ const credits = [
         href: "https://opengameart.org/content/water-splashes",
       },
       {
+        name: "dave.des",
+        source: "Large wings flap, CC0",
+        href: "https://freesound.org/s/127197/",
+      },
+      {
         name: "CelesteVidal",
         source: "freesound.org, freesound_community from Pixabay",
         href: "https://freesound.org/people/CelesteVidal/sounds/501064/",

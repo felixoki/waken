@@ -693,6 +693,7 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
   },
   [EntityName.GROUSE]: {
     facing: Direction.DOWN,
+    flight: SoundName.GROUSE_FLIGHT,
     moving: [],
     maxHealth: 25,
     speed: 1.15,

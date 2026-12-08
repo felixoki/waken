@@ -1,4 +1,5 @@
 import { ComponentName, StateName } from "@server/types";
+import { configs } from "@server/configs";
 import { State } from "./State";
 import { AnimationComponent } from "../components/Animation";
 import { handlers } from "../handlers";
@@ -19,6 +20,12 @@ export class Flying implements State {
       ComponentName.ANIMATION,
     );
     anim?.play(this.name, entity.facing);
+
+    const flight = configs.entities[entity.name]?.flight;
+    if (flight)
+      entity.scene.managers.sound.play.sfx(flight, {
+        position: { x: entity.x, y: entity.y },
+      });
 
     if (this.tween) this.tween.stop();
     entity.landing?.stop();

@@ -198,6 +198,7 @@ export interface EntityDefinition {
   sinks?: boolean;
   wades?: boolean;
   theme?: BossThemeName;
+  flight?: SoundName;
 }
 
 export interface Icon {
