@@ -215,7 +215,7 @@ Silent actions:
   - `S2.25a` ✅ a90aff6 Mined-out rocks reuse `RUIN_BREAK`.
   - `S2.25b` ✅ a90aff6 Troll throw: Fantasy SFX sword swing at 0.7× (`THROW`); rock and mud both land with CoMiGo's Impact 01 (`ROCK_IMPACT`).
   - `S2.25c` ✅ a90aff6 Wanderer and grandmother dash: Air Spell 2, trimmed (`DASH`).
-  - `S2.25d` ☐ Grouse, villain and dragon flight. No wing flaps in the library (on the source list).
+  - `S2.25d` ☐ Grouse, villain and dragon flight. Grouse take-off plays a burst of three flaps since 0b2a9a4 (`GROUSE_FLIGHT`, Large wings flap by dave.des, CC0, 1.45×, set as `flight` on the definition). Villain and dragon left; tuned previews in `previews/audit/S2.25d`.
 - `S2.26` ✅ ff13fea ⬜ Harvest, crop mature, wither; hive swarm buzz; item drop; effect apply; miss and crit.
   - `S2.26a` ✅ fb880a5 Harvest plays the pickup pop when the server confirms (`ENTITY_HARVEST` echo).
   - `S2.26b` ✖ crop maturing needs no sound (Felix).
@@ -275,7 +275,7 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Roll: body or cloth tumble (S2.20a). Rejected: dagger swing, GS2 and UI swish.
 - Eating or munching, for feeding animals (S2.21d, optional: the voice plays for now).
 - Learning a spell (S2.23b). Rejected: Skill 1, Spell Buff 3 and 4, Buff Spell 3.
-- Wing flaps for grouse, villain and dragon flight (S2.25d).
+- Wing flaps for villain and dragon flight (S2.25d). Large wings flap fits the grouse; it may do for these too.
 - Tavern crowd: lively, fun, laughter (S2.30b). Rejected: Crowd Ambience 1-20 (mild talking).
 - Landing thud on a jump (S2.39b). Rejected: GS2 Fall 1-2, Dirt Footstep 1, jute fall.
 - Rake or soil scrape for sowing (S2.39b). Rejected: Dirt Footstep 4, 5, 7, Grass Footstep 1-2.
