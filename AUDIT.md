@@ -186,7 +186,7 @@ Silent actions:
   - `S2.20b` ✅ 347ea12 Landing in water from a jump plays a splash instead of `LAND` (`SPLASH_LAND`, Michel Baradari's water splashes, 2 variants). Swim strokes and water entry split into S2.20e.
   - `S2.20c` ✅ 9b4e6e0 Falling into a hole plays a wind gust (`FALL`, Magic and Spells 2 `Spell_Wind_1`, trimmed).
   - `S2.20d` ✅ 9b4e6e0 An escaped fish plays Line Break (`FISHING_ESCAPE`); a missed bite plays a plop (`FISHING_MISS`). Clicking before a bite stays silent.
-  - `S2.20e` ✅ ac8ce91 Swim strokes: the swirl tail of both water-landing splashes, hit cut off, lowpassed at 1.8 kHz (3 variants, `SWIM_STROKE`), one per footstep distance while swimming, 10 dB under the entry splash. Walking into swimming depth plays the S2.20b splash since 1feb38a.
+  - `S2.20e` ✅ 72d2157 Swim strokes: the swirl tail of both water-landing splashes, hit cut off, lowpassed at 1.8 kHz (3 variants, `SWIM_STROKE`), one per footstep distance while swimming, 10 dB under the entry splash. Walking into swimming depth plays the S2.20b splash since 1feb38a.
 - `S2.21` ◐ 2026-11-18 🟨 Pacify, resist, capture, feed, milk, lay, butcher.
   - `S2.21a` ✅ feb8d71 Pacify: Healing Spell Impact 15 (lentikula, CC0), trimmed.
   - `S2.21b` ✅ 6f17e15 Resist: the animal's own voice, 15% faster.
@@ -210,7 +210,7 @@ Silent actions:
   - `S2.24b` ✅ 9d0081b Chest plays Treasure Chest Open and Close Drawer 1 at its position (`StorageConfig.sound`). The inventory panel stays silent while a storage with its own sound is open, so Tab still plays the inventory sounds.
   - `S2.24c` ✅ 2359c08 Lever plays Metal Lever Pull Down 3 and Pull Up 2; both portcullis doors play Mechanism Moving 1 (Traps & Mechanisms 1) at their position, the temple door at 0.85× (`SwitchConfig.sound`). Doors loading already open stay silent.
   - `S2.24d` ✅ b90d8a9 Forge loops jute `campfire_2` (licence unconfirmed, see CREDITS.md). The millstone grinds quietly inside the windmill while the hopper runs (`ENTITY_RUN`, `AmbientSoundConfig.running`).
-  - `S2.24e` ☐ Windmill sails turning (on the source list). Rejected: Moving Wheel 1, Mechanism Moving 3.
+  - `S2.24e` ✖ closed by Felix for now. Windmill sails turning. Rejected: Moving Wheel 1, Mechanism Moving 3.
 - `S2.25` ◐ 2026-11-19 🟨 Mined-out rock crumble (`Main.ts:460` only gates `FELLABLE`). Troll rock and mud throw and impact (`Throwing.ts`). Wanderer and grandmother dash. Grouse, villain and dragon flight.
   - `S2.25a` ✅ a90aff6 Mined-out rocks reuse `RUIN_BREAK`.
   - `S2.25b` ✅ a90aff6 Troll throw: Fantasy SFX sword swing at 0.7× (`THROW`); rock and mud both land with CoMiGo's Impact 01 (`ROCK_IMPACT`).
@@ -279,7 +279,6 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Tavern crowd: lively, fun, laughter (S2.30b). Rejected: Crowd Ambience 1-20 (mild talking).
 - Landing thud on a jump (S2.39b). Rejected: GS2 Fall 1-2, Dirt Footstep 1, jute fall.
 - Rake or soil scrape for sowing (S2.39b). Rejected: Dirt Footstep 4, 5, 7, Grass Footstep 1-2.
-- Windmill sails turning: wooden creak and whoosh (S2.24e). Rejected: Moving Wheel 1, Mechanism Moving 3.
 
 ---
 
