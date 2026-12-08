@@ -889,6 +889,10 @@
 - Update start game menu ✅
 - Improve village dialogues and behavior ✅
 
+#### 8.12.2026
+
+- Finish audit ✅
+
 ### To Do
 
 - Add craftable candles from bear fat
@@ -908,14 +912,35 @@
 ### Backlog
 
 - UI ⭐
-- Player identity and names (S0.13): enter a name on first start, Steam-compatible accounts, stop broadcasting the localStorage id that doubles as the save key, check world_members on /worlds/:id/start and on connect to the world (S0.14)
-- Tutorial (S3.27): a grandma next to or in Home who explains sleeping, the party lobby, that draughts only work in the lobby, the Nightcap's depth bonus, bookkeeper hand-ins and soulstones
-- TLS before Steam (S4.40, S7.2): get a domain, put Caddy in front for Let's Encrypt, point .env.production at https; together with the production compose (S4.41). Route worlds through the lobby port: lobby handles `upgrade` on /world/<id>/socket.io and pipes to the world on 127.0.0.1:<port>, worlds listen on 127.0.0.1 with that socket.io path, lobby returns only worldId, Menu.tsx connects to LOBBY_URL with the path; then close 3001–3016 on the VPS firewall
-- Uses for bear fat, glowshroom and wolf fang (S3.24): they drop but nothing consumes them; they only sit in the store
-- Local worlds (S7.3): Electron main starts the built lobby on localhost (ELECTRON_RUN_AS_NODE) and kills it on quit; storage split into Postgres+Redis online and JSON files in userData locally, with a version field; menu shows Local worlds next to Online worlds; localhost only, no LAN. Needs productName first (S7.7) and the server outside asar (S7.10)
-- Database backups (S7.4c): nightly compressed pg_dump on the VPS from cron, keep 14 days, plus an `npm run server:backup` that triggers it over ssh; check first whether Postgres runs in Docker or on the host
-- Boss voices (S2.13): dragon roar as the Dragon form cast sound (replacing SLASH, also part of S2.17) and an idle growl every 6–14 s while in dragon form (AmbientSound added and removed by `DragonEffect`). Candidates in previews/audit/S2.13/listen.html (Dragon_Growl_00/01 from Fantasy Sound Library, no licence file; GS1_Beast and Monster Sound Effects 4 growls from Universal Sound Effects). Villain's human voice: nothing in the library yet
+- Player identity (S0.13, S0.14)
+  - Enter a name on first start
+  - Steam-compatible accounts
+  - Stop broadcasting the localStorage id (it is the save key)
+  - Check world_members on /worlds/:id/start and on world connect
+- Tutorial grandma at Home (S3.27)
+  - Explains sleeping, party lobby, draughts only work in the lobby, Nightcap depth bonus, bookkeeper hand-ins, soulstones
+- TLS before Steam (S4.40, S4.41, S7.2)
+  - Get a domain, Caddy with Let's Encrypt, point .env.production at https
+  - Production compose
+  - Route worlds through the lobby port on /world/<id>/socket.io, worlds listen on 127.0.0.1
+  - Close 3001–3016 on the VPS firewall
+- Uses for bear fat, glowshroom and wolf fang (S3.24)
+- Local worlds (S7.3)
+  - Set productName (S7.7), move server out of asar (S7.10)
+  - Electron starts the lobby on localhost, kills it on quit
+  - Local saves as JSON in userData, with a version field
+  - Local worlds next to Online worlds in the menu
+- Database backups (S7.4c)
+  - Check whether Postgres runs in Docker or on the host
+  - Nightly pg_dump from cron, keep 14 days
+  - `npm run server:backup` over ssh
+- Boss voices (S2.13)
+  - Dragon roar as Dragon form cast sound, replacing SLASH
+  - Idle growl every 6–14 s in dragon form
+  - Pick from previews/audit/S2.13/listen.html (Fantasy Sound Library growls have no licence file)
+  - Villain voice: nothing in the library yet
 - Ideas
-  - Remove among player collisions
-  - Behavior among animals, i.e. hunt
-  - Villager has paintings of the villain, first one in client/public/assets/images/painting_hooded_figure.png
+  - Remove collisions between players
+  - Animal behaviour, e.g. hunting
+  - Villager paintings of the villain (client/public/assets/images/painting_hooded_figure.png)
+  - Frogs and flies in the swamp

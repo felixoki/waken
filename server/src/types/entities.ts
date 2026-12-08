@@ -383,6 +383,7 @@ export enum EntityName {
   TENCH_TROPHY = "tench_trophy",
   FOX = "fox",
   FOX_PELT = "fox_pelt",
+  OTTER = "otter",
   COW = "cow",
   CALF = "calf",
   BULL = "bull",

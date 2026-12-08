@@ -657,6 +657,9 @@ export class MainScene extends Phaser.Scene {
 
         entity.tame.fedAt = data.fedAt;
         vfx.emitters.hearts(entity.scene, entity.x, entity.y);
+        this.managers.sound.play.sfx(SoundName.EAT, {
+          position: { x: entity.x, y: entity.y },
+        });
         handlers.sound.voice(entity);
       },
     );

@@ -9,7 +9,7 @@ import {
 export const sounds = {
   sfx: {
     [SoundName.RUSTLE]: {
-      volume: 0.1,
+      volume: 0.2,
       folder: "misc",
       variants: [
         "rustle1",
@@ -574,8 +574,8 @@ export const sounds = {
     [SoundName.ACHIEVEMENT]: { volume: 0.6, folder: "misc" },
     [SoundName.COLLECT]: { volume: 0.6, folder: "misc" },
     [SoundName.LOSE]: { volume: 0.35, folder: "misc" },
-    [SoundName.RIVER]: { volume: 0.8, folder: "water" },
-    [SoundName.LAKE]: { volume: 0.8, folder: "water" },
+    [SoundName.RIVER]: { volume: 0.3, folder: "water" },
+    [SoundName.LAKE]: { volume: 0.3, folder: "water" },
     [SoundName.WATERFALL]: { volume: 0.8, folder: "water" },
     [SoundName.INVENTORY_OPEN]: {
       volume: 0.45,
@@ -615,6 +615,11 @@ export const sounds = {
     [SoundName.FORGE]: { volume: 0.2, folder: "misc" },
     [SoundName.MILLSTONE]: { volume: 0.25, folder: "misc" },
     [SoundName.DRINK]: { volume: 0.6, folder: "misc" },
+    [SoundName.EAT]: {
+      volume: 1,
+      folder: "misc",
+      variants: ["eat1", "eat2", "eat3", "eat4", "eat5", "eat6", "eat7"],
+    },
     [SoundName.EQUIP]: { volume: 0.1, folder: "misc" },
     [SoundName.GRAB]: { volume: 0.05, folder: "misc" },
     [SoundName.PICKUP]: { volume: 0.5, folder: "misc", variants: ["pop"] },
@@ -649,8 +654,8 @@ export const sounds = {
     },
     [AmbienceName.CANALS]: { volume: 1.2 },
     [AmbienceName.FOG]: { volume: 1.2 },
-    [AmbienceName.SWAMP]: { volume: 1 },
-    [AmbienceName.MOUNTAIN_PEAK]: { volume: 1 },
+    [AmbienceName.SWAMP]: { volume: 0.3 },
+    [AmbienceName.MOUNTAIN_PEAK]: { volume: 0.3 },
     [AmbienceName.NIGHT]: { volume: 0.12 },
     [AmbienceName.WIND]: { volume: 0.2 },
     [AmbienceName.WINTER_WIND]: { volume: 0.32 },

@@ -75,6 +75,7 @@ export enum SoundName {
   FORGE = "forge",
   MILLSTONE = "millstone",
   DRINK = "drink",
+  EAT = "eat",
   EQUIP = "equip",
   GRAB = "grab",
   PICKUP = "pickup",

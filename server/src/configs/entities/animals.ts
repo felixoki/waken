@@ -648,6 +648,37 @@ export const animals: Partial<Record<EntityName, EntityDefinition>> = {
       },
     ],
   },
+  [EntityName.OTTER]: {
+    facing: Direction.DOWN,
+    moving: [],
+    maxHealth: 40,
+    speed: 1.45,
+    components: [
+      { name: ComponentName.ANIMATION },
+      { name: ComponentName.DAMAGEABLE },
+      { name: ComponentName.BEHAVIOR_QUEUE },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 20,
+          height: 10,
+          offsetX: 22,
+          offsetY: 36,
+          pushable: false,
+        },
+      },
+    ],
+    states: [StateName.IDLE, StateName.WALKING, StateName.RUNNING],
+    behaviors: [
+      {
+        name: BehaviorName.WANDER,
+        config: { radius: 80, idle: { range: [6000, 12000] } },
+      },
+      {
+        name: BehaviorName.FLEE,
+      },
+    ],
+  },
   [EntityName.HARE]: {
     facing: Direction.DOWN,
     moving: [],

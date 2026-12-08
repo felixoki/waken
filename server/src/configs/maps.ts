@@ -314,6 +314,24 @@ const animals: Spritesheet[] = [
     frameHeight: 32,
   },
   {
+    key: "otter-idle",
+    file: "animals/otter_idle.png",
+    frameWidth: 64,
+    frameHeight: 64,
+  },
+  {
+    key: "otter-walking",
+    file: "animals/otter_walking.png",
+    frameWidth: 64,
+    frameHeight: 64,
+  },
+  {
+    key: "otter-running",
+    file: "animals/otter_running.png",
+    frameWidth: 64,
+    frameHeight: 64,
+  },
+  {
     key: "hare-idle",
     file: "animals/hare_idle.png",
     frameWidth: 32,

@@ -177,6 +177,13 @@ misc/dissolve3.ogg	misc	ogg	opus	1.41	1	48000	-7.9	-33.1	1796589464
 misc/dissolve4.ogg	misc	ogg	opus	1.41	1	48000	-6.3	-34.9	1796589464
 misc/door.ogg	misc	ogg	opus	1.01	1	48000	-1.0	-19.4	1796589464
 misc/drink.ogg	misc	ogg	opus	0.49	1	48000	-0.7	-18.0	1796589464
+misc/eat1.ogg	misc	ogg	opus	0.53	1	48000	0.0	-23.8	1796755999
+misc/eat2.ogg	misc	ogg	opus	1.11	1	48000	-0.0	-25.8	1796755999
+misc/eat3.ogg	misc	ogg	opus	0.39	1	48000	-1.9	-25.0	1796755999
+misc/eat4.ogg	misc	ogg	opus	0.35	1	48000	0.0	-22.8	1796755999
+misc/eat5.ogg	misc	ogg	opus	0.64	1	48000	0.0	-26.0	1796755999
+misc/eat6.ogg	misc	ogg	opus	0.54	1	48000	-0.2	-28.4	1796755999
+misc/eat7.ogg	misc	ogg	opus	0.69	1	48000	-0.0	-27.4	1796755999
 misc/equip.ogg	misc	ogg	opus	0.76	1	48000	-1.0	-21.1	1796589464
 misc/errand.ogg	misc	ogg	opus	2.21	1	48000	-10.2	-26.4	1795033008
 misc/fall.ogg	misc	ogg	opus	1.41	1	48000	-8.4	-21.5	1795029641

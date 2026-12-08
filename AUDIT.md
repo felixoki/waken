@@ -130,9 +130,9 @@ System:
   - `S2.3a` ✅ e8d5106 Hit sound on entity hurt and on the killing blow (generic `HIT`).
   - `S2.3b` ✅ e4980be Dissolve sound: 4 generated "sand" variants (`DISSOLVE`, volume 0.3) played with the dissolve VFX. Enemies dissolve rather than die (dream), so no death cries.
 - `S2.4` ✅ 004b9bf 🟨 Remote players' footsteps are silent (`Player.ts:124`).
-- `S2.5` ✅ a0ffaf4 🟨 No per-name concurrency cap or cooldown, so herds, goblin packs and meteor tails stack (`Sound.ts:48`).
-- `S2.6` ✅ 70f8aed 🟨 Variants are picked purely at random, so 2-variant sets repeat 50% of the time. Use no-immediate-repeat.
-- `S2.7` ✅ b840f5c 🟨 Looping fires all start at seek 0, so the 6 village torches comb-filter. Randomise seek and detune.
+- `S2.5` ✅ a0ffaf4 2026-11-15 🟨 No per-name concurrency cap or cooldown, so herds, goblin packs and meteor tails stack (`Sound.ts:48`).
+- `S2.6` ✅ 70f8aed 2026-11-15 🟨 Variants are picked purely at random, so 2-variant sets repeat 50% of the time. Use no-immediate-repeat.
+- `S2.7` ✅ b840f5c 2026-11-15 🟨 Looping fires all start at seek 0, so the 6 village torches comb-filter. Randomise seek and detune.
 - `S2.8` ✅ 077773b 🟨 `setVolume` doesn't update live loops (reel, charge). There's no master channel. `_load` JSON.parse is unguarded.
 - `S2.9` ✅ dac7a86 🟨 Music queues loop with no gap, so the 58 s `drums_in_the_deep` repeats endlessly (`Sound.ts:188`).
 - `S2.10` ✅ 8db5d1e ⬜ ~~Music bypasses the bus and fades~~ (fixed in S0.12). ~~The listener is the player, not the camera~~ (✖ the camera follows the player, inaudible). ~~The charge sound doesn't follow the caster. `AmbientSoundConfig` has no `rate`, so calf, bull and goatling can't be pitched.~~ (8db5d1e: rates 1.25, 0.85, 1.25) ~~Per-play allocations~~ (✖ per sound, not per frame; the per-frame part is S5.32).
@@ -193,7 +193,7 @@ Silent actions:
   - `S2.21a` ✅ feb8d71 Pacify: Healing Spell Impact 15 (lentikula, CC0), trimmed.
   - `S2.21b` ✅ 6f17e15 Resist: the animal's own voice, 15% faster.
   - `S2.21c` ✅ feb8d71 Capture reuses `CATCH_SOUL` as the creature shrinks into the Soulstone.
-  - `S2.21d` ✅ 6f17e15 Feed: the animal's own voice with the hearts. An eating sound could replace it later (on the source list).
+  - `S2.21d` ✅ 6f17e15 Feed: the animal's own voice with the hearts. Since EAT_COMMIT, a crunch (StarNinjas and Tito, CC0) plays with it.
   - `S2.21e` ✖ closed by Felix Milk. Rejected: Pour Liquid 1-3 (on the source list).
   - `S2.21f` ✅ 6f17e15 Lay: the animal's own voice (the chicken clucks).
   - `S2.21g` ✅ feb8d71 Butcher: Kenney knife slice, played as the knife is used.
@@ -273,8 +273,7 @@ Assets:
 - `S2.44` ✅ 07110c6 ⬜ Felix: PICKUP should play only on a manual pickup, not when loot (kills, felling, fishing) flies to the player by itself.
 - `S2.41` ✅ 4eb2212 ⬜ Orphans: `footsteps/stepwater0-7.wav` (1.5 MB). Mixed formats; positional SFX should be mono (stepgrass, mine, rustle, cow and duck idles are mono since S2.36; meteor, shield, absorb life, cast and chop since S2.38).
 
-Sounds to source (the library has no fit; find a pack at the end):
-- Eating or munching, for feeding animals (S2.21d, optional: the voice plays for now).
+Sounds to source: none left.
 
 ---
 

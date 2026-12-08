@@ -25,6 +25,8 @@ creatures/troll.wav	creatures	wav	pcm_s24le	0.62	2	48000	-0.1	-19.9	1305233989
 drink/drink.wav	drink	wav	pcm_s24le	0.48	2	44100	-0.1	-18.1	1299109048
 music/game_over.mp3	music	mp3	mp3	7.37	2	44100	-1.0	-22.2	1778523372
 music/oblivion.mp3	music	mp3	mp3	185.22	2	44100	-0.1	-18.0	1778524828
+oga-wings-flap-large/wings_flap_large.flac	oga-wings-flap-large	flac	flac	2.63	1	44100	-6.0	-23.2	1796244373
+oga-wings-flap-large/wings_flap_large.ogg	oga-wings-flap-large	ogg	vorbis	2.63	1	44100	-5.8	-23.3	1796244373
 packs/100-CC0-wood-metal-SFX/door_open_01.ogg	100-CC0-wood-metal-SFX	ogg	vorbis	0.43	2	48000	-0.4	-24.6	1530650047
 packs/100-CC0-wood-metal-SFX/hammer_01.ogg	100-CC0-wood-metal-SFX	ogg	vorbis	0.50	2	48000	-0.0	-22.4	1530564224
 packs/100-CC0-wood-metal-SFX/hammer_02.ogg	100-CC0-wood-metal-SFX	ogg	vorbis	0.24	2	48000	0.0	-23.4	1530564356
@@ -3385,6 +3387,8 @@ packs/monster/painr.wav	monster	wav	pcm_s16le	0.62	1	44100	-3.1	-18.0	1248108170
 packs/monster/pains.wav	monster	wav	pcm_s16le	0.55	1	44100	-2.8	-18.9	1248179968
 packs/monster/piggrunt1.wav	monster	wav	pcm_s16le	0.73	1	44100	-2.6	-23.0	1248183436
 packs/monster/piggrunt2.wav	monster	wav	pcm_s16le	0.73	1	44100	-3.1	-22.4	1248182884
+packs/water-splashes-michel-baradari/splash1.wav	water-splashes-michel-baradari	wav	pcm_s16le	1.26	1	44100	-3.1	-29.6	1796635945
+packs/water-splashes-michel-baradari/splash2.wav	water-splashes-michel-baradari	wav	pcm_s16le	1.80	1	44100	-3.1	-24.5	1796635945
 pickup/pickup.wav	pickup	wav	pcm_s24le	0.45	2	44100	-0.5	-17.1	1299161286
 spells/lightning_strike.wav	spells	wav	pcm_s16le	8.65	2	44100	-1.2	-24.6	1219545776
 spells/shard.wav	spells	wav	pcm_s16le	1.73	2	44100	-1.9	-20.3	1778522689

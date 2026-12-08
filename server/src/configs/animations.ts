@@ -290,6 +290,11 @@ export const animations: Partial<
     [StateName.WALKING]: { frameCount: 6, frameRate: 6, repeat: -1 },
     [StateName.RUNNING]: { frameCount: 6, frameRate: 6, repeat: -1 },
   },
+  [EntityName.OTTER]: {
+    [StateName.IDLE]: { frameCount: 5, frameRate: 5, repeat: -1 },
+    [StateName.WALKING]: { frameCount: 6, frameRate: 6, repeat: -1 },
+    [StateName.RUNNING]: { frameCount: 5, frameRate: 8, repeat: -1 },
+  },
   [EntityName.HARE]: {
     [StateName.IDLE]: { frameCount: 4, frameRate: 4, repeat: -1 },
     [StateName.WALKING]: { frameCount: 5, frameRate: 5, repeat: -1 },
