@@ -236,9 +236,9 @@ Maps:
   - `S2.29a` ✅ 3cfbf5a Cave ambience: Fog from the Nature Ambient Pack.
   - `S2.29b` ✖ Felix is making the Isles and Nether ambience himself.
   - `S2.29c` ✖ Felix is making the Isles, Nether and Cave music himself.
-- `S2.30` ◐ 2026-11-19 🟨 All 9 interiors are silent: music stops on entry. The tavern has no crowd, fire or music.
+- `S2.30` ✅ 31d984e 🟨 All 9 interiors are silent: music stops on entry. The tavern has no crowd, fire or music.
   - `S2.30a` ✅ 31d984e Interiors keep the village music and ambience. Ambience goes through a lowpass (900 Hz, −4 dB, `SoundManager.muffle`); music and SFX stay unfiltered (a muffled score sounded wrong).
-  - `S2.30b` ☐ Tavern crowd: a lively, laughing crowd as a `TAVERN` map ambience, clear rather than muffled, with the village music carried in. Fire waits until the tavern has a fireplace (then Nature Ambient Pack Campfire Crackling).
+  - `S2.30b` ✖ closed by Felix Tavern crowd: a lively, laughing crowd as a `TAVERN` map ambience, clear rather than muffled, with the village music carried in. Fire waits until the tavern has a fireplace (then Nature Ambient Pack Campfire Crackling).
 - `S2.31` ✅ c1b986b 🟨 Swamp and mountain bands inherit forest music and birds (birds over snow). `location.ts:38` already detects bands, so it could carry a sound override.
   - `S2.31a` ✅ c1b986b Ambience per band: swamp plays Swamp, mountain plays Mountain Peak (`BiomeConfig.ambience`, carried on the band).
   - `S2.31b` ✖ we'll write our own music for swamp and mountain in time; until then they keep the forest tracks.
@@ -276,7 +276,6 @@ Sounds to source (the library has no fit; find a pack at the end):
 - Eating or munching, for feeding animals (S2.21d, optional: the voice plays for now).
 - Learning a spell (S2.23b). Rejected: Skill 1, Spell Buff 3 and 4, Buff Spell 3.
 - Wing flaps for villain and dragon flight (S2.25d). Large wings flap fits the grouse; it may do for these too.
-- Tavern crowd: lively, fun, laughter (S2.30b). Rejected: Crowd Ambience 1-20 (mild talking).
 - Landing thud on a jump (S2.39b). Rejected: GS2 Fall 1-2, Dirt Footstep 1, jute fall.
 - Rake or soil scrape for sowing (S2.39b). Rejected: Dirt Footstep 4, 5, 7, Grass Footstep 1-2.
 
