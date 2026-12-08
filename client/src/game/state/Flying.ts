@@ -1,10 +1,11 @@
-import { ComponentName, StateName } from "@server/types";
+import { ComponentName, EntityName, StateName } from "@server/types";
 import { configs } from "@server/configs";
 import { State } from "./State";
 import { AnimationComponent } from "../components/Animation";
 import { handlers } from "../handlers";
 import { DURATION_LIFT, HEIGHT_FLYING, SPEED_FLYING } from "@server/globals";
 import { Entity } from "../Entity";
+import { SkinComponent } from "../components/Skin";
 
 export class Flying implements State {
   private tween: Phaser.Tweens.Tween | null = null;
@@ -21,7 +22,8 @@ export class Flying implements State {
     );
     anim?.play(this.name, entity.facing);
 
-    const flight = configs.entities[entity.name]?.flight;
+    const skin = entity.getComponent<SkinComponent>(ComponentName.SKIN)?.skin;
+    const flight = configs.entities[(skin ?? entity.name) as EntityName]?.flight;
     if (flight)
       entity.scene.managers.sound.play.sfx(flight, {
         position: { x: entity.x, y: entity.y },

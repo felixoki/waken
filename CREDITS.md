@@ -59,6 +59,7 @@ License: CC0.
 | File in game | Original | Changes |
 |---|---|---|
 | `client/public/assets/sounds/creatures/grouse_flight.ogg` | `wings_flap_large.ogg` | 1.45× speed, highpass 250 Hz, −6 dB under DASH, re-encoded as Opus |
+| `client/public/assets/sounds/creatures/dragon_flight.ogg` | `wings_flap_large.ogg` | 0.72× speed, level-matched to DASH, re-encoded as Opus |
 
 **RPG sounds** (library folder `jute-dh-rpgsounds`), author and source unconfirmed.
 License: unconfirmed; the pack has no licence file. Confirm before release.

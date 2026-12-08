@@ -8,7 +8,7 @@ export class SkinComponent extends Component {
 
   constructor(
     private entity: Entity,
-    private skin: string,
+    public readonly skin: string,
   ) {
     super();
   }

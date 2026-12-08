@@ -152,6 +152,11 @@ export const sounds = {
       volume: 0.4,
       folder: "creatures",
     },
+    [SoundName.DRAGON_FLIGHT]: {
+      volume: 0.4,
+      folder: "creatures",
+      cooldown: 3600,
+    },
     [SoundName.MINE]: {
       volume: 0.5,
       folder: "misc",

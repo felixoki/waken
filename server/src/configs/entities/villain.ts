@@ -7,6 +7,7 @@ import {
   EntityDefinition,
   EntityName,
   NodeId,
+  SoundName,
   SpellName,
   StateName,
 } from "../../types";
@@ -125,6 +126,7 @@ export const villain: Partial<Record<EntityName, EntityDefinition>> = {
   },
   [EntityName.DRAGON]: {
     facing: Direction.DOWN,
+    flight: SoundName.DRAGON_FLIGHT,
     moving: [],
     maxHealth: 2500,
     components: [],
