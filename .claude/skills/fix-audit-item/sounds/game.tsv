@@ -103,7 +103,9 @@ creatures/troll_slash1.ogg	creatures	ogg	opus	2.47	1	48000	-0.4	-13.4	1796589464
 creatures/troll_slash2.ogg	creatures	ogg	opus	0.86	1	48000	-0.4	-13.7	1796589464
 footsteps/jump1.ogg	footsteps	ogg	opus	1.38	1	48000	-0.7	-23.7	1796589464
 footsteps/jump2.ogg	footsteps	ogg	opus	0.88	1	48000	-1.5	-22.5	1796589464
-footsteps/land.ogg	footsteps	ogg	opus	0.53	1	48000	-2.1	-17.9	1796589464
+footsteps/land1.ogg	footsteps	ogg	opus	0.33	1	48000	-5.1	-23.9	1796757738
+footsteps/land2.ogg	footsteps	ogg	opus	0.41	1	48000	-5.9	-23.8	1796757738
+footsteps/land3.ogg	footsteps	ogg	opus	0.37	1	48000	-3.4	-23.9	1796757738
 footsteps/splash_land1.ogg	footsteps	ogg	opus	1.26	1	48000	-1.9	-27.1	1796635899
 footsteps/splash_land2.ogg	footsteps	ogg	opus	1.81	1	48000	-2.3	-24.5	1796635899
 footsteps/stepdirt1.ogg	footsteps	ogg	opus	0.65	1	48000	-2.5	-17.8	1796589464

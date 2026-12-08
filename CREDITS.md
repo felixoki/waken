@@ -117,6 +117,9 @@ License: CC0 1.0 (license.txt in the download)
 | File in game | Original | Changes |
 |---|---|---|
 | `client/public/assets/sounds/misc/roll.ogg` | `cloth3.ogg` | Mixed to mono, level-matched, re-encoded as Opus |
+| `client/public/assets/sounds/footsteps/land1.ogg` | `footstep05.ogg`, `footstep09.ogg` | Layered 35 ms apart, mixed to mono, level-matched, re-encoded as Opus |
+| `client/public/assets/sounds/footsteps/land2.ogg` | `footstep09.ogg`, `footstep04.ogg` | Layered 30 ms apart, mixed to mono, level-matched, re-encoded as Opus |
+| `client/public/assets/sounds/footsteps/land3.ogg` | `footstep06.ogg`, `footstep05.ogg` | Layered 40 ms apart, mixed to mono, level-matched, re-encoded as Opus |
 
 **Bee** by ViBo Projects (imadeit on OpenGameArt, https://vibo-projects.itch.io/).
 Source: https://opengameart.org/users/imadeit

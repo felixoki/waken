@@ -251,8 +251,9 @@ export const sounds = {
       variants: ["jump1", "jump2"],
     },
     [SoundName.LAND]: {
-      volume: 0.2,
+      volume: 0.4,
       folder: "footsteps",
+      variants: ["land1", "land2", "land3"],
     },
     [SoundName.SPLASH_LAND]: {
       volume: 0.45,
