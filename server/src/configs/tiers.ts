@@ -21,6 +21,7 @@ export const tiers: TierUpgrade[] = [
       { item: EntityName.WOOD, quantity: 100 },
       { item: EntityName.IRON1, quantity: 50 },
       { item: EntityName.GLASS, quantity: 50 },
+      { item: EntityName.OTTER_PELT, quantity: 10 },
     ],
   },
   {

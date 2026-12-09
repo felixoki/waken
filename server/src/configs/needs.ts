@@ -123,6 +123,7 @@ export const needs: NeedConfig[] = [
       { item: EntityName.BEAR_PELT, tier: 1, group: GroupName.ANIMAL_PARTS },
       { item: EntityName.BEAR_FAT, tier: 1, group: GroupName.ANIMAL_PARTS },
       { item: EntityName.HERON_BEAK, tier: 2, group: GroupName.ANIMAL_PARTS },
+      { item: EntityName.OTTER_PELT, tier: 2, group: GroupName.ANIMAL_PARTS },
       { item: EntityName.PLUME, tier: 2, group: GroupName.ANIMAL_PARTS },
       { item: EntityName.GOOSE_DOWN, tier: 2, group: GroupName.ANIMAL_PARTS },
       { item: EntityName.RAT_CLAWS, tier: 4, group: GroupName.ANIMAL_PARTS },

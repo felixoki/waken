@@ -519,6 +519,36 @@ export const resources: Partial<Record<EntityName, EntityDefinition>> = {
       weight: 1,
     },
   },
+  [EntityName.OTTER_PELT]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [
+            { row: 29, start: 23, end: 24 },
+            { row: 30, start: 23, end: 24 },
+          ],
+        },
+        key: "otter_pelt_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Otter pelt",
+      description: "Dense, sleek fur that sheds water like a duck's back.",
+      stackable: true,
+      icon: { spritesheet: "items", row: 30, col: 22 },
+      weight: 1,
+    },
+  },
   [EntityName.WOOL]: {
     facing: Direction.DOWN,
     moving: [],

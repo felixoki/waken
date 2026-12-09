@@ -388,6 +388,7 @@ export enum EntityName {
   CALF = "calf",
   BULL = "bull",
   GOAT = "goat",
+  OTTER_PELT = "otter_pelt",
   GOATLING = "goatling",
   MILK = "milk",
   SHEEP = "sheep",

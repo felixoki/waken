@@ -488,6 +488,13 @@ export const swamp: BiomeConfig = {
       near: { terrain: TerrainName.WATER, within: 3 },
     },
     {
+      entities: [EntityName.OTTER],
+      terrain: [TerrainName.GRASS, TerrainName.GROUND],
+      count: { min: 4, max: 8 },
+      spacing: 8,
+      near: { terrain: TerrainName.WATER, within: 2 },
+    },
+    {
       entities: [EntityName.GOBLIN1, EntityName.GOBLIN1, EntityName.GOBLIN2],
       terrain: [TerrainName.GRASS, TerrainName.GROUND],
       count: { min: 7, max: 12 },

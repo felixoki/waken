@@ -925,6 +925,7 @@
   - Route worlds through the lobby port on /world/<id>/socket.io, worlds listen on 127.0.0.1
   - Close 3001–3016 on the VPS firewall
 - Uses for bear fat, glowshroom and wolf fang (S3.24)
+- Waterproof otter robe from otter pelts (robe slot)
 - Local worlds (S7.3)
   - Set productName (S7.7), move server out of asar (S7.10)
   - Electron starts the lobby on localhost, kills it on quit
