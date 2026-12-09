@@ -28,6 +28,7 @@ const PAGES: SpellName[] = [
   SpellName.DELTA_WAVE,
   SpellName.HYPNIC_JERK,
   SpellName.DARK_WAVE,
+  SpellName.FROG_FORM,
 ];
 
 const FIRST_ROW = 30;
@@ -183,5 +184,10 @@ export const spellPages: Partial<Record<EntityName, EntityDefinition>> = {
     SpellName.DARK_WAVE,
     "Spell page: Dark wave",
     "A page so black the ink seems to drink the light around it.",
+  ),
+  [EntityName.SPELL_PAGE_FROG_FORM]: page(
+    SpellName.FROG_FORM,
+    "Spell page: Frog form",
+    "A damp page that breathes faintly, as if something hollow were folded inside.",
   ),
 };

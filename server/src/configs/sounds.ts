@@ -349,6 +349,22 @@ export const sounds = {
       volume: 0.6,
       folder: "spells",
     },
+    [SoundName.HYPERBEAM_ROAR]: {
+      volume: 0.7,
+      folder: "spells",
+    },
+    [SoundName.FROG_SWIPE]: {
+      volume: 0.6,
+      folder: "spells",
+    },
+    [SoundName.FROG_LEAP]: {
+      volume: 0.6,
+      folder: "spells",
+    },
+    [SoundName.FROG_LAND]: {
+      volume: 0.7,
+      folder: "spells",
+    },
     [SoundName.BITE]: {
       volume: 0.6,
       folder: "spells",

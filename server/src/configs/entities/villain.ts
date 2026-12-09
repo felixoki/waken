@@ -6,10 +6,14 @@ import {
   Direction,
   EntityDefinition,
   EntityName,
+  MapName,
   NodeId,
   SoundName,
   SpellName,
   StateName,
+  StoryEffectName,
+  StoryFlag,
+  StoryScope,
 } from "../../types";
 
 const KEEPING = "keeping";
@@ -17,6 +21,8 @@ const KNOWLEDGE = "knowledge";
 const CULT = "cult";
 const REMNANTS = "remnants";
 const THRESHOLD = "threshold";
+const AFRAID = "afraid";
+const WATCH = "watch";
 
 export const villain: Partial<Record<EntityName, EntityDefinition>> = {
   [EntityName.VILLAIN]: {
@@ -35,6 +41,14 @@ export const villain: Partial<Record<EntityName, EntityDefinition>> = {
               quantity: 1,
               stackable: false,
               chance: 1,
+              map: MapName.ISLES,
+            },
+            {
+              name: EntityName.SPELL_PAGE_FROG_FORM,
+              quantity: 1,
+              stackable: false,
+              chance: 1,
+              map: MapName.NETHER,
             },
             {
               name: EntityName.VILLAGE_PORTAL,
@@ -48,10 +62,36 @@ export const villain: Partial<Record<EntityName, EntityDefinition>> = {
       {
         name: ComponentName.BODY,
         config: {
-          width: 64,
-          height: 48,
-          offsetX: 24,
-          offsetY: 20,
+          width: 22,
+          height: 32,
+          offsetX: 6,
+          offsetY: 4,
+          facing: {
+            [Direction.DOWN]: {
+              width: 22,
+              height: 32,
+              offsetX: 6,
+              offsetY: 4,
+            },
+            [Direction.UP]: {
+              width: 21,
+              height: 32,
+              offsetX: 6,
+              offsetY: 4,
+            },
+            [Direction.LEFT]: {
+              width: 20,
+              height: 32,
+              offsetX: 7,
+              offsetY: 5,
+            },
+            [Direction.RIGHT]: {
+              width: 20,
+              height: 32,
+              offsetX: 5,
+              offsetY: 5,
+            },
+          },
           pushable: false,
         },
       },
@@ -68,15 +108,47 @@ export const villain: Partial<Record<EntityName, EntityDefinition>> = {
         spell: SpellName.DRAGON_FORM,
         range: TRANSFORM_RANGE,
       },
+      {
+        state: StateName.CASTING,
+        spell: SpellName.FROG_FORM,
+        range: TRANSFORM_RANGE,
+        map: MapName.NETHER,
+      },
     ],
     metadata: { name: "Mir Rof" },
     dialogue: {
-      [NodeId.GREETING]: {
-        text: "I'm glad you came.",
+      [NodeId.GREETING]: [
+        {
+          text: "I'm glad you came.",
+          choices: [
+            {
+              text: "Why? You scare everyone we care about. We won't allow it any longer.",
+              next: KEEPING,
+            },
+          ],
+        },
+        {
+          text: "You again.",
+          when: { flags: [StoryFlag.VILLAIN_MET] },
+          salience: 1,
+          choices: [
+            {
+              text: "You're still in their dreams. Every night the villagers wake up afraid of you.",
+              next: AFRAID,
+            },
+          ],
+        },
+      ],
+      [AFRAID]: {
+        text: "Afraid. *almost smiles* Better me than what I stand in front of.",
+        choices: [{ text: "And what is that?", next: WATCH }],
+      },
+      [WATCH]: {
+        text: "*is quiet for a long time* Something that has waited longer than any of us has been awake. *pause* Go home. Let me keep my watch.",
         choices: [
           {
-            text: "Why? You scare everyone we care about. We won't allow it any longer.",
-            next: KEEPING,
+            text: "Fight.",
+            effects: [{ name: DialogueEffectName.CONVERSATION_END }],
           },
         ],
       },
@@ -115,6 +187,13 @@ export const villain: Partial<Record<EntityName, EntityDefinition>> = {
       },
       [THRESHOLD]: {
         text: "You have become quite good at wandering the realms, I'll give you that. *pause* But you've not yet crossed the threshold of the possible. *closes his eyes* I have.",
+        story: [
+          {
+            name: StoryEffectName.FLAG_SET,
+            flag: StoryFlag.VILLAIN_MET,
+            scope: StoryScope.PLAYER,
+          },
+        ],
         choices: [
           {
             text: "Fight.",
@@ -129,7 +208,44 @@ export const villain: Partial<Record<EntityName, EntityDefinition>> = {
     flight: SoundName.DRAGON_FLIGHT,
     moving: [],
     maxHealth: 2500,
-    components: [],
+    components: [
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 23,
+          height: 78,
+          offsetX: 44,
+          offsetY: 15,
+          facing: {
+            [Direction.DOWN]: {
+              width: 23,
+              height: 78,
+              offsetX: 44,
+              offsetY: 15,
+            },
+            [Direction.UP]: {
+              width: 19,
+              height: 83,
+              offsetX: 47,
+              offsetY: 14,
+            },
+            [Direction.LEFT]: {
+              width: 90,
+              height: 48,
+              offsetX: 8,
+              offsetY: 30,
+            },
+            [Direction.RIGHT]: {
+              width: 90,
+              height: 48,
+              offsetX: 14,
+              offsetY: 30,
+            },
+          },
+          pushable: false,
+        },
+      },
+    ],
     states: [
       StateName.IDLE,
       StateName.WALKING,
@@ -140,6 +256,95 @@ export const villain: Partial<Record<EntityName, EntityDefinition>> = {
       { state: StateName.CASTING, spell: SpellName.BITE, range: 200 },
       { state: StateName.CASTING, spell: SpellName.FIRE_BREATH, range: 200 },
       { state: StateName.CASTING, spell: SpellName.METEOR_SHOWER, range: 320 },
+    ],
+  },
+  [EntityName.FROG_CREATURE]: {
+    facing: Direction.DOWN,
+    moving: [],
+    maxHealth: 2500,
+    components: [
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 58,
+          height: 55,
+          offsetX: 33,
+          offsetY: 32,
+          facing: {
+            [Direction.DOWN]: {
+              width: 58,
+              height: 55,
+              offsetX: 33,
+              offsetY: 32,
+            },
+            [Direction.UP]: {
+              width: 54,
+              height: 49,
+              offsetX: 35,
+              offsetY: 29,
+            },
+            [Direction.LEFT]: {
+              width: 60,
+              height: 48,
+              offsetX: 32,
+              offsetY: 33,
+            },
+            [Direction.RIGHT]: {
+              width: 60,
+              height: 48,
+              offsetX: 35,
+              offsetY: 33,
+            },
+          },
+          pushable: false,
+        },
+      },
+      {
+        name: ComponentName.EYES,
+        config: {
+          points: {
+            [Direction.DOWN]: [
+              { x: -8, y: -10 },
+              { x: 6, y: -10 },
+            ],
+            [Direction.UP]: [
+              { x: -12, y: -16 },
+              { x: 10, y: -16 },
+            ],
+            [Direction.LEFT]: [
+              { x: -4, y: -12 },
+              { x: -15, y: -13 },
+            ],
+            [Direction.RIGHT]: [
+              { x: 3, y: -12 },
+              { x: 14, y: -13 },
+            ],
+          },
+          tints: [0xffffff, 0xeef4ff, 0xd8e6ff],
+        },
+      },
+    ],
+    states: [StateName.IDLE, StateName.WALKING, StateName.CASTING],
+    attacks: [
+      { state: StateName.CASTING, spell: SpellName.SWIPE, range: 100 },
+      {
+        state: StateName.CASTING,
+        spell: SpellName.LEAP,
+        range: 260,
+        ground: { x: -1, y: 20 },
+      },
+      {
+        state: StateName.CASTING,
+        spell: SpellName.HYPERBEAM,
+        range: 320,
+        hold: 1800,
+        mouth: {
+          [Direction.DOWN]: { x: 0, y: -5 },
+          [Direction.UP]: { x: 0, y: -20 },
+          [Direction.LEFT]: { x: -8, y: -8 },
+          [Direction.RIGHT]: { x: 7, y: -8 },
+        },
+      },
     ],
   },
 };

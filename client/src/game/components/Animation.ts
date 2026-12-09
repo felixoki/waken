@@ -132,16 +132,16 @@ export class AnimationComponent extends Component {
     this.last = { state, direction, texture: textureKey, anim: animKey };
   }
 
-  playKey(key: string, direction: Direction, config: AnimationConfig): void {
+  playKey(key: string, direction: Direction, config: AnimationConfig): boolean {
     const scene = this.entity.scene;
     const textureKey = `${this.base}-${key}`;
 
-    if (!scene.textures.exists(textureKey)) return;
+    if (!scene.textures.exists(textureKey)) return false;
 
     Object.values(Direction).forEach((dir, dirIndex) => {
       const anim = `${textureKey}-${dir}`;
       const start = dirIndex * config.frameCount;
-      const end = start + config.frameCount - 1;
+      const end = start + (config.hold?.[1] ?? config.frameCount - 1);
 
       if (!scene.anims.exists(anim)) {
         scene.anims.create({
@@ -151,17 +151,37 @@ export class AnimationComponent extends Component {
           repeat: config.repeat,
         });
       }
+
+      if (config.hold && !scene.anims.exists(`${anim}-hold`)) {
+        scene.anims.create({
+          key: `${anim}-hold`,
+          frames: scene.anims.generateFrameNumbers(textureKey, {
+            start: start + config.hold[0],
+            end,
+          }),
+          frameRate: config.frameRate,
+          repeat: -1,
+          yoyo: true,
+        });
+      }
     });
 
     const animKey = `${textureKey}-${direction}`;
+    const done = `${Phaser.Animations.Events.ANIMATION_COMPLETE_KEY}${animKey}`;
 
     if (this.entity.texture.key !== textureKey)
       this.entity.setTexture(textureKey);
 
     this.entity.anims.timeScale = 1;
+    this.entity.off(done);
+
+    if (config.hold)
+      this.entity.once(done, () => this.entity.play(`${animKey}-hold`));
 
     if (this.entity.anims.currentAnim?.key !== animKey)
       this.entity.play(animKey);
+
+    return true;
   }
 
   private _base(state: StateName): string {

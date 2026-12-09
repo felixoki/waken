@@ -131,7 +131,7 @@ const credits = [
       },
       {
         name: "lentikula",
-        source: "Healing Spell Impacts, CC0",
+        source: "Healing and Druid Spell Impacts, Sci-Fi Weapon Shots, CC0",
         href: "https://lentikula.itch.io/healing-spell-impacts",
       },
       {

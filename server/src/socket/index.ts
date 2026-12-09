@@ -294,7 +294,7 @@ export function registerHandlers(io: Server, socket: Socket, world: World) {
     },
     {
       event: Event.PLAYER_CAST,
-      handler: (data: { name: SpellName; targetId?: string }) =>
+      handler: (data: { name: SpellName; targetId?: string; form?: EntityName }) =>
         handlers.spell.cast(data, socket, io, world),
     },
     {

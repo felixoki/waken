@@ -39,7 +39,7 @@ export const spell = {
   },
 
   cast: (
-    data: { name: SpellName; targetId?: string },
+    data: { name: SpellName; targetId?: string; form?: EntityName },
     socket: Socket,
     io: Server,
     world: World,
@@ -48,7 +48,10 @@ export const spell = {
     if (!player || player.isDead) return;
 
     const config = configs.spells[data.name];
-    const free = world.freecast.has(player.id);
+    const innate = !!data.form && !!configs.entities[data.form]?.attacks?.some(
+      (a) => a.spell === data.name,
+    );
+    const free = world.freecast.has(player.id) || innate;
     if (!config) return;
     if (!free && player.mana < config.mana) return;
     if (!free && configs.maps[player.map].isSacred) return;

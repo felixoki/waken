@@ -758,6 +758,7 @@ export const TEMPLE_FLOOR_DETAIL_DENSITY = 0.06;
 
 export const TRANSFORM_RANGE = 320;
 export const DRAGON_FORM_DURATION = 10000;
+export const FROG_FORM_DURATION = 10000;
 export const ENCOUNTER_DISTANCE = 72;
 export const ENCOUNTER_SPACING = 28;
 export const ENCOUNTER_APPROACH = 64;

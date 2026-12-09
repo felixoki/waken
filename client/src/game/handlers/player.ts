@@ -1,6 +1,5 @@
 import {
   ComponentName,
-  EffectName,
   EntityName,
   Event,
   Slot,
@@ -74,8 +73,8 @@ export const player = {
     const current = main.managers.players.player;
     if (!current) return;
 
-    if (current.hasEffect(EffectName.DRAGON))
-      current.removeEffect(EffectName.DRAGON);
+    for (const name of current.effects.keys())
+      if (configs.effects[name].form) current.removeEffect(name);
 
     const prev = {
       inventory: current

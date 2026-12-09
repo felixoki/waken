@@ -24,6 +24,28 @@ import {
 } from "../types";
 
 export const encounter = {
+  crew: (
+    world: World,
+    id: string,
+  ): { id: string; leader: string; members: string[] } | undefined => {
+    const party = world.parties.get(id);
+    if (party) return party;
+    if (world.players.get(id)) return { id, leader: id, members: [id] };
+  },
+
+  emit: (
+    io: Server,
+    world: World,
+    id: string,
+    event: Event,
+    payload: unknown,
+  ) => {
+    for (const member of encounter.crew(world, id)?.members ?? []) {
+      const socketId = world.players.get(member)?.socketId;
+      if (socketId) io.sockets.sockets.get(socketId)?.emit(event, payload);
+    }
+  },
+
   find: (world: World, entityId: string): Encounter | undefined => {
     for (const data of world.encounters.values())
       if (data.entityId === entityId) return data;
@@ -78,11 +100,16 @@ export const encounter = {
     const entity = world.entities.get(entityId);
     if (!player || !entity || entity.map !== player.map) return;
 
-    const party = world.parties.getByPlayerId(player.id);
+    const party = encounter.crew(
+      world,
+      world.parties.getByPlayerId(player.id)?.id ?? player.id,
+    );
     if (!party) return;
 
     const existing = world.encounters.get(party.id);
-    if (existing) {
+    if (existing && !world.entities.get(existing.entityId))
+      encounter.clear(party.id, world);
+    else if (existing) {
       if (existing.phase === EncounterPhase.FIGHT)
         socket.emit(Event.CUTSCENE_END, existing.entityId);
       return;
@@ -126,16 +153,19 @@ export const encounter = {
       slots: data.slots,
     };
 
-    io.to(`party:${party.id}`).emit(Event.ENTITY_LOCK, { entityId, facing });
-    io.to(`party:${party.id}`).emit(Event.CUTSCENE_START, start);
+    encounter.emit(io, world, party.id, Event.ENTITY_LOCK, {
+      entityId,
+      facing,
+    });
+    encounter.emit(io, world, party.id, Event.CUTSCENE_START, start);
   },
 
   ready: (socket: Socket, io: Server, world: World) => {
     const player = world.players.getBySocketId(socket.id);
     if (!player) return;
 
-    const party = world.parties.getByPlayerId(player.id);
-    const data = party && world.encounters.get(party.id);
+    const id = world.parties.getByPlayerId(player.id)?.id ?? player.id;
+    const data = world.encounters.get(id);
     if (!data || data.phase !== EncounterPhase.GATHERING) return;
 
     if (!data.ready.includes(player.id)) data.ready.push(player.id);
@@ -144,7 +174,7 @@ export const encounter = {
   },
 
   gathered: (data: Encounter, io: Server, world: World) => {
-    const party = world.parties.get(data.partyId);
+    const party = encounter.crew(world, data.partyId);
     if (!party) return;
 
     const waiting = Object.keys(data.slots).some(
@@ -165,7 +195,7 @@ export const encounter = {
   },
 
   say: (data: Encounter, nodeId: string, io: Server, world: World) => {
-    const party = world.parties.get(data.partyId);
+    const party = encounter.crew(world, data.partyId);
     const entity = world.entities.get(data.entityId);
     if (!party || !entity) return;
 
@@ -214,14 +244,22 @@ export const encounter = {
 
     for (const id of party.members) {
       const member = world.players.get(id);
-      if (!member) continue;
+      const socket = member && io.sockets.sockets.get(member.socketId);
+      if (!member || !socket) continue;
 
-      io.sockets.sockets
-        .get(member.socketId)
-        ?.emit(Event.ENTITY_DIALOGUE_RESPONSE, {
-          ...response,
-          canChoose: id === party.leader,
+      if (data.slots[id])
+        handlers.story.apply(node.story ?? [], {
+          player: member,
+          world,
+          socket,
+          io,
+          villager: entity.name,
         });
+
+      socket.emit(Event.ENTITY_DIALOGUE_RESPONSE, {
+        ...response,
+        canChoose: id === party.leader,
+      });
     }
   },
 
@@ -233,7 +271,7 @@ export const encounter = {
     world: World,
   ) => {
     const player = world.players.getBySocketId(socket.id);
-    const party = world.parties.get(data.partyId);
+    const party = encounter.crew(world, data.partyId);
     if (!player || party?.leader !== player.id) return;
     if (data.phase !== EncounterPhase.DIALOGUE) return;
 
@@ -242,7 +280,7 @@ export const encounter = {
 
   end: (data: Encounter, socket: Socket, io: Server, world: World) => {
     const player = world.players.getBySocketId(socket.id);
-    const party = world.parties.get(data.partyId);
+    const party = encounter.crew(world, data.partyId);
     if (!player || party?.leader !== player.id) return;
     if (data.phase !== EncounterPhase.DIALOGUE) return;
 
@@ -261,8 +299,8 @@ export const encounter = {
       entity.facing = undefined;
     }
 
-    io.to(`party:${data.partyId}`).emit(Event.ENTITY_UNLOCK, data.entityId);
-    io.to(`party:${data.partyId}`).emit(Event.CUTSCENE_END, data.entityId);
+    encounter.emit(io, world, data.partyId, Event.ENTITY_UNLOCK, data.entityId);
+    encounter.emit(io, world, data.partyId, Event.CUTSCENE_END, data.entityId);
   },
 
   leave: (partyId: string, io: Server, world: World) => {

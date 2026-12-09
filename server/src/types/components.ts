@@ -25,6 +25,7 @@ export enum ComponentName {
   CONSUMABLE = "consumable",
   DAMAGEABLE = "damageable",
   DESTRUCTIBLE = "destructible",
+  EYES = "eyes",
   FARMABLE = "farmable",
   FEEDABLE = "feedable",
   BREEDABLE = "breedable",
@@ -72,6 +73,7 @@ export type ComponentConfig =
   | { name: ComponentName.ANIMATION }
   | { name: ComponentName.AMBIENT_SOUND; config: AmbientSoundConfig }
   | { name: ComponentName.AURA; config: AuraConfig }
+  | { name: ComponentName.EYES; config: EyesConfig }
   | { name: ComponentName.BEHAVIOR_QUEUE }
   | { name: ComponentName.BODY; config: BodyConfig }
   | { name: ComponentName.BOUNCE; config?: BounceConfig }
@@ -189,6 +191,11 @@ export interface AuraConfig {
   lifespan?: number;
 }
 
+export interface EyesConfig {
+  points: Record<Direction, { x: number; y: number }[]>;
+  tints: number[];
+}
+
 export interface FollowConfig {
   offsets: Partial<Record<string, { x: number; y: number }>>;
 }
@@ -223,11 +230,15 @@ export interface JumpableConfig {
   clearance: number;
 }
 
-export interface BodyConfig {
+export interface BodyShape {
   width: number;
   height: number;
   offsetX: number;
   offsetY: number;
+}
+
+export interface BodyConfig extends BodyShape {
+  facing?: Record<Direction, BodyShape>;
   pushable?: boolean;
   immovable?: boolean;
   collides?: boolean;
@@ -285,7 +296,7 @@ export interface RobeConfig {
 }
 
 export interface DamageableConfig {
-  loot: (Item & { chance: number })[];
+  loot: (Item & { chance: number; map?: MapName })[];
   resistances?: DamageType[];
   weaknesses?: DamageType[];
 }

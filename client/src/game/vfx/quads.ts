@@ -14,6 +14,7 @@ import { getPlumeFrag } from "../pipelines/frags/plume";
 import { getBreathFrag } from "../pipelines/frags/breath";
 import { getSpikesFrag } from "../pipelines/frags/spikes";
 import { getHyperbeamFrag } from "../pipelines/frags/hyperbeam";
+import { getQuakeFrag } from "../pipelines/frags/quake";
 import { SPIKE_FRAMES } from "./spikeFrames";
 import { depth } from "./depth";
 import {
@@ -140,6 +141,19 @@ const SUNDER: QuadDefinition = {
     "uFade",
   ],
 };
+
+const QUAKE: QuadDefinition = {
+  key: "quad_quake",
+  width: 400,
+  height: 270,
+  frag: getQuakeFrag,
+  uniforms: ["uTime", "uSeed", "uRadius", "uMark", "uCrack", "uWave", "uFade"],
+};
+
+const QUAKE_CRACK = 140;
+const QUAKE_WAVE = 650;
+const QUAKE_FADE = 1100;
+const QUAKE_REST = 500;
 
 const SCORCH: QuadDefinition = {
   key: "quad_scorch",
@@ -343,6 +357,7 @@ const HYPERBEAM: QuadDefinition = {
     "uOn",
     "uAfter",
     "uUp",
+    "uTone",
   ],
 };
 
@@ -836,7 +851,7 @@ export const quads = {
     });
   },
 
-  hyperbeam: (scene: Scene, length: number, depth: number) => {
+  hyperbeam: (scene: Scene, length: number, depth: number, tone: number) => {
     const seed = Math.random() * 10;
     const layers = [999, depth].map((d, layer) => {
       const quad = acquire(scene, HYPERBEAM, 0, 0);
@@ -845,6 +860,7 @@ export const quads = {
       set(quad, "uSeed", seed);
       set(quad, "uLayer", layer);
       set(quad, "uLength", length);
+      set(quad, "uTone", tone);
       return quad;
     });
 
@@ -1196,6 +1212,33 @@ export const quads = {
     scene.time.delayedCall(3600, () => {
       sparks.destroy();
       shards.destroy();
+    });
+  },
+
+  quake: (
+    scene: Scene,
+    x: number,
+    y: number,
+    radius: number,
+    lead: number,
+    onImpact?: () => void,
+  ) => {
+    const quad = acquire(scene, QUAKE, x, y);
+    quad.setDepth(999);
+    set(quad, "uSeed", Math.random() * 10);
+    set(quad, "uRadius", radius);
+
+    const impact = once(onImpact);
+
+    play(scene, QUAKE, [quad], lead + QUAKE_REST + QUAKE_FADE, (ms, put) => {
+      const rel = ms - lead;
+
+      put("uMark", rel < 0 ? cubic(ms / Math.max(lead, 1)) : 1 - clamp(rel / 60));
+      put("uCrack", rel < 0 ? 0 : cubic(rel / QUAKE_CRACK));
+      put("uWave", rel < 0 ? 0 : clamp(rel / QUAKE_WAVE));
+      put("uFade", clamp((rel - QUAKE_REST) / QUAKE_FADE));
+
+      if (rel >= 0) impact();
     });
   },
 

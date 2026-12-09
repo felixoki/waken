@@ -7,4 +7,5 @@ export interface AnimationConfig {
   from?: number;
   airborne?: [number, number];
   impact?: number | Record<Direction, number>;
+  hold?: [number, number];
 }

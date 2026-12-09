@@ -1759,6 +1759,17 @@
                  "width":1,
                  "x":1048,
                  "y":1128
+                }, 
+                {
+                 "height":1,
+                 "id":80,
+                 "name":"Villain",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":1,
+                 "x":740,
+                 "y":470
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1890,7 +1901,7 @@
          "y":0
         }],
  "nextlayerid":11,
- "nextobjectid":80,
+ "nextobjectid":81,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",

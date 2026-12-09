@@ -38,6 +38,10 @@ export interface AttackConfig {
   windup?: number;
   sound?: SoundName;
   swing?: SoundName;
+  map?: MapName;
+  hold?: number;
+  mouth?: Record<Direction, { x: number; y: number }>;
+  ground?: { x: number; y: number };
 }
 
 export interface CropState {
@@ -382,13 +386,14 @@ export enum EntityName {
   CAVEFISH_TROPHY = "cavefish_trophy",
   TENCH_TROPHY = "tench_trophy",
   FOX = "fox",
+  FROG_CREATURE = "frog_creature",
   FOX_PELT = "fox_pelt",
   OTTER = "otter",
+  OTTER_PELT = "otter_pelt",
   COW = "cow",
   CALF = "calf",
   BULL = "bull",
   GOAT = "goat",
-  OTTER_PELT = "otter_pelt",
   GOATLING = "goatling",
   MILK = "milk",
   SHEEP = "sheep",
@@ -685,6 +690,7 @@ export enum EntityName {
   SPELL_PAGE_METEOR_SHOWER = "spell_page_meteor_shower",
   SPELL_PAGE_LIGHTNING_STRIKE = "spell_page_lightning_strike",
   SPELL_PAGE_DRAGON_FORM = "spell_page_dragon_form",
+  SPELL_PAGE_FROG_FORM = "spell_page_frog_form",
   SPELL_PAGE_BITE = "spell_page_bite",
   SPELL_PAGE_REVIVE = "spell_page_revive",
   SPELL_PAGE_CATCH_SOUL = "spell_page_catch_soul",

@@ -148,6 +148,42 @@ const player: Spritesheet[] = [
     frameWidth: 112,
     frameHeight: 112,
   },
+  {
+    key: "frog_creature-idle",
+    file: "creatures/frog_creature_idle.png",
+    frameWidth: 127,
+    frameHeight: 112,
+  },
+  {
+    key: "frog_creature-walking",
+    file: "creatures/frog_creature_walking.png",
+    frameWidth: 127,
+    frameHeight: 112,
+  },
+  {
+    key: "frog_creature-running",
+    file: "creatures/frog_creature_walking.png",
+    frameWidth: 127,
+    frameHeight: 112,
+  },
+  {
+    key: "frog_creature-swiping",
+    file: "creatures/frog_creature_swiping.png",
+    frameWidth: 127,
+    frameHeight: 112,
+  },
+  {
+    key: "frog_creature-leaping",
+    file: "creatures/frog_creature_leaping.png",
+    frameWidth: 127,
+    frameHeight: 112,
+  },
+  {
+    key: "frog_creature-roaring",
+    file: "creatures/frog_creature_roaring.png",
+    frameWidth: 127,
+    frameHeight: 112,
+  },
 ];
 
 const entities: Spritesheet[] = [
@@ -1865,8 +1901,9 @@ export const maps: Record<MapName, MapConfig> = {
     label: "Nether",
     spawn: { x: 680, y: 1656 },
     json: "nether.json",
-    isIndoor: false,
+    isIndoor: true,
     isInstanced: false,
+    sound: {},
     ground: ["ground", "walls"],
     spritesheets: [
       ...player,

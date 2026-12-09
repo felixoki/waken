@@ -6,6 +6,7 @@ export enum EffectName {
   ILLUMINATED = "illuminated",
   REGAIN = "regain",
   DRAGON = "dragon",
+  FROG = "frog",
   MOMENTUM = "momentum",
   REFLECT = "reflect",
   SHIELD = "shield",

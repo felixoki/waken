@@ -2,14 +2,15 @@ import { TRANSFORM_RANGE } from "@server/globals";
 import { handlers } from ".";
 import { Villain } from "../Villain";
 import {
-  DragonAction,
-  DragonActionName,
-  EffectName,
+  EntityName,
+  VillainAction,
+  VillainActionName,
   Event,
   Input,
   SpellName,
   StateName,
 } from "@server/types";
+import { configs } from "@server/configs";
 
 const ARRIVE_RADIUS = 32;
 const BITE_RANGE = 120;
@@ -18,6 +19,11 @@ const REPOSITION_DISTANCE = 320;
 const ISLE_LAYER = "ground3";
 const LAND_TRIES = 12;
 const LAND_DISTANCES = [1, 0.75, 0.5];
+const MEET_RANGE = 220;
+const STALK_SHORT = 0.6;
+
+const range = (form: EntityName, spell: SpellName): number =>
+  configs.entities[form]?.attacks?.find((a) => a.spell === spell)?.range ?? 0;
 
 export const villain = {
   think: (villain: Villain): Partial<Input> | null => {
@@ -30,15 +36,17 @@ export const villain = {
 
     if (villain.isLocked) return idle;
 
-    if (villain.hasEffect(EffectName.DRAGON)) {
+    const form = handlers.combat.form(villain);
+
+    if (form !== villain.name) {
       villain.spell = null;
 
-      if (!villain.actions.length) handlers.villain.plan(villain);
+      if (!villain.actions.length) handlers.villain.plan[form]?.(villain);
       return handlers.villain.execute(villain) ?? idle;
     }
 
     if (!villain.isEngaged) {
-      if (!villain.isEncountered && handlers.villain.landed(villain)) {
+      if (!villain.isEncountered && handlers.villain.met(villain)) {
         villain.isEncountered = true;
         villain.scene.game.events.emit(Event.VILLAIN_ENCOUNTER, villain.id);
       }
@@ -58,6 +66,7 @@ export const villain = {
     const facing = handlers.direction.fromAngle(angle);
 
     villain.target = { x: villain.x, y: villain.y };
+    villain.spell = handlers.villain.transform(villain);
     villain.isTransforming = true;
 
     return {
@@ -65,8 +74,25 @@ export const villain = {
       moving: [],
       isRunning: false,
       state: StateName.CASTING,
+      spell: villain.spell,
       target: { x: villain.x, y: villain.y },
     };
+  },
+
+  transform: (villain: Villain): SpellName | null => {
+    const attacks = configs.entities[villain.name]?.attacks ?? [];
+    const attack =
+      attacks.find((a) => a.map === villain.map) ?? attacks.find((a) => !a.map);
+
+    return attack?.spell ?? null;
+  },
+
+  met: (villain: Villain): boolean => {
+    if (villain.scene.tileManager.map.getLayer(ISLE_LAYER))
+      return handlers.villain.landed(villain);
+
+    const nearest = handlers.player.nearest(villain);
+    return !!nearest && nearest.distance <= MEET_RANGE;
   },
 
   isle: (villain: Villain): Uint8Array => {
@@ -126,54 +152,98 @@ export const villain = {
     });
   },
 
-  plan: (villain: Villain): void => {
-    const nearest = handlers.player.nearest(villain);
-    if (!nearest) return;
+  plan: {
+    [EntityName.DRAGON]: (villain: Villain): void => {
+      const nearest = handlers.player.nearest(villain);
+      if (!nearest) return;
 
-    villain.stuck.lastCheck = villain.scene.time.now;
-    villain.stuck.lastPosition = { x: villain.x, y: villain.y };
+      villain.stuck.lastCheck = villain.scene.time.now;
+      villain.stuck.lastPosition = { x: villain.x, y: villain.y };
 
-    if (villain.engagements >= ENGAGE_COUNT) {
-      villain.engagements = 0;
-      const spot = handlers.villain.freeLocation(villain);
+      if (villain.engagements >= ENGAGE_COUNT) {
+        villain.engagements = 0;
+        const spot = handlers.villain.freeLocation(villain);
+
+        villain.actions.push({
+          name: VillainActionName.FLY_TO,
+          x: spot.x,
+          y: spot.y,
+        });
+        villain.actions.push({
+          name: VillainActionName.CAST,
+          spell: SpellName.METEOR_SHOWER,
+        });
+
+        return;
+      }
+
+      villain.engagements++;
+      const { player, distance } = nearest;
+
+      if (distance <= BITE_RANGE) {
+        villain.actions.push({
+          name: VillainActionName.CAST,
+          spell: SpellName.BITE,
+        });
+
+        return;
+      }
 
       villain.actions.push({
-        name: DragonActionName.FLY_TO,
-        x: spot.x,
-        y: spot.y,
+        name: VillainActionName.WALK_TO,
+        x: player.x,
+        y: player.y,
       });
       villain.actions.push({
-        name: DragonActionName.CAST,
-        spell: SpellName.METEOR_SHOWER,
+        name: VillainActionName.CAST,
+        spell: SpellName.FIRE_BREATH,
       });
+    },
 
-      return;
-    }
+    [EntityName.FROG_CREATURE]: (villain: Villain): void => {
+      const nearest = handlers.player.nearest(villain);
+      if (!nearest) return;
 
-    villain.engagements++;
-    const { player, distance } = nearest;
+      villain.stuck.lastCheck = villain.scene.time.now;
+      villain.stuck.lastPosition = { x: villain.x, y: villain.y };
 
-    if (distance <= BITE_RANGE) {
-      villain.actions.push({
-        name: DragonActionName.CAST,
-        spell: SpellName.BITE,
-      });
+      const { player, distance } = nearest;
+      const form = EntityName.FROG_CREATURE;
+      const swipe = range(form, SpellName.SWIPE);
+      const cast = (spell: SpellName) =>
+        villain.actions.push({ name: VillainActionName.CAST, spell });
+      const approach = (reach: number) => {
+        if (distance <= reach) return;
 
-      return;
-    }
+        const k = 1 - (reach * STALK_SHORT) / distance;
+        villain.actions.push({
+          name: VillainActionName.WALK_TO,
+          x: villain.x + (player.x - villain.x) * k,
+          y: villain.y + (player.y - villain.y) * k,
+        });
+      };
 
-    villain.actions.push({
-      name: DragonActionName.WALK_TO,
-      x: player.x,
-      y: player.y,
-    });
-    villain.actions.push({
-      name: DragonActionName.CAST,
-      spell: SpellName.FIRE_BREATH,
-    });
-  },
+      if (villain.engagements >= ENGAGE_COUNT) {
+        villain.engagements = 0;
+        approach(range(form, SpellName.HYPERBEAM));
+        cast(SpellName.HYPERBEAM);
+        return;
+      }
 
-  cast: (villain: Villain, action: DragonAction): Partial<Input> | null => {
+      const leaps = villain.engagements++ > 0 && distance > swipe;
+
+      if (leaps) {
+        approach(range(form, SpellName.LEAP));
+        cast(SpellName.LEAP);
+        return;
+      }
+
+      approach(swipe);
+      cast(SpellName.SWIPE);
+    },
+  } as Partial<Record<EntityName, (villain: Villain) => void>>,
+
+  cast: (villain: Villain, action: VillainAction): Partial<Input> | null => {
     const nearest = handlers.player.nearest(villain);
     if (!nearest) return null;
 
@@ -186,7 +256,8 @@ export const villain = {
     villain.target = { x: nearest.player.x, y: nearest.player.y };
 
     villain.actions.shift();
-    villain.spell = action.name === DragonActionName.CAST ? action.spell : null;
+    villain.spell =
+      action.name === VillainActionName.CAST ? action.spell : null;
 
     return {
       facing: handlers.direction.fromAngle(angle),
@@ -203,18 +274,18 @@ export const villain = {
     if (!action) return null;
 
     switch (action.name) {
-      case DragonActionName.CAST:
+      case VillainActionName.CAST:
         return handlers.villain.cast(villain, action);
-      case DragonActionName.WALK_TO:
-      case DragonActionName.FLY_TO:
+      case VillainActionName.WALK_TO:
+      case VillainActionName.FLY_TO:
         return handlers.villain.move(villain, action);
     }
   },
 
-  move: (villain: Villain, action: DragonAction): Partial<Input> | null => {
+  move: (villain: Villain, action: VillainAction): Partial<Input> | null => {
     if (
-      action.name !== DragonActionName.WALK_TO &&
-      action.name !== DragonActionName.FLY_TO
+      action.name !== VillainActionName.WALK_TO &&
+      action.name !== VillainActionName.FLY_TO
     )
       return null;
 
@@ -246,7 +317,7 @@ export const villain = {
       facing: direction,
       moving: [direction],
       isRunning: false,
-      isFlying: action.name === DragonActionName.FLY_TO,
+      isFlying: action.name === VillainActionName.FLY_TO,
     };
   },
 

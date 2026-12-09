@@ -13,15 +13,16 @@ uniform float uReach;
 uniform float uOn;
 uniform float uAfter;
 uniform float uUp;
+uniform float uTone;
 
 varying vec2 fragCoord;
 ${NOISE}
 const float MARGIN = 60.0;
 const float HALF = 22.0;
-const vec3 INK = vec3(0.030, 0.060, 0.075);
-const vec3 DEEP = vec3(0.040, 0.250, 0.280);
-const vec3 MID = vec3(0.090, 0.620, 0.600);
-const vec3 CORE = vec3(0.420, 0.950, 0.860);
+vec3 INK;
+vec3 DEEP;
+vec3 MID;
+vec3 CORE;
 
 void over(inout vec3 col, inout float alpha, vec3 c, float a) {
   col = col * (1.0 - a) + c * a;
@@ -41,6 +42,10 @@ float tears(vec2 q) {
 }
 
 void main(void) {
+  INK = mix(vec3(0.030, 0.060, 0.075), vec3(0.035, 0.028, 0.060), uTone);
+  DEEP = mix(vec3(0.040, 0.250, 0.280), vec3(0.098, 0.227, 0.459), uTone);
+  MID = mix(vec3(0.090, 0.620, 0.600), vec3(0.220, 0.522, 0.769), uTone);
+  CORE = mix(vec3(0.420, 0.950, 0.860), vec3(0.500, 0.860, 0.980), uTone);
   float x = fragCoord.x - MARGIN;
   float y = fragCoord.y - resolution.y * 0.5;
   float t = clamp(x / uLength, 0.0, 1.0);
@@ -86,7 +91,7 @@ void main(void) {
     float haze = exp(-sheath * sheath * 2.2) * smoothstep(0.35, 0.9, sheath);
     float streak = smoothstep(0.45, 0.85, fbm(vec2(x * 0.018 - uTime * 11.0, y / wide * 1.3 + uSeed)));
     float wind = haze * (0.35 + 0.65 * streak) * smoothstep(-6.0, 14.0, x) * smoothstep(tipX + 10.0, tipX - 30.0, x) * uOn;
-    col += vec3(0.60, 0.92, 0.90) * wind * 0.10;
+    col += mix(vec3(0.60, 0.92, 0.90), vec3(0.70, 0.86, 0.98), uTone) * wind * 0.10;
     alpha += wind * 0.03;
 
     vec2 bk = vec2(-x - 2.0, y);

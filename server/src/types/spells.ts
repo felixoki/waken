@@ -3,6 +3,7 @@ import { EffectName } from "./effects.js";
 import { Icon } from "./entities.js";
 import { SoundName } from "./sounds.js";
 import { TemporaryZoneName } from "./zones.js";
+import { AnimationConfig } from "./animations.js";
 
 export enum SpellName {
   SHARD = "shard",
@@ -27,6 +28,9 @@ export enum SpellName {
   HYPNIC_JERK = "hypnic_jerk",
   SUNDER = "sunder",
   DELTA_WAVE = "delta_wave",
+  FROG_FORM = "frog_form",
+  SWIPE = "swipe",
+  LEAP = "leap",
 }
 
 export enum Target {
@@ -93,13 +97,8 @@ export interface SpellConfig {
     falloff: number;
   };
   chargePercent?: number;
-  transform?: boolean;
-  animation?: {
-    key: string;
-    frameCount: number;
-    frameRate: number;
-    repeat: number;
-  };
+  transform?: EffectName;
+  animation?: AnimationConfig & { key: string };
   sounds: { cast?: SoundName; impact?: SoundName; loop?: SoundName };
   metadata?: SpellMetadata;
 }

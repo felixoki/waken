@@ -43,6 +43,7 @@ export enum StoryFlag {
   GRANDMOTHER_FREED = "grandmother.freed",
   GRANDMOTHER_SEEN = "grandmother.seen",
   EMY_FRAME = "emy.frame",
+  VILLAIN_MET = "villain.met",
   EMY_TOLD = "emy.told",
   EMY_SOULS = "emy.souls",
   EMY_AFTER = "emy.after",

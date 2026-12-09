@@ -29,6 +29,7 @@ import { FellableComponent } from "../components/Fellable";
 import { HiveComponent } from "../components/Hive";
 import { MineableComponent } from "../components/Mineable";
 import { AuraComponent } from "../components/Aura";
+import { EyesComponent } from "../components/Eyes";
 import { StorageComponent } from "../components/Storage";
 import { SwitchComponent } from "../components/Switch";
 import { FollowComponent } from "../components/Follow";
@@ -133,6 +134,9 @@ export class ComponentFactory {
           break;
         case ComponentName.AURA:
           comp = new AuraComponent(entity, component.config);
+          break;
+        case ComponentName.EYES:
+          comp = new EyesComponent(entity, component.config);
           break;
         case ComponentName.STORAGE:
           comp = new StorageComponent(entity, component.config);

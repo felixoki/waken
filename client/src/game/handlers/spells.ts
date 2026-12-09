@@ -554,8 +554,111 @@ export const spells: Record<SpellName, SpellHandler> = {
     });
   },
 
-  [SpellName.DRAGON_FORM]: (entity: Entity) => {
-    entity.addEffect(EffectFactory.create(EffectName.DRAGON, entity));
+  [SpellName.DRAGON_FORM]: (entity: Entity, config: SpellConfig) => {
+    entity.addEffect(EffectFactory.create(config.transform!, entity));
+  },
+
+  [SpellName.FROG_FORM]: (entity: Entity, config: SpellConfig) => {
+    entity.addEffect(EffectFactory.create(config.transform!, entity));
+  },
+
+  [SpellName.SWIPE]: (
+    entity: Entity,
+    config: SpellConfig,
+    _target: { x: number; y: number },
+    direction: { x: number; y: number },
+  ) => {
+    const reach = config.hitbox!.width;
+    const girth = config.hitbox!.height;
+    const horizontal = Math.abs(direction.x) >= Math.abs(direction.y);
+    const x = entity.x + direction.x * (reach * 0.5 + 8);
+    const y = entity.y + direction.y * (reach * 0.5 + 8);
+
+    const impact = (config.animation?.impact as number) ?? 0;
+    const frameRate = config.animation?.frameRate ?? 14;
+    const delay = Math.max(0, (impact / frameRate) * 1000 - DELAY_ATTACK);
+
+    entity.scene.time.delayedCall(delay, () => {
+      if (!entity.scene) return;
+      new Hitbox(
+        entity.scene,
+        x,
+        y,
+        horizontal ? reach : girth,
+        horizontal ? girth : reach,
+        entity.id,
+        { ...config, duration: 120 },
+      );
+    });
+  },
+
+  [SpellName.LEAP]: (
+    entity: Entity,
+    config: SpellConfig,
+    target: { x: number; y: number },
+  ) => {
+    const scene = entity.scene;
+    const ground = handlers.combat.attack(entity, config.name)?.ground ?? {
+      x: 0,
+      y: 0,
+    };
+    const dx = target.x - entity.x - ground.x;
+    const dy = target.y - entity.y - ground.y;
+    const angle = Math.atan2(dy, dx);
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const center = handlers.path.position(entity);
+    const ox = center.x - entity.x;
+    const oy = center.y - entity.y;
+    const step = (scene.tileManager?.map?.tileWidth ?? 16) / 2;
+
+    let dist = Math.min(Math.hypot(dx, dy), config.range!);
+    while (
+      dist > 0 &&
+      !handlers.path.fits(
+        entity,
+        entity.x + ox + cos * dist,
+        entity.y + oy + sin * dist,
+      )
+    )
+      dist -= step;
+    dist = Math.max(0, dist);
+
+    const [from, to] = config.animation?.airborne ?? [0, 0];
+    const frameRate = config.animation?.frameRate ?? 12;
+    const delay = Math.max(0, (from / frameRate) * 1000 - DELAY_ATTACK);
+    const air = ((to - from) / frameRate) * 1000;
+    const moves =
+      (entity as Player).isControllable ||
+      !scene.managers.players.get(entity.id);
+
+    const x = entity.x + ground.x + cos * dist;
+    const y = entity.y + ground.y + sin * dist;
+
+    vfx.quads.quake(scene, x, y, config.radius!, delay + air, () => {
+      if (!scene.sys) return;
+
+      burst(entity, config, x, y);
+      if (config.sounds.impact)
+        scene.managers.sound.play.sfx(config.sounds.impact, {
+          position: { x, y },
+        });
+    });
+
+    if (!moves || dist === 0) return;
+
+    scene.time.delayedCall(delay, () => {
+      if (!entity.scene) return;
+
+      scene.tweens.add({
+        targets: entity,
+        x: entity.x + cos * dist,
+        y: entity.y + sin * dist,
+        duration: air,
+        ease: "Sine.easeInOut",
+        onUpdate: () => entity.syncDepth(),
+      });
+    });
   },
 
   [SpellName.FIRE_BREATH]: (

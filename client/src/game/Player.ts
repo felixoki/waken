@@ -7,7 +7,6 @@ import {
   ComponentName,
   SoundName,
   SurfaceName,
-  EffectName,
   Item,
   Cutscene,
 } from "@server/types";
@@ -303,7 +302,11 @@ export class Player extends Entity {
       facing: facing,
       moving: moving || [],
       isRunning: isRunning || false,
-      isFlying: this.hasEffect(EffectName.DRAGON) && (isRunning || false),
+      isFlying:
+        !!isRunning &&
+        !!configs.entities[handlers.combat.form(this)]?.states.includes(
+          StateName.FLYING,
+        ),
       isJumping: isJumping || false,
       isRolling: isRolling || false,
       pointerdown: pointerdown || false,

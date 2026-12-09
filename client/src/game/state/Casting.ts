@@ -79,14 +79,16 @@ export class Casting implements State {
     );
 
     if (config.transform) {
-      vfx.emitters.transform(entity);
+      vfx.emitters.transform(entity, config.transform);
       entity.flash?.stop();
       entity.flash = undefined;
       entity.setAlpha(0);
       this.hidden = true;
-    } else if (config.animation)
-      anim?.playKey(config.animation.key, entity.facing, config.animation);
-    else anim?.play(this.name, entity.facing);
+    } else if (
+      !config.animation ||
+      !anim?.playKey(config.animation.key, entity.facing, config.animation)
+    )
+      anim?.play(this.name, entity.facing);
 
     if (config.charge) {
       this.charge = handlers.charge.start(entity, config);
@@ -96,6 +98,14 @@ export class Casting implements State {
     if (config.channel) {
       this.config = config;
       this.beam = handlers.beam.start(entity, config);
+
+      if (!entity.scene.managers.players.get(entity.id))
+        this.timer = {
+          duration: entity.scene.time.delayedCall(attack?.hold ?? 0, () =>
+            this.exit(entity),
+          ),
+        };
+
       return;
     }
 
@@ -107,7 +117,14 @@ export class Casting implements State {
       if (!entity.pointerdown) return this.exit(entity);
 
       const player = entity.scene.managers.players.get(entity.id);
-      if (player?.isControllable && !player.isFreecast && player.mana < (this.config?.mana ?? 0)) {
+      const config = this.config;
+      if (
+        player?.isControllable &&
+        config &&
+        !player.isFreecast &&
+        !handlers.combat.innate(entity, config.name) &&
+        player.mana < config.mana
+      ) {
         this._fizzle(entity, Warning.NO_MANA);
         this.exit(entity);
       }

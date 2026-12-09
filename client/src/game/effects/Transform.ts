@@ -4,29 +4,51 @@ import {
   EntityName,
   Slot,
   SlotType,
+  StateName,
 } from "@server/types";
 import { Entity } from "../Entity";
 import { Effect } from "./Effect";
 import { SkinComponent } from "../components/Skin";
 import { HotbarComponent } from "../components/Hotbar";
+import { EyesComponent } from "../components/Eyes";
+import { BodyComponent } from "../components/Body";
 import { Player } from "../Player";
 import EventBus from "../EventBus";
 import { Event } from "@server/types";
-import { DRAGON_FORM_DURATION } from "@server/globals";
 import { configs } from "@server/configs";
 
-export class DragonEffect extends Effect {
-  name = EffectName.DRAGON;
-
+export class TransformEffect extends Effect {
   private saved: (Slot | null)[] | null = null;
   private timer?: Phaser.Time.TimerEvent;
 
-  constructor(private entity: Entity) {
+  constructor(
+    private entity: Entity,
+    public name: EffectName,
+    private form: EntityName,
+  ) {
     super();
   }
 
   attach(): void {
-    this.entity.addComponent(new SkinComponent(this.entity, EntityName.DRAGON));
+    this.entity.addComponent(new SkinComponent(this.entity, this.form));
+
+    const shape = configs.entities[this.form]?.components.find(
+      (c) => c.name === ComponentName.BODY,
+    );
+    const frame = this.entity.scene.textures.getFrame(
+      `${this.form}-${StateName.IDLE}`,
+      0,
+    );
+    if (shape?.name === ComponentName.BODY && frame)
+      this.entity
+        .getComponent<BodyComponent>(ComponentName.BODY)
+        ?.reshape(shape.config, { width: frame.width, height: frame.height });
+
+    const eyes = configs.entities[this.form]?.components.find(
+      (c) => c.name === ComponentName.EYES,
+    );
+    if (eyes?.name === ComponentName.EYES)
+      this.entity.addComponent(new EyesComponent(this.entity, eyes.config));
 
     const hotbar = this.entity.getComponent<HotbarComponent>(
       ComponentName.HOTBAR,
@@ -38,21 +60,25 @@ export class DragonEffect extends Effect {
     hotbar.setSlots(this._slots());
     hotbar.select(0);
 
+    const duration = configs.effects[this.name].interval ?? 0;
+
     if ((this.entity as Player).isControllable) {
       EventBus.emit(Event.TRANSFORM_TOGGLE, true);
       EventBus.emit(Event.EFFECT_APPLY, {
         name: this.name,
-        expiresAt: Date.now() + DRAGON_FORM_DURATION,
+        expiresAt: Date.now() + duration,
       });
     }
 
-    this.timer = this.entity.scene.time.delayedCall(DRAGON_FORM_DURATION, () =>
-      this.entity.removeEffect(EffectName.DRAGON),
+    this.timer = this.entity.scene.time.delayedCall(duration, () =>
+      this.entity.removeEffect(this.name),
     );
   }
 
   detach(): void {
     this.entity.removeComponent(ComponentName.SKIN);
+    this.entity.removeComponent(ComponentName.EYES);
+    this.entity.getComponent<BodyComponent>(ComponentName.BODY)?.reshape(null);
 
     if (this.timer) {
       this.timer.remove(false);
@@ -74,7 +100,7 @@ export class DragonEffect extends Effect {
   }
 
   private _slots(): (Slot | null)[] {
-    const attacks = configs.entities[EntityName.DRAGON]?.attacks ?? [];
+    const attacks = configs.entities[this.form]?.attacks ?? [];
     const slots: (Slot | null)[] = new Array(attacks.length).fill(null);
 
     attacks.forEach((attack, i) => {

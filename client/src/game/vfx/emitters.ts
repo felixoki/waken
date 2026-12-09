@@ -3,7 +3,7 @@ import { Scene } from "../scenes/Scene";
 import { sprites } from "../handlers/sprites";
 import { VortexPipeline } from "../pipelines/Vortex";
 import { configs } from "@server/configs";
-import { Direction, EntityName, PipelineName, StateName } from "@server/types";
+import { Direction, EffectName, PipelineName, StateName } from "@server/types";
 import { STEAM_FRAMES, STEAM_PHASES } from "../handlers/textures";
 import {
   BLAZE_EMBER_COLORS,
@@ -1176,7 +1176,7 @@ export const emitters = {
     });
   },
 
-  transform: (entity: Entity) => {
+  transform: (entity: Entity, effect: EffectName) => {
     const scene = entity.scene;
     const { scaleX: sx, scaleY: sy } = entity;
     const cx = entity.x;
@@ -1188,15 +1188,16 @@ export const emitters = {
       0,
       Object.values(Direction).indexOf(entity.facing),
     );
-    const dragonFrames =
-      configs.animations[EntityName.DRAGON]?.[StateName.IDLE]?.frameCount ?? 1;
-    const dragonFrame = scene.textures.getFrame(
-      `${EntityName.DRAGON}-idle`,
-      dirIndex * dragonFrames,
+    const form = configs.effects[effect].form!;
+    const formFrames =
+      configs.animations[form]?.[StateName.IDLE]?.frameCount ?? 1;
+    const formFrame = scene.textures.getFrame(
+      `${form}-idle`,
+      dirIndex * formFrames,
     );
-    const dragonChunks = sprites.pixels(entity, 1, dragonFrame);
+    const formChunks = sprites.pixels(entity, 1, formFrame);
 
-    if (sourceChunks.length === 0 && dragonChunks.length === 0) return;
+    if (sourceChunks.length === 0 && formChunks.length === 0) return;
 
     const LIGHT = [0x9fa8d2, 0xc9cde9, 0xced0eb];
 
@@ -1221,7 +1222,7 @@ export const emitters = {
     const SOLID_START = 920;
     const SOLID_SWEEP = 240;
     const SETTLE = 340;
-    const DRAGON_HOLD = 1550;
+    const FORM_HOLD = 1550;
 
     const cosW = Math.cos(-Math.PI / 6);
     const sinW = Math.sin(-Math.PI / 6);
@@ -1278,14 +1279,14 @@ export const emitters = {
 
     let pMin = Infinity;
     let pMax = -Infinity;
-    for (const c of dragonChunks) {
+    for (const c of formChunks) {
       const pr = (c.x - cx) * swPerpX + (c.y - cy) * swPerpY;
       if (pr < pMin) pMin = pr;
       if (pr > pMax) pMax = pr;
     }
     const pRange = pMax - pMin || 1;
 
-    for (const c of dragonChunks) {
+    for (const c of formChunks) {
       const ord = ((c.x - cx) * swPerpX + (c.y - cy) * swPerpY - pMin) / pRange;
       particles.push({
         solidify: true,
@@ -1392,7 +1393,7 @@ export const emitters = {
             const s = (ms - p.appear) / SETTLE;
 
             if (s >= 1) {
-              if (ms < DRAGON_HOLD) draw(p.color, p.alpha, p.hx, p.hy);
+              if (ms < FORM_HOLD) draw(p.color, p.alpha, p.hx, p.hy);
               continue;
             }
 

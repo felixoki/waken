@@ -4,7 +4,7 @@ import {
   EntityDefinition,
   Input,
   StateName,
-  DragonAction,
+  VillainAction,
   Stuck,
 } from "@server/types";
 import { StateFactory } from "./factory/State";
@@ -18,7 +18,7 @@ export class Villain extends Entity {
   public isEncountered: boolean = false;
   public isEngaged: boolean = false;
   public isle: Uint8Array | null = null;
-  public actions: DragonAction[] = [];
+  public actions: VillainAction[] = [];
   public engagements: number = 0;
   public stuck: Stuck = {
     lastPosition: { x: 0, y: 0 },

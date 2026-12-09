@@ -1,12 +1,17 @@
-import { BodyConfig, ComponentName } from "@server/types";
+import { BodyConfig, ComponentName, Direction } from "@server/types";
 import { Entity } from "../Entity";
 import { Component } from "./Component";
 
 export class BodyComponent extends Component {
   private entity: Entity;
   private config: BodyConfig;
+  private base: { config: BodyConfig; frame: { width: number; height: number } } | null = null;
   private frame = { width: 0, height: 0 };
-  private applied = { width: 0, height: 0 };
+  private applied: { width: number; height: number; facing: Direction | null } = {
+    width: 0,
+    height: 0,
+    facing: null,
+  };
 
   public name: ComponentName = ComponentName.BODY;
 
@@ -56,13 +61,41 @@ export class BodyComponent extends Component {
 
     const body = this.entity.body as Phaser.Physics.Arcade.Body | null;
     const { width, height } = this.entity.frame;
-    if (!body || (width === this.applied.width && height === this.applied.height)) return;
+    const { facing } = this.entity;
+    const { applied } = this;
+    if (
+      !body ||
+      (width === applied.width &&
+        height === applied.height &&
+        facing === applied.facing)
+    )
+      return;
 
-    this.applied = { width, height };
+    const shape = this.config.facing?.[facing] ?? this.config;
+    if (this.config.facing) body.setSize(shape.width, shape.height, false);
+
+    this.applied = { width, height, facing };
     body.setOffset(
-      this.config.offsetX + (width - this.frame.width) / 2,
-      this.config.offsetY + (height - this.frame.height) / 2,
+      shape.offsetX + (width - this.frame.width) / 2,
+      shape.offsetY + (height - this.frame.height) / 2,
     );
+  }
+
+  reshape(
+    config: BodyConfig | null,
+    frame?: { width: number; height: number },
+  ): void {
+    const body = this.entity.body as Phaser.Physics.Arcade.Body | null;
+    if (!body || this.entity.isStatic) return;
+
+    this.base ??= { config: this.config, frame: this.frame };
+    const next = config && frame ? { config, frame } : this.base;
+
+    this.config = next.config;
+    this.frame = next.frame;
+    this.applied = { width: 0, height: 0, facing: null };
+    body.setSize(this.config.width, this.config.height, false);
+    this.update();
   }
 
   detach(): void {}

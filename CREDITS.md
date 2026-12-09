@@ -29,6 +29,9 @@ License: commercial license from the asset pack; credit to pegonthetrack & ELVGa
 | `client/public/assets/sounds/misc/lever_push.ogg` | `Metal Lever - Pull Up - 2.wav` (Traps & Mechanisms SFX Pack 1) | Mixed to mono, trimmed to 0.7 s, re-encoded as Opus |
 | `client/public/assets/sounds/misc/portcullis.ogg` | `Mechanism Moving - 1.wav` (Traps & Mechanisms SFX Pack 1) | Mixed to mono, trimmed to 1.3 s, re-encoded as Opus |
 | `client/public/assets/sounds/misc/millstone.ogg` | `Pestle & Mortar Grinding - 6.wav` (Brewing and Alchemy) | Mixed to mono, re-encoded as Opus |
+| `client/public/assets/sounds/spells/frog_swipe.ogg` | `Monster 33 - 2 (Slash).wav` (Monster Sound Effects 4) and `Monster 10 Attack - 1.wav` (Monster Sound Effects 2) | Mixed together to mono, level-matched, re-encoded as Opus |
+| `client/public/assets/sounds/spells/frog_leap.ogg` | `Monster 9 Attack - 1.wav` (Monster Sound Effects 2) | Mixed to mono, level-matched, re-encoded as Opus |
+| `client/public/assets/sounds/spells/hyperbeam_roar.ogg` | `GS1_Beast_Scream.wav` (Game Sound Effects 1) | Mixed to mono, trimmed to 2.6 s with a fade-out, level-matched, re-encoded as Opus |
 
 **Squeaky rat sounds** by Iwan "qubodup" Gabovitch, from recordings by Zabuhailo and moneykube on Freesound (files `qubodupSqueakyRatPain.ogg`, `qubodupSqueakyRatDeath.ogg`, `qubodupSqueakyRatAttack.ogg`).
 Source: https://opengameart.org/content/squeaky-rat
@@ -106,6 +109,22 @@ Source: https://gravity-sound.itch.io/crowd-ambience (purchased on itch.io)
 **Healing Spell Impacts** by lentikula.
 Source: https://lentikula.itch.io/healing-spell-impacts
 License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+
+**Druid Spell Impacts** by lentikula.
+Source: https://lentikula.itch.io/druid-spell-impacts
+License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+
+| File in game | Original | Changes |
+|---|---|---|
+| `client/public/assets/sounds/spells/frog_land.ogg` | `Earth Spell Impact 2.wav` | Mixed to mono, level-matched, tail trimmed, re-encoded as Opus |
+
+**Sci-Fi Weapon Shots SFX** by lentikula.
+Source: https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0
+License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+
+| File in game | Original | Changes |
+|---|---|---|
+| `client/public/assets/sounds/spells/hyperbeam.ogg` | `Laser Beam 1.wav` | Mixed to mono, sustained middle cut into a seamless 2.2 s loop, level-matched, re-encoded as Opus |
 
 **RPG Audio** by Kenney.
 Source: https://kenney.nl/assets/rpg-audio

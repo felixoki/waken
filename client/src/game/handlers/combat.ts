@@ -3,7 +3,6 @@ import {
   ComponentName,
   Direction,
   DirectionVectors,
-  EffectName,
   EntityName,
   Event,
   NoticeKind,
@@ -17,6 +16,7 @@ import {
 import { Entity } from "../Entity";
 import { Hitbox } from "../Hitbox";
 import { HotbarComponent } from "../components/Hotbar";
+import { SkinComponent } from "../components/Skin";
 import { configs } from "@server/configs";
 import {
   DURATION_COMBO_LOCK,
@@ -60,9 +60,7 @@ export const combat = {
       return null;
     }
 
-    const name = entity.hasEffect(EffectName.DRAGON)
-      ? EntityName.DRAGON
-      : entity.name;
+    const name = handlers.combat.form(entity);
 
     const pending = entity.spell;
 
@@ -104,7 +102,21 @@ export const combat = {
   },
 
   attack: (entity: Entity, spell: SpellName): AttackConfig | undefined =>
-    configs.entities[entity.name]?.attacks?.find((a) => a.spell === spell),
+    configs.entities[handlers.combat.form(entity)]?.attacks?.find(
+      (a) => a.spell === spell,
+    ),
+
+  form: (entity: Entity): EntityName =>
+    (entity.getComponent<SkinComponent>(ComponentName.SKIN)?.skin as
+      | EntityName
+      | undefined) ?? entity.name,
+
+  innate: (entity: Entity, spell: SpellName): EntityName | undefined => {
+    const form = handlers.combat.form(entity);
+    if (form === entity.name) return undefined;
+
+    return handlers.combat.attack(entity, spell) ? form : undefined;
+  },
 
   consume: (entity: Entity, config: SpellConfig): boolean => {
     const player = entity.scene.managers.players.get(entity.id);
@@ -120,11 +132,14 @@ export const combat = {
     }
 
     if (!player.isControllable) return true;
-    if (!player.isFreecast && player.mana < config.mana) return false;
+
+    const form = handlers.combat.innate(entity, config.name);
+    if (!player.isFreecast && !form && player.mana < config.mana) return false;
 
     entity.scene.game.events.emit(Event.PLAYER_CAST, {
       name: config.name,
       targetId: entity.target?.id,
+      form,
     });
 
     return true;

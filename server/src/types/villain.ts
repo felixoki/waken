@@ -2,16 +2,16 @@ import { Direction } from "./directions";
 import { Stuck, Waypoint } from "./path";
 import { SpellName } from "./spells";
 
-export enum DragonActionName {
+export enum VillainActionName {
   CAST = "cast",
   WALK_TO = "walkTo",
   FLY_TO = "flyTo",
 }
 
-export type DragonAction =
-  | { name: DragonActionName.CAST; spell: SpellName }
-  | { name: DragonActionName.WALK_TO; x: number; y: number }
-  | { name: DragonActionName.FLY_TO; x: number; y: number };
+export type VillainAction =
+  | { name: VillainActionName.CAST; spell: SpellName }
+  | { name: VillainActionName.WALK_TO; x: number; y: number }
+  | { name: VillainActionName.FLY_TO; x: number; y: number };
 export enum EncounterPhase {
   GATHERING = "gathering",
   DIALOGUE = "dialogue",

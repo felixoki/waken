@@ -1,6 +1,6 @@
-import { EffectName, Modifier } from "../types/index.js";
+import { EffectName, EntityName, Modifier } from "../types/index.js";
 import { DamageType } from "../types/damage.js";
-import { DRAGON_FORM_DURATION } from "../globals.js";
+import { DRAGON_FORM_DURATION, FROG_FORM_DURATION } from "../globals.js";
 
 export interface EffectDefinition {
   interval?: number;
@@ -9,6 +9,7 @@ export interface EffectDefinition {
   modifier?: Modifier;
   reflect?: number;
   absorb?: number;
+  form?: EntityName;
   metadata: { displayName: string; description: string };
 }
 
@@ -54,7 +55,13 @@ export const effects: Record<EffectName, EffectDefinition> = {
   },
   [EffectName.DRAGON]: {
     interval: DRAGON_FORM_DURATION,
+    form: EntityName.DRAGON,
     metadata: { displayName: "Dragon", description: "In dragon form." },
+  },
+  [EffectName.FROG]: {
+    interval: FROG_FORM_DURATION,
+    form: EntityName.FROG_CREATURE,
+    metadata: { displayName: "Frog creature", description: "In frog form." },
   },
   [EffectName.MOMENTUM]: {
     modifier: { multipliers: { damage: 1.25, speed: 1.3 } },

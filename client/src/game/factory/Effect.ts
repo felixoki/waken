@@ -3,7 +3,8 @@ import { Entity } from "../Entity";
 import { Effect } from "../effects/Effect";
 import { BurningEffect } from "../effects/Burning";
 import { WetEffect } from "../effects/Wet";
-import { DragonEffect } from "../effects/Dragon";
+import { TransformEffect } from "../effects/Transform";
+import { configs } from "@server/configs";
 import { ShieldEffect } from "../effects/Shield";
 import { StatusEffect } from "../effects/Status";
 
@@ -15,7 +16,8 @@ export class EffectFactory {
       case EffectName.WET:
         return new WetEffect(entity);
       case EffectName.DRAGON:
-        return new DragonEffect(entity);
+      case EffectName.FROG:
+        return new TransformEffect(entity, name, configs.effects[name].form!);
       case EffectName.SHIELD:
         return new ShieldEffect(entity);
       case EffectName.COLD:

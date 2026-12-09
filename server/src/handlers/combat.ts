@@ -7,7 +7,6 @@ import {
   EntityName,
   Event,
   Hit,
-  Item,
   PlayerConfig,
   SpellName,
   StoryFlag,
@@ -339,7 +338,8 @@ export const combat = {
       if (damagable && damagable.config) {
         const items = damagable.config.loot;
 
-        items.forEach((entry: Item & { chance: number }) => {
+        items.forEach((entry) => {
+          if (entry.map && entry.map !== target.map) return;
           if (Math.random() > entry.chance) return;
 
           for (let i = 0; i < entry.quantity; i++) {
