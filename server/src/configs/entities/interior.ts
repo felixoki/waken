@@ -1682,57 +1682,6 @@ export const interior: Partial<Record<EntityName, EntityDefinition>> = {
       description: "A bed heaped with hunted pelts. You enter the dream hardened.",
     },
   },
-  [EntityName.OTTER_BED]: {
-    facing: Direction.DOWN,
-    moving: [],
-    components: [
-      {
-        name: ComponentName.TEXTURE,
-        config: {
-          spritesheet: "interior",
-          tileSize: 16,
-          tiles: [
-            { row: 10, start: 16, end: 18 },
-            { row: 11, start: 16, end: 18 },
-            { row: 12, start: 16, end: 18 },
-          ],
-        },
-        key: "otter_bed_texture",
-      },
-      {
-        name: ComponentName.BODY,
-        config: {
-          width: 28,
-          height: 34,
-          offsetX: 10,
-          offsetY: 2,
-          static: true,
-          collides: true,
-        },
-      },
-      { name: ComponentName.POINTABLE },
-      { name: ComponentName.HOVERABLE },
-      {
-        name: ComponentName.SLEEPABLE,
-        config: {
-          anchor: { x: -1, y: -12 },
-          exits: {
-            [Direction.LEFT]: { x: -26.5, y: -2 },
-            [Direction.RIGHT]: { x: 26.5, y: -2 },
-          },
-          facing: Direction.DOWN,
-          depth: 8,
-          max: { health: 125, mana: 150 },
-        },
-      },
-    ],
-    states: [],
-    behaviors: [],
-    metadata: {
-      displayName: "Otter bed",
-      description: "A bed under sleek otter pelts. You enter the dream clear-headed.",
-    },
-  },
   [EntityName.KING_SIZE_BED]: {
     facing: Direction.DOWN,
     moving: [],
