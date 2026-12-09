@@ -88,6 +88,7 @@ NO_SHADOW: set[str] = {
     "pebble3",
     "pebble4",
     "pebble5",
+    "netherstairs",
 }
 NO_SHADOW_FILES = {"crops", "ingredients"}
 NO_SHADOW_PATTERN = re.compile(r"^(bush\d*|glowshroom\d*|reed\d*|cattail\d*|sedge\d*|water_lily\d*|mossy_rock\d*|bog_iron|stalagmite\d*|bottle\d+)$")

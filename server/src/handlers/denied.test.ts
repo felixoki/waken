@@ -98,6 +98,7 @@ describe("denied actions warn", () => {
       status: PartyStatus.IN_GAME,
       depth: 0,
       unlocked: 0,
+      opened: [],
       members: ["p"],
     } as unknown as Party;
     const ctx = setup(undefined, party);

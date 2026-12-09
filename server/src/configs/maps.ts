@@ -1902,7 +1902,8 @@ export const maps: Record<MapName, MapConfig> = {
     spawn: { x: 680, y: 1656 },
     json: "nether.json",
     isIndoor: true,
-    isInstanced: false,
+    isInstanced: true,
+    isPartyInstance: true,
     sound: {},
     ground: ["ground", "walls"],
     spritesheets: [

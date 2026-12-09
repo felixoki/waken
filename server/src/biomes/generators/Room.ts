@@ -43,6 +43,7 @@ const POND_BODY = 6;
 const POND_SHORE_REACH = 3;
 const TUNNEL_HEADROOM = 3;
 const TUNNEL_BULGE = 0.3;
+const STAIRS = { width: 3, height: 2 };
 const RECESS_CLEARANCE = 2;
 const RECESS_MIN = 5;
 const TRAP_WIDTH = 3;
@@ -185,6 +186,25 @@ export class RoomGenerator {
             x: (spot % width) * tileWidth + tileWidth / 2,
             y: Math.floor(spot / width) * tileHeight + tileHeight / 2,
           });
+
+        if (roomConfig.exit) {
+          const stairs = this._stairs(room, terrain, separators.occupied, spot);
+
+          if (stairs !== undefined) {
+            const sx = stairs % width;
+            const sy = Math.floor(stairs / width);
+
+            for (let dy = 0; dy < STAIRS.height; dy++)
+              for (let dx = 0; dx < STAIRS.width; dx++)
+                separators.occupied[(sy + dy) * width + sx + dx] = 1;
+
+            entities.push({
+              name: roomConfig.exit.entity,
+              x: sx * tileWidth + (STAIRS.width * tileWidth) / 2,
+              y: sy * tileHeight + (STAIRS.height * tileHeight) / 2,
+            });
+          }
+        }
       }
 
       const byCorner = new Map<RoomInteriorOrigin, RoomInterior[]>();
@@ -1104,6 +1124,48 @@ export class RoomGenerator {
       y: (((best / width) | 0) + 0.5) * tileHeight,
       radius: Math.max(tileWidth / 4, (reach - 1) * tileWidth),
     };
+  }
+
+  private _stairs(
+    room: { x: number; y: number; width: number; height: number },
+    terrain: TerrainName[],
+    occupied: ArrayLike<number>,
+    boss: number | undefined,
+  ): number | undefined {
+    const { width } = this.config;
+    const bx = boss === undefined ? -99 : boss % width;
+    const by = boss === undefined ? -99 : Math.floor(boss / width);
+    const cx = room.x + (room.width >> 1);
+
+    let best: number | undefined;
+    let score = Infinity;
+
+    for (let y = room.y + 1; y + STAIRS.height < room.y + room.height; y++)
+      for (let x = room.x + 1; x + STAIRS.width < room.x + room.width; x++) {
+        if (
+          x + STAIRS.width + 1 > bx &&
+          x < bx + 2 &&
+          y + STAIRS.height + 1 > by &&
+          y < by + 2
+        )
+          continue;
+
+        let free = true;
+        for (let dy = 0; dy < STAIRS.height && free; dy++)
+          for (let dx = 0; dx < STAIRS.width && free; dx++) {
+            const i = (y + dy) * width + x + dx;
+            if (occupied[i] || this._blocked(terrain, i)) free = false;
+          }
+        if (!free) continue;
+
+        const s = (y - room.y) * 4 + Math.abs(x + 1 - cx);
+        if (s < score) {
+          score = s;
+          best = y * width + x;
+        }
+      }
+
+    return best;
   }
 
   private _blocked(terrain: TerrainName[], i: number): boolean {

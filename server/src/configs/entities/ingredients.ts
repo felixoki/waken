@@ -4,6 +4,7 @@ import {
   EffectName,
   EntityDefinition,
   EntityName,
+  MapName,
 } from "../../types";
 
 export const ingredients: Partial<Record<EntityName, EntityDefinition>> = {
@@ -899,7 +900,7 @@ export const ingredients: Partial<Record<EntityName, EntityDefinition>> = {
       { name: ComponentName.HOVERABLE },
       {
         name: ComponentName.CONSUMABLE,
-        config: { unlock: 5 },
+        config: { unlock: 5, opens: MapName.ISLES },
       },
       {
         name: ComponentName.TEXTURE,
@@ -1001,7 +1002,7 @@ export const ingredients: Partial<Record<EntityName, EntityDefinition>> = {
       { name: ComponentName.HOVERABLE },
       {
         name: ComponentName.CONSUMABLE,
-        config: { unlock: 5 },
+        config: { unlock: 5, opens: MapName.NETHER },
       },
       {
         name: ComponentName.TEXTURE,

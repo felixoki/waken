@@ -1,7 +1,15 @@
 import { handlers } from "../../handlers";
 import { TilesetLoader } from "../../loaders/Tileset";
-import { EntityName, SurfaceName, TiledTileLayer, TiledTileset } from "../../types";
+import {
+  ComponentName,
+  EntityName,
+  MapName,
+  SurfaceName,
+  TiledTileLayer,
+  TiledTileset,
+} from "../../types";
 import { configs } from "../../configs";
+import { levels, reachable } from "../../configs/levels";
 import {
   DUNGEON_CANDLE_CLEARANCE,
   DUNGEON_LADDER_COUNT,
@@ -50,6 +58,7 @@ export class MapBuilder {
   private loader: TilesetLoader;
   private seed: string;
   private unlocked: number;
+  private opened: MapName[];
   private width: number;
   private height: number;
 
@@ -59,6 +68,7 @@ export class MapBuilder {
     loader: TilesetLoader,
     seed: string,
     unlocked = 0,
+    opened: MapName[] = [],
   ) {
     const [first] = configs;
 
@@ -84,8 +94,23 @@ export class MapBuilder {
     this.loader = loader;
     this.seed = seed;
     this.unlocked = unlocked;
+    this.opened = opened;
     this.width = first.width;
     this.height = y;
+  }
+
+  private leads(exit: { entity: EntityName; requires: number }): boolean {
+    const transition = configs.entities[exit.entity]?.components.find(
+      (c) => c.name === ComponentName.TRANSITION,
+    );
+    const level =
+      transition?.name === ComponentName.TRANSITION
+        ? levels.find((l) => l.map === transition.config.to)
+        : undefined;
+
+    return level
+      ? reachable(level, this.unlocked, this.opened)
+      : exit.requires <= this.unlocked;
   }
 
   build(): GeneratedMap {
@@ -142,11 +167,11 @@ export class MapBuilder {
       const shift = (p?: { x: number; y: number }) =>
         p && { x: p.x, y: p.y + dy };
 
-      const exit = config.rooms?.altars?.exit;
+      const exits = [config.rooms?.altars?.exit, config.rooms?.exit];
 
       for (const e of generated.entities) {
-        if (exit && e.name === exit.entity && exit.requires > this.unlocked)
-          continue;
+        const exit = exits.find((x) => x?.entity === e.name);
+        if (exit && !this.leads(exit)) continue;
 
         roomEntities.push({ ...e, y: e.y + dy });
       }

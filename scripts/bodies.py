@@ -86,7 +86,7 @@ def cmd_fit(args: list[str]) -> None:
 
 
 WALL_MOUNTED = {"torch1", "candles1", "candles2", "candles3", "lever", "remains2", "remains3"}
-NO_BODY = {"books1", "mortar_and_pestle", "remains", "cave_exit", "cloudladder", "ladder", "village_portal", "dragon"}
+NO_BODY = {"books1", "mortar_and_pestle", "remains", "cave_exit", "cloudladder", "netherstairs", "ladder", "village_portal", "nether_portal", "dragon"}
 CONNECTED = {"fence"}
 PLAYER_BODY = {"width": 8, "height": 12, "offsetX": 12, "offsetY": 12}
 

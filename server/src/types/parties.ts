@@ -1,3 +1,5 @@
+import { MapName } from "./maps";
+
 export enum PartyStatus {
   LOBBY = "lobby",
   IN_GAME = "in_game",
@@ -11,4 +13,5 @@ export interface Party {
   status: PartyStatus;
   depth: number;
   unlocked: number;
+  opened: MapName[];
 }

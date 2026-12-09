@@ -352,13 +352,15 @@ export const item = {
     const config = consumable.config as ConsumableConfig;
     if (wasted(config, player)) return;
 
-    if (config.unlock !== undefined) {
+    if (config.unlock !== undefined || config.opens) {
       if (configs.maps[player.map].isInstanced) return;
 
       const party = world.parties.getByPlayerId(player.id);
       if (!party || party.status !== PartyStatus.LOBBY) return;
 
-      party.unlocked = Math.max(party.unlocked, config.unlock);
+      party.unlocked = Math.max(party.unlocked, config.unlock ?? 0);
+      if (config.opens && !party.opened.includes(config.opens))
+        party.opened.push(config.opens);
       io.to(`party:${party.id}`).emit(Event.PARTY_UPDATE, party);
     }
 

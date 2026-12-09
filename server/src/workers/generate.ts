@@ -1,9 +1,9 @@
 import { generateBiome } from "../biomes";
 import { tryCatchSync } from "../utils/tryCatch";
 
-process.on("message", ({ biomes, seed, unlocked, cult }) => {
+process.on("message", ({ biomes, seed, unlocked, cult, opened }) => {
   const { data, error } = tryCatchSync(() =>
-    generateBiome(biomes, seed, unlocked, cult),
+    generateBiome(biomes, seed, unlocked, cult, opened),
   );
 
   if (error) {

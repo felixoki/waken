@@ -620,6 +620,7 @@ export const dungeon: BiomeConfig = {
     },
     hasRecesses: true,
     boss: EntityName.ORC3,
+    exit: { entity: EntityName.NETHERSTAIRS, requires: 5 },
     separators: {
       chance: 0.35,
       large: { min: 3, max: 4 },

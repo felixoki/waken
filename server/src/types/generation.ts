@@ -489,6 +489,7 @@ export interface RoomConfig {
   alcoves?: boolean;
   altars?: AltarConfig;
   boss?: EntityName;
+  exit?: { entity: EntityName; requires: number };
   separators?: {
     chance: number;
     large: Range;
@@ -548,6 +549,7 @@ export interface Level {
   depth: number;
   map: MapName;
   requires?: number;
+  sealed?: boolean;
   biomes?: LevelBiome[];
 }
 

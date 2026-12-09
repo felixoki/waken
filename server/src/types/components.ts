@@ -316,6 +316,7 @@ export interface ConsumableConfig {
   duration?: number;
   restore?: { health?: number; mana?: number };
   unlock?: number;
+  opens?: MapName;
   wake?: boolean;
   slots?: number;
 }

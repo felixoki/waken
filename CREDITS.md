@@ -114,17 +114,9 @@ License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
 Source: https://lentikula.itch.io/druid-spell-impacts
 License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
 
-| File in game | Original | Changes |
-|---|---|---|
-| `client/public/assets/sounds/spells/frog_land.ogg` | `Earth Spell Impact 2.wav` | Mixed to mono, level-matched, tail trimmed, re-encoded as Opus |
-
 **Sci-Fi Weapon Shots SFX** by lentikula.
 Source: https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0
 License: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
-
-| File in game | Original | Changes |
-|---|---|---|
-| `client/public/assets/sounds/spells/hyperbeam.ogg` | `Laser Beam 1.wav` | Mixed to mono, sustained middle cut into a seamless 2.2 s loop, level-matched, re-encoded as Opus |
 
 **RPG Audio** by Kenney.
 Source: https://kenney.nl/assets/rpg-audio

@@ -23,5 +23,14 @@ export const levels: Level[] = [
     requires: 4,
     biomes: [{ biome: BiomeName.TEMPLE, spawn: true }],
   },
-  { depth: 3, map: MapName.ISLES, requires: 5 },
+  { depth: 3, map: MapName.ISLES, requires: 5, sealed: true },
+  { depth: 2, map: MapName.NETHER, requires: 5, sealed: true },
 ];
+
+export const reachable = (
+  level: Level,
+  unlocked: number,
+  opened: MapName[],
+): boolean =>
+  (level.requires ?? 0) <= unlocked &&
+  (!level.sealed || opened.includes(level.map));

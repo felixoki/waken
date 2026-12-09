@@ -2,6 +2,7 @@ import { forest, dungeon, cave, mountain, temple, swamp } from "../configs/biome
 import { TilesetLoader } from "../loaders/Tileset";
 import { BiomeConfig, BiomeName, LevelBiome } from "../types/generation";
 import { EntityName } from "../types/entities";
+import { MapName } from "../types/maps";
 import { MapBuilder } from "./builders/Map";
 
 const loader = new TilesetLoader();
@@ -26,6 +27,7 @@ export function generateBiome(
   seed?: string,
   unlocked = 0,
   cult = 0,
+  opened: MapName[] = [],
 ) {
   const active = slots.filter((s) => (s.requires ?? 0) <= unlocked);
   if (!active.length) return;
@@ -65,6 +67,7 @@ export function generateBiome(
     loader,
     seed ?? "default",
     unlocked,
+    opened,
   );
   return builder.build();
 }

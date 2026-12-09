@@ -330,6 +330,7 @@ export enum EntityName {
   CLOSED_DOOR = "closed_door",
   FENCE = "fence",
   CLOUDLADDER = "cloudladder",
+  NETHERSTAIRS = "netherstairs",
   CITIZEN1 = "citizen1",
   CITIZEN2 = "citizen2",
   CITIZEN3 = "citizen3",
@@ -746,6 +747,7 @@ export enum EntityName {
   WANDERERS_GIFT = "wanderers_gift",
   WOOD = "wood",
   VILLAGE_PORTAL = "village_portal",
+  NETHER_PORTAL = "nether_portal",
   VILLAIN = "villain",
 }
 

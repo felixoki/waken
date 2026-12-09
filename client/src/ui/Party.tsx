@@ -7,10 +7,11 @@ import {
   EntityName,
   Event,
   Item,
+  MapName,
   Party as PartyData,
 } from "@server/types";
 import { configs } from "@server/configs";
-import { levels } from "@server/configs/levels";
+import { levels, reachable } from "@server/configs/levels";
 import { useParty } from "./useParty";
 import { panels } from "./panels";
 import { Item as Slot } from "./Item";
@@ -59,14 +60,16 @@ const Screen = ({ children }: { children: ReactNode }) => (
   </div>
 );
 
-const unlocks = (name: EntityName): number | undefined => {
+const draught = (
+  name: EntityName,
+): { unlock?: number; opens?: MapName } | undefined => {
   const component = configs.entities[name]?.components.find(
     (c) => c.name === ComponentName.CONSUMABLE,
   );
+  if (component?.name !== ComponentName.CONSUMABLE) return undefined;
 
-  return component?.name === ComponentName.CONSUMABLE
-    ? component.config.unlock
-    : undefined;
+  const { unlock, opens } = component.config;
+  return unlock === undefined && !opens ? undefined : { unlock, opens };
 };
 
 const Potions = ({
@@ -79,7 +82,7 @@ const Potions = ({
   const counts = new Map<EntityName, number>();
 
   for (const item of items)
-    if (item && unlocks(item.name) !== undefined)
+    if (item && draught(item.name))
       counts.set(item.name, (counts.get(item.name) ?? 0) + item.quantity);
 
   if (!counts.size) return null;
@@ -89,7 +92,10 @@ const Potions = ({
       <span className="text-base text-white/70">Potions</span>
       <ul className="flex flex-wrap gap-1">
         {[...counts].map(([name, quantity]) => {
-          const deeper = (unlocks(name) ?? 0) > party.unlocked;
+          const { unlock = 0, opens } = draught(name) ?? {};
+          const deeper =
+            unlock > party.unlocked ||
+            (!!opens && !party.opened.includes(opens));
 
           return (
             <Slot
@@ -119,7 +125,7 @@ const Header = ({ party }: { party: PartyData }) => (
       title="Dream depth"
     >
       Depth{" "}
-      {levels.filter((l) => (l.requires ?? 0) <= party.unlocked).length}/
+      {levels.filter((l) => reachable(l, party.unlocked, party.opened)).length}/
       {levels.length}
     </span>
   </div>

@@ -15,6 +15,7 @@ import {
 } from "../types";
 import { redis } from "../db/redis";
 import { pg } from "../db/postgres";
+import { levels } from "../configs/levels";
 
 const wood: Item = { name: EntityName.WOOD, quantity: 7, stackable: true };
 const nightcap: Item = {
@@ -50,6 +51,7 @@ const setup = (inventory: (Item | null)[]) => {
     status: PartyStatus.LOBBY,
     depth: 0,
     unlocked: 0,
+    opened: [],
   };
 
   const world = {
@@ -98,5 +100,47 @@ describe("party.wipe", () => {
 
     assert.deepEqual(wipes, [{ kept: true, lost: [] }]);
     assert.deepEqual(transfers[0].inventory, inventory);
+  });
+});
+
+describe("party.next", () => {
+  const index = (map: MapName) =>
+    levels.findIndex((level) => level.map === map);
+
+  test("To the Marrow opens the Nether stairs in the dungeon", () => {
+    const next = handlers.party.next(
+      index(MapName.DUNGEON),
+      MapName.NETHER,
+      5,
+      [MapName.NETHER],
+    );
+
+    assert.equal(levels[next]?.map, MapName.NETHER);
+  });
+
+  test("Giant's Stalk alone does not open the Nether", () => {
+    assert.equal(
+      handlers.party.next(index(MapName.DUNGEON), MapName.NETHER, 5, [
+        MapName.ISLES,
+      ]),
+      -1,
+    );
+  });
+
+  test("Giant's Stalk opens the Isles from the temple", () => {
+    const next = handlers.party.next(index(MapName.TEMPLE), MapName.ISLES, 5, [
+      MapName.ISLES,
+    ]);
+
+    assert.equal(levels[next]?.map, MapName.ISLES);
+  });
+
+  test("a sealed run stays shut below tier 5 even when opened", () => {
+    assert.equal(
+      handlers.party.next(index(MapName.DUNGEON), MapName.NETHER, 4, [
+        MapName.NETHER,
+      ]),
+      -1,
+    );
   });
 });

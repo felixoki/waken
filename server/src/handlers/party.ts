@@ -16,7 +16,7 @@ import {
   Wipe,
 } from "../types";
 import { Landmark } from "../types/generation.js";
-import { levels } from "../configs/levels.js";
+import { levels, reachable } from "../configs/levels.js";
 import { configs } from "../configs/index.js";
 import { handlers } from ".";
 import { MAX_HEALTH, RELIC_CHANCE } from "../globals.js";
@@ -150,6 +150,7 @@ export const party = {
       status: PartyStatus.LOBBY,
       depth: 0,
       unlocked: 0,
+      opened: [],
     };
 
     world.parties.add(id, data);
@@ -284,6 +285,7 @@ export const party = {
           seed,
           data.unlocked,
           handlers.village.cult(world),
+          data.opened,
         ),
       );
 
@@ -531,6 +533,23 @@ export const party = {
     return true;
   },
 
+  next: (
+    index: number,
+    to: MapName,
+    unlocked: number,
+    opened: MapName[],
+  ): number => {
+    const current = levels[index];
+    if (!current) return -1;
+
+    return levels.findIndex(
+      (level) =>
+        level.depth > current.depth &&
+        level.map === to &&
+        reachable(level, unlocked, opened),
+    );
+  },
+
   descend: async (
     transition: Transition,
     io: Server,
@@ -543,13 +562,13 @@ export const party = {
     const data = world.parties.getByPlayerId(player.id);
     if (!data || data.status !== PartyStatus.IN_GAME) return false;
 
-    const next = levels.find(
-      (level) =>
-        level.depth > data.depth &&
-        level.map === transition.to &&
-        (level.requires ?? 0) <= data.unlocked,
+    const next = party.next(
+      data.depth,
+      transition.to,
+      data.unlocked,
+      data.opened,
     );
-    if (!next) {
+    if (next === -1) {
       handlers.broadcast.notice(socket, {
         kind: NoticeKind.WARN,
         warning: Warning.TOO_SHALLOW,
@@ -559,7 +578,7 @@ export const party = {
 
     const prevDepth = data.depth;
     const prevMap = levels[prevDepth].map;
-    data.depth = next.depth;
+    data.depth = next;
 
     const map = levels[data.depth].map;
     socket.emit(Event.PARTY_START_LOADING, map);

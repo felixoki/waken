@@ -1,6 +1,6 @@
 import { fork } from "child_process";
 import { fileURLToPath } from "url";
-import { SurfaceName, TiledProperty, TiledValue } from "../types";
+import { MapName, SurfaceName, TiledProperty, TiledValue } from "../types";
 import {
   BiomeConfig,
   BiomeName,
@@ -664,6 +664,7 @@ export const generation = {
     seed: string,
     unlocked = 0,
     cult = 0,
+    opened: MapName[] = [],
   ): Promise<GeneratedMap | null> => {
     return new Promise((resolve, reject) => {
       const worker = fork(join(__dirname, `../workers/generate.${__ext}`), [], {
@@ -692,7 +693,7 @@ export const generation = {
         if (code !== 0) reject(new Error(`Worker exited with code ${code}`));
       });
 
-      worker.send({ biomes, seed, unlocked, cult });
+      worker.send({ biomes, seed, unlocked, cult, opened });
     });
   },
 

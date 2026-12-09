@@ -502,3 +502,52 @@ describe("wasted consumables", () => {
       assert.equal(wasted(of(name), full), false);
   });
 });
+
+describe("run draughts", () => {
+  const drink = (potion: EntityName) => {
+    const player = {
+      id: "a",
+      socketId: "socket_a",
+      map: MapName.VILLAGE,
+      health: 100,
+      maxHealth: 100,
+      mana: 100,
+      maxMana: 100,
+      inventory: [{ name: potion, quantity: 1, stackable: true }],
+    } as unknown as PlayerConfig;
+    const party = {
+      id: "p",
+      leader: "a",
+      members: ["a"],
+      ready: [],
+      status: "lobby",
+      depth: 0,
+      unlocked: 0,
+      opened: [] as MapName[],
+    };
+    const socket = { id: "socket_a", emit: () => true } as unknown as Socket;
+    const io = { to: () => ({ emit: () => true }) } as unknown as Server;
+    const world = {
+      players: { getBySocketId: () => player },
+      parties: { getByPlayerId: () => party },
+    } as unknown as World;
+
+    handlers.item.consume({ name: potion }, socket, io, world);
+
+    return party;
+  };
+
+  test("Giant's Stalk opens only the Isles", () => {
+    const party = drink(EntityName.POTION6);
+
+    assert.equal(party.unlocked, 5);
+    assert.deepEqual(party.opened, [MapName.ISLES]);
+  });
+
+  test("To the Marrow opens only the Nether", () => {
+    const party = drink(EntityName.POTION9);
+
+    assert.equal(party.unlocked, 5);
+    assert.deepEqual(party.opened, [MapName.NETHER]);
+  });
+});
