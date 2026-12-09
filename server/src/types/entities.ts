@@ -324,6 +324,7 @@ export enum EntityName {
   KING_SIZE_BED = "king_size_bed",
   CHEST1 = "chest1",
   CLOSED_DOOR = "closed_door",
+  OTTER_BED = "otter_bed",
   FENCE = "fence",
   CLOUDLADDER = "cloudladder",
   CITIZEN1 = "citizen1",

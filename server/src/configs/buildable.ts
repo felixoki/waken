@@ -35,6 +35,15 @@ export const buildable: Partial<Record<EntityName, BuildableConfig>> = {
     ],
     maps: [MapName.HOME],
   },
+  [EntityName.OTTER_BED]: {
+    category: BuildCategory.FURNITURE,
+    cost: [
+      { item: EntityName.WOOD, quantity: 6 },
+      { item: EntityName.DEER_HIDE, quantity: 2 },
+      { item: EntityName.OTTER_PELT, quantity: 4 },
+    ],
+    maps: [MapName.HOME],
+  },
   [EntityName.KING_SIZE_BED]: {
     category: BuildCategory.FURNITURE,
     cost: [

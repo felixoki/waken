@@ -54,6 +54,7 @@ GROUPS = {
     "pillows": "bed",
     "down_bed": "bed",
     "pelt_bed": "bed",
+    "otter_bed": "bed",
     "king_size_bed": "bed",
 }
 PATTERNS = [
