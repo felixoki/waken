@@ -12,6 +12,8 @@ import {
   Notice,
   NoticeKind,
   PlayerConfig,
+  Slot,
+  SlotType,
   Warning,
 } from "../types";
 import { INVENTORY_SIZE, MAX_STACK } from "../globals";
@@ -20,7 +22,11 @@ import { pg } from "../db/postgres";
 
 const ID = "wood1";
 
-const setup = (room: number, quantity: number) => {
+const setup = (
+  room: number,
+  quantity: number,
+  hotbar: (Slot | null)[] = [],
+) => {
   const notices: Notice[] = [];
   const picked: { id: string; taken: number; left: number }[] = [];
   const broadcasts: Event[] = [];
@@ -43,7 +49,7 @@ const setup = (room: number, quantity: number) => {
     stackable: true,
   };
 
-  const player = { id: "player1", inventory } as PlayerConfig;
+  const player = { id: "player1", inventory, hotbar } as PlayerConfig;
   const entity = {
     id: ID,
     name: EntityName.WOOD,
@@ -131,5 +137,28 @@ describe("entity pickup", () => {
     assert.equal(entities.has(ID), true);
     assert.equal(entity.quantity, 5);
     assert.deepEqual(broadcasts, []);
+  });
+
+  test("tops up a matching hotbar stack before the inventory", () => {
+    const { notices, picked, player, entities } = setup(0, 5, [
+      {
+        type: SlotType.ENTITY,
+        item: {
+          name: EntityName.WOOD,
+          quantity: MAX_STACK - 3,
+          stackable: true,
+        },
+      },
+      null,
+    ]);
+
+    assert.deepEqual(picked, [{ id: ID, taken: 3, left: 2 }]);
+    assert.deepEqual(player.hotbar[0], {
+      type: SlotType.ENTITY,
+      item: { name: EntityName.WOOD, quantity: MAX_STACK, stackable: true },
+    });
+    assert.equal(player.hotbar[1], null);
+    assert.deepEqual(notices.at(-1), full);
+    assert.equal(entities.has(ID), true);
   });
 });

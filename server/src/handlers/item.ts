@@ -217,18 +217,14 @@ export const item = {
     from?: EntityName,
   ) => {
     let spilled = false;
+    let hotbar = false;
 
     for (const entry of entries) {
-      const fit = Math.min(
-        entry.quantity,
-        handlers.storage.room(player.inventory, entry),
-      );
+      const stashed = handlers.storage.stash(player, entry);
+      const fit = stashed.taken;
+      hotbar ||= stashed.hotbar;
 
       if (fit > 0) {
-        player.inventory = handlers.storage.add(player.inventory, {
-          ...entry,
-          quantity: fit,
-        });
         handlers.broadcast.notice(socket, {
           kind: NoticeKind.ITEM,
           name: entry.name,
@@ -257,6 +253,7 @@ export const item = {
       });
 
     socket.emit(Event.INVENTORY_SYNC, player.inventory);
+    if (hotbar) socket.emit(Event.HOTBAR_SYNC, player.hotbar);
   },
 
   decay: (world: World, now: number) => {

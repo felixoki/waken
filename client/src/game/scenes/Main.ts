@@ -1178,12 +1178,12 @@ export class MainScene extends Phaser.Scene {
       EventBus.emit(Event.SPELLS_SYNC, spells);
     });
 
-    /**
-     * Storage
     this.managers.socket.on(Event.STORY_NEWS, (news: News) => {
       this.registry.set(Event.STORY_NEWS, news);
     });
 
+    /**
+     * Storage
      */
     this.game.events.on(Event.STORAGE_OPEN, (data: { entityId: string }) => {
       this.managers.socket.emit(Event.STORAGE_OPEN, {

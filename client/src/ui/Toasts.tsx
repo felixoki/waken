@@ -74,6 +74,7 @@ function mergeKey(notice: Notice): string | null {
     case NoticeKind.WARN:
       if (notice.warning === Warning.NEEDS_TOOL) return `tool:${notice.entity}`;
       if (
+        notice.warning === Warning.INVENTORY_FULL ||
         notice.warning === Warning.NO_MANA ||
         notice.warning === Warning.SACRED ||
         notice.warning === Warning.NO_FISH ||

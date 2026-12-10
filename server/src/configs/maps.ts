@@ -1172,16 +1172,16 @@ export const maps: Record<MapName, MapConfig> = {
       ...citizens,
       ...creatures,
       {
-        key: "student-idle",
-        file: "people/student_idle.png",
-        frameWidth: 48,
-        frameHeight: 48,
-      },
-      {
         key: "cara-idle",
         file: "people/cara_idle.png",
         frameWidth: 32,
         frameHeight: 32,
+      },
+      {
+        key: "student-idle",
+        file: "people/student_idle.png",
+        frameWidth: 48,
+        frameHeight: 48,
       },
       {
         key: "visitor1-idle",

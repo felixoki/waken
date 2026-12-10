@@ -893,11 +893,22 @@
 
 - Finish audit ✅
 
+#### 9.12.2026
+
+- Add nether and second villain meeting ✅
+- Picking up items doesn't stack in hotbar ✅
+- Inventory full is spammed ✅
+
+#### 10.12.2026
+
+- Add frogs and flies ✅
+- Add birds and bugs ✅
+- Add tutorial grandma ✅
+
 ### To Do
 
 - Add craftable candles from bear fat
 - Freeze everything during scene transitions
-- Refactor going to dreams, wake up in bed in the forest
 
 ### Bugs
 
@@ -917,8 +928,6 @@
   - Steam-compatible accounts
   - Stop broadcasting the localStorage id (it is the save key)
   - Check world_members on /worlds/:id/start and on world connect
-- Tutorial grandma at Home (S3.27)
-  - Explains sleeping, party lobby, draughts only work in the lobby, Nightcap depth bonus, bookkeeper hand-ins, soulstones
 - TLS before Steam (S4.40, S4.41, S7.2)
   - Get a domain, Caddy with Let's Encrypt, point .env.production at https
   - Production compose
@@ -942,6 +951,5 @@
   - Villain voice: nothing in the library yet
 - Ideas
   - Remove collisions between players
-  - Animal behaviour, e.g. hunting
+  - Animal behaviour, e.g. fox hunting rabbit
   - Villager paintings of the villain (client/public/assets/images/painting_hooded_figure.png)
-  - Frogs and flies in the swamp

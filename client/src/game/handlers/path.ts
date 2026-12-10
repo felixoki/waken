@@ -27,6 +27,7 @@ import {
 import { handlers } from ".";
 
 const shallows = new WeakMap<number[][], number[][]>();
+const grounded = new WeakMap<number[][], number[][]>();
 
 interface Node {
   x: number;
@@ -288,13 +289,16 @@ export const path = {
     const { tileManager } = entity.scene;
     if (!tileManager) return [];
 
-    const grid = entity.scene.managers.entities.getMergedGrid(
+    const merged = entity.scene.managers.entities.getMergedGrid(
       entity.scene,
       entity.map,
       jump,
     );
+    if (sight) return merged;
+
+    const grid = handlers.path.ground(entity, merged);
     const water = entity.scene.water;
-    if (sight || !water || !configs.entities[entity.name]?.wades) return grid;
+    if (!water || !configs.entities[entity.name]?.wades) return grid;
 
     let wading = shallows.get(grid);
     if (!wading) {
@@ -305,6 +309,26 @@ export const path = {
     }
 
     return wading;
+  },
+
+  ground: (entity: Entity, grid: number[][]): number[][] => {
+    const layers = configs.maps[entity.map]?.ground;
+    if (!layers) return grid;
+
+    const cached = grounded.get(grid);
+    if (cached) return cached;
+
+    const map = entity.scene.tileManager.map;
+    const solid = grid.map((row, y) =>
+      row.map(
+        (cell, x) =>
+          cell ||
+          (layers.some((layer) => (map.getTileAt(x, y, false, layer)?.index ?? -1) > 0) ? 0 : 1),
+      ),
+    );
+    grounded.set(grid, solid);
+
+    return solid;
   },
 
   canJump: (entity: Entity): boolean =>

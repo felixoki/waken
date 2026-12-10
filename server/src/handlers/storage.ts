@@ -118,6 +118,39 @@ export const storage = {
     return room;
   },
 
+  stash(player: PlayerConfig, item: Item): { taken: number; hotbar: boolean } {
+    let remaining = item.quantity;
+    let hotbar = false;
+
+    if (item.stackable)
+      player.hotbar = player.hotbar.map((slot) => {
+        if (
+          remaining === 0 ||
+          slot?.type !== SlotType.ENTITY ||
+          !storage.stacks(slot.item, item) ||
+          slot.item.quantity >= MAX_STACK
+        )
+          return slot;
+
+        const add = Math.min(MAX_STACK - slot.item.quantity, remaining);
+        remaining -= add;
+        hotbar = true;
+        return {
+          ...slot,
+          item: { ...slot.item, quantity: slot.item.quantity + add },
+        };
+      });
+
+    const fit = Math.min(remaining, storage.room(player.inventory, item));
+    if (fit > 0)
+      player.inventory = storage.add(player.inventory, {
+        ...item,
+        quantity: fit,
+      });
+
+    return { taken: item.quantity - remaining + fit, hotbar };
+  },
+
   has(slots: (Item | null)[], item: Item): boolean {
     const total = slots
       .filter((s): s is Item => s?.name === item.name && s.soul === item.soul)

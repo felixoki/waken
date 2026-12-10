@@ -138,20 +138,14 @@ export const entity = {
       weight: entity.weight ?? metadata?.weight,
     };
 
-    const taken = Math.min(
-      item.quantity,
-      handlers.storage.room(player.inventory, item),
-    );
+    const { taken, hotbar } = handlers.storage.stash(player, item);
     const left = item.quantity - taken;
 
     socket.emit(Event.ENTITY_PICKED, { id: data, taken, left });
 
     if (taken > 0) {
-      player.inventory = handlers.storage.add(player.inventory, {
-        ...item,
-        quantity: taken,
-      });
       socket.emit(Event.INVENTORY_SYNC, player.inventory);
+      if (hotbar) socket.emit(Event.HOTBAR_SYNC, player.hotbar);
       handlers.broadcast.notice(socket, {
         kind: NoticeKind.ITEM,
         name: item.name,
