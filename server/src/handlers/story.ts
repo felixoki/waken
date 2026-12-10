@@ -9,6 +9,7 @@ import {
   FactName,
   Item,
   MapName,
+  News,
   NoticeKind,
   PlayerConfig,
   SlotType,
@@ -18,7 +19,7 @@ import {
   StoryFlag,
   StoryScope,
 } from "../types";
-import { StoryContext } from "../story/conditions.js";
+import { conditions, StoryContext } from "../story/conditions.js";
 import { BOND_FRIEND, BOND_MAX } from "../globals.js";
 import { village } from "../story/village.js";
 import { errands } from "../story/errands.js";
@@ -33,7 +34,36 @@ export interface StoryTarget {
   villager?: EntityName;
 }
 
+let newsworthy: EntityName[] | undefined;
+
+const reporters = (): EntityName[] =>
+  (newsworthy ??= (Object.keys(configs.entities) as EntityName[]).filter(
+    (name) => configs.entities[name]?.news || configs.entities[name]?.bark,
+  ));
+
 export const story = {
+  news: (world: World, player: PlayerConfig): News => {
+    const news: News = {};
+
+    for (const name of reporters()) {
+      const { news: when = [], bark } = configs.entities[name]!;
+      const context = story.context(world, player, name);
+
+      news[name] = {
+        marked: when.some((condition) => conditions.passes(condition, context)),
+        bark:
+          bark && conditions.passes(bark.when, context) ? bark.text : undefined,
+      };
+    }
+
+    return news;
+  },
+
+  tell: (socket: Socket, world: World, player: PlayerConfig) => {
+    if (reporters().length)
+      socket.emit(Event.STORY_NEWS, story.news(world, player));
+  },
+
   context: (
     world: World,
     player: PlayerConfig,

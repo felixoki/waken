@@ -43,6 +43,74 @@ const ENNA_RELIEF = "enna:relief";
 const ASSELME_CASE = "asselme:case";
 const AUBREL_IVRO = "aubrel:ivro";
 const ERRAND_OFFER = "errand:offer";
+const CARA_NIGHTMARE = "cara:nightmare";
+const CARA_WANDERER = "cara:wanderer";
+const CARA_VILLAGE = "cara:village";
+const CARA_DREAMS = "cara:dreams";
+const CARA_SLEEP = "cara:sleep";
+const CARA_FALL = "cara:fall";
+const CARA_NEEDS = "cara:needs";
+const CARA_SPELLS = "cara:spells";
+const CARA_FIGURE = "cara:figure";
+const CARA_DRAUGHT = "cara:draught";
+const CARA_STONE = "cara:stone";
+const CARA_CAP = "cara:cap";
+const CARA_FADED = "cara:faded";
+
+const met = (when: Condition = {}): Condition => ({
+  ...when,
+  flags: [StoryFlag.CARA_MET, ...(when.flags ?? [])],
+});
+
+const caraTopics: DialogueChoice[] = [
+  { text: "How do I get into a dream?", next: CARA_SLEEP, when: met() },
+  { text: "What if something goes wrong in there?", next: CARA_FALL, when: met() },
+  { text: "What does the village need?", next: CARA_NEEDS, when: met() },
+  { text: "Why can't I cast spells here?", next: CARA_SPELLS, when: met() },
+  { text: "What is it they all dream of?", next: CARA_FIGURE, when: met() },
+  { text: "What are draughts?", next: CARA_DRAUGHT, when: met({ tier: 2 }) },
+  {
+    text: "What's this stone?",
+    next: CARA_STONE,
+    when: met({ carrying: { [EntityName.SOULSTONE]: 1 } }),
+  },
+  {
+    text: "What's this cap?",
+    next: CARA_CAP,
+    when: met({ carrying: { [EntityName.NIGHTCAP]: 1 } }),
+  },
+  {
+    text: "I saw a faded woman in the forest.",
+    next: CARA_FADED,
+    when: met({ flags: [StoryFlag.GRANDMOTHER_SEEN] }),
+  },
+];
+
+const caraNews: Condition[] = [
+  { unflags: [StoryFlag.CARA_MET] },
+  met({ tier: 2, unflags: [StoryFlag.CARA_DRAUGHTS] }),
+  met({
+    carrying: { [EntityName.SOULSTONE]: 1 },
+    unflags: [StoryFlag.CARA_SOULSTONE],
+  }),
+  met({
+    carrying: { [EntityName.NIGHTCAP]: 1 },
+    unflags: [StoryFlag.CARA_NIGHTCAP],
+  }),
+  met({
+    flags: [StoryFlag.GRANDMOTHER_SEEN],
+    unflags: [StoryFlag.CARA_FADED],
+  }),
+];
+
+const caraAnswer = (text: string, flag?: StoryFlag): DialogueNode => ({
+  text,
+  choices: [
+    { text: "Something else.", next: NodeId.GREETING },
+    { ref: ChoiceId.GOODBYE },
+  ],
+  ...(flag ? { story: [flagSet(flag)] } : {}),
+});
 const ERRAND_CHECK = "errand:check";
 const ERRAND_DROP = "errand:drop";
 const ERRAND_DONE = "errand:done";
@@ -303,6 +371,108 @@ const aubrelNews = (
 ): DialogueNode => ({ text, choices: [{ ref: ChoiceId.GOODBYE }], when, salience });
 
 export const people: Partial<Record<EntityName, EntityDefinition>> = {
+  [EntityName.CARA]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.HOVERABLE },
+      { name: ComponentName.INTERACTABLE },
+      { name: ComponentName.ANIMATION },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 8,
+          height: 12,
+          offsetX: 12,
+          offsetY: 12,
+          pushable: false,
+        },
+      },
+      { name: ComponentName.BEHAVIOR_QUEUE },
+    ],
+    states: [StateName.IDLE],
+    behaviors: [{ name: BehaviorName.STAY }],
+    metadata: { name: "Cara", displayName: "Grandma" },
+    news: caraNews,
+    topics: caraTopics,
+    bark: { text: "Oh, you're up!", when: { unflags: [StoryFlag.CARA_MET] } },
+    dialogue: {
+      [NodeId.GREETING]: [
+        {
+          text: "Oh, you're up. Did you sleep? *sighs* No. Nobody does any more.",
+          choices: [
+            { text: "What's wrong with everyone?", next: CARA_NIGHTMARE },
+            { ref: ChoiceId.GOODBYE },
+          ],
+          salience: 5,
+          topics: false,
+          when: { unflags: [StoryFlag.CARA_MET] },
+        },
+        {
+          text: "There you are. The house is too quiet without you.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+        },
+      ],
+      [CARA_NIGHTMARE]: {
+        text: "The whole village dreams the same thing now. Night after night, the same figure. It's a nightmare, really.",
+        choices: [
+          { text: "Can't anyone do anything?", next: CARA_WANDERER },
+          { ref: ChoiceId.GOODBYE },
+        ],
+      },
+      [CARA_WANDERER]: {
+        text: "I used to. I was a dream wanderer, back when my knees still listened to me. Now I fall asleep and I just... sleep.",
+        choices: [
+          { text: "Then I'll go.", next: CARA_VILLAGE },
+          { ref: ChoiceId.GOODBYE },
+        ],
+      },
+      [CARA_VILLAGE]: {
+        text: "I hoped you'd say that. Look after the village for me. Find out what folk need, and bring it to them.",
+        choices: [
+          { text: "Where do I find it?", next: CARA_DREAMS },
+          { ref: ChoiceId.GOODBYE },
+        ],
+      },
+      [CARA_DREAMS]: {
+        text: "In your dreams, mostly. What you gather there comes back with you. And don't be afraid in there, dear. In a dream you can do things you'd never manage awake.",
+        choices: [{ ref: ChoiceId.GOODBYE }],
+        story: [flagSet(StoryFlag.CARA_MET)],
+      },
+      [CARA_SLEEP]: caraAnswer(
+        "Lie down in one of the beds inside. If your friends lie down too, you'll find each other before the dream takes you. Once everyone's asleep, off you go.",
+      ),
+      [CARA_FALL]: caraAnswer(
+        "If you fall, your friends can bring you back. If you all fall, you wake up in your bed, safe and sound. But your pockets stay in the dream, dear. Whatever you carried is gone.",
+      ),
+      [CARA_NEEDS]: caraAnswer(
+        "Food, drink, something warm, a good night's rest. Bring what you find to Alya in the market house. She writes it all down, and once the village has enough, she can help it grow.",
+      ),
+      [CARA_SPELLS]: caraAnswer(
+        "Out here you're just you. The powers belong to the dream.",
+      ),
+      [CARA_FIGURE]: caraAnswer(
+        "Something old, standing with its back to them. It never turns round. Whatever it wants, it won't let them rest.",
+      ),
+      [CARA_DRAUGHT]: caraAnswer(
+        "Odda brews draughts that carry a dream further than it would go by itself. Drink one while you're all lying down together, before the dream starts. It only lasts the one night.",
+        StoryFlag.CARA_DRAUGHTS,
+      ),
+      [CARA_STONE]: caraAnswer(
+        "A soulstone. Wear a creature down, calm it with a spell, and the stone will hold its soul. Animals you catch that way, you can bring home for good.",
+        StoryFlag.CARA_SOULSTONE,
+      ),
+      [CARA_CAP]: caraAnswer(
+        "Oh, I know that cap. Whoever wears it sleeps deeper than anyone, and takes the whole party down with them. And whatever happens in there, you wake with your pockets full.",
+        StoryFlag.CARA_NIGHTCAP,
+      ),
+      [CARA_FADED]: caraAnswer(
+        "*goes quiet* Then she's still in there. Emy's grandmother and I used to wander together. One night, only I came back.",
+        StoryFlag.CARA_FADED,
+      ),
+    },
+  },
   [EntityName.HERBALIST]: {
     facing: Direction.DOWN,
     moving: [],

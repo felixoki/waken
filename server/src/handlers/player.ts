@@ -181,6 +181,7 @@ export const player = {
     socket.emit(Event.ECONOMY_UPDATE, world.economy.getSnapshot());
     socket.emit(Event.STORE_SYNC, world.items.snapshot());
     socket.emit(Event.SPELLS_SYNC, player.spells);
+    handlers.story.tell(socket, world, player);
   },
 
   delete: async (io: Server, socket: Socket, world: World) => {
@@ -470,6 +471,7 @@ export const player = {
 
     socket.emit(Event.PLAYER_TRANSITION, updated);
     socket.emit(Event.PLAYER_CREATE_OTHERS, others.map(handlers.player.remote));
+    if (updated) handlers.story.tell(socket, world, updated);
 
     handlers.chunks.sync.player(
       socket,

@@ -226,6 +226,9 @@ for (const [name, definition] of Object.entries(configs.entities)) {
   )
     problems.push(`${name}: every greeting has a condition, so it can fall silent`);
 
+  for (const when of definition.news ?? []) reads(when);
+  reads(definition.bark?.when);
+
   for (const choice of choicesOf(definition)) {
     reads(choice.when);
 

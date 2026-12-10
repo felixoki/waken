@@ -53,6 +53,11 @@ export enum StoryFlag {
   ODDA_LATER = "odda.later",
   ODDA_TOLD_EMY = "odda.toldEmy",
   MALIE_THANKS = "malie.thanks",
+  CARA_MET = "cara.met",
+  CARA_DRAUGHTS = "cara.draughts",
+  CARA_SOULSTONE = "cara.soulstone",
+  CARA_NIGHTCAP = "cara.nightcap",
+  CARA_FADED = "cara.faded",
 }
 
 export enum ErrandState {

@@ -30,6 +30,9 @@ export const animations: Partial<
     [StateName.WALKING]: { frameCount: 10, frameRate: 10, repeat: -1 },
     [StateName.RUNNING]: { frameCount: 10, frameRate: 14, repeat: -1 },
   },
+  [EntityName.CARA]: {
+    [StateName.IDLE]: { frameCount: 6, frameRate: 6, repeat: -1 },
+  },
   [EntityName.HERBALIST]: {
     [StateName.IDLE]: { frameCount: 6, frameRate: 6, repeat: -1 },
     [StateName.WALKING]: { frameCount: 6, frameRate: 6, repeat: -1 },

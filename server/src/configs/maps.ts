@@ -1172,6 +1172,12 @@ export const maps: Record<MapName, MapConfig> = {
         frameHeight: 48,
       },
       {
+        key: "cara-idle",
+        file: "people/cara_idle.png",
+        frameWidth: 32,
+        frameHeight: 32,
+      },
+      {
         key: "visitor1-idle",
         file: "creatures/apprentice_idle.png",
         frameWidth: 32,

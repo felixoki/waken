@@ -120,6 +120,8 @@ export enum Event {
   /** Entities (UI) */
   ENTITIES_UPDATE = "entities_update",
   ENTITIES_MOVE = "entities_move",
+  NOTES_UPDATE = "notes_update",
+  NOTES_MOVE = "notes_move",
   BOSS_UPDATE = "boss_update",
   DAMAGE_NUMBER = "damage_number",
   CAMERA_VIEW = "camera_view",
@@ -168,6 +170,7 @@ export enum Event {
   SPELL_LEARN = "spell_learn",
   SPELL_LEARN_CONFIRM = "spell_learn_confirm",
   SPELLS_SYNC = "spells_sync",
+  STORY_NEWS = "story_news",
   SPELL_EQUIP = "spell_equip",
 
   /** Storage */

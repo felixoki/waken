@@ -1,5 +1,6 @@
 import { World } from "../World";
 import { Condition, StoryEffect } from "./story";
+import type { EntityName } from "./entities";
 
 export enum Mood {
   HUNGRY = "HUNGRY",
@@ -78,3 +79,12 @@ export interface DialogueResponse {
   choices: DialogueChoice[];
   canChoose?: boolean;
 }
+
+export interface Bark {
+  text: string;
+  when: Condition;
+}
+
+export type News = Partial<
+  Record<EntityName, { marked: boolean; bark?: string }>
+>;

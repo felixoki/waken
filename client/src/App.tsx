@@ -4,6 +4,7 @@ import Phaser from "phaser";
 
 import { Inventory } from "./ui/Inventory";
 import { Entities } from "./ui/Entities";
+import { Notes } from "./ui/Notes";
 import { Boss } from "./ui/Boss";
 import { Hotbar } from "./ui/Hotbar";
 import { Menu } from "./ui/Menu";
@@ -53,6 +54,7 @@ function App() {
       <Location />
       <Chart />
       <Entities />
+      <Notes />
       <Boss />
       <DamageNumbers />
       <Tooltip />

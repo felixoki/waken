@@ -40,6 +40,7 @@ import {
   FishingSync,
   FishCatch,
   HarvestData,
+  News,
   PlantData,
   TiledMap,
 } from "@server/types";
@@ -1177,6 +1178,10 @@ export class MainScene extends Phaser.Scene {
 
     /**
      * Storage
+    this.managers.socket.on(Event.STORY_NEWS, (news: News) => {
+      this.registry.set(Event.STORY_NEWS, news);
+    });
+
      */
     this.game.events.on(Event.STORAGE_OPEN, (data: { entityId: string }) => {
       this.managers.socket.emit(Event.STORAGE_OPEN, {

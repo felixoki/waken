@@ -4,7 +4,8 @@ import { MapName } from "./maps";
 import { ComponentConfig, Item } from "./components";
 import { StateName } from "./states";
 import { BehaviorConfig } from "./behaviors";
-import { Dialogue, DialogueChoice } from "./dialogue";
+import { Bark, Dialogue, DialogueChoice } from "./dialogue";
+import type { Condition } from "./story";
 import { SpellName } from "./spells";
 import { WeaponName } from "./weapons";
 import { Effect, EffectName } from "./effects.js";
@@ -196,6 +197,8 @@ export interface EntityDefinition {
   metadata?: EntityMetadata;
   dialogue?: Dialogue;
   topics?: DialogueChoice[];
+  news?: Condition[];
+  bark?: Bark;
   offset?: { x?: number; y?: number };
   flat?: boolean;
   floats?: boolean;
@@ -429,6 +432,7 @@ export enum EntityName {
   GLASSBLOWER_EXIT = "glassblower_exit",
   GLASSBLOWER_HOUSE = "glassblower_house",
   GLIMMER = "glimmer",
+  CARA = "cara",
   GREENGROCER = "greengrocer",
   HAMMER = "hammer",
   HARE = "hare",

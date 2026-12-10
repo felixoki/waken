@@ -293,6 +293,8 @@ export const dialogue = {
     entity.facing = undefined;
     player.locked = undefined;
 
+    handlers.story.tell(socket, world, player);
+
     handlers.broadcast.toChunk(
       socket,
       world,

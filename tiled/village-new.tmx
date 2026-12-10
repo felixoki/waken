@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="100" height="134" tilewidth="16" tileheight="16" infinite="0" nextlayerid="71" nextobjectid="1875">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="100" height="134" tilewidth="16" tileheight="16" infinite="0" nextlayerid="71" nextobjectid="1876">
  <editorsettings>
   <export target="../client/public/assets/maps/village.json" format="json"/>
  </editorsettings>
@@ -10157,6 +10157,7 @@
 </data>
  </layer>
  <objectgroup id="4" name="objects">
+  <object id="1875" name="Cara" x="776" y="604" width="1" height="1"/>
   <object id="1" name="House1" x="768" y="536" width="1" height="1"/>
   <object id="2" name="Herbalist_House" x="592" y="96" width="1" height="1"/>
   <object id="3" name="Windmill" x="944" y="96" width="1" height="1"/>

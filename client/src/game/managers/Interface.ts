@@ -2,17 +2,28 @@ import { Entity } from "../Entity";
 import { Villain } from "../Villain";
 import { Scene } from "../scenes/Scene";
 import EventBus from "../EventBus";
-import { ComponentName, EntityName, Event } from "@server/types";
+import { ComponentName, EntityName, Event, News } from "@server/types";
 import { configs } from "@server/configs";
 
 export type Bar = { id: string; health: number; maxHealth: number };
 export type BarPosition = { id: string; x: number; y: number };
+export type Note = { id: string; marked: boolean; bark?: string };
+
+const BARK_RANGE = 48;
+const BARK_TIME = 4000;
+const HEAD = 16;
+const BARKED = "barked";
 
 export class InterfaceManager {
   private scene: Scene;
   private shown = new Map<string, Bar>();
   private damaged: Entity[] = [];
   private positions: BarPosition[] = [];
+  private notes = new Map<string, Note>();
+  private noted: Entity[] = [];
+  private listed: Note[] = [];
+  private spots: BarPosition[] = [];
+  private barks = new Map<string, number>();
   private boss = { visible: false, health: -1, maxHealth: -1 };
 
   constructor(scene: Scene) {
@@ -36,6 +47,12 @@ export class InterfaceManager {
   }
 
   private _clear(): void {
+    this.noted.length = 0;
+    if (this.notes.size) {
+      this.notes.clear();
+      EventBus.emit(Event.NOTES_UPDATE, []);
+    }
+
     this.damaged.length = 0;
     if (!this.shown.size) return;
     this.shown.clear();
@@ -56,9 +73,18 @@ export class InterfaceManager {
     damaged.length = 0;
     let villain: Villain | null = null;
 
+    const news = this.scene.registry.get(Event.STORY_NEWS) as News | undefined;
+    const now = this.scene.time.now;
+    this.noted.length = 0;
+    this.listed.length = 0;
+
     this.scene.managers.entities.entities.forEach((entity) => {
-      if (entity.map !== key || !entity.hasComponent(ComponentName.DAMAGEABLE))
-        return;
+      if (entity.map !== key) return;
+
+      const item = news?.[entity.name];
+      if (item && entity.active) this._note(entity, item, player, now);
+
+      if (!entity.hasComponent(ComponentName.DAMAGEABLE)) return;
 
       if (entity.name === EntityName.VILLAIN && entity instanceof Villain)
         villain = entity;
@@ -77,6 +103,7 @@ export class InterfaceManager {
     });
 
     this._boss(villain);
+    this._list();
 
     if (!this._changed()) return;
 
@@ -86,6 +113,64 @@ export class InterfaceManager {
       shown.set(e.id, { id: e.id, health: e.health, maxHealth: e.maxHealth });
 
     EventBus.emit(Event.ENTITIES_UPDATE, [...shown.values()]);
+  }
+
+  private _note(
+    entity: Entity,
+    item: NonNullable<News[EntityName]>,
+    player: { x: number; y: number },
+    now: number,
+  ): void {
+    const barked = this._barked();
+
+    if (
+      item.bark &&
+      !barked.has(entity.name) &&
+      Math.hypot(entity.x - player.x, entity.y - player.y) < BARK_RANGE
+    ) {
+      barked.add(entity.name);
+      this.barks.set(entity.id, now + BARK_TIME);
+    }
+
+    const barking = (this.barks.get(entity.id) ?? 0) > now;
+    if (!barking && !item.marked) return;
+
+    this.noted.push(entity);
+    this.listed.push({
+      id: entity.id,
+      marked: item.marked && !barking,
+      bark: barking ? item.bark : undefined,
+    });
+  }
+
+  private _barked(): Set<EntityName> {
+    const registry = this.scene.registry;
+    let barked = registry.get(BARKED) as Set<EntityName> | undefined;
+
+    if (!barked) registry.set(BARKED, (barked = new Set()));
+
+    return barked;
+  }
+
+  private _list(): void {
+    const listed = this.listed;
+    const notes = this.notes;
+
+    const same =
+      listed.length === notes.size &&
+      listed.every((note) => {
+        const shown = notes.get(note.id);
+        return (
+          shown && shown.marked === note.marked && shown.bark === note.bark
+        );
+      });
+
+    if (same) return;
+
+    notes.clear();
+    for (const note of listed) notes.set(note.id, { ...note });
+
+    EventBus.emit(Event.NOTES_UPDATE, [...notes.values()]);
   }
 
   private _changed(): boolean {
@@ -101,8 +186,12 @@ export class InterfaceManager {
   }
 
   private _place(): void {
+    if (!this.scene.sys.isActive()) return;
+
+    this._spot();
+
     const damaged = this.damaged;
-    if (!damaged.length || !this.scene.sys.isActive()) return;
+    if (!damaged.length) return;
 
     const positions = this.positions;
     const camera = this.scene.cameraManager;
@@ -119,6 +208,26 @@ export class InterfaceManager {
     }
 
     EventBus.emit(Event.ENTITIES_MOVE, positions);
+  }
+
+  private _spot(): void {
+    const noted = this.noted;
+    if (!noted.length) return;
+
+    const spots = this.spots;
+    const camera = this.scene.cameraManager;
+
+    while (spots.length < noted.length) spots.push({ id: "", x: 0, y: 0 });
+    spots.length = noted.length;
+
+    for (let i = 0; i < noted.length; i++) {
+      const e = noted[i];
+      const p = spots[i];
+      p.id = e.id;
+      camera.toScreen(e.x, e.y - HEAD, p);
+    }
+
+    EventBus.emit(Event.NOTES_MOVE, spots);
   }
 
   defeat(maxHealth: number): void {
