@@ -27,6 +27,7 @@ import { GrowableComponent } from "../components/Growable";
 import { FarmableComponent } from "../components/Farmable";
 import { FellableComponent } from "../components/Fellable";
 import { HiveComponent } from "../components/Hive";
+import { CrittersComponent } from "../components/Critters";
 import { MineableComponent } from "../components/Mineable";
 import { AuraComponent } from "../components/Aura";
 import { EyesComponent } from "../components/Eyes";
@@ -128,6 +129,9 @@ export class ComponentFactory {
               ComponentName.HIVE,
               new HiveComponent(entity, component.config.hive),
             );
+          break;
+        case ComponentName.CRITTERS:
+          comp = new CrittersComponent(entity, component.config);
           break;
         case ComponentName.MINEABLE:
           comp = new MineableComponent(entity);

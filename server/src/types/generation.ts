@@ -539,6 +539,7 @@ export enum WaterSound {
 
 export interface LocationBand {
   label: string;
+  biome?: BiomeName;
   y: number;
   height: number;
   ambience?: AmbienceName[];

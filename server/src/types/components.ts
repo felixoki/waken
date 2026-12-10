@@ -2,6 +2,7 @@ import { Direction } from "./directions";
 import { EntityName } from "./entities";
 import { MapName } from "./maps";
 import { CrafterConfig, Ingredient } from "./crafter";
+import { CrittersConfig } from "./critters";
 import type { StoryFlag } from "./story";
 import { LightConfig } from "./ambience";
 import { GrowthStageConfig } from "./farming";
@@ -36,6 +37,7 @@ export enum ComponentName {
   BUTCHERABLE = "butcherable",
   FELLABLE = "fellable",
   HIVE = "hive",
+  CRITTERS = "critters",
   MINEABLE = "mineable",
   GROWABLE = "growable",
   HOTBAR = "hotbar",
@@ -117,6 +119,7 @@ export type ComponentConfig =
   | { name: ComponentName.CAPTURABLE; config: CapturableConfig }
   | { name: ComponentName.WINDSWAY }
   | { name: ComponentName.CONNECTABLE; config: ConnectableConfig }
+  | { name: ComponentName.CRITTERS; config: CrittersConfig }
   | { name: ComponentName.ZONE };
 
 export interface BounceConfig {

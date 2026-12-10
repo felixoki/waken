@@ -21,6 +21,7 @@ import { StorageComponent } from "../components/Storage";
 import { PickableComponent } from "../components/Pickable";
 import { HoverableComponent } from "../components/Hoverable";
 import { AmbientSoundComponent } from "../components/AmbientSound";
+import { CrittersComponent } from "../components/Critters";
 import { TextureAnimationComponent } from "../components/TextureAnimation";
 import { handlers } from "../handlers";
 import type { ConnectIndex } from "../handlers/connect";
@@ -121,6 +122,7 @@ export class EntityManager {
     PickableComponent.tick();
     HoverableComponent.tick();
     AmbientSoundComponent.tick();
+    CrittersComponent.tick(delta);
   }
 
   add(config: EntityConfig, fresh = true): void {

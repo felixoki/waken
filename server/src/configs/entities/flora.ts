@@ -1,4 +1,5 @@
 import {
+  CritterName,
   ComponentName,
   Direction,
   EntityDefinition,
@@ -161,6 +162,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -205,6 +210,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -247,6 +256,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -292,6 +305,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -336,6 +353,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -378,6 +399,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -422,6 +447,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -556,6 +585,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FIREFLIES] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -592,6 +625,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FIREFLIES] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -626,6 +663,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FIREFLIES] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -663,6 +704,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FIREFLIES] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -698,6 +743,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FIREFLIES] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -731,6 +780,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FIREFLIES] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -766,6 +819,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     offset: { y: -8 },
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FIREFLIES] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -1225,6 +1282,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -1270,6 +1331,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -1313,6 +1378,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -1464,6 +1533,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -1498,6 +1571,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -1529,6 +1606,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -1703,6 +1784,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -1746,6 +1831,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -1787,6 +1876,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -1830,6 +1923,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BIRDS] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -2256,6 +2353,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FLIES, CritterName.FROG, CritterName.FIREFLIES] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -2289,6 +2390,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FLIES, CritterName.FROG, CritterName.FIREFLIES] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -2324,6 +2429,10 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     offset: { y: -8 },
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FLIES, CritterName.FROG, CritterName.FIREFLIES] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {

@@ -1,4 +1,5 @@
 import {
+  CritterName,
   ComponentName,
   Direction,
   EffectName,
@@ -12,6 +13,10 @@ export const ingredients: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BUTTERFLIES, CritterName.MOTHS] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -160,6 +165,10 @@ export const ingredients: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BUTTERFLIES, CritterName.MOTHS] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -209,6 +218,10 @@ export const ingredients: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BUTTERFLIES, CritterName.MOTHS] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -290,6 +303,10 @@ export const ingredients: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BUTTERFLIES, CritterName.MOTHS] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -331,6 +348,10 @@ export const ingredients: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BUTTERFLIES, CritterName.MOTHS] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -430,6 +451,10 @@ export const ingredients: Partial<Record<EntityName, EntityDefinition>> = {
     moving: [],
     components: [
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BUTTERFLIES, CritterName.MOTHS] },
+      },
+      {
         name: ComponentName.TEXTURE,
         config: {
           spritesheet: "nature",
@@ -527,6 +552,10 @@ export const ingredients: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BUTTERFLIES, CritterName.MOTHS] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {
@@ -673,6 +702,10 @@ export const ingredients: Partial<Record<EntityName, EntityDefinition>> = {
     facing: Direction.DOWN,
     moving: [],
     components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BUTTERFLIES, CritterName.MOTHS] },
+      },
       {
         name: ComponentName.TEXTURE,
         config: {

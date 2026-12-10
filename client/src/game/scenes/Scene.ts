@@ -92,7 +92,7 @@ export class Scene extends Phaser.Scene {
 
     this.light = this.add.rectangle(0, 0, 1, 1, 0xffffff);
     this.light.setOrigin(0, 0);
-    this.light.setDepth(Number.MAX_SAFE_INTEGER);
+    this.light.setDepth(Number.MAX_SAFE_INTEGER - 1);
     this.light.setBlendMode(Phaser.BlendModes.MULTIPLY);
     this.light.setPipeline(PipelineName.LIGHT);
     this.light.setScrollFactor(0);

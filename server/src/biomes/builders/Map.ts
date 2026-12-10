@@ -1526,6 +1526,7 @@ export class MapBuilder {
           value: JSON.stringify(
             this.bands.map(({ config, y }) => ({
               label: config.label,
+              biome: config.id,
               y,
               height: config.height,
               ambience: config.ambience,

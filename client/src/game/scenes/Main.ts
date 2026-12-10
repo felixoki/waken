@@ -60,6 +60,7 @@ import type { Chart } from "../handlers/chart";
 import { DamageableComponent } from "../components/Damageable";
 import { DestructibleComponent } from "../components/Destructible";
 import { HiveComponent } from "../components/Hive";
+import { CrittersComponent } from "../components/Critters";
 import { GrowableComponent } from "../components/Growable";
 import { CapturableComponent } from "../components/Capturable";
 import { StorageComponent } from "../components/Storage";
@@ -623,6 +624,7 @@ export class MainScene extends Phaser.Scene {
               position: hive.position,
             });
           }
+          entity.getComponent<CrittersComponent>(ComponentName.CRITTERS)?.flush();
           if (entity.getComponent(ComponentName.FELLABLE))
             this.managers.sound.play.sfx(SoundName.TREE_FALL, {
               position: { x, y },

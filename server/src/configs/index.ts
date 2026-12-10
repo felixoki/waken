@@ -1,5 +1,6 @@
 import { animations } from "./animations.js";
 import { buildable } from "./buildable.js";
+import { critters } from "./critters.js";
 import { COMMON_CHOICES, COMMON_NODES } from "./dialogue.js";
 import { cancels, effects, interactions } from "./effects.js";
 import { entities } from "./entities/index.js";
@@ -53,6 +54,7 @@ export const configs = {
   animations,
   buildable,
   collectables,
+  critters,
   relics,
   dialogue: { choices: COMMON_CHOICES, nodes: COMMON_NODES },
   effects,
