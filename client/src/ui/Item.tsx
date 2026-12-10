@@ -7,7 +7,8 @@ import { configs } from "@server/configs";
 import { levels } from "@server/configs/levels";
 import { Icon } from "./Icon";
 import { useIsDragging, useSlotActions, type DragData } from "./Provider";
-import { scale } from "./scale";
+import { TILE_SIZE } from "@server/globals";
+import { scale, useScale } from "./scale";
 
 const reaches = (unlock: number): string | undefined => {
   for (const level of levels) {
@@ -64,6 +65,7 @@ export function Item({
   onContextMenu,
   onDoubleClick,
 }: Props) {
+  useScale();
   const [hovered, setHovered] = useState(false);
   const [above, setAbove] = useState(true);
   const [alignRight, setAlignRight] = useState(false);
@@ -130,7 +132,7 @@ export function Item({
   const shownWeight = hideWeight ? undefined : (weight ?? baseWeight);
 
   const baseClass =
-    "relative flex items-center justify-center rounded-lg text-xs w-16 aspect-square overflow-hidden transition-colors";
+    "relative flex items-center justify-center rounded-lg text-xs aspect-square overflow-hidden transition-colors";
 
   const stateClass = disabled
     ? "bg-gray-200 opacity-50 cursor-not-allowed"
@@ -166,6 +168,7 @@ export function Item({
     >
       <button
         className={`${baseClass} ${stateClass}`}
+        style={{ width: TILE_SIZE * scale.pixels(4) }}
         disabled={disabled && !interactive}
         onClick={disabled ? undefined : click}
         onDoubleClick={disabled ? undefined : doubleClick}
