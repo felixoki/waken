@@ -3,6 +3,9 @@
  <editorsettings>
   <export target="../client/public/assets/maps/village.json" format="json"/>
  </editorsettings>
+ <properties>
+  <property name="reference" type="bool" value="true"/>
+ </properties>
  <tileset firstgid="1" name="village_terrain" tilewidth="16" tileheight="16" tilecount="969" columns="17">
   <image source="../client/public/assets/sprites/collection/village_terrain.png" width="272" height="912"/>
   <tile id="45">

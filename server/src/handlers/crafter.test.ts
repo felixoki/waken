@@ -13,7 +13,7 @@ import {
   Recipe,
 } from "../types";
 import { ItemsStore } from "../stores/Items";
-import { INVENTORY_SIZE } from "../globals";
+import { HOTBAR_SIZE, INVENTORY_SIZE } from "../globals";
 import { redis } from "../db/redis";
 import { pg } from "../db/postgres";
 
@@ -44,6 +44,7 @@ const setup = (crafts: number) => {
     x: 0,
     y: 0,
     inventory: new Array<Item | null>(INVENTORY_SIZE).fill(null),
+    hotbar: new Array<null>(HOTBAR_SIZE).fill(null),
   } as unknown as PlayerConfig;
   const entity = {
     id: "e",
