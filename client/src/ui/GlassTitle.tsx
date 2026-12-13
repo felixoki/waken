@@ -231,7 +231,6 @@ export function GlassTitle({ video, active, className }: Props) {
     gl.uniform1i(u.video, 0);
     gl.uniform1i(u.mask, 1);
 
-    const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize);
     let fontPx = 0;
     let font = "";
     const light = [-0.5, -0.8];
@@ -248,6 +247,7 @@ export function GlassTitle({ video, active, className }: Props) {
 
     const layout = () => {
       const dpr = Math.min(window.devicePixelRatio, 2);
+      const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize);
       fontPx = Math.min(rootPx * 15, window.innerWidth * 0.18);
       font = `${fontPx}px Arco`;
       const measure = document.createElement("canvas").getContext("2d");
@@ -368,7 +368,7 @@ export function GlassTitle({ video, active, className }: Props) {
 
     window.addEventListener("pointermove", onPointer);
     window.addEventListener("resize", onResize);
-    document.fonts.load(`${rootPx}px Arco`).then(() => {
+    document.fonts.load("16px Arco").then(() => {
       if (disposed) return;
       layout();
       start();

@@ -9,5 +9,12 @@ interface ImportMeta {
 }
 
 interface Window {
+  desktop?: {
+    fullscreen: {
+      get: () => Promise<boolean>;
+      set: (next: boolean) => void;
+      watch: (listener: (fullscreen: boolean) => void) => void;
+    };
+  };
   dev?: (name: string, ...args: (string | number)[]) => void;
 }

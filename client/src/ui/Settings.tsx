@@ -10,6 +10,7 @@ import { useEscape } from "./escape";
 import { useSaved } from "./saved";
 import { quit } from "./quit";
 import { perf, usePerf } from "./perf";
+import { fullscreen, useFullscreen } from "./fullscreen";
 import { Binding, Bindings, bindings } from "../game/handlers/bindings";
 
 type Row = { action: string } & ({ binding: Binding } | { key: string });
@@ -206,6 +207,7 @@ export function MenuViews({ view }: { view: View }) {
   const [keys, setKeys] = useState(bindings.load);
   const [capturing, setCapturing] = useState<Binding | null>(null);
   const showPerf = usePerf();
+  const isFullscreen = useFullscreen();
 
   const apply = (next: Bindings) => {
     bindings.save(next);
@@ -310,7 +312,20 @@ export function MenuViews({ view }: { view: View }) {
               />
             </label>
           ))}
-          <label className="flex items-center justify-between w-72 mt-4">
+          {fullscreen.available && (
+            <label className="flex items-center justify-between w-72 mt-4">
+              <span className="text-white/50 text-base">Fullscreen (F11)</span>
+              <input
+                type="checkbox"
+                checked={isFullscreen}
+                onChange={(e) => fullscreen.set(e.target.checked)}
+                className="w-4 h-4 accent-white/60"
+              />
+            </label>
+          )}
+          <label
+            className={`flex items-center justify-between w-72 ${fullscreen.available ? "" : "mt-4"}`}
+          >
             <span className="text-white/50 text-base">
               Show performance stats
             </span>

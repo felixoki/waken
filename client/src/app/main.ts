@@ -1,5 +1,6 @@
-import { app, BrowserWindow, shell } from "electron";
+import { app, BrowserWindow, Menu, shell } from "electron";
 import path from "path";
+import { screen } from "./window";
 
 declare const MAIN_WINDOW_VITE_DEV_SERVER_URL: string;
 declare const MAIN_WINDOW_VITE_NAME: string;
@@ -8,7 +9,10 @@ function createWindow() {
   const mainWindow = new BrowserWindow({
     width: 1280,
     height: 720,
-    resizable: false,
+    minWidth: 960,
+    minHeight: 540,
+    fullscreenable: true,
+    ...(screen.load() && { fullscreen: true }),
     useContentSize: true,
     show: false,
     backgroundColor: "#000000",
@@ -16,6 +20,8 @@ function createWindow() {
       preload: path.join(__dirname, "preload.cjs"),
     },
   });
+
+  screen.watch(mainWindow);
 
   mainWindow.once("ready-to-show", () => mainWindow.show());
 
@@ -32,7 +38,13 @@ function createWindow() {
     );
 }
 
-app.on("ready", createWindow);
+app.on("ready", () => {
+  if (app.isPackaged && process.platform !== "darwin")
+    Menu.setApplicationMenu(null);
+
+  screen.register();
+  createWindow();
+});
 
 app.on("window-all-closed", () => {
   app.quit();
