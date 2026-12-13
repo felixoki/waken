@@ -10,6 +10,7 @@ import { redis } from "./db/redis.js";
 import { migrate } from "./db/migrate.js";
 import { members } from "./db/members.js";
 import { session } from "./session.js";
+import { proxy } from "./proxy.js";
 import {
   HEARTBEAT_INTERVAL,
   MAX_WORLDS,
@@ -30,9 +31,6 @@ type World = {
 process.env.SESSION_SECRET ||= randomBytes(32).toString("base64url");
 
 const app = express();
-
-const host = (req: express.Request) =>
-  process.env.PUBLIC_HOST || req.hostname || "localhost";
 
 app.use(express.json());
 
@@ -220,7 +218,7 @@ app.post("/worlds", async (req, res) => {
     return res.status(500).json({ error: "World failed to start" });
   }
 
-  return res.json({ worldId, host: host(req), port: world.port });
+  return res.json({ worldId });
 });
 
 app.get("/worlds", async (_req, res) => {
@@ -269,7 +267,7 @@ app.post("/worlds/:id/start", async (req, res) => {
     return res.status(500).json({ error: "World failed to start" });
   }
 
-  res.json({ worldId, host: host(req), port: world.port });
+  res.json({ worldId });
 });
 
 app.post("/worlds/:id/join", async (req, res) => {
@@ -312,7 +310,7 @@ app.post("/worlds/:id/join", async (req, res) => {
     return res.status(500).json({ error: "World failed to start" });
   }
 
-  res.json({ worldId, host: host(req), port: world.port });
+  res.json({ worldId });
 });
 
 app.patch("/worlds/:id", async (req, res) => {
@@ -432,6 +430,10 @@ process.on("SIGINT", shutdown);
 
 await migrate();
 
-app.listen(LOBBY_PORT, "0.0.0.0", () => {
+const server = app.listen(LOBBY_PORT, "0.0.0.0", () => {
   console.log(`Lobby running on ${LOBBY_PORT}`);
 });
+
+server.on("upgrade", (req, socket, head) =>
+  proxy.upgrade(req, socket, head, (id) => running.get(id)?.port),
+);

@@ -17,8 +17,6 @@ import { MenuViews, View } from "./Settings";
 import { quit } from "./quit";
 import { lobby } from "./lobby";
 
-const PROTOCOL = lobby.url.startsWith("https") ? "https" : "http";
-
 const NO_WEBGL = "Waken needs WebGL. Update your graphics drivers.";
 
 const canvas = document.createElement("canvas");
@@ -156,7 +154,7 @@ export function Menu({ ready }: { ready: () => void }) {
 
     if (dataResult.error) return fail("Failed to parse response");
 
-    connect(dataResult.data.host, dataResult.data.port);
+    connect(dataResult.data.worldId);
   };
 
   const load = async () => {
@@ -206,7 +204,7 @@ export function Menu({ ready }: { ready: () => void }) {
 
     if (dataResult.error) return fail("Failed to parse response");
 
-    connect(dataResult.data.host, dataResult.data.port);
+    connect(dataResult.data.worldId);
   };
 
   const rename = async () => {
@@ -282,12 +280,11 @@ export function Menu({ ready }: { ready: () => void }) {
 
     if (dataResult.error) return fail("Failed to parse response");
 
-    connect(dataResult.data.host, dataResult.data.port);
+    connect(dataResult.data.worldId);
   };
 
-  const connect = (host: string, port: number) => {
-    const worldUrl = `${PROTOCOL}://${host}:${port}`;
-    SocketManager.init(worldUrl, lobby.token());
+  const connect = (worldId: string) => {
+    SocketManager.init(lobby.url, `/world/${worldId}/socket.io`, lobby.token());
 
     const settle = () => {
       clearTimeout(timeout);

@@ -21,6 +21,7 @@ import { tryCatch } from "./utils/tryCatch.js";
 import { Event } from "./types/index.js";
 import { session } from "./session.js";
 import { members } from "./db/members.js";
+import { proxy } from "./proxy.js";
 
 const app = express();
 const server = createServer(app);
@@ -30,6 +31,7 @@ app.get("/health", (_req, res) => {
 });
 
 const io = new Server(server, {
+  path: proxy.path(WORLD_ID),
   cors: {
     origin: "*",
     methods: ["GET", "POST"],
@@ -126,7 +128,7 @@ const shutdown = () => {
 process.on("SIGTERM", shutdown);
 process.on("SIGINT", shutdown);
 
-server.listen(SERVER_PORT, "0.0.0.0", () => {
+server.listen(SERVER_PORT, "127.0.0.1", () => {
   console.log(`World ${WORLD_ID} running on port ${SERVER_PORT}`);
   process.send?.({ type: "ready" });
 });

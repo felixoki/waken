@@ -16,9 +16,9 @@ wishlist campaign or local worlds in this plan.
 
 | ID | Status | Needs | Item |
 |---|---|---|---|
-| P1 | ◐ 2026-12-12 | | Fullscreen and a resizable window |
-| P2 | ◐ 2026-12-13 | | Sessions: the server knows who is calling |
-| P3 | ☐ | | One port: worlds reached through the lobby |
+| P1 | ✅ a75048e | | Fullscreen and a resizable window |
+| P2 | ✅ b865c1a | | Sessions: the server knows who is calling |
+| P3 | ◐ 2026-12-13 | | One port: worlds reached through the lobby |
 | P4 | ☐ | P2 | Steam login |
 | P5 | ☐ | P4 | Join friends through Steam |
 | P6 | ☐ | P3, domain (Felix) | Domain, TLS, production setup |
@@ -34,8 +34,9 @@ wishlist campaign or local worlds in this plan.
   `window.json` in userData. Packaged builds start in fullscreen, dev builds in a window.
 - Not the HTML fullscreen API: Esc would leave fullscreen, and Esc is the game's menu key.
 - Packaged Windows builds have no menu bar.
-- Built and checked in the Electron app on macOS, not committed yet. Still to check: a packaged Windows
-  build, including the missing menu bar and a real F11 press.
+- The menu title reads the UI scale on every layout, so it grows with the window.
+- Checked in the Electron app on macOS. Still to check: a packaged Windows build, including the missing
+  menu bar and a real F11 press.
 
 ### P2 Sessions
 `server/src/session.ts`, `db/members.ts`, `lobby.ts`, `index.ts`; `client/src/ui/lobby.ts`, `Menu.tsx`.
@@ -57,9 +58,17 @@ wishlist campaign or local worlds in this plan.
   from the Electron menu through to the village.
 
 ### P3 One port
-Worlds listen on 3001 and up, and the client connects to `host:port` (`Menu.tsx` `connect`).
-- The lobby forwards `/world/<id>/socket.io` (WebSocket upgrade) to that world's port.
-- Worlds listen on 127.0.0.1. `/worlds` replies no longer contain host and port.
+`server/src/proxy.ts`, `lobby.ts`, `index.ts`; `client/src/ui/Menu.tsx`, `game/managers/Socket.ts`.
+- Each world serves socket.io at `/world/<id>/socket.io` and listens on 127.0.0.1 only.
+- The lobby passes WebSocket upgrades on that path through to the world's port (a raw TCP pipe, no
+  dependency). An unknown or stopped world gets a 404.
+- `/worlds` replies are `{ worldId }`. The client connects to the lobby URL with the world's path.
+  `PUBLIC_HOST` is gone.
+- The client only uses the websocket transport, so no HTTP polling has to go through the proxy.
+- Deploying P2 and P3 breaks clients from before: raise `VERSION` (`globals.ts` and both `package.json`)
+  with that deploy, so old clients see "Update required" instead of failing to connect.
+- Checked: `proxy.test.ts`, a scripted run against the dev lobby with every socket through 3100 (worlds
+  bound to 127.0.0.1), and a new world from the Electron menu through to the village.
 
 ### P4 Steam login
 - `steamworks.js` in the Electron main process only (0.4.0 has `getAuthTicketForWebApi`, lobbies and the
@@ -89,7 +98,8 @@ Worlds listen on 3001 and up, and the client connects to `host:port` (`Menu.tsx`
 Covers S4.40, S4.41 and S7.2 in `AUDIT.md`.
 - Caddy with Let's Encrypt in front of the lobby. `client/.env.production` points at https.
 - Production compose file with its own Postgres and Redis passwords, no `waken:waken` fallback.
-- Close 3001–3016 and 3100 on the firewall.
+- Caddy proxies everything to the lobby on 3100, WebSockets included. Open only 80 and 443; close 3100
+  and 3001–3016.
 
 ### P7 Backups
 - Check whether Postgres runs in Docker or on the host. Nightly `pg_dump`, keep 14 days, one copy off the

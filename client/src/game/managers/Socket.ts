@@ -13,10 +13,10 @@ class SocketManager {
     return SocketManager.instance;
   }
   
-  init(serverUrl: string, token: string): Socket {
+  init(url: string, path: string, token: string): Socket {
     if (this.socket && this.isConnected) return this.socket;
 
-    this.socket = io(serverUrl, { transports: ["websocket"], auth: { token } });
+    this.socket = io(url, { path, transports: ["websocket"], auth: { token } });
 
     this.socket.on("connect", () => {
       this.isConnected = true;
