@@ -1400,23 +1400,28 @@ export const generation = {
             candidates.push({ x, y });
           }
 
-        const fallback = { x: tile.x + min, y: tile.y + min };
-        const positions: { x: number; y: number }[] = [];
+        const random = generation.seededRandom(generation.hash(`${seed}:wells`));
 
-        for (let i = 0; i < count; i++) {
-          const start = Math.floor((i * candidates.length) / count);
-          const end = Math.floor(((i + 1) * candidates.length) / count);
-
-          const slice = candidates.slice(start, end);
-          const hash = generation.spatialHash(slice.length, i, seed.length);
-          const pick = slice.length ? slice[hash % slice.length] : fallback;
-
-          positions.push(
-            generation.tileToWorld(pick.x, pick.y, tileWidth, tileHeight),
-          );
+        for (let i = candidates.length - 1; i > 0; i--) {
+          const j = Math.floor(random() * (i + 1));
+          [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
         }
 
-        return positions;
+        const picks: { x: number; y: number }[] = [];
+        const closest = clearance * 2 + 3;
+        let spacing = Math.max(closest, Math.floor(Math.sqrt(candidates.length / count)));
+
+        while (picks.length < count && spacing >= closest) {
+          for (const c of candidates) {
+            if (picks.length === count) break;
+            if (picks.some((p) => Math.max(Math.abs(p.x - c.x), Math.abs(p.y - c.y)) < spacing)) continue;
+            picks.push(c);
+          }
+
+          spacing = Math.floor(spacing * 0.75);
+        }
+
+        return picks.map((p) => generation.tileToWorld(p.x, p.y, tileWidth, tileHeight));
       },
 
       torch: (
