@@ -11,7 +11,7 @@ export type Note = { id: string; marked: boolean; bark?: string };
 
 const BARK_RANGE = 48;
 const BARK_TIME = 4000;
-const HEAD = 16;
+const HEAD = 14;
 const BARKED = "barked";
 
 export class InterfaceManager {

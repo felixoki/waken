@@ -12,6 +12,10 @@ EventBus.on(Event.CAMERA_VIEW, (next: CameraView) => {
 });
 
 export const view = {
+  scale(): number {
+    return latest.zoom / resolution.ratio();
+  },
+
   translate(x: number, y: number): string {
     const ratio = resolution.ratio();
     const sx = Math.round(((x - latest.x) * latest.zoom) / ratio);

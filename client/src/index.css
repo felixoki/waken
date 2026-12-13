@@ -130,3 +130,12 @@ body {
     transform: translateY(-24px);
   }
 }
+
+@keyframes bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(var(--bob));
+  }
+}
