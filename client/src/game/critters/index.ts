@@ -5,6 +5,7 @@ import { location } from "../handlers/location";
 
 export interface Critter {
   kind: CritterName;
+  reach?: number;
   tick(context: CritterContext): void;
   frame(delta: number): void;
   ready?(): boolean;
@@ -66,9 +67,9 @@ export const critter = {
     return diurnal === day;
   },
 
-  visible: (view: Phaser.Geom.Rectangle, x: number, y: number): boolean =>
-    x > view.x - MARGIN &&
-    x < view.right + MARGIN &&
-    y > view.y - MARGIN &&
-    y < view.bottom + MARGIN,
+  visible: (view: Phaser.Geom.Rectangle, x: number, y: number, reach = 0): boolean =>
+    x > view.x - MARGIN - reach &&
+    x < view.right + MARGIN + reach &&
+    y > view.y - MARGIN - reach &&
+    y < view.bottom + MARGIN + reach,
 };

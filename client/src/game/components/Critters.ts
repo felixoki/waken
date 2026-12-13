@@ -52,6 +52,7 @@ export class CrittersComponent extends Component {
   private config: CrittersConfig;
   private critters: Critter[] = [];
   private visible = false;
+  private reach = 0;
 
   constructor(entity: Entity, config: CrittersConfig) {
     super();
@@ -63,6 +64,7 @@ export class CrittersComponent extends Component {
     for (const kind of this.config.hosts)
       if (critter.hosted(this.entity, kind)) this.critters.push(create(this.entity, kind));
 
+    for (const c of this.critters) this.reach = Math.max(this.reach, c.reach ?? 0);
     if (this.critters.length) CrittersComponent.all.add(this);
   }
 
@@ -85,7 +87,7 @@ export class CrittersComponent extends Component {
   private _tick(): void {
     const { entity } = this;
     const view = entity.scene.cameras.main.worldView;
-    this.visible = critter.visible(view, entity.x, entity.y);
+    this.visible = critter.visible(view, entity.x, entity.y, this.reach);
 
     for (const c of this.critters) {
       const context: CritterContext = {

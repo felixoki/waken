@@ -7,12 +7,12 @@ export const critters: CritterConfig = {
       [CritterName.BIRDS]: 0.03,
       [CritterName.BUTTERFLIES]: 0.3,
       [CritterName.MOTHS]: 0.25,
-      [CritterName.FIREFLIES]: 0.12,
+      [CritterName.FIREFLIES]: 0.04,
     },
     [BiomeName.SWAMP]: {
       [CritterName.FLIES]: 0.12,
       [CritterName.FROG]: 0.1,
-      [CritterName.FIREFLIES]: 0.08,
+      [CritterName.FIREFLIES]: 0.04,
     },
   },
   outdoors: {
