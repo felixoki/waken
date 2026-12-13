@@ -253,6 +253,10 @@ export const villain: Partial<Record<EntityName, EntityDefinition>> = {
           pushable: false,
         },
       },
+      {
+        name: ComponentName.AMBIENT_SOUND,
+        config: { name: SoundName.DRAGON_IDLE, interval: [6000, 14000] },
+      },
     ],
     states: [
       StateName.IDLE,

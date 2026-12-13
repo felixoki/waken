@@ -1513,6 +1513,7 @@ export const creatures: Partial<Record<EntityName, EntityDefinition>> = {
       {
         state: StateName.CASTING,
         spell: SpellName.GAIN_MOMENTUM,
+        sound: SoundName.HOG_WITCH_CAST,
         range: 200,
         cooldown: 15000,
         windup: 500,
@@ -1520,6 +1521,7 @@ export const creatures: Partial<Record<EntityName, EntityDefinition>> = {
       {
         state: StateName.CASTING,
         spell: SpellName.LIGHTNING_STRIKE,
+        sound: SoundName.HOG_WITCH_CAST,
         damage: { type: DamageType.PHYSICAL, amount: 35 },
         range: 110,
         cooldown: 5000,

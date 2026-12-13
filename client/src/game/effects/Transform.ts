@@ -12,6 +12,7 @@ import { SkinComponent } from "../components/Skin";
 import { HotbarComponent } from "../components/Hotbar";
 import { EyesComponent } from "../components/Eyes";
 import { BodyComponent } from "../components/Body";
+import { AmbientSoundComponent } from "../components/AmbientSound";
 import { Player } from "../Player";
 import EventBus from "../EventBus";
 import { Event } from "@server/types";
@@ -19,6 +20,7 @@ import { configs } from "@server/configs";
 
 export class TransformEffect extends Effect {
   private saved: (Slot | null)[] | null = null;
+  private voiced = false;
   private timer?: Phaser.Time.TimerEvent;
 
   constructor(
@@ -50,6 +52,19 @@ export class TransformEffect extends Effect {
     if (eyes?.name === ComponentName.EYES)
       this.entity.addComponent(new EyesComponent(this.entity, eyes.config));
 
+    const voice = configs.entities[this.form]?.components.find(
+      (c) => c.name === ComponentName.AMBIENT_SOUND,
+    );
+    if (
+      voice?.name === ComponentName.AMBIENT_SOUND &&
+      !this.entity.getComponent(ComponentName.AMBIENT_SOUND)
+    ) {
+      this.entity.addComponent(
+        new AmbientSoundComponent(this.entity, voice.config),
+      );
+      this.voiced = true;
+    }
+
     const hotbar = this.entity.getComponent<HotbarComponent>(
       ComponentName.HOTBAR,
     );
@@ -78,6 +93,8 @@ export class TransformEffect extends Effect {
   detach(): void {
     this.entity.removeComponent(ComponentName.SKIN);
     this.entity.removeComponent(ComponentName.EYES);
+    if (this.voiced) this.entity.removeComponent(ComponentName.AMBIENT_SOUND);
+    this.voiced = false;
     this.entity.getComponent<BodyComponent>(ComponentName.BODY)?.reshape(null);
 
     if (this.timer) {

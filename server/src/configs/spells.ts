@@ -358,7 +358,7 @@ export const spells: Record<SpellName, SpellConfig> = {
   },
   [SpellName.DRAGON_FORM]: {
     name: SpellName.DRAGON_FORM,
-    sounds: { cast: SoundName.PORTAL },
+    sounds: { cast: SoundName.DRAGON_ROAR },
     damage: { type: DamageType.PHYSICAL, amount: 0 },
     knockback: 0,
     mana: 0,

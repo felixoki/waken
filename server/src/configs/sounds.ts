@@ -157,6 +157,16 @@ export const sounds = {
       folder: "creatures",
       cooldown: 3600,
     },
+    [SoundName.DRAGON_ROAR]: {
+      volume: 0.7,
+      folder: "creatures",
+      variants: ["dragon_roar1", "dragon_roar2", "dragon_roar3"],
+    },
+    [SoundName.DRAGON_IDLE]: {
+      volume: 0.5,
+      folder: "creatures",
+      variants: ["dragon_idle1", "dragon_idle2", "dragon_idle3"],
+    },
     [SoundName.MINE]: {
       volume: 0.5,
       folder: "misc",
@@ -452,6 +462,11 @@ export const sounds = {
       volume: 0.5,
       folder: "creatures",
       variants: ["troll_slash1", "troll_slash2"],
+    },
+    [SoundName.HOG_WITCH_CAST]: {
+      volume: 0.5,
+      folder: "creatures",
+      variants: ["hog_witch_cast1"],
     },
     [SoundName.SHADOW_WANDERER_IDLE]: {
       volume: 0.7,
