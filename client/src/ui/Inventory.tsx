@@ -178,7 +178,7 @@ export function Inventory() {
 
   return (
     <>
-      <ul className="flex flex-wrap gap-1 mt-2 max-w-135">
+      <ul className="grid grid-cols-[repeat(8,max-content)] gap-1 mt-2">
         {items.map((item, i) => {
           const data: DragData | undefined = item
             ? { zone: SlotZone.INVENTORY, index: i, name: item.name, item }

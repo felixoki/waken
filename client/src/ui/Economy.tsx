@@ -124,7 +124,7 @@ export function Economy() {
         e.stopPropagation();
         slot.place(ECONOMY_DROP_ID);
       }}
-      className={`fixed top-4 right-4 w-160 p-4 rounded-lg transition-colors ${
+      className={`fixed top-4 right-4 w-max p-4 rounded-lg transition-colors ${
         isOver ? "bg-white/15" : "bg-black/10"
       }`}
     >
@@ -183,7 +183,7 @@ export function Economy() {
                   </span>
                 )}
               </p>
-              <ul className="grid grid-cols-[repeat(9,4rem)] gap-1">
+              <ul className="grid grid-cols-[repeat(9,max-content)] gap-1">
                 {group.items.map((entry, i) => renderItem(entry, i))}
               </ul>
             </div>

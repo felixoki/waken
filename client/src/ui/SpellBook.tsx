@@ -38,7 +38,7 @@ export function SpellBook() {
       ref={setNodeRef}
       className={`rounded-lg ${isOver ? "ring-2 ring-blue-400" : ""}`}
     >
-      <ul className="flex flex-wrap gap-1 max-w-135">
+      <ul className="grid grid-cols-[repeat(8,max-content)] gap-1">
         {spells.map((spell, i) => {
           const data: DragData = {
             zone: SlotZone.SPELLBOOK,

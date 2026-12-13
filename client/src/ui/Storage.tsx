@@ -77,7 +77,7 @@ export function Storage() {
           </button>
         </div>
       </div>
-      <ul className="flex flex-wrap gap-1 max-w-135">
+      <ul className="grid grid-cols-[repeat(8,max-content)] gap-1">
         {slots.map((item, i) => {
           const data: DragData | undefined =
             item && id

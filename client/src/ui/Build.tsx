@@ -37,7 +37,7 @@ export function Build() {
   };
 
   return (
-    <ul className="flex flex-wrap gap-1 max-w-135">
+    <ul className="grid grid-cols-[repeat(8,max-content)] gap-1">
       {entries.map(([name, config]) => (
         <Item
           key={name}
