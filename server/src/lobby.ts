@@ -4,13 +4,16 @@ import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
 import { LOBBY_PORT, DATABASE_URL, REDIS_URL } from "./server.js";
-import { randomUUID } from "crypto";
+import { randomBytes, randomUUID } from "crypto";
 import { pg } from "./db/postgres.js";
 import { redis } from "./db/redis.js";
 import { migrate } from "./db/migrate.js";
+import { members } from "./db/members.js";
+import { session } from "./session.js";
 import {
   HEARTBEAT_INTERVAL,
   MAX_WORLDS,
+  SESSION_EXPIRED,
   VERSION,
   WORLD_INACTIVITY_TIMEOUT,
   WORLD_NAME_MAX,
@@ -24,6 +27,8 @@ type World = {
   lastActiveAt: number;
 };
 
+process.env.SESSION_SECRET ||= randomBytes(32).toString("base64url");
+
 const app = express();
 
 const host = (req: express.Request) =>
@@ -34,7 +39,7 @@ app.use(express.json());
 app.use((req, res, next) => {
   res.header("Access-Control-Allow-Origin", "*");
   res.header("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS");
-  res.header("Access-Control-Allow-Headers", "Content-Type, X-Waken-Version");
+  res.header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Waken-Version");
 
   if (req.method === "OPTIONS") return res.sendStatus(200);
 
@@ -151,18 +156,34 @@ const start = (id: string) => {
 
 app.get("/health", (_req, res) => res.status(200).json({ ok: true }));
 
-app.use("/worlds", (req, res, next) => {
+app.use(["/session", "/worlds"], (req, res, next) => {
   if (req.get("X-Waken-Version") !== VERSION)
     return res.status(426).json({ error: "version", server: VERSION });
 
   next();
 });
 
+app.post("/session", (req, res) => {
+  const id = session.device(req.body.device);
+  if (!id) return res.status(400).json({ error: "Invalid device" });
+
+  res.json({ id, token: session.issue(id) });
+});
+
+app.use("/worlds", (req, res, next) => {
+  const id = session.verify(req.get("Authorization")?.replace(/^Bearer /, ""));
+  if (!id) return res.status(401).json({ error: SESSION_EXPIRED });
+
+  res.locals.player = id;
+  next();
+});
+
+const me = (res: express.Response): string => String(res.locals.player);
+
 app.post("/worlds", async (req, res) => {
-  const playerId = String(req.body.playerId || "");
+  const playerId = me(res);
   const name = named(req.body.name);
 
-  if (!playerId) return res.status(400).json({ error: "Missing playerId" });
   if (!name)
     return res
       .status(400)
@@ -202,9 +223,8 @@ app.post("/worlds", async (req, res) => {
   return res.json({ worldId, host: host(req), port: world.port });
 });
 
-app.get("/worlds", async (req, res) => {
-  const id = String(req.query.playerId || "");
-  if (!id) return res.status(400).json({ error: "Missing playerId" });
+app.get("/worlds", async (_req, res) => {
+  const id = me(res);
 
   const { data: result, error } = await tryCatch(
     pg.query(
@@ -228,22 +248,17 @@ app.get("/worlds", async (req, res) => {
 app.post("/worlds/:id/start", async (req, res) => {
   const worldId = req.params.id;
 
-  if (!running.has(worldId)) {
-    if (!UUID.test(worldId))
-      return res.status(404).json({ error: "World not found" });
+  if (!UUID.test(worldId))
+    return res.status(404).json({ error: "World not found" });
 
-    const { data: result, error } = await tryCatch(
-      pg.query("SELECT 1 FROM worlds WHERE id = $1", [worldId]),
-    );
+  const { data: member, error } = await tryCatch(members.has(worldId, me(res)));
 
-    if (error) {
-      console.error("POST /worlds/:id/start failed:", error);
-      return res.status(500).json({ error: "Internal server error" });
-    }
-
-    if (result.rowCount === 0)
-      return res.status(404).json({ error: "World not found" });
+  if (error) {
+    console.error("POST /worlds/:id/start failed:", error);
+    return res.status(500).json({ error: "Internal server error" });
   }
+
+  if (!member) return res.status(404).json({ error: "World not found" });
 
   const world = start(worldId);
   if (!world) return res.status(503).json({ error: "Server full" });
@@ -259,15 +274,16 @@ app.post("/worlds/:id/start", async (req, res) => {
 
 app.post("/worlds/:id/join", async (req, res) => {
   const worldId = req.params.id;
-  const playerId = String(req.body.playerId || "");
-  if (!playerId) return res.status(400).json({ error: "playerId required" });
 
-  const { error } = await tryCatch(
+  if (!UUID.test(worldId))
+    return res.status(404).json({ error: "World not found" });
+
+  const { data: result, error } = await tryCatch(
     pg.query(
       `INSERT INTO world_members (world_id, player_id)
-       VALUES ($1, $2)
+       SELECT id, $2 FROM worlds WHERE id = $1
        ON CONFLICT DO NOTHING`,
-      [worldId, playerId],
+      [worldId, me(res)],
     ),
   );
 
@@ -275,6 +291,17 @@ app.post("/worlds/:id/join", async (req, res) => {
     console.error("POST /worlds/:id/join failed:", error);
     return res.status(500).json({ error: "Internal server error" });
   }
+
+  const { data: member, error: memberError } = await tryCatch(
+    result.rowCount ? Promise.resolve(true) : members.has(worldId, me(res)),
+  );
+
+  if (memberError) {
+    console.error("POST /worlds/:id/join failed:", memberError);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+
+  if (!member) return res.status(404).json({ error: "World not found" });
 
   const world = start(worldId);
   if (!world) return res.status(503).json({ error: "Server full" });
@@ -290,10 +317,9 @@ app.post("/worlds/:id/join", async (req, res) => {
 
 app.patch("/worlds/:id", async (req, res) => {
   const worldId = req.params.id;
-  const playerId = String(req.body.playerId || "");
+  const playerId = me(res);
   const name = named(req.body.name);
 
-  if (!playerId) return res.status(400).json({ error: "Missing playerId" });
   if (!name)
     return res
       .status(400)
@@ -326,9 +352,8 @@ app.patch("/worlds/:id", async (req, res) => {
 
 app.delete("/worlds/:id", async (req, res) => {
   const worldId = req.params.id;
-  const playerId = String(req.query.playerId || "");
+  const playerId = me(res);
 
-  if (!playerId) return res.status(400).json({ error: "Missing playerId" });
   if (!UUID.test(worldId))
     return res.status(404).json({ error: "World not found" });
 

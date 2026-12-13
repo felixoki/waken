@@ -179,8 +179,7 @@ export class MainScene extends Phaser.Scene {
         if (ready.size === scenes.length) {
           this._registerEvents();
           this._watchConnection();
-          const playerId = localStorage.getItem("playerId");
-          this.managers.socket.emit(Event.PLAYER_CREATE, playerId);
+          this.managers.socket.emit(Event.PLAYER_CREATE);
         }
       });
     });

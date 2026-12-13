@@ -7,6 +7,9 @@ export const WORLD_INACTIVITY_TIMEOUT = 5 * 60 * 1000;
 export const MAX_WORLDS = 16;
 export const MAX_PLAYERS = 8;
 export const WORLD_FULL = "World is full";
+export const SESSION_TTL = 24 * 60 * 60 * 1000;
+export const SESSION_EXPIRED = "Session expired";
+export const NOT_MEMBER = "You're not a member of this world";
 
 /** World */
 export const GAME_WIDTH = 640;

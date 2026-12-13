@@ -38,8 +38,15 @@ export function registerHandlers(io: Server, socket: Socket, world: World) {
      */
     {
       event: Event.PLAYER_CREATE,
-      handler: (playerId?: string) =>
-        handlers.player.create(socket, io, world, playerId),
+      handler: () =>
+        handlers.player.create(
+          socket,
+          io,
+          world,
+          typeof socket.data.playerId === "string"
+            ? socket.data.playerId
+            : undefined,
+        ),
     },
     {
       event: "disconnect",

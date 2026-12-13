@@ -8,6 +8,7 @@ import type { EntityName, Item, PlayerConfig } from "../types";
 import type { PlayerData } from "../db/save";
 
 process.env.WORLD_ID = "reconnect-test";
+process.env.SESSION_SECRET = "test-secret";
 
 await import("./index");
 const { World } = await import("../World");
@@ -17,6 +18,7 @@ const { load } = await import("../db/load");
 const { redis } = await import("../db/redis");
 const { pg } = await import("../db/postgres");
 const { Event, MapName, SlotType, StoryFlag } = await import("../types");
+const { session } = await import("../session");
 
 const saves = new Map<string, string>();
 let saveDelay = 0;
@@ -45,19 +47,27 @@ const setup = async () => {
   const io = new Server(http);
   const world = new World(io);
   world.load();
+  io.use((socket, next) => {
+    socket.data.playerId = session.verify(socket.handshake.auth.token);
+    next();
+  });
   io.on("connection", (socket) => registerHandlers(io, socket, world));
   await new Promise<void>((resolve) => http.listen(0, resolve));
   const url = `http://localhost:${(http.address() as AddressInfo).port}`;
 
   const clients: Client[] = [];
   const join = async (playerId: string) => {
-    const client = connect(url, { transports: ["websocket"], reconnection: false });
+    const client = connect(url, {
+      transports: ["websocket"],
+      reconnection: false,
+      auth: { token: session.issue(playerId) },
+    });
     clients.push(client);
     await new Promise<void>((resolve) => client.on("connect", () => resolve()));
     const local = new Promise<PlayerConfig>((resolve) =>
       client.once(Event.PLAYER_CREATE_LOCAL, resolve),
     );
-    client.emit(Event.PLAYER_CREATE, playerId);
+    client.emit(Event.PLAYER_CREATE);
     return { client, player: await local };
   };
 

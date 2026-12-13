@@ -11,12 +11,16 @@ import {
   MAX_TICK_DELTA,
   RESTORE_RETRIES,
   TICK_RATE,
+  NOT_MEMBER,
+  SESSION_EXPIRED,
   WORLD_FULL,
 } from "./globals.js";
 import { World } from "./World.js";
 import { handlers } from "./handlers/index.js";
 import { tryCatch } from "./utils/tryCatch.js";
 import { Event } from "./types/index.js";
+import { session } from "./session.js";
+import { members } from "./db/members.js";
 
 const app = express();
 const server = createServer(app);
@@ -75,6 +79,23 @@ io.use((_socket, next) =>
     io.of("/").sockets.size >= MAX_PLAYERS ? new Error(WORLD_FULL) : undefined,
   ),
 );
+
+io.use(async (socket, next) => {
+  const id = session.verify(socket.handshake.auth.token);
+  if (!id) return next(new Error(SESSION_EXPIRED));
+
+  if (WORLD_ID) {
+    const { data: member, error } = await tryCatch(members.has(WORLD_ID, id));
+    if (error) {
+      console.error("Membership check failed:", error);
+      return next(new Error("Internal server error"));
+    }
+    if (!member) return next(new Error(NOT_MEMBER));
+  }
+
+  socket.data.playerId = id;
+  next();
+});
 
 io.on("connection", (socket) => {
   registerHandlers(io, socket, world);

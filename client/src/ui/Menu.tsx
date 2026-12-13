@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import SocketManager from "../game/managers/Socket";
 import { tryCatch } from "@server/utils/tryCatch";
-import { VERSION, WORLD_FULL, WORLD_NAME_MAX } from "@server/globals";
+import {
+  NOT_MEMBER,
+  SESSION_EXPIRED,
+  VERSION,
+  WORLD_FULL,
+  WORLD_NAME_MAX,
+} from "@server/globals";
 import { MenuOverlay } from "./MenuOverlay";
 import { useMenuAmbience } from "./useMenuAmbience";
 import { GlassTitle } from "./GlassTitle";
@@ -9,12 +15,9 @@ import { disconnect } from "./disconnect";
 import { escape, useEscape } from "./escape";
 import { MenuViews, View } from "./Settings";
 import { quit } from "./quit";
+import { lobby } from "./lobby";
 
-const LOBBY_URL = (
-  import.meta.env.VITE_LOBBY_URL || "http://localhost:3100"
-).replace(/\/$/, "");
-
-const PROTOCOL = LOBBY_URL.startsWith("https") ? "https" : "http";
+const PROTOCOL = lobby.url.startsWith("https") ? "https" : "http";
 
 const NO_WEBGL = "Waken needs WebGL. Update your graphics drivers.";
 
@@ -22,11 +25,6 @@ const canvas = document.createElement("canvas");
 const WEBGL = !!(
   canvas.getContext("webgl") || canvas.getContext("experimental-webgl")
 );
-
-const HEADERS = {
-  "Content-Type": "application/json",
-  "X-Waken-Version": VERSION,
-};
 
 const refused = async (response: Response, fallback: string) => {
   const body = await tryCatch<{ error?: string; server?: string }>(
@@ -37,17 +35,6 @@ const refused = async (response: Response, fallback: string) => {
     return `Update required: you have ${VERSION}, the server runs ${body.data?.server ?? "another version"}`;
 
   return body.data?.error ?? fallback;
-};
-
-const getPlayerId = (): string => {
-  let playerId = localStorage.getItem("playerId");
-
-  if (!playerId) {
-    playerId = crypto.randomUUID();
-    localStorage.setItem("playerId", playerId);
-  }
-
-  return playerId;
 };
 
 type World = {
@@ -61,7 +48,6 @@ type Modal = "new" | "join" | null;
 type Closing = "new" | "join" | "worlds" | null;
 
 export function Menu({ ready }: { ready: () => void }) {
-  const [playerId] = useState(getPlayerId());
   const [worlds, setWorlds] = useState<World[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -155,10 +141,9 @@ export function Menu({ ready }: { ready: () => void }) {
     setError("");
 
     const result = await tryCatch(
-      fetch(`${LOBBY_URL}/worlds`, {
+      lobby.request("/worlds", {
         method: "POST",
-        headers: HEADERS,
-        body: JSON.stringify({ playerId, name: world.trim() }),
+        body: JSON.stringify({ name: world.trim() }),
       }),
     );
 
@@ -180,9 +165,7 @@ export function Menu({ ready }: { ready: () => void }) {
     setError("");
 
     const result = await tryCatch(
-      fetch(`${LOBBY_URL}/worlds?playerId=${encodeURIComponent(playerId)}`, {
-        headers: HEADERS,
-      }),
+      lobby.request("/worlds"),
     );
 
     if (result.error) return fail("Can't reach the lobby");
@@ -211,10 +194,7 @@ export function Menu({ ready }: { ready: () => void }) {
     setError("");
 
     const result = await tryCatch(
-      fetch(`${LOBBY_URL}/worlds/${worldId}/start`, {
-        method: "POST",
-        headers: HEADERS,
-      }),
+      lobby.request(`/worlds/${worldId}/start`, { method: "POST" }),
     );
 
     if (result.error) return fail("Can't reach the lobby");
@@ -239,10 +219,9 @@ export function Menu({ ready }: { ready: () => void }) {
     if (current?.name === name) return setEditing(null);
 
     const result = await tryCatch(
-      fetch(`${LOBBY_URL}/worlds/${editing.id}`, {
+      lobby.request(`/worlds/${editing.id}`, {
         method: "PATCH",
-        headers: HEADERS,
-        body: JSON.stringify({ playerId, name }),
+        body: JSON.stringify({ name }),
       }),
     );
 
@@ -263,10 +242,7 @@ export function Menu({ ready }: { ready: () => void }) {
     setConfirming(null);
 
     const result = await tryCatch(
-      fetch(
-        `${LOBBY_URL}/worlds/${worldId}?playerId=${encodeURIComponent(playerId)}`,
-        { method: "DELETE", headers: HEADERS },
-      ),
+      lobby.request(`/worlds/${worldId}`, { method: "DELETE" }),
     );
 
     if (result.error) return setError("Can't reach the lobby");
@@ -290,10 +266,8 @@ export function Menu({ ready }: { ready: () => void }) {
     setError("");
 
     const result = await tryCatch(
-      fetch(`${LOBBY_URL}/worlds/${joinId.trim()}/join`, {
+      lobby.request(`/worlds/${encodeURIComponent(joinId.trim())}/join`, {
         method: "POST",
-        headers: HEADERS,
-        body: JSON.stringify({ playerId }),
       }),
     );
 
@@ -313,7 +287,7 @@ export function Menu({ ready }: { ready: () => void }) {
 
   const connect = (host: string, port: number) => {
     const worldUrl = `${PROTOCOL}://${host}:${port}`;
-    SocketManager.init(worldUrl);
+    SocketManager.init(worldUrl, lobby.token());
 
     const settle = () => {
       clearTimeout(timeout);
@@ -334,8 +308,8 @@ export function Menu({ ready }: { ready: () => void }) {
 
     const onError = (error: Error) =>
       abort(
-        error.message === WORLD_FULL
-          ? WORLD_FULL
+        [WORLD_FULL, NOT_MEMBER, SESSION_EXPIRED].includes(error.message)
+          ? error.message
           : "Couldn't reach the world server",
       );
 
@@ -549,7 +523,7 @@ export function Menu({ ready }: { ready: () => void }) {
                               >
                                 Copy ID
                               </button>
-                              {w.owner_id === playerId && (
+                              {w.owner_id === lobby.id() && (
                                 <button
                                   onClick={() => {
                                     setConfirming(null);
@@ -575,7 +549,7 @@ export function Menu({ ready }: { ready: () => void }) {
                               >
                                 {confirming === w.id
                                   ? "Sure?"
-                                  : w.owner_id === playerId
+                                  : w.owner_id === lobby.id()
                                     ? "Delete"
                                     : "Leave"}
                               </button>

@@ -1,0 +1,138 @@
+# Steam playtest
+
+Goal: friends, then strangers, play Waken through **Steam Playtest**, log in with Steam and join each
+other's worlds from the friends list. Free and online only. No paid release, Early Access, Next Fest,
+wishlist campaign or local worlds in this plan.
+
+## How to pick this up
+
+- Status: ☐ open · ◐ claimed (date) · ✅ done (commit) · ✖ dropped (reason). IDs are permanent.
+- Take the first ☐ whose **Needs** are done, mark it `◐ <date>`, and re-check the code it names: line
+  references drift. Edit only your own lines here, other sessions share this file.
+- Felix approves designs and anything visible first; after that, build it until it can be tried.
+- Record decisions under **Decisions**, with the date. No secrets in this file, only where they are kept.
+
+## Items
+
+| ID | Status | Needs | Item |
+|---|---|---|---|
+| P1 | ◐ 2026-12-12 | | Fullscreen and a resizable window |
+| P2 | ◐ 2026-12-13 | | Sessions: the server knows who is calling |
+| P3 | ☐ | | One port: worlds reached through the lobby |
+| P4 | ☐ | P2 | Steam login |
+| P5 | ☐ | P4 | Join friends through Steam |
+| P6 | ☐ | P3, domain (Felix) | Domain, TLS, production setup |
+| P7 | ☐ | | Nightly database backups |
+| P8 | ☐ | | Replace or clear the unconfirmed sounds |
+| P9 | ☐ | Discord link (Felix) | Bug report link, privacy notice |
+| P10 | ☐ | P4, Felix's registration | Steamworks setup, Windows build, upload |
+| P11 | ☐ | P1–P10 | Playtest with friends |
+
+### P1 Fullscreen and a resizable window
+`client/src/app/window.ts`, `preload.ts`, `ui/fullscreen.ts`, `ui/Settings.tsx`.
+- Resizable window, at least 960×540. Fullscreen through F11 and a checkbox in Settings, remembered in
+  `window.json` in userData. Packaged builds start in fullscreen, dev builds in a window.
+- Not the HTML fullscreen API: Esc would leave fullscreen, and Esc is the game's menu key.
+- Packaged Windows builds have no menu bar.
+- Built and checked in the Electron app on macOS, not committed yet. Still to check: a packaged Windows
+  build, including the missing menu bar and a real F11 press.
+
+### P2 Sessions
+`server/src/session.ts`, `db/members.ts`, `lobby.ts`, `index.ts`; `client/src/ui/lobby.ts`, `Menu.tsx`.
+- `POST /session` returns `{ id, token }`. The token is HMAC-signed, holds the player id and expires after
+  `SESSION_TTL` (24 h). `SESSION_SECRET` comes from the environment; without it the lobby makes a random
+  one at start and passes it to its worlds, so a lobby restart only means logging in again.
+- Every `/worlds` route takes the player from the `Authorization` header and answers 401 otherwise.
+  `start` and `join` check `world_members`; `join` with an unknown or malformed id is a 404, not a 500.
+- Worlds refuse sockets without a valid token or membership (`io.use`), and `PLAYER_CREATE` takes the id
+  from the socket. The client sends nothing but the event.
+- The client logs in on its first lobby call, keeps the session in memory only, and on a 401 logs in again
+  once (`lobby.request`).
+- Until P4 the login is the device: the localStorage UUID goes to `/session`, and the player id is
+  `device:` plus a hash of it. Ids that other players see can't be used to log in. P4 adds `steam:` ids and
+  turns device login off in production.
+- Old ids no longer match, so worlds from before don't show up (decision 2026-12-13).
+- Checked: `npm test` (session tests in `session.test.ts`), a scripted run against the dev lobby (no token,
+  forged token, non-member start and socket, join, rename and leave as a guest, delete), and a new world
+  from the Electron menu through to the village.
+
+### P3 One port
+Worlds listen on 3001 and up, and the client connects to `host:port` (`Menu.tsx` `connect`).
+- The lobby forwards `/world/<id>/socket.io` (WebSocket upgrade) to that world's port.
+- Worlds listen on 127.0.0.1. `/worlds` replies no longer contain host and port.
+
+### P4 Steam login
+- `steamworks.js` in the Electron main process only (0.4.0 has `getAuthTicketForWebApi`, lobbies and the
+  join callback; native files for Windows x64, macOS and Linux x64, none for Windows arm64).
+  It must stay outside the asar.
+- Main asks Steam for a ticket, the client posts it to `/session`, and the lobby checks it with
+  `ISteamUserAuth/AuthenticateUserTicket`. The SteamID in Valve's answer is the player id.
+- The Steam name becomes the player name.
+- Clear messages when Steam isn't running or Steam's servers don't answer.
+- Before registration, test app 480 (Spacewar) covers the client side. Valve's docs disagree on whether
+  ticket checks need a publisher key, so the server side may not be provable before P10.
+- The publisher key lives only in the server's `.env`.
+
+### P5 Join friends
+- Entering a world creates a friends-only Steam lobby that carries the world id. Leaving the world leaves it.
+- A friend uses **Join Game** in their Steam friends list:
+  - game running: the `GameLobbyJoinRequested` callback
+  - game closed: Steam starts it with `+connect_lobby <id>`
+- Both read the world id from the lobby and call the existing `POST /worlds/:id/join`.
+- Joining while already in another world leaves that one first, after a confirmation.
+- The world id join stays as a fallback.
+- An invite button inside the game needs the Steam overlay. In Electron that forces `in-process-gpu` and
+  constant repaints, so measure frame time before turning it on. The friends list works without it.
+- Real test: two Steam accounts on two machines.
+
+### P6 Domain, TLS, production setup
+Covers S4.40, S4.41 and S7.2 in `AUDIT.md`.
+- Caddy with Let's Encrypt in front of the lobby. `client/.env.production` points at https.
+- Production compose file with its own Postgres and Redis passwords, no `waken:waken` fallback.
+- Close 3001–3016 and 3100 on the firewall.
+
+### P7 Backups
+- Check whether Postgres runs in Docker or on the host. Nightly `pg_dump`, keep 14 days, one copy off the
+  server, and one real test restore.
+
+### P8 Sounds
+`CREDITS.md` marks two packs "Confirm before release": `jute-dh-rpgsounds` (`misc/forge.ogg`) and `steps`
+(stone steps and climb). Find the licence or replace them from the library. Felix picks by ear.
+
+### P9 Bug reports and privacy
+- Link in the menu with the version. Server logs keep enough to find a reported crash.
+- Short privacy notice: SteamID, Steam name, saves, server logs, backups, and how to ask for deletion.
+
+### P10 Steamworks
+Felix:
+- Register with a private email address, finish the identity and tax forms, pay the app fee.
+- Ask a tax adviser whether a Gewerbe is needed even though the game is free.
+- Create the base app and its Playtest app. Keep both app ids here: base `—`, playtest `—`.
+- Capsule images and icons. Content survey: code assistants don't count, AI-made content that players see
+  or hear does (dialogue drafts, generated sprites).
+
+Together:
+- Windows x64 build, uploaded with SteamPipe. Steam updates it, so no installer or auto-updater.
+- Check that the version bump (client and server, `globals.ts` `VERSION`) goes out in step: an old client
+  gets "Update required".
+- Submit for review, request keys, set the Playtest to Playable and hidden.
+- Mac later: it needs signing and notarization.
+
+### P11 Playtest with friends
+- A full session on a clean Windows PC: install, login, new world, friend joins, quit, reload, update.
+- Tell testers that saves may be wiped. The server runs at most 16 worlds at once, with 8 players each.
+- Strangers later: publish the store page and open Playtest signups.
+
+## Decisions
+
+- 2026-12-12 Steam is for playtesting only, no money involved.
+- 2026-12-12 Steam login from the start, including joining friends' worlds.
+- 2026-12-12 Felix registers with Steamworks once the code items are through.
+- 2026-12-13 Old dev and server worlds may go: the new player ids don't match them.
+
+## References
+
+- Playtest: https://partner.steamgames.com/doc/features/playtest
+- Login tickets: https://partner.steamgames.com/doc/features/auth
+- steamworks.js: https://github.com/ceifa/steamworks.js
+- Older findings: `AUDIT.md` section 7. Felix's list: the `DEVLOG.md` backlog.
