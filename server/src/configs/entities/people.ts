@@ -46,7 +46,6 @@ const ERRAND_OFFER = "errand:offer";
 const CARA_NIGHTMARE = "cara:nightmare";
 const CARA_WANDERER = "cara:wanderer";
 const CARA_VILLAGE = "cara:village";
-const CARA_DREAMS = "cara:dreams";
 const CARA_SLEEP = "cara:sleep";
 const CARA_FALL = "cara:fall";
 const CARA_NEEDS = "cara:needs";
@@ -400,9 +399,9 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
     dialogue: {
       [NodeId.GREETING]: [
         {
-          text: "Oh, you're up. Did you sleep? *sighs* No. Nobody does any more.",
+          text: "Oh, you're up. I'm happy you're here. I just wish the times were better.",
           choices: [
-            { text: "What's wrong with everyone?", next: CARA_NIGHTMARE },
+            { text: "What's wrong?", next: CARA_NIGHTMARE },
             { ref: ChoiceId.GOODBYE },
           ],
           salience: 5,
@@ -415,28 +414,21 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         },
       ],
       [CARA_NIGHTMARE]: {
-        text: "The whole village dreams the same thing now. Night after night, the same figure. It's a nightmare, really.",
+        text: "Oh dear, we're barely getting by these days. We need resources to supply the village, but the wilds are simply too dangerous. And *shaking* we just can't find rest. We're haunted in our sleep by this thing, this figure. Every one of us. It's a nightmare, really.",
         choices: [
           { text: "Can't anyone do anything?", next: CARA_WANDERER },
           { ref: ChoiceId.GOODBYE },
         ],
       },
       [CARA_WANDERER]: {
-        text: "I used to. I was a dream wanderer, back when my knees still listened to me. Now I fall asleep and I just... sleep.",
+        text: "I have tried for a long time. I was a dream wanderer once, back when my knees still listened to me. Maybe I would have stood a chance then, but I fear those days are over.",
         choices: [
           { text: "Then I'll go.", next: CARA_VILLAGE },
           { ref: ChoiceId.GOODBYE },
         ],
       },
       [CARA_VILLAGE]: {
-        text: "I hoped you'd say that. Look after the village for me. Find out what folk need, and bring it to them.",
-        choices: [
-          { text: "Where do I find it?", next: CARA_DREAMS },
-          { ref: ChoiceId.GOODBYE },
-        ],
-      },
-      [CARA_DREAMS]: {
-        text: "In your dreams, mostly. What you gather there comes back with you. And don't be afraid in there, dear. In a dream you can do things you'd never manage awake.",
+        text: "Would you really do that for us? Oh, I hoped you'd say that. Look after the village for me, and find that fiend that's haunting us.",
         choices: [{ ref: ChoiceId.GOODBYE }],
         story: [flagSet(StoryFlag.CARA_MET)],
       },

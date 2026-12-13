@@ -123,7 +123,7 @@ describe("cara's first conversation", () => {
       node = dialogue[next.next] as DialogueNode;
     }
 
-    assert.equal(seen.length, 4);
+    assert.equal(seen.length, 3);
     assert.deepEqual(node.story?.map((effect) => "flag" in effect && effect.flag), [
       StoryFlag.CARA_MET,
     ]);
