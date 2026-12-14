@@ -88,7 +88,22 @@ npm run server:health    # Check the lobby responds
 npm run server:restart   # Restart server
 npm run server:stop      # Stop server
 npm run server:clear     # Wipe all worlds and players on production
+npm run server:backup    # Copy the nightly database dumps into backups/
+npm run verify:backup    # Restore the newest dump into a scratch database
 ```
+
+### Backups
+
+At 04:30 server time, cron runs `waken-backup` as root. It writes `pg_dump -Fc` to
+`/var/backups/waken/waken-<date>.dump`, checks that the dump can be read, and keeps 14 days. The log is
+`/var/log/waken-backup.log`. Install or update it from `scripts/server/` as root:
+
+```bash
+scp scripts/server/* waken-root:/tmp/waken-backup/ && ssh waken-root sh /tmp/waken-backup/install-backup.sh
+```
+
+To restore into production, stop the lobby, then as root:
+`docker compose -f docker-compose.dev.yml exec -T postgres pg_restore -U waken -d waken --clean --if-exists < <dump>`.
 
 ## Client target
 

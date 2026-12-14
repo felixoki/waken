@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+umask 027
+
+DIR=/var/backups/waken
+FILE="$DIR/waken-$(date -u +%Y-%m-%d).dump"
+
+cd /opt/waken
+docker compose -f docker-compose.dev.yml exec -T postgres pg_dump -U waken -d waken -Fc > "$FILE.tmp"
+docker compose -f docker-compose.dev.yml exec -T postgres pg_restore -l < "$FILE.tmp" > /dev/null
+mv "$FILE.tmp" "$FILE"
+find "$DIR" -name 'waken-*.dump' -mtime +13 -delete
+echo "$(date -u +%FT%TZ) $FILE $(du -h "$FILE" | cut -f1)"

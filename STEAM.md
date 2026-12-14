@@ -22,7 +22,7 @@ wishlist campaign or local worlds in this plan.
 | P4 | ✅ 3dbc306 | P2 | Steam login |
 | P5 | ✅ dd00781 | P4 | Join friends through Steam |
 | P6 | ☐ | P3, domain (Felix) | Domain, TLS, production setup |
-| P7 | ☐ | | Nightly database backups |
+| P7 | ◐ 2026-12-14 | | Nightly database backups |
 | P8 | ☐ | | Replace or clear the unconfirmed sounds |
 | P9 | ☐ | Discord link (Felix) | Bug report link, privacy notice |
 | P10 | ☐ | P4, Felix's registration | Steamworks setup, Windows build, upload |
@@ -132,8 +132,18 @@ Covers S4.40, S4.41 and S7.2 in `AUDIT.md`.
   and 3001–3016.
 
 ### P7 Backups
-- Check whether Postgres runs in Docker or on the host. Nightly `pg_dump`, keep 14 days, one copy off the
-  server, and one real test restore.
+`scripts/server/` (`waken-backup`, `waken-backup.cron`, `install-backup.sh`), `scripts/verify-backup.sh`,
+`package.json`, README "Backups".
+- Postgres runs in Docker from `/opt/waken/docker-compose.dev.yml`; only root can reach Docker, so the
+  backup runs as root from `/etc/cron.d/waken-backup` at 04:30.
+- `pg_dump -Fc` to `/var/backups/waken/waken-<date>.dump`, checked with `pg_restore -l` before it replaces
+  anything, 14 days kept. The folder is `root:waken` with setgid, so the `waken` user can read the dumps.
+- Off the server: `npm run server:backup` pulls them into `backups/` (git-ignored) on Felix's Mac. Only as
+  fresh as the last pull.
+- `npm run verify:backup` restores the newest dump into a scratch `waken_restore` database in the local
+  dev Postgres, prints row counts and drops it.
+- Checked locally: the dump and check commands on the dev database, a deliberately broken dump refused,
+  and a restore whose counts match the source (26 worlds, 26 members, 13 players, 25 world states).
 
 ### P8 Sounds
 `CREDITS.md` marks two packs "Confirm before release": `jute-dh-rpgsounds` (`misc/forge.ogg`) and `steps`

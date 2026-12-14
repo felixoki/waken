@@ -1,0 +1,1 @@
+30 4 * * * root /usr/local/bin/waken-backup >> /var/log/waken-backup.log 2>&1
