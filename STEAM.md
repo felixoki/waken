@@ -22,7 +22,7 @@ wishlist campaign or local worlds in this plan.
 | P4 | ✅ 3dbc306 | P2 | Steam login |
 | P5 | ✅ dd00781 | P4 | Join friends through Steam |
 | P6 | ☐ | P3, domain (Felix) | Domain, TLS, production setup |
-| P7 | ◐ 2026-12-14 | | Nightly database backups |
+| P7 | ✅ 83ea0ea | | Nightly database backups |
 | P8 | ☐ | | Replace or clear the unconfirmed sounds |
 | P9 | ☐ | Discord link (Felix) | Bug report link, privacy notice |
 | P10 | ☐ | P4, Felix's registration | Steamworks setup, Windows build, upload |
