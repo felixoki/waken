@@ -21,10 +21,14 @@ const world = async () => {
   const http = createServer();
   const io = new Server(http, { path: proxy.path(WORLD) });
   io.use((socket, next) =>
-    next(socket.handshake.auth.token === "ok" ? undefined : new Error("refused")),
+    next(
+      socket.handshake.auth.token === "ok" ? undefined : new Error("refused"),
+    ),
   );
   io.on("connection", (socket) =>
-    socket.on("echo", (value: string, reply: (value: string) => void) => reply(value)),
+    socket.on("echo", (value: string, reply: (value: string) => void) =>
+      reply(value),
+    ),
   );
   return listen(http);
 };

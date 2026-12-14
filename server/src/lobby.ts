@@ -15,6 +15,8 @@ import {
   HEARTBEAT_INTERVAL,
   MAX_WORLDS,
   SESSION_EXPIRED,
+  STEAM_DOWN,
+  STEAM_REQUIRED,
   VERSION,
   WORLD_INACTIVITY_TIMEOUT,
   WORLD_NAME_MAX,
@@ -36,8 +38,14 @@ app.use(express.json());
 
 app.use((req, res, next) => {
   res.header("Access-Control-Allow-Origin", "*");
-  res.header("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS");
-  res.header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Waken-Version");
+  res.header(
+    "Access-Control-Allow-Methods",
+    "GET, POST, PATCH, DELETE, OPTIONS",
+  );
+  res.header(
+    "Access-Control-Allow-Headers",
+    "Content-Type, Authorization, X-Waken-Version",
+  );
 
   if (req.method === "OPTIONS") return res.sendStatus(200);
 
@@ -161,18 +169,26 @@ app.use(["/session", "/worlds"], (req, res, next) => {
   next();
 });
 
-app.post("/session", (req, res) => {
-  const id = session.device(req.body.device);
-  if (!id) return res.status(400).json({ error: "Invalid device" });
+app.post("/session", async (req, res) => {
+  const { data: identity, error } = await tryCatch(session.login(req.body));
 
-  res.json({ id, token: session.issue(id) });
+  if (error) {
+    console.error("POST /session failed:", error);
+    return res.status(502).json({ error: STEAM_DOWN });
+  }
+
+  if (!identity) return res.status(401).json({ error: STEAM_REQUIRED });
+
+  res.json({ ...identity, token: session.issue(identity) });
 });
 
 app.use("/worlds", (req, res, next) => {
-  const id = session.verify(req.get("Authorization")?.replace(/^Bearer /, ""));
-  if (!id) return res.status(401).json({ error: SESSION_EXPIRED });
+  const identity = session.verify(
+    req.get("Authorization")?.replace(/^Bearer /, ""),
+  );
+  if (!identity) return res.status(401).json({ error: SESSION_EXPIRED });
 
-  res.locals.player = id;
+  res.locals.player = identity.id;
   next();
 });
 

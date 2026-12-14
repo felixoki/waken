@@ -18,8 +18,8 @@ wishlist campaign or local worlds in this plan.
 |---|---|---|---|
 | P1 | ✅ a75048e | | Fullscreen and a resizable window |
 | P2 | ✅ b865c1a | | Sessions: the server knows who is calling |
-| P3 | ◐ 2026-12-13 | | One port: worlds reached through the lobby |
-| P4 | ☐ | P2 | Steam login |
+| P3 | ✅ 0e1089e | | One port: worlds reached through the lobby |
+| P4 | ◐ 2026-12-13 | P2 | Steam login |
 | P5 | ☐ | P4 | Join friends through Steam |
 | P6 | ☐ | P3, domain (Felix) | Domain, TLS, production setup |
 | P7 | ☐ | | Nightly database backups |
@@ -71,16 +71,33 @@ wishlist campaign or local worlds in this plan.
   bound to 127.0.0.1), and a new world from the Electron menu through to the village.
 
 ### P4 Steam login
-- `steamworks.js` in the Electron main process only (0.4.0 has `getAuthTicketForWebApi`, lobbies and the
-  join callback; native files for Windows x64, macOS and Linux x64, none for Windows arm64).
-  It must stay outside the asar.
-- Main asks Steam for a ticket, the client posts it to `/session`, and the lobby checks it with
-  `ISteamUserAuth/AuthenticateUserTicket`. The SteamID in Valve's answer is the player id.
-- The Steam name becomes the player name.
-- Clear messages when Steam isn't running or Steam's servers don't answer.
-- Before registration, test app 480 (Spacewar) covers the client side. Valve's docs disagree on whether
-  ticket checks need a publisher key, so the server side may not be provable before P10.
-- The publisher key lives only in the server's `.env`.
+`client/src/app/steam.ts`, `preload.ts`, `forge.config.ts`; `server/src/steam.ts`, `lobby.ts`;
+`client/src/ui/lobby.ts`, `names.ts`, `Party.tsx`, `Toasts.tsx`.
+- `steamworks.js` 0.4.0 runs in the Electron main process only: Steam's app id in packaged builds, 480
+  (Spacewar) in dev. If Steam isn't running, it logs "Steam is not available" and the game goes on.
+- The renderer asks main for a web API ticket with the identity `STEAM_IDENTITY` and posts it to
+  `/session` as `{ steam, device }`. Without a ticket (no Steam, browser) it posts `{ device }` as before.
+  A lobby without Steam configured (dev) uses the device, so a running Steam doesn't lock dev out.
+- The lobby checks the ticket with `ISteamUserAuth/AuthenticateUserTicket` and takes the name from
+  `ISteamUser/GetPlayerSummaries`. The player is `steam:<SteamID64>`; the name travels in the token.
+  If the name lookup fails, the player is "Player". Steam down is a 502 with `STEAM_DOWN`.
+- Server environment: `STEAM_WEB_API_KEY` (publisher key, `.env` only), `STEAM_APP_ID`, optional
+  `STEAM_API` (default `https://partner.steam-api.com`), and `STEAM_LOGIN_ONLY=1` to refuse device logins
+  in production.
+- Names: the world sends `PLAYER_NAMES` (id → name of everyone in it) on every join. The party list,
+  open parties (by leader) and the join and leave toasts show names instead of cut ids. Device players
+  are called "Player" plus 4 characters of their hash.
+- Packaging: `steamworks.js` is external in `vite.main.config.ts`, and a `packageAfterCopy` hook copies
+  it into the app, unpacked from the asar (`.node` and Steam's library can't load from an asar).
+- Checked: `steam.test.ts` with Valve's answers faked (valid, rejected, malformed, name lookup down,
+  Steam down, not configured). A packaged macOS build loads the module and carries on without Steam.
+  In dev, device login, world, and a second player's name in the party data and toasts.
+- A real ticket from app 480 (234 bytes) against the dev lobby without a key: logs in as the device.
+  The first request right after Steam starts can time out; the next one works.
+- Not checked yet: a real ticket against Valve. Needs a Web API key on the server (a publisher key after P10; before that maybe a personal key with
+  `STEAM_API=https://api.steampowered.com`, which Valve's docs disagree on).
+- `electron-forge package` rebuilds `.vite/build` for production; run `npm run dev:desktop` afterwards,
+  or the dev app loads the production client.
 
 ### P5 Join friends
 - Entering a world creates a friends-only Steam lobby that carries the world id. Leaving the world leaves it.

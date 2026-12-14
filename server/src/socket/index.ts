@@ -46,6 +46,7 @@ export function registerHandlers(io: Server, socket: Socket, world: World) {
           typeof socket.data.playerId === "string"
             ? socket.data.playerId
             : undefined,
+          typeof socket.data.name === "string" ? socket.data.name : undefined,
         ),
     },
     {

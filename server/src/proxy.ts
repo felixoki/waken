@@ -5,7 +5,9 @@ import { Duplex } from "stream";
 const PATH = /^\/world\/([0-9a-f-]{36})\/socket\.io\//i;
 
 const refuse = (socket: Duplex, status: string) => {
-  socket.end(`HTTP/1.1 ${status}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`);
+  socket.end(
+    `HTTP/1.1 ${status}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`,
+  );
 };
 
 export const proxy = {
@@ -34,7 +36,9 @@ export const proxy = {
 
     upstream.on("connect", () => {
       const headers = Object.entries(req.headers).flatMap(([name, value]) =>
-        (Array.isArray(value) ? value : [value]).map((v) => `${name}: ${v}\r\n`),
+        (Array.isArray(value) ? value : [value]).map(
+          (v) => `${name}: ${v}\r\n`,
+        ),
       );
 
       upstream.write(

@@ -10,6 +10,9 @@ interface ImportMeta {
 
 interface Window {
   desktop?: {
+    steam: {
+      ticket: (identity: string) => Promise<string | null>;
+    };
     fullscreen: {
       get: () => Promise<boolean>;
       set: (next: boolean) => void;

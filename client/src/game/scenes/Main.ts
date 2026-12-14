@@ -334,6 +334,11 @@ export class MainScene extends Phaser.Scene {
       this.managers.players.add(data, false);
     });
 
+    this.managers.socket.on(
+      Event.PLAYER_NAMES,
+      (data: Record<string, string>) => EventBus.emit(Event.PLAYER_NAMES, data),
+    );
+
     this.managers.socket.on(Event.PLAYER_LEAVE, (data: string) => {
       this.managers.players.remove(data);
     });

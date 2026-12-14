@@ -1,6 +1,7 @@
 import { app, BrowserWindow, Menu, shell } from "electron";
 import path from "path";
 import { screen } from "./window";
+import { steam } from "./steam";
 
 declare const MAIN_WINDOW_VITE_DEV_SERVER_URL: string;
 declare const MAIN_WINDOW_VITE_NAME: string;
@@ -38,11 +39,13 @@ function createWindow() {
     );
 }
 
-app.on("ready", () => {
+app.on("ready", async () => {
   if (app.isPackaged && process.platform !== "darwin")
     Menu.setApplicationMenu(null);
 
   screen.register();
+  steam.register();
+  await steam.start();
   createWindow();
 });
 

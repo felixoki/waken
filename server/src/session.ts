@@ -1,5 +1,8 @@
 import { createHash, createHmac, timingSafeEqual } from "crypto";
 import { SESSION_TTL } from "./globals.js";
+import { steam } from "./steam.js";
+
+export type Identity = { id: string; name: string };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -13,22 +16,38 @@ const sign = (payload: string) =>
   createHmac("sha256", secret()).update(payload).digest("base64url");
 
 export const session = {
-  device(device: unknown): string | null {
-    if (typeof device !== "string" || !UUID.test(device)) return null;
+  async login(
+    body: { steam?: unknown; device?: unknown },
+    fetcher: typeof fetch = fetch,
+  ): Promise<Identity | null> {
+    if (body.steam !== undefined && steam.configured())
+      return steam.login(body.steam, fetcher);
+    if (process.env.STEAM_LOGIN_ONLY === "1") return null;
 
-    const hash = createHash("sha256").update(device.toLowerCase()).digest("hex");
-    return `device:${hash.slice(0, 32)}`;
+    return session.device(body.device);
   },
 
-  issue(id: string, now = Date.now()): string {
+  device(device: unknown): Identity | null {
+    if (typeof device !== "string" || !UUID.test(device)) return null;
+
+    const hash = createHash("sha256")
+      .update(device.toLowerCase())
+      .digest("hex");
+    return {
+      id: `device:${hash.slice(0, 32)}`,
+      name: `Player ${hash.slice(0, 4)}`,
+    };
+  },
+
+  issue(identity: Identity, now = Date.now()): string {
     const payload = Buffer.from(
-      JSON.stringify({ id, exp: now + SESSION_TTL }),
+      JSON.stringify({ ...identity, exp: now + SESSION_TTL }),
     ).toString("base64url");
 
     return `${payload}.${sign(payload)}`;
   },
 
-  verify(token: unknown, now = Date.now()): string | null {
+  verify(token: unknown, now = Date.now()): Identity | null {
     if (typeof token !== "string") return null;
 
     const [payload, signature, ...rest] = token.split(".");
@@ -44,8 +63,9 @@ export const session = {
     );
     if (!parsed || typeof parsed !== "object") return null;
     if (!("id" in parsed) || typeof parsed.id !== "string") return null;
+    if (!("name" in parsed) || typeof parsed.name !== "string") return null;
     if (!("exp" in parsed) || typeof parsed.exp !== "number") return null;
 
-    return parsed.exp > now ? parsed.id : null;
+    return parsed.exp > now ? { id: parsed.id, name: parsed.name } : null;
   },
 };

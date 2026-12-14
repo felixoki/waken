@@ -10,6 +10,9 @@ export const WORLD_FULL = "World is full";
 export const SESSION_TTL = 24 * 60 * 60 * 1000;
 export const SESSION_EXPIRED = "Session expired";
 export const NOT_MEMBER = "You're not a member of this world";
+export const STEAM_IDENTITY = "waken";
+export const STEAM_REQUIRED = "Start Steam and log in to play";
+export const STEAM_DOWN = "Steam didn't answer, try again in a moment";
 
 /** World */
 export const GAME_WIDTH = 640;

@@ -48,7 +48,7 @@ const setup = async () => {
   const world = new World(io);
   world.load();
   io.use((socket, next) => {
-    socket.data.playerId = session.verify(socket.handshake.auth.token);
+    socket.data.playerId = session.verify(socket.handshake.auth.token)?.id;
     next();
   });
   io.on("connection", (socket) => registerHandlers(io, socket, world));
@@ -60,7 +60,7 @@ const setup = async () => {
     const client = connect(url, {
       transports: ["websocket"],
       reconnection: false,
-      auth: { token: session.issue(playerId) },
+      auth: { token: session.issue({ id: playerId, name: playerId }) },
     });
     clients.push(client);
     await new Promise<void>((resolve) => client.on("connect", () => resolve()));

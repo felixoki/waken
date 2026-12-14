@@ -15,6 +15,7 @@ import { levels, reachable } from "@server/configs/levels";
 import { useParty } from "./useParty";
 import { panels } from "./panels";
 import { Item as Slot } from "./Item";
+import { useNames } from "./names";
 
 let screenOpen = false;
 const screenListeners = new Set<() => void>();
@@ -141,32 +142,36 @@ const Members = ({
   playerId: string | null;
   dead: Set<string>;
   ready?: string[];
-}) => (
-  <ul className="flex flex-col gap-2 overflow-y-auto">
-    {party.members.map((id) => (
-      <li
-        key={id}
-        className="flex items-center justify-between rounded-lg bg-white/5 px-4 py-3 text-lg text-white"
-      >
-        <span className="flex items-center gap-3">
-          {ready && (
-            <span
-              className={`size-2.5 rounded-full ${ready.includes(id) ? "bg-green-500" : "border border-white/40"}`}
-            />
+}) => {
+  const name = useNames();
+
+  return (
+    <ul className="flex flex-col gap-2 overflow-y-auto">
+      {party.members.map((id) => (
+        <li
+          key={id}
+          className="flex items-center justify-between rounded-lg bg-white/5 px-4 py-3 text-lg text-white"
+        >
+          <span className="flex items-center gap-3">
+            {ready && (
+              <span
+                className={`size-2.5 rounded-full ${ready.includes(id) ? "bg-green-500" : "border border-white/40"}`}
+              />
+            )}
+            {dead.has(id) ? <s>{name(id)}</s> : name(id)}
+            {id === playerId && " (you)"}
+            {ready && !ready.includes(id) && (
+              <span className="text-sm text-white/50">awake</span>
+            )}
+          </span>
+          {id === party.leader && (
+            <span className="text-sm text-white/50">leader</span>
           )}
-          {dead.has(id) ? <s>{id.slice(0, 8)}</s> : id.slice(0, 8)}
-          {id === playerId && " (you)"}
-          {ready && !ready.includes(id) && (
-            <span className="text-sm text-white/50">awake</span>
-          )}
-        </span>
-        {id === party.leader && (
-          <span className="text-sm text-white/50">leader</span>
-        )}
-      </li>
-    ))}
-  </ul>
-);
+        </li>
+      ))}
+    </ul>
+  );
+};
 
 const Leave = ({ event }: { event: Event }) => (
   <button
@@ -225,6 +230,7 @@ export const Party = () => {
   const open = useScreenOpen();
   const [items, setItems] = useState<(Item | null)[]>([]);
   const { party, lobbies, inRealm, asleep } = useParty();
+  const name = useNames();
 
   useEffect(() => {
     const onDeath = (data: Death) =>
@@ -328,7 +334,7 @@ export const Party = () => {
                 onClick={() => EventBus.emit(Event.PARTY_JOIN_REQUEST, p.id)}
               >
                 <span>
-                  {p.id.slice(0, 8)}
+                  {name(p.leader)}
                   <span className="ml-3 text-white/50">
                     {p.members.length}{" "}
                     {p.members.length === 1 ? "player" : "players"}

@@ -1,6 +1,6 @@
-import { VERSION } from "@server/globals";
+import { STEAM_IDENTITY, VERSION } from "@server/globals";
 
-type Session = { id: string; token: string };
+type Session = { id: string; name: string; token: string };
 
 const URL = (import.meta.env.VITE_LOBBY_URL || "http://localhost:3100").replace(
   /\/$/,
@@ -23,11 +23,16 @@ const device = (): string => {
   return id;
 };
 
+const credentials = async () => {
+  const ticket = await window.desktop?.steam.ticket(STEAM_IDENTITY);
+  return ticket ? { steam: ticket, device: device() } : { device: device() };
+};
+
 const login = async (): Promise<Session | Response> => {
   const response = await fetch(`${URL}/session`, {
     method: "POST",
     headers: HEADERS,
-    body: JSON.stringify({ device: device() }),
+    body: JSON.stringify(await credentials()),
   });
   if (!response.ok) return response;
 
@@ -43,7 +48,11 @@ export const lobby = {
 
   token: (): string => session?.token ?? "",
 
-  async request(path: string, init: RequestInit = {}, retry = true): Promise<Response> {
+  async request(
+    path: string,
+    init: RequestInit = {},
+    retry = true,
+  ): Promise<Response> {
     const current = session ?? (await login());
     if (current instanceof Response) return current;
 

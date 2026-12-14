@@ -14,6 +14,7 @@ export enum Event {
   PLAYER_CREATE_OTHERS = "player_create_others",
   PLAYER_INPUT = "player_input",
   PLAYER_LEAVE = "player_leave",
+  PLAYER_NAMES = "player_names",
   PLAYER_TRANSITION = "player_transition",
   PLAYER_TRANSITION_DENIED = "player_transition_denied",
   PLAYER_AUTHORITY = "player_authority",

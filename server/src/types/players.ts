@@ -34,6 +34,7 @@ export type SavedPlayer = Pick<
 
 export interface PlayerConfig {
   id: string;
+  name: string;
   socketId: string;
   map: MapName;
   x: number;
@@ -61,6 +62,7 @@ export interface PlayerConfig {
 export type RemotePlayer = Pick<
   PlayerConfig,
   | "id"
+  | "name"
   | "map"
   | "x"
   | "y"

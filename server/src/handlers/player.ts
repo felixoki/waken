@@ -48,6 +48,7 @@ export const player = {
     io: Server,
     world: World,
     playerId?: string,
+    name = "Player",
   ) => {
     let player = world.players.getBySocketId(socket.id);
     let wipe: Wipe | undefined;
@@ -92,6 +93,7 @@ export const player = {
 
       player = {
         id,
+        name,
         socketId: socket.id,
         map: mapId,
         x: respawn ? map.spawn.x : (saved?.position?.x ?? map.spawn.x),
@@ -142,6 +144,7 @@ export const player = {
       world.players.add(player.id, player);
       if (player.effects?.length) world.affected.add(player.id);
       socket.join(`map:${player.map}`);
+      io.emit(Event.PLAYER_NAMES, handlers.player.names(world));
       handlers.broadcast.notice(socket.broadcast, {
         kind: NoticeKind.PLAYER,
         id: player.id,
@@ -248,8 +251,12 @@ export const player = {
     }
   },
 
+  names: (world: World): Record<string, string> =>
+    Object.fromEntries(world.players.all.map((player) => [player.id, player.name])),
+
   remote: (player: PlayerConfig): RemotePlayer => ({
     id: player.id,
+    name: player.name,
     map: player.map,
     x: player.x,
     y: player.y,

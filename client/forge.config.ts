@@ -3,12 +3,22 @@ import { VitePlugin } from "@electron-forge/plugin-vite";
 import { MakerSquirrel } from "@electron-forge/maker-squirrel";
 import { MakerDMG } from "@electron-forge/maker-dmg";
 import { MakerZIP } from "@electron-forge/maker-zip";
+import { cpSync } from "fs";
+import path from "path";
 
 const config: ForgeConfig = {
   packagerConfig: {
     name: "Waken",
     icon: "./public/assets/images/icon",
-    asar: true,
+    asar: { unpack: "**/node_modules/steamworks.js/**" },
+  },
+  hooks: {
+    packageAfterCopy: async (_config, buildPath) => {
+      const source = path.dirname(require.resolve("steamworks.js/package.json"));
+      cpSync(source, path.join(buildPath, "node_modules", "steamworks.js"), {
+        recursive: true,
+      });
+    },
   },
   makers: [
     new MakerSquirrel({

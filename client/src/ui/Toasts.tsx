@@ -11,6 +11,7 @@ import {
 import { configs } from "@server/configs";
 import { TOAST_FADE, TOAST_HOLD, TOAST_MAX } from "@server/globals";
 import { Icon } from "./Icon";
+import { names } from "./names";
 
 interface Row {
   id: number;
@@ -191,7 +192,7 @@ function content(row: Row): {
         glyph: <Dot color={notice.joined ? "bg-green-400" : "bg-gray-400"} />,
         text: (
           <>
-            <Dim>{notice.id.slice(0, 8)}</Dim>{" "}
+            <Dim>{names.get(notice.id)}</Dim>{" "}
             {notice.joined ? "joined" : "left"} the world
           </>
         ),
@@ -202,7 +203,7 @@ function content(row: Row): {
         glyph: <Dot color="bg-blue-400" />,
         text: (
           <>
-            <Dim>{notice.id.slice(0, 8)}</Dim>{" "}
+            <Dim>{names.get(notice.id)}</Dim>{" "}
             {notice.joined ? "joined" : "left"} your party
           </>
         ),
