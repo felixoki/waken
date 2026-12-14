@@ -28,6 +28,7 @@ import { Tooltip } from "./ui/Tooltip";
 import { Fishing } from "./ui/Fishing";
 import { Console } from "./ui/Console";
 import { Wake } from "./ui/Wake";
+import { JoinRequest } from "./ui/JoinRequest";
 import { Performance } from "./ui/Performance";
 
 function App() {
@@ -38,6 +39,7 @@ function App() {
     if (game.current || !inGame) return;
 
     game.current = new Phaser.Game(config);
+    if (import.meta.env.DEV) Object.assign(window, { game: game.current });
 
     return () => {
       game.current?.destroy(true);
@@ -62,6 +64,7 @@ function App() {
       <Party />
       <PartyButton />
       <Wake />
+      <JoinRequest />
       <div className="fixed bottom-0 left-0 p-4 flex flex-col gap-4">
         <Toasts />
         <Effects />

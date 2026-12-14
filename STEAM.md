@@ -20,7 +20,7 @@ wishlist campaign or local worlds in this plan.
 | P2 | ✅ b865c1a | | Sessions: the server knows who is calling |
 | P3 | ✅ 0e1089e | | One port: worlds reached through the lobby |
 | P4 | ✅ 3dbc306 | P2 | Steam login |
-| P5 | ☐ | P4 | Join friends through Steam |
+| P5 | ✅ — | P4 | Join friends through Steam |
 | P6 | ☐ | P3, domain (Felix) | Domain, TLS, production setup |
 | P7 | ☐ | | Nightly database backups |
 | P8 | ☐ | | Replace or clear the unconfirmed sounds |
@@ -100,16 +100,29 @@ wishlist campaign or local worlds in this plan.
   or the dev app loads the production client.
 
 ### P5 Join friends
-- Entering a world creates a friends-only Steam lobby that carries the world id. Leaving the world leaves it.
-- A friend uses **Join Game** in their Steam friends list:
-  - game running: the `GameLobbyJoinRequested` callback
-  - game closed: Steam starts it with `+connect_lobby <id>`
-- Both read the world id from the lobby and call the existing `POST /worlds/:id/join`.
-- Joining while already in another world leaves that one first, after a confirmation.
+`client/src/app/steam.ts`, `preload.ts`, `main.ts`; `client/src/ui/Menu.tsx`, `JoinRequest.tsx`, `App.tsx`.
+- Main owns the Steam lobby, so it survives the renderer reload that leaves a world. Once connected, the
+  menu calls `steam.enter(world, MAX_PLAYERS)`: main keeps a lobby that already carries the world, or
+  leaves the old one and creates a friends-only lobby with `world` set. Everyone in a world can be joined
+  from their friends list, not only the host.
+- A friend uses **Join Game**. Main stores the lobby id as pending:
+  - game running: the `GameLobbyJoinRequested` callback, which also tells the renderer (`steam:request`)
+  - game closed: `+connect_lobby <id>` in `process.argv`
+- The menu calls `steam.join()` when it mounts and on every request: main joins the pending lobby, reads
+  `world` and hands it to the existing `POST /worlds/:id/join`. With nothing pending it leaves the lobby,
+  so the menu is never in one.
+- In a world, a request opens a pause-menu style dialog ("Join your friend's world? You'll leave this
+  one.", Join / Stay). Join reloads, and the menu picks up the pending lobby. Stay or Esc drops it.
 - The world id join stays as a fallback.
-- An invite button inside the game needs the Steam overlay. In Electron that forces `in-process-gpu` and
-  constant repaints, so measure frame time before turning it on. The friends list works without it.
-- Real test: two Steam accounts on two machines.
+- Dev only: `desktop.steam.simulate("<lobby id>")` in the renderer runs the same handler as the callback.
+- Not built: the in-game invite button. It needs the Steam overlay, and in Electron that forces
+  `in-process-gpu` and constant repaints, so measure frame time before turning it on.
+- Checked with one Steam account and app 480: a lobby created in one process carries the world id to
+  another. The dev app started with `+connect_lobby` joined the friend's world from the menu. In that
+  world, a simulated request showed the dialog; Stay kept the world, Join moved to a second friend's
+  world. Main menu afterwards stays on the menu. Driven through `--remote-debugging-port`.
+- Not checked yet: Steam's own Join Game button and the real callback. Needs a second account (P11).
+- No unit tests: the logic is Electron main-process glue around steamworks.js, proven by the run above.
 
 ### P6 Domain, TLS, production setup
 Covers S4.40, S4.41 and S7.2 in `AUDIT.md`.

@@ -12,6 +12,11 @@ interface Window {
   desktop?: {
     steam: {
       ticket: (identity: string) => Promise<string | null>;
+      join: () => Promise<string | null>;
+      enter: (world: string, members: number) => Promise<void>;
+      decline: () => void;
+      simulate: (lobby: string) => void;
+      watch: (listener: () => void) => () => void;
     };
     fullscreen: {
       get: () => Promise<boolean>;

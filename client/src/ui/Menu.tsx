@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import SocketManager from "../game/managers/Socket";
 import { tryCatch } from "@server/utils/tryCatch";
 import {
+  MAX_PLAYERS,
   NOT_MEMBER,
   SESSION_EXPIRED,
   VERSION,
@@ -116,6 +117,19 @@ export function Menu({ ready }: { ready: () => void }) {
 
   const closePanel = () => setPanelClosing(true);
 
+  useEffect(() => {
+    const steam = window.desktop?.steam;
+    if (!steam) return;
+
+    const friend = async () => {
+      const world = await steam.join();
+      if (world) join(world);
+    };
+
+    friend();
+    return steam.watch(friend);
+  }, []);
+
   useEscape(!!modal && !closing && !starting, closeModal);
   useEscape(showWorlds && !closing && !starting, closeWorlds);
   useEscape(!!panel && !panelClosing, closePanel);
@@ -162,9 +176,7 @@ export function Menu({ ready }: { ready: () => void }) {
     setLoading(true);
     setError("");
 
-    const result = await tryCatch(
-      lobby.request("/worlds"),
-    );
+    const result = await tryCatch(lobby.request("/worlds"));
 
     if (result.error) return fail("Can't reach the lobby");
 
@@ -251,10 +263,10 @@ export function Menu({ ready }: { ready: () => void }) {
     setError("");
   };
 
-  const join = async () => {
+  const join = async (id = joinId) => {
     if (!WEBGL) return setError(NO_WEBGL);
 
-    if (!joinId.trim()) {
+    if (!id.trim()) {
       setError("Enter a world ID");
       return;
     }
@@ -264,7 +276,7 @@ export function Menu({ ready }: { ready: () => void }) {
     setError("");
 
     const result = await tryCatch(
-      lobby.request(`/worlds/${encodeURIComponent(joinId.trim())}/join`, {
+      lobby.request(`/worlds/${encodeURIComponent(id.trim())}/join`, {
         method: "POST",
       }),
     );
@@ -272,9 +284,7 @@ export function Menu({ ready }: { ready: () => void }) {
     if (result.error) return fail("Can't reach the lobby");
 
     if (!result.data.ok)
-      return fail(
-        await refused(result.data, "Failed to join world"),
-      );
+      return fail(await refused(result.data, "Failed to join world"));
 
     const dataResult = await tryCatch(result.data.json());
 
@@ -300,6 +310,7 @@ export function Menu({ ready }: { ready: () => void }) {
 
     const onConnect = () => {
       settle();
+      window.desktop?.steam.enter(worldId, MAX_PLAYERS);
       setConnected(true);
     };
 
@@ -535,7 +546,9 @@ export function Menu({ ready }: { ready: () => void }) {
                               <button
                                 onClick={() => remove(w.id)}
                                 onBlur={() =>
-                                  setConfirming((id) => (id === w.id ? null : id))
+                                  setConfirming((id) =>
+                                    id === w.id ? null : id,
+                                  )
                                 }
                                 disabled={loading}
                                 className={`${
@@ -642,7 +655,7 @@ export function Menu({ ready }: { ready: () => void }) {
                     disabled={loading}
                   />
                   <button
-                    onClick={join}
+                    onClick={() => join()}
                     disabled={loading || !joinId.trim()}
                     className="rounded-xl bg-white/15 px-8 py-4 text-white hover:bg-white/25 disabled:opacity-40 transition-colors text-lg whitespace-nowrap"
                   >

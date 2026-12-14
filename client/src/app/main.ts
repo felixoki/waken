@@ -44,6 +44,7 @@ app.on("ready", async () => {
     Menu.setApplicationMenu(null);
 
   screen.register();
+  steam.launch(process.argv);
   steam.register();
   await steam.start();
   createWindow();
