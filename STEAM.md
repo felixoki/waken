@@ -144,6 +144,9 @@ Covers S4.40, S4.41 and S7.2 in `AUDIT.md`.
   dev Postgres, prints row counts and drops it.
 - Checked locally: the dump and check commands on the dev database, a deliberately broken dump refused,
   and a restore whose counts match the source (26 worlds, 26 members, 13 players, 25 world states).
+- Installed 2026-12-14. The first production dump (52 KB) pulled with `server:backup` and restored with
+  `verify:backup`: 3 worlds, 3 members, 3 players, 3 world states. Not compared against live production
+  counts, because the `waken` user can't reach Docker.
 
 ### P8 Sounds
 `CREDITS.md` marks two packs "Confirm before release": `jute-dh-rpgsounds` (`misc/forge.ogg`) and `steps`
