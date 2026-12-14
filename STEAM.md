@@ -19,7 +19,7 @@ wishlist campaign or local worlds in this plan.
 | P1 | ✅ a75048e | | Fullscreen and a resizable window |
 | P2 | ✅ b865c1a | | Sessions: the server knows who is calling |
 | P3 | ✅ 0e1089e | | One port: worlds reached through the lobby |
-| P4 | ◐ 2026-12-13 | P2 | Steam login |
+| P4 | ✅ 3dbc306 | P2 | Steam login |
 | P5 | ☐ | P4 | Join friends through Steam |
 | P6 | ☐ | P3, domain (Felix) | Domain, TLS, production setup |
 | P7 | ☐ | | Nightly database backups |
