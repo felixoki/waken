@@ -172,7 +172,7 @@ misc/chop6.ogg	misc	ogg	opus	0.76	1	48000	-0.0	-27.0	1795094944
 misc/chop7.ogg	misc	ogg	opus	0.76	1	48000	-0.3	-24.9	1795094944
 misc/chop8.ogg	misc	ogg	opus	0.76	1	48000	-1.4	-25.3	1795094944
 misc/chop9.ogg	misc	ogg	opus	0.76	1	48000	-0.6	-24.4	1795094944
-misc/climb.ogg	misc	ogg	opus	1.11	1	48000	-0.4	-22.7	1795982792
+misc/climb.ogg	misc	ogg	opus	1.42	1	48000	-2.8	-22.7	1797409743
 misc/collect.ogg	misc	ogg	opus	0.32	2	48000	-0.7	-19.7	1781721639
 misc/dagger_swing1.ogg	misc	ogg	opus	0.24	1	48000	0.0	-17.2	1790842036
 misc/dagger_swing2.ogg	misc	ogg	opus	0.24	1	48000	-0.6	-17.2	1790842036
@@ -194,8 +194,8 @@ misc/eat7.ogg	misc	ogg	opus	0.69	1	48000	-0.0	-27.4	1796755999
 misc/equip.ogg	misc	ogg	opus	0.76	1	48000	-1.0	-21.1	1796589464
 misc/errand.ogg	misc	ogg	opus	2.21	1	48000	-10.2	-26.4	1795033008
 misc/fall.ogg	misc	ogg	opus	1.41	1	48000	-8.4	-21.5	1795029641
-misc/fire.ogg	misc	ogg	opus	3.44	1	48000	-9.3	-32.3	1796589464
-misc/forge.ogg	misc	ogg	opus	5.93	1	48000	-9.7	-31.9	1795352464
+misc/fire.ogg	misc	ogg	opus	6.01	1	48000	-2.0	-32.3	1797409662
+misc/forge.ogg	misc	ogg	opus	6.01	1	48000	-8.9	-31.9	1797409662
 misc/grab.ogg	misc	ogg	opus	0.45	1	48000	-0.3	-17.1	1796589464
 misc/hit1.ogg	misc	ogg	opus	1.08	1	48000	-0.5	-28.1	1796589464
 misc/hit2.ogg	misc	ogg	opus	1.08	1	48000	-1.2	-27.8	1796589464
@@ -251,7 +251,7 @@ misc/rustle8.ogg	misc	ogg	opus	1.87	1	48000	-5.9	-31.6	1795094160
 misc/rustle9.ogg	misc	ogg	opus	0.66	1	48000	-2.6	-28.5	1795094160
 misc/sow.ogg	misc	ogg	opus	0.99	1	48000	-8.9	-26.7	1796589464
 misc/splash.ogg	misc	ogg	opus	0.97	1	48000	-1.2	-28.6	1796589464
-misc/stone_steps.ogg	misc	ogg	opus	1.09	1	48000	-2.2	-20.6	1795982792
+misc/stone_steps.ogg	misc	ogg	opus	1.63	1	48000	-5.0	-20.8	1797409743
 misc/sword_swing1.ogg	misc	ogg	opus	0.64	1	48000	-0.3	-17.6	1790842036
 misc/sword_swing2.ogg	misc	ogg	opus	0.61	1	48000	0.0	-17.4	1790842036
 misc/sword_swing3.ogg	misc	ogg	opus	0.61	1	48000	-0.0	-17.6	1790842036

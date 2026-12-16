@@ -32,6 +32,7 @@ License: commercial license from the asset pack; credit to pegonthetrack & ELVGa
 | `client/public/assets/sounds/spells/frog_swipe.ogg` | `Monster 33 - 2 (Slash).wav` (Monster Sound Effects 4) and `Monster 10 Attack - 1.wav` (Monster Sound Effects 2) | Mixed together to mono, level-matched, re-encoded as Opus |
 | `client/public/assets/sounds/spells/frog_leap.ogg` | `Monster 9 Attack - 1.wav` (Monster Sound Effects 2) | Mixed to mono, level-matched, re-encoded as Opus |
 | `client/public/assets/sounds/spells/hyperbeam_roar.ogg` | `GS1_Beast_Scream.wav` (Game Sound Effects 1) | Mixed to mono, trimmed to 2.6 s with a fade-out, level-matched, re-encoded as Opus |
+| `client/public/assets/sounds/misc/stone_steps.ogg` | `Stone Footstep 1.wav`, `Stone Footstep 4.wav`, `Stone Footstep 2.wav` (Footsteps Sound Effects 2) | Sequenced 0.3 s apart at 0, −2 and −4 dB, mixed to mono, level-matched, re-encoded as Opus |
 
 **Squeaky rat sounds** by Iwan "qubodup" Gabovitch, from recordings by Zabuhailo and moneykube on Freesound (files `qubodupSqueakyRatPain.ogg`, `qubodupSqueakyRatDeath.ogg`, `qubodupSqueakyRatAttack.ogg`).
 Source: https://opengameart.org/content/squeaky-rat
@@ -64,16 +65,6 @@ License: CC0.
 | `client/public/assets/sounds/creatures/grouse_flight.ogg` | `wings_flap_large.ogg` | 1.45× speed, highpass 250 Hz, −6 dB under DASH, re-encoded as Opus |
 | `client/public/assets/sounds/creatures/dragon_flight.ogg` | `wings_flap_large.ogg` | 0.72× speed, level-matched to DASH, re-encoded as Opus |
 
-**RPG sounds** (library folder `jute-dh-rpgsounds`), author and source unconfirmed.
-License: unconfirmed; the pack has no licence file. Confirm before release.
-
-| File in game | Original | Changes |
-|---|---|---|
-| `client/public/assets/sounds/misc/forge.ogg` | `campfire_2.wav` | Mixed to mono, 0.5 s crossfaded loop seam, re-encoded as Opus |
-
-**Footsteps** (library folder `steps`), author and source unconfirmed. Used for the stone-steps and climb transition sounds.
-License: unconfirmed; the pack has no licence file. Confirm before release.
-
 **Nature Ambient Pack Vol 1** by JC Sounds.
 Source: https://jcsounds.itch.io/natureambientsfxvol1 and https://opengameart.org/node/180349
 License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ (attribution: "Credit: JC Sounds")
@@ -88,6 +79,8 @@ License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ (attribution: "
 | `client/public/assets/sounds/water/waterfall.ogg` | `AMB_Nature Pack Vol 1_Water Enviroments_Waterfall.mp3` | 30 s loop cut from 0:10, crossfaded seam, mono, +4.9 dB, Opus |
 | `client/public/assets/sounds/water/river.ogg` | `AMB_Nature Pack Vol 1_Water Enviroments_Mountain Stream.mp3` | 30 s loop cut from 0:10, crossfaded seam, mono, +8.2 dB, Opus |
 | `client/public/assets/sounds/water/lake.ogg` | `AMB_Nature Pack Vol 1_Water Enviroments_Peaceful Lake .mp3` | 30 s loop cut from 0:10, crossfaded seam, mono, +9.0 dB, Opus |
+| `client/public/assets/sounds/misc/forge.ogg` | `AMB_Nature Pack Vol 1_ Fire & Elemental_Large Bonfire.mp3` | 6 s loop cut from 0:20, 0.5 s crossfaded seam, mono, +3.5 dB, Opus |
+| `client/public/assets/sounds/misc/fire.ogg` | `AMB_Nature Pack Vol 1_ Fire & Elemental_Torch Flame.mp3` | 6 s loop cut from 0:20, 0.5 s crossfaded seam, mono, +21.5 dB, Opus |
 
 **Woodland Music Pack Vol 1** (files named "Fantasy Music Pack Vol 1") by JC Sounds.
 Source: https://jcsounds.itch.io/woodland-music-pack-vol-1 and https://opengameart.org/content/woodland-music-vol-1
@@ -132,6 +125,7 @@ License: CC0 1.0 (license.txt in the download)
 | `client/public/assets/sounds/footsteps/land1.ogg` | `footstep05.ogg`, `footstep09.ogg` | Layered 35 ms apart, mixed to mono, level-matched, re-encoded as Opus |
 | `client/public/assets/sounds/footsteps/land2.ogg` | `footstep09.ogg`, `footstep04.ogg` | Layered 30 ms apart, mixed to mono, level-matched, re-encoded as Opus |
 | `client/public/assets/sounds/footsteps/land3.ogg` | `footstep06.ogg`, `footstep05.ogg` | Layered 40 ms apart, mixed to mono, level-matched, re-encoded as Opus |
+| `client/public/assets/sounds/misc/climb.ogg` | `creak3.ogg`, `footstep01.ogg`, `footstep03.ogg`, `footstep08.ogg` | Creak under three steps 0.34 s apart, mixed to mono, level-matched, re-encoded as Opus |
 
 **Bee** by ViBo Projects (imadeit on OpenGameArt, https://vibo-projects.itch.io/).
 Source: https://opengameart.org/users/imadeit

@@ -23,7 +23,7 @@ wishlist campaign or local worlds in this plan.
 | P5 | ✅ dd00781 | P4 | Join friends through Steam |
 | P6 | ☐ | P3, domain (Felix) | Domain, TLS, production setup |
 | P7 | ✅ 83ea0ea | | Nightly database backups |
-| P8 | ☐ | | Replace or clear the unconfirmed sounds |
+| P8 | ✅ — | | Replace or clear the unconfirmed sounds |
 | P9 | ☐ | Discord link (Felix) | Bug report link, privacy notice |
 | P10 | ☐ | P4, Felix's registration | Steamworks setup, Windows build, upload |
 | P11 | ☐ | P1–P10 | Playtest with friends |
@@ -149,8 +149,14 @@ Covers S4.40, S4.41 and S7.2 in `AUDIT.md`.
   counts, because the `waken` user can't reach Docker.
 
 ### P8 Sounds
-`CREDITS.md` marks two packs "Confirm before release": `jute-dh-rpgsounds` (`misc/forge.ogg`) and `steps`
-(stone steps and climb). Find the licence or replace them from the library. Felix picks by ear.
+`CREDITS.md` marked two packs "Confirm before release": `jute-dh-rpgsounds` (`misc/forge.ogg`) and `steps`
+(stone steps and climb). Neither had a licence file, and OpenGameArt couldn't be read automatically to check.
+Replaced instead, from authors already credited (decision 2026-12-16):
+- `misc/forge.ogg`: JC Sounds "Large Bonfire", 6 s loop. `misc/fire.ogg` (torches, fire bowls, grease) had
+  no CREDITS entry either, so it went too: JC Sounds "Torch Flame", 6 s loop.
+- `misc/stone_steps.ogg`: three ELVGames stone footsteps going down.
+- `misc/climb.ogg`: Kenney creak under three footsteps.
+- All level-matched to the files they replace. Previews: `previews/audit/P8/listen.html`.
 
 ### P9 Bug reports and privacy
 - Link in the menu with the version. Server logs keep enough to find a reported crash.
@@ -182,6 +188,7 @@ Together:
 - 2026-12-12 Steam login from the start, including joining friends' worlds.
 - 2026-12-12 Felix registers with Steamworks once the code items are through.
 - 2026-12-13 Old dev and server worlds may go: the new player ids don't match them.
+- 2026-12-16 Sounds without a confirmed licence are replaced from credited packs, not traced further.
 
 ## References
 
