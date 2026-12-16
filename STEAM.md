@@ -25,7 +25,7 @@ wishlist campaign or local worlds in this plan.
 | P7 | ✅ 83ea0ea | | Nightly database backups |
 | P8 | ✅ 6b98667 | | Replace or clear the unconfirmed sounds |
 | P9 | ☐ | Discord link (Felix) | Bug report link, privacy notice |
-| P10 | ☐ | P4, Felix's registration | Steamworks setup, Windows build, upload |
+| P10 | ◐ 2026-12-16 | P4, Felix's registration | Steamworks setup, Windows build, upload |
 | P11 | ☐ | P1–P10 | Playtest with friends |
 
 ### P1 Fullscreen and a resizable window
@@ -178,6 +178,7 @@ Replaced instead, from authors already credited (decision 2026-12-16):
 
 ### P10 Steamworks
 Felix:
+- 2026-12-16: registered as an individual, Steam Direct fee paid. Waiting for Valve's review.
 - Register with a private email address, finish the identity and tax forms, pay the app fee.
 - Ask a tax adviser whether a Gewerbe is needed even though the game is free.
 - Create the base app and its Playtest app. Keep both app ids here: base `—`, playtest `—`.
