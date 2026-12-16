@@ -21,7 +21,7 @@ wishlist campaign or local worlds in this plan.
 | P3 | ✅ 0e1089e | | One port: worlds reached through the lobby |
 | P4 | ✅ 3dbc306 | P2 | Steam login |
 | P5 | ✅ dd00781 | P4 | Join friends through Steam |
-| P6 | ☐ | P3, waken.gg (Felix) | Domain, TLS, production setup |
+| P6 | ◐ 2026-12-16 | P3, waken.gg (Felix) | Domain, TLS, production setup |
 | P7 | ✅ 83ea0ea | | Nightly database backups |
 | P8 | ✅ 6b98667 | | Replace or clear the unconfirmed sounds |
 | P9 | ☐ | Discord link (Felix) | Bug report link, privacy notice |
@@ -125,11 +125,24 @@ wishlist campaign or local worlds in this plan.
 - No unit tests: the logic is Electron main-process glue around steamworks.js, proven by the run above.
 
 ### P6 Domain, TLS, production setup
-Covers S4.40, S4.41 and S7.2 in `AUDIT.md`.
-- Caddy with Let's Encrypt in front of the lobby. `client/.env.production` points at https.
-- Production compose file with its own Postgres and Redis passwords, no `waken:waken` fallback.
-- Caddy proxies everything to the lobby on 3100, WebSockets included. Open only 80 and 443; close 3100
-  and 3001–3016.
+Covers S4.40, S4.41 and S7.2 in `AUDIT.md`. `scripts/server/docker-compose.yml`, `Caddyfile`; README
+"Production server".
+- waken.gg at Porkbun (DNS there too): `@` and `play` A records to `178.104.59.213`, TTL 600.
+- Caddy 2.6 from Ubuntu's apt serves `play.waken.gg` with Let's Encrypt and proxies to the lobby on 3100,
+  WebSockets included. Port 80 redirects to https.
+- `/opt/waken/docker-compose.yml` replaces `docker-compose.dev.yml` on the server: Postgres and Redis
+  passwords from `/opt/waken/.env` (root:waken 640), refused if missing. Same volumes, so the data stayed.
+  The Postgres password was changed with `ALTER USER`; `.env` also holds `DATABASE_URL` and
+  `SESSION_SECRET`, so a lobby restart no longer logs everyone out. `waken-clear` and `waken-backup` use the
+  new compose file.
+- Firewall (ufw): SSH, 80 and 443 only. 3100 and 3001–3200 are closed.
+- Version 0.0.2 deployed with P2–P5 from a clean `git archive HEAD`, not the working folder (other sessions'
+  uncommitted server edits would have gone out with `server:deploy`).
+- `client/.env.production` (git-ignored) and `client:remote` point at `https://play.waken.gg`.
+- Checked: a backup before the change, a password login to Postgres over TCP, 3 worlds still there, the lobby
+  healthy on 0.0.2, 3100 closed from outside, port 80 redirecting to https.
+- Not checked yet: the certificate. On 2026-12-16 the .gg registry hadn't published waken.gg yet; Caddy
+  retries until it can.
 
 ### P7 Backups
 `scripts/server/` (`waken-backup`, `waken-backup.cron`, `install-backup.sh`), `scripts/verify-backup.sh`,

@@ -92,6 +92,13 @@ npm run server:backup    # Copy the nightly database dumps into backups/
 npm run verify:backup    # Restore the newest dump into a scratch database
 ```
 
+### Production server
+
+`/opt/waken/docker-compose.yml` (from `scripts/server/`) runs Postgres and Redis with the passwords in
+`/opt/waken/.env`, which also holds `DATABASE_URL` and `SESSION_SECRET` for the lobby. Caddy
+(`/etc/caddy/Caddyfile`, from `scripts/server/Caddyfile`) serves `play.waken.gg` with Let's Encrypt and
+proxies to the lobby. The firewall allows only SSH, 80 and 443.
+
 ### Backups
 
 At 04:30 server time, cron runs `waken-backup` as root. It writes `pg_dump -Fc` to
@@ -132,7 +139,7 @@ graph LR
   Lobby -- read/write --> PG
 ```
 
-Production: `178.104.59.213`
+Production: `https://play.waken.gg` (Caddy on 443 in front of the lobby on 3100; server `178.104.59.213`)
 
 ## System design
 
