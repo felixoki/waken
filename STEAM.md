@@ -21,7 +21,7 @@ wishlist campaign or local worlds in this plan.
 | P3 | ✅ 0e1089e | | One port: worlds reached through the lobby |
 | P4 | ✅ 3dbc306 | P2 | Steam login |
 | P5 | ✅ dd00781 | P4 | Join friends through Steam |
-| P6 | ◐ 2026-12-16 | P3, waken.gg (Felix) | Domain, TLS, production setup |
+| P6 | ✅ b548bd3 | P3, waken.gg (Felix) | Domain, TLS, production setup |
 | P7 | ✅ 83ea0ea | | Nightly database backups |
 | P8 | ✅ 6b98667 | | Replace or clear the unconfirmed sounds |
 | P9 | ☐ | Discord link (Felix) | Bug report link, privacy notice |
@@ -141,8 +141,9 @@ Covers S4.40, S4.41 and S7.2 in `AUDIT.md`. `scripts/server/docker-compose.yml`,
 - `client/.env.production` (git-ignored) and `client:remote` point at `https://play.waken.gg`.
 - Checked: a backup before the change, a password login to Postgres over TCP, 3 worlds still there, the lobby
   healthy on 0.0.2, 3100 closed from outside, port 80 redirecting to https.
-- Not checked yet: the certificate. On 2026-12-16 the .gg registry hadn't published waken.gg yet; Caddy
-  retries until it can.
+- Certificate from Let's Encrypt on 2026-12-16, about an hour after the domain was bought (valid to
+  2027-03-16, Caddy renews it). Checked through `https://play.waken.gg` with a throwaway player: session,
+  new world, socket over wss through the lobby, delete. A 0.0.1 client gets 426 "Update required".
 
 ### P7 Backups
 `scripts/server/` (`waken-backup`, `waken-backup.cron`, `install-backup.sh`), `scripts/verify-backup.sh`,
