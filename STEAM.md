@@ -202,6 +202,8 @@ Together:
 - 2026-12-12 Felix registers with Steamworks once the code items are through.
 - 2026-12-13 Old dev and server worlds may go: the new player ids don't match them.
 - 2026-12-16 Sounds without a confirmed licence are replaced from credited packs, not traced further.
+- 2026-12-16 Steamworks as an individual, no Gewerbe while the game earns nothing. The tax adviser confirms;
+  revisit before any paid release.
 - 2026-12-16 Domain: waken.gg (Felix buys it). Homepage on the bare domain, the lobby on `play.waken.gg`.
 
 ## References
