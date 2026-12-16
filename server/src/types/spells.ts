@@ -66,6 +66,14 @@ export interface ChargeConfig {
   sounds: { charge: SoundName; hold: SoundName };
 }
 
+export interface PoolConfig {
+  life: number;
+  fade: number;
+  burn: number;
+  tick: number;
+  fire: { damage: Damage; effects: [EffectName, number, number?][] };
+}
+
 export interface SpellConfig {
   name: SpellName;
   damage: Damage;
@@ -75,6 +83,7 @@ export interface SpellConfig {
   effects?: [EffectName, number, number?][];
   buff?: Buff;
   zone?: { type: TemporaryZoneName; radius: number; duration: number };
+  pool?: PoolConfig;
   speed?: number;
   range?: number;
   duration?: number;

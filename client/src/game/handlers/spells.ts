@@ -12,7 +12,17 @@ import { Projectile } from "../Projectile";
 import { Hitbox } from "../Hitbox";
 import { vfx } from "../vfx";
 import { EffectFactory } from "../factory/Effect";
-import { DELAY_ATTACK } from "@server/globals";
+import {
+  DELAY_ATTACK,
+  GREASE_DROPS,
+  GREASE_GAP,
+  GREASE_LAUNCH,
+  GREASE_ROLL,
+  GREASE_SPREAD,
+  GREASE_THICK,
+  GREASE_TRAVEL,
+  GREASE_WAVES,
+} from "@server/globals";
 import { handlers } from ".";
 
 const FIRE_BREATH_MOUTH: Record<Direction, { x: number; y: number }> = {
@@ -249,19 +259,76 @@ export const spells: Record<SpellName, SpellHandler> = {
     entity: Entity,
     config: SpellConfig,
     target: { x: number; y: number },
-    _direction: { x: number; y: number },
+    direction: { x: number; y: number },
   ) => {
-    new Hitbox(
-      entity.scene,
-      target.x,
-      target.y,
-      config.hitbox!.width,
-      config.hitbox!.height,
-      entity.id,
-      config,
+    const scene = entity.scene;
+    const length = Math.hypot(direction.x, direction.y) || 1;
+    const dir = { x: direction.x / length, y: direction.y / length };
+    const distance = Math.min(
+      Math.hypot(target.x - entity.x, target.y - entity.y),
+      config.range!,
     );
+    const seed = handlers.grease.seed(target.x, target.y);
 
-    vfx.emitters.puff(entity.scene, target.x, target.y);
+    const lobes = Array.from({ length: GREASE_WAVES }, (_, i) => {
+      const reach = Math.max(
+        12,
+        distance - (GREASE_WAVES - 1 - i) * GREASE_GAP - GREASE_ROLL,
+      );
+      return {
+        x: entity.x + dir.x * reach,
+        y: entity.y + dir.y * reach,
+        start: i * GREASE_LAUNCH,
+      };
+    });
+
+    handlers.grease.lay(scene, entity.id, config, lobes, dir, seed);
+
+    const hits = new Set<string>();
+
+    for (const lobe of lobes)
+      scene.time.delayedCall(lobe.start, () => {
+        if (!scene.sys) return;
+
+        let hitbox: Hitbox | null = null;
+        const span = GREASE_ROLL * 2;
+
+        vfx.quads.wave(
+          scene,
+          lobe,
+          dir,
+          GREASE_ROLL,
+          (front, done) => {
+            if (!scene.sys) return;
+
+            if (!hitbox) {
+              hitbox = new Hitbox(scene, lobe.x, lobe.y, span, span, entity.id, {
+                ...config,
+                duration: 0,
+              });
+              hitbox.hits = hits;
+            }
+
+            if (!hitbox.active) return;
+
+            if (done) {
+              hitbox.destroy();
+              return;
+            }
+
+            const r = Math.max(8, front * 0.7);
+            hitbox.setPosition(lobe.x + dir.x * front * 0.6, lobe.y + dir.y * front * 0.6);
+            hitbox.body.setCircle(r, span / 2 - r, span / 2 - r);
+          },
+          {
+            spread: GREASE_SPREAD,
+            thick: GREASE_THICK,
+            travel: GREASE_TRAVEL,
+            oil: 1,
+            tint: GREASE_DROPS,
+          },
+        );
+      });
   },
 
   [SpellName.BLINK]: (

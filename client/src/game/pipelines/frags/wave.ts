@@ -10,6 +10,7 @@ uniform float uFront;
 uniform float uThick;
 uniform float uSweep;
 uniform float uErode;
+uniform float uOil;
 
 varying vec2 fragCoord;
 
@@ -51,6 +52,14 @@ const vec3 LIGHT = vec3(0.120, 0.590, 0.720);
 const vec3 CYAN = vec3(0.200, 0.700, 0.780);
 const vec3 EDGE = vec3(0.230, 0.630, 0.800);
 const vec3 SHEEN = vec3(0.560, 0.860, 0.950);
+
+vec3 oil(vec3 c, float hue) {
+  float l = dot(c, vec3(0.30, 0.50, 0.20));
+  vec3 o = mix(vec3(0.045, 0.034, 0.020), vec3(0.150, 0.110, 0.045), smoothstep(0.04, 0.22, l));
+  o = mix(o, vec3(0.360, 0.250, 0.075), smoothstep(0.24, 0.50, l));
+  o = mix(o, vec3(0.190, 0.170, 0.060), smoothstep(0.55, 0.85, hue) * 0.5);
+  return o;
+}
 
 void main(void) {
   vec2 p = fragCoord - resolution * 0.5;
@@ -113,6 +122,8 @@ void main(void) {
       float shroud = smoothstep(0.42, 0.72, pall) * 0.36;
       c = mix(c, SHADE * 1.3, shroud);
 
+      c = mix(c, oil(c, hue), uOil);
+
       alpha = mask * 0.95 * life;
       col = c * alpha;
     }
@@ -124,7 +135,7 @@ void main(void) {
       float murk = halo * 0.20 * uneven * (1.0 - alpha);
       col = col * (1.0 - murk) + SHADE * murk;
       alpha = alpha * (1.0 - murk) + murk;
-      col += TEAL * halo * 0.05 * uneven * (1.0 - alpha * 0.8);
+      col += TEAL * halo * 0.05 * uneven * (1.0 - alpha * 0.8) * (1.0 - uOil);
     }
   }
 

@@ -220,14 +220,21 @@ export const spells: Record<SpellName, SpellConfig> = {
     damage: { type: DamageType.PHYSICAL, amount: 5 },
     knockback: 0,
     mana: 15,
-    duration: 300,
+    range: 150,
     effects: [[EffectName.GREASE, 8000]],
-    hitbox: {
-      width: 90,
-      height: 90,
+    pool: {
+      life: 20000,
+      fade: 2500,
+      burn: 5000,
+      tick: 1000,
+      fire: {
+        damage: { type: DamageType.BURNING, amount: 10 },
+        effects: [[EffectName.BURNING, 3000]],
+      },
     },
     metadata: {
-      description: "Coats enemies in oil and weakens them to fire.",
+      description:
+        "Rolls waves of grease that stick to the ground. Fire sets them alight.",
       displayName: "Grease",
       icon: { spritesheet: "items", row: 39, col: 14 },
     },

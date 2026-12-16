@@ -204,6 +204,31 @@ export const BLAZE_STEAM_LIFESPAN = 1400;
 export const BLAZE_STEAM_ALPHA = 0.75;
 export const BLAZE_STEAM_COLORS = [0xf4f7fb, 0xe2e9f2, 0xcfd9e6];
 
+/** Grease */
+export const GREASE_CELL = 4;
+export const GREASE_ROLL = 34;
+export const GREASE_GAP = 22;
+export const GREASE_WAVES = 3;
+export const GREASE_LAUNCH = 170;
+export const GREASE_TRAVEL = 300;
+export const GREASE_SPREAD = 0.95;
+export const GREASE_THICK = 12;
+export const GREASE_SEEP = 500;
+export const GREASE_STEP = [45, 95];
+export const GREASE_SOOT = 1800;
+export const GREASE_FRAME = 100;
+export const GREASE_SHIMMER = 420;
+export const GREASE_FLAME_FRAME = 110;
+export const GREASE_HEADROOM = 24;
+export const GREASE_CLEARANCE = 4;
+export const GREASE_SHORE = 0.5;
+export const GREASE_LIGHT = { radius: 70, intensity: 1.1, color: 0xffac58 };
+export const GREASE_VOLUME = 0.12;
+export const GREASE_OIL = [0x1a140c, 0x2b2214, 0x352a19, 0x5a4626];
+export const GREASE_SOOT_COLORS = [0x120f0d, 0x1c1714, 0x2a221c];
+export const GREASE_EMBER = [0xc27749, 0xd8924d, 0xfcb757, 0x4a2a16];
+export const GREASE_DROPS = [0x2b2214, 0x5a4626, 0x1a140c];
+
 /** Water */
 export const WATER_PIXELIZATION = 16;
 export const WATER_SHORE = 0.33;

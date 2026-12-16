@@ -195,6 +195,7 @@ const entities: Spritesheet[] = [
   { key: "butterfly", file: "effects/butterfly.png", frameWidth: 8, frameHeight: 8 },
   { key: "moth", file: "effects/moth.png", frameWidth: 8, frameHeight: 8 },
   { key: "firefly", file: "effects/firefly.png", image: true },
+  { key: "grease_flames", file: "effects/grease_flames.png", image: true },
   {
     key: WATER_CAUSTIC_TEXTURE,
     file: "tiles/water_caustics.png",

@@ -69,7 +69,7 @@ export const combat = {
 
     const amount = Math.floor(damage * fraction);
 
-    if (amount <= 0) return;
+    if (amount <= 0 || attacker.id === target.id) return;
 
     const isEntity = !!world.entities.get(attacker.id);
     const store = isEntity ? world.entities : world.players;
@@ -412,6 +412,19 @@ export const combat = {
           socket.emit(Event.ENTITY_RESISTED, { id: entity.id });
       }
 
+      return;
+    }
+
+    if (config.damage.amount <= 0) {
+      combat.effects.apply(
+        target.id,
+        !!entity,
+        config,
+        world,
+        Date.now(),
+        io,
+        attacker.id,
+      );
       return;
     }
 

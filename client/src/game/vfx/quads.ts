@@ -48,6 +48,7 @@ const WAVE: QuadDefinition = {
     "uThick",
     "uSweep",
     "uErode",
+    "uOil",
   ],
 };
 
@@ -479,6 +480,23 @@ const WAVE_ERODE = 380;
 const WAVE_SPREAD = 1.95;
 const WAVE_THICK = 26;
 const WAVE_START = 8;
+const WAVE_TINT = [0x1f96b8, 0x8fdbf2, 0x0a4085];
+
+export interface WaveStyle {
+  spread: number;
+  thick: number;
+  travel: number;
+  oil: number;
+  tint: number[];
+}
+
+const WAVE_STYLE: WaveStyle = {
+  spread: WAVE_SPREAD,
+  thick: WAVE_THICK,
+  travel: WAVE_TRAVEL,
+  oil: 0,
+  tint: WAVE_TINT,
+};
 
 const bases = new Map<string, Phaser.Display.BaseShader>();
 const pools = new WeakMap<Scene, Map<string, Quad[]>>();
@@ -1064,20 +1082,23 @@ export const quads = {
     direction: { x: number; y: number },
     range: number,
     onFront?: (front: number, done: boolean) => void,
+    style: WaveStyle = WAVE_STYLE,
   ) => {
     const facing = Math.atan2(direction.y, direction.x);
     const seed = Math.random() * 10;
-    const total = WAVE_ERODE_START + WAVE_ERODE;
+    const erodeStart = WAVE_ERODE_START * (style.travel / WAVE_TRAVEL);
+    const total = erodeStart + WAVE_ERODE;
 
     const quad = acquire(scene, WAVE, origin.x, origin.y);
     quad.setDepth(depth.at(origin.y, EFFECT_DEPTH_BIAS));
     set(quad, "uSeed", seed);
     set(quad, "uFacing", facing);
-    set(quad, "uSpread", WAVE_SPREAD);
-    set(quad, "uThick", WAVE_THICK);
+    set(quad, "uSpread", style.spread);
+    set(quad, "uThick", style.thick);
+    set(quad, "uOil", style.oil);
 
     const embers = scene.add.particles(0, 0, "particle_circle", {
-      tint: [0x1f96b8, 0x8fdbf2, 0x0a4085],
+      tint: style.tint,
       alpha: { start: 0.85, end: 0 },
       scale: { start: 0.07, end: 0.01 },
       speed: { min: 4, max: 22 },
@@ -1102,8 +1123,8 @@ export const quads = {
 
         set(quad, "uTime", rel * 0.001);
 
-        const front = WAVE_START + (range - WAVE_START) * cubic(rel / WAVE_TRAVEL);
-        const erode = clamp((rel - WAVE_ERODE_START) / WAVE_ERODE);
+        const front = WAVE_START + (range - WAVE_START) * cubic(rel / style.travel);
+        const erode = clamp((rel - erodeStart) / WAVE_ERODE);
 
         set(quad, "uSweep", clamp(rel / WAVE_SWEEP));
         set(quad, "uFront", front);
@@ -1116,12 +1137,12 @@ export const quads = {
           embers.setDepth(depth.at(frontY, EFFECT_GLOW_BIAS));
         }
 
-        onFront?.(front, rel >= WAVE_TRAVEL);
+        onFront?.(front, rel >= style.travel);
 
         if (erode < 0.85) {
           if (Math.random() < 0.6) {
             const u = Math.random() * 2 - 1;
-            const a = facing + u * WAVE_SPREAD * 0.95;
+            const a = facing + u * style.spread * 0.95;
 
             embers.emitParticleAt(
               origin.x + Math.cos(a) * (front + 1),

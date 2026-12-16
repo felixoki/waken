@@ -17,6 +17,7 @@ import { light } from "../handlers/light";
 import { water, type Water } from "../handlers/water";
 import { meadow, type Meadow } from "../handlers/meadow";
 import { waterSound, type WaterSounds } from "../handlers/waterSound";
+import { grease, type Pool } from "../handlers/grease";
 
 type MainManagers = MainScene["managers"];
 
@@ -38,6 +39,7 @@ export class Scene extends Phaser.Scene {
   public water?: Water;
   public waterSounds?: WaterSounds;
   public meadows: Meadow[] = [];
+  public pools: Pool[] = [];
   public cameraManager!: CameraManager;
   public interfaceManager!: InterfaceManager;
   public light!: Phaser.GameObjects.Rectangle;
@@ -167,6 +169,8 @@ export class Scene extends Phaser.Scene {
     this.waterSounds = undefined;
     for (const state of this.meadows) meadow.destroy(this, state);
     this.meadows = [];
+    for (const pool of this.pools) grease.destroy(this, pool);
+    this.pools = [];
 
     [...this.children.list].forEach((child) => child.destroy());
 
@@ -209,6 +213,7 @@ export class Scene extends Phaser.Scene {
     if (this.shadows) shadows.update(this.shadows, this, delta);
     if (this.water) water.update(this.water, this, delta);
     for (const state of this.meadows) meadow.update(state, this, delta);
+    if (this.pools.length) grease.update(this);
     this.interfaceManager.update();
 
     const { width, height } = this.cameras.main;
