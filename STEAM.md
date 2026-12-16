@@ -21,7 +21,7 @@ wishlist campaign or local worlds in this plan.
 | P3 | ✅ 0e1089e | | One port: worlds reached through the lobby |
 | P4 | ✅ 3dbc306 | P2 | Steam login |
 | P5 | ✅ dd00781 | P4 | Join friends through Steam |
-| P6 | ☐ | P3, domain (Felix) | Domain, TLS, production setup |
+| P6 | ☐ | P3, waken.gg (Felix) | Domain, TLS, production setup |
 | P7 | ✅ 83ea0ea | | Nightly database backups |
 | P8 | ✅ 6b98667 | | Replace or clear the unconfirmed sounds |
 | P9 | ☐ | Discord link (Felix) | Bug report link, privacy notice |
@@ -189,6 +189,7 @@ Together:
 - 2026-12-12 Felix registers with Steamworks once the code items are through.
 - 2026-12-13 Old dev and server worlds may go: the new player ids don't match them.
 - 2026-12-16 Sounds without a confirmed licence are replaced from credited packs, not traced further.
+- 2026-12-16 Domain: waken.gg (Felix buys it). Homepage on the bare domain, the lobby on `play.waken.gg`.
 
 ## References
 
