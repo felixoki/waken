@@ -1,6 +1,6 @@
 {
   "name": "waken-server",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "type": "module",
   "scripts": {
     "dev": "DEV_COMMANDS=1 tsx watch --clear-screen=false src/lobby.ts",

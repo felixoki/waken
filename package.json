@@ -1,6 +1,6 @@
 {
   "name": "waken",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Waken",
   "private": true,
   "workspaces": [
@@ -35,7 +35,7 @@
     "server:deploy": "rsync -az --exclude node_modules --exclude dist ./server/ waken:/opt/waken/server/ && rsync -az ./client/public/assets/ waken:/opt/waken/client/public/assets/ && ssh waken \"cd /opt/waken/server && pm2 restart waken-lobby --update-env\"",
     "server:logs": "ssh waken \"pm2 logs waken-lobby --lines 200\"",
     "server:status": "ssh waken \"pm2 status\"",
-    "server:health": "curl -sS http://178.104.59.213:3100/health && echo",
+    "server:health": "curl -sS https://play.waken.gg/health && echo",
     "server:restart": "ssh waken \"cd /opt/waken/server && pm2 restart waken-lobby --update-env\"",
     "server:stop": "ssh waken \"pm2 stop waken-lobby\"",
     "server:clear": "ssh waken sudo /usr/local/bin/waken-clear",
