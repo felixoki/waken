@@ -9,27 +9,20 @@ export enum NeedName {
   WARMTH = 'warmth',
   REST = 'rest',
   RESOURCES = 'resources',
-  PLANTS = 'plants',
 }
 
 export enum GroupName {
-  FRUIT = 'fruit',
-  PROTEIN = 'protein',
-  VEGETABLES = 'vegetables',
-  BAKED = 'baked',
-  SWEETS = 'sweets',
+  MEALS = 'meals',
   MILK = 'milk',
   ALCOHOL = 'alcohol',
   CLOTHING = 'clothing',
   LIGHT = 'light',
   BEDDING = 'bedding',
   MATERIALS = 'materials',
+  INGREDIENTS = 'ingredients',
   ANIMAL_PARTS = 'animalParts',
   RARE = 'rare',
-  FLOWERS = 'flowers',
-  HERBS = 'herbs',
-  CROPS = 'crops',
-  FUNGI = 'fungi',
+  PLANTS = 'plants',
 }
 
 export interface NeedGroup {

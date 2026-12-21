@@ -33,10 +33,17 @@ const find = (): { crafter: EntityName; recipe: Recipe } => {
   throw new Error("no tier 1 stackable recipe");
 };
 
-const setup = (crafts: number) => {
-  const { crafter, recipe } = find();
+const recipes = (crafter: EntityName): Recipe[] => {
+  const comp = configs.entities[crafter]?.components.find(
+    (c) => c.name === ComponentName.CRAFTER,
+  );
+  return comp?.name === ComponentName.CRAFTER ? comp.config.recipes : [];
+};
+
+const setup = (crafts: number, { crafter, recipe } = find()) => {
   const items = new ItemsStore();
-  for (const ing of recipe.ingredients) items.add(ing.item, ing.quantity * crafts);
+  for (const ing of recipe.ingredients)
+    items.add(ing.item, ing.quantity * crafts);
 
   const player = {
     id: "p",
@@ -64,7 +71,13 @@ const setup = (crafts: number) => {
 
   const craft = (count?: number) =>
     handlers.crafter.craft(
-      { crafter, output: recipe.output, entityId: "e", count },
+      {
+        crafter,
+        output: recipe.output,
+        recipe: recipes(crafter).indexOf(recipe),
+        entityId: "e",
+        count,
+      },
       socket,
       io,
       world,
@@ -105,5 +118,30 @@ describe("crafter.craft count", () => {
     ctx.craft(-4);
 
     assert.equal(ctx.made(), ctx.recipe.quantity);
+  });
+});
+
+describe("crafter.craft variants", () => {
+  test("the picked variant spends its own ingredients", () => {
+    const variants = recipes(EntityName.COOK).filter(
+      (r) => r.output === EntityName.ROAST_GAME,
+    );
+    assert.equal(variants.length, 2);
+
+    const recipe = variants[1];
+    const ctx = setup(1, { crafter: EntityName.COOK, recipe });
+    for (const ing of variants[0].ingredients)
+      ctx.items.add(ing.item, ing.quantity);
+    ctx.craft();
+
+    assert.equal(ctx.made(), 1);
+    for (const ing of variants[0].ingredients)
+      if (!recipe.ingredients.some((own) => own.item === ing.item))
+        assert.equal(ctx.items.get(ing.item), ing.quantity);
+    for (const ing of recipe.ingredients)
+      assert.equal(
+        ctx.items.get(ing.item),
+        variants[0].ingredients.find((o) => o.item === ing.item)?.quantity ?? 0,
+      );
   });
 });

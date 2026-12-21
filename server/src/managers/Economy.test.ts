@@ -21,15 +21,13 @@ const stocked = (items: Partial<Record<EntityName, number>>) => {
 };
 
 const tierOne = {
-  [EntityName.RASPBERRY]: 10,
-  [EntityName.GAME_MEAT]: 10,
+  [EntityName.ROAST_GAME]: 10,
   [EntityName.TUNIC]: 10,
 };
 
 const tierTwo = {
   ...tierOne,
-  [EntityName.BEEF]: 10,
-  [EntityName.CABBAGE]: 10,
+  [EntityName.BEEF_STEW]: 10,
   [EntityName.VEST]: 10,
   [EntityName.MILK]: 10,
   [EntityName.BOG_MYRTLE]: 10,
@@ -50,8 +48,12 @@ describe("groups", () => {
     assert.equal(economy.canUpgrade(), true);
   });
 
-  test("fruit alone doesn't satisfy food", () => {
-    const { economy } = stocked({ ...tierOne, [EntityName.GAME_MEAT]: 0 });
+  test("raw food doesn't satisfy food", () => {
+    const { economy } = stocked({
+      [EntityName.RASPBERRY]: 10,
+      [EntityName.GAME_MEAT]: 10,
+      [EntityName.TUNIC]: 10,
+    });
 
     assert.equal(economy.isLow(NeedName.FOOD), true);
     assert.equal(economy.getMood(), Mood.HUNGRY);
@@ -61,15 +63,15 @@ describe("groups", () => {
   test("at tier 1 any tier 1 item fills a group", () => {
     const { economy } = stocked({
       ...tierOne,
-      [EntityName.RASPBERRY]: 0,
-      [EntityName.STRAWBERRY]: 10,
+      [EntityName.ROAST_GAME]: 0,
+      [EntityName.MUSHROOM_ROAST]: 10,
     });
 
     assert.equal(economy.isLow(NeedName.FOOD), false);
   });
 
   test("each tier adds a slot filled by an item of that tier", () => {
-    const twoOld = stocked({ ...tierTwo, [EntityName.BEEF]: 0 });
+    const twoOld = stocked({ ...tierTwo, [EntityName.BEEF_STEW]: 0 });
     twoOld.economy.setTier(2);
     assert.equal(twoOld.economy.isLow(NeedName.FOOD), true);
 
@@ -135,35 +137,34 @@ describe("game time", () => {
 
     for (let i = 0; i < 100; i++) economy.update(DAY / 100);
 
-    assert.ok(Math.abs(supply.get(EntityName.RASPBERRY) - 7) < 0.001);
-    assert.ok(Math.abs(supply.get(EntityName.GAME_MEAT) - 7) < 0.001);
+    assert.ok(Math.abs(supply.get(EntityName.ROAST_GAME) - 7) < 0.001);
+    assert.ok(Math.abs(supply.get(EntityName.TUNIC) - 7) < 0.001);
   });
 
   test("a full store of food is eaten within a few play sessions", () => {
     const { supply, economy } = stocked({
-      [EntityName.RASPBERRY]: STORE_CAPACITY,
+      [EntityName.ROAST_GAME]: STORE_CAPACITY,
     });
 
     for (let day = 0; day < 15; day++) economy.update(DAY);
-    assert.ok(supply.get(EntityName.RASPBERRY) > 0);
+    assert.ok(supply.get(EntityName.ROAST_GAME) > 0);
 
     for (let day = 0; day < 3; day++) economy.update(DAY);
-    assert.equal(supply.get(EntityName.RASPBERRY), 0);
+    assert.equal(supply.get(EntityName.ROAST_GAME), 0);
   });
 
   test("only a drop to a new whole number marks the economy changed", () => {
     const { supply, economy } = stocked({
-      [EntityName.RASPBERRY]: 10.5,
-      [EntityName.GAME_MEAT]: 10.5,
+      [EntityName.ROAST_GAME]: 10.5,
       [EntityName.TUNIC]: 10.5,
     });
     economy.dirty = false;
 
     economy.update(1000);
     assert.equal(economy.dirty, false);
-    assert.ok(supply.get(EntityName.RASPBERRY) < 10.5);
+    assert.ok(supply.get(EntityName.ROAST_GAME) < 10.5);
 
-    while (supply.get(EntityName.RASPBERRY) >= 10) economy.update(1000);
+    while (supply.get(EntityName.ROAST_GAME) >= 10) economy.update(1000);
     assert.equal(economy.dirty, true);
   });
 
@@ -171,25 +172,32 @@ describe("game time", () => {
     const { supply, economy } = stocked(tierOne);
     economy.update(500);
 
-    assert.equal(supply.get(EntityName.RASPBERRY), 10);
+    assert.equal(supply.get(EntityName.ROAST_GAME), 10);
   });
 
-  test("eating fish breaks a meatless streak", () => {
-    const fish = stocked({
-      [EntityName.RASPBERRY]: 10,
-      [EntityName.FISH_MEAT]: 10,
-    });
+  test("eating a fish meal breaks a meatless streak", () => {
+    const fish = stocked({ [EntityName.FRIED_FISH]: 10 });
     fish.economy.setTier(2);
     fish.economy.update(DAY);
-    assert.ok(fish.supply.get(EntityName.FISH_MEAT) < 10);
+    assert.ok(fish.supply.get(EntityName.FRIED_FISH) < 10);
     assert.equal(fish.economy.meatEaten, true);
+  });
 
-    const nuts = stocked({
+  test("a vegetarian meal keeps the streak", () => {
+    const { economy } = stocked({ [EntityName.MUSHROOM_ROAST]: 10 });
+    economy.update(DAY);
+    assert.equal(economy.meatEaten, false);
+  });
+
+  test("raw food is not eaten", () => {
+    const { supply, economy } = stocked({
+      [EntityName.GAME_MEAT]: 10,
       [EntityName.RASPBERRY]: 10,
-      [EntityName.HAZELNUT]: 10,
     });
-    nuts.economy.update(DAY);
-    assert.equal(nuts.economy.meatEaten, false);
+    economy.update(DAY);
+    assert.equal(supply.get(EntityName.GAME_MEAT), 10);
+    assert.equal(supply.get(EntityName.RASPBERRY), 10);
+    assert.equal(economy.meatEaten, false);
   });
 });
 

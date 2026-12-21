@@ -1488,6 +1488,31 @@ export const maps: Record<MapName, MapConfig> = {
       },
     ],
   },
+  [MapName.KITCHEN]: {
+    id: MapName.KITCHEN,
+    spawn: { x: 88, y: 112 },
+    json: "kitchen.json",
+    isIndoor: true,
+    isInstanced: false,
+    isSacred: true,
+    spritesheets: [
+      ...player,
+      ...entities,
+      {
+        key: "cook-idle",
+        file: "people/cook_idle.png",
+        frameWidth: 32,
+        frameHeight: 32,
+      },
+      {
+        key: "kitchen",
+        file: "buildings/kitchen.png",
+        frameWidth: 16,
+        frameHeight: 16,
+        asTileset: true,
+      },
+    ],
+  },
   [MapName.WINDMILL]: {
     id: MapName.WINDMILL,
     spawn: { x: 96, y: 128 },

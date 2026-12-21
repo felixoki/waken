@@ -15,6 +15,7 @@ export const crafter = {
     data: {
       crafter: EntityName;
       output: EntityName;
+      recipe?: number;
       entityId?: string;
       count?: number;
     },
@@ -46,7 +47,10 @@ export const crafter = {
     const currentTier = world.economy.getTier();
 
     const recipe = recipes.find(
-      (r) => r.output === data.output && r.tier <= currentTier,
+      (r, i) =>
+        r.output === data.output &&
+        r.tier <= currentTier &&
+        (data.recipe === undefined || i === data.recipe),
     );
     if (!recipe) return;
 

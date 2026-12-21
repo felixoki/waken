@@ -19,6 +19,7 @@ import { weapons } from "./weapons.js";
 import { zones } from "./zones.js";
 import { ComponentName } from "../types/components.js";
 import { EntityDefinition, EntityName } from "../types/entities.js";
+import { MEATS } from "../globals.js";
 
 const landmarks = new Set(
   (Object.entries(entities) as [EntityName, EntityDefinition][])
@@ -50,6 +51,23 @@ const collectables = new Set<EntityName>([
   ),
 ]);
 
+const meaty = new Set<EntityName>([
+  ...MEATS,
+  ...Object.values(entities).flatMap((definition) =>
+    definition.components.flatMap((component) =>
+      component.name === ComponentName.CRAFTER
+        ? component.config.recipes
+            .filter((recipe) =>
+              recipe.ingredients.some((ingredient) =>
+                MEATS.includes(ingredient.item),
+              ),
+            )
+            .map((recipe) => recipe.output)
+        : [],
+    ),
+  ),
+]);
+
 export const configs = {
   animations,
   buildable,
@@ -68,6 +86,7 @@ export const configs = {
   cancels,
   landmarks,
   maps,
+  meaty,
   needs,
   preferences,
   schedules,

@@ -353,6 +353,7 @@ export function registerHandlers(io: Server, socket: Socket, world: World) {
       handler: (data: {
         crafter: EntityName;
         output: EntityName;
+        recipe?: number;
         entityId?: string;
         count?: number;
       }) => handlers.crafter.craft(data, socket, io, world),

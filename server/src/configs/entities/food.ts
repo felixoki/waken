@@ -462,4 +462,274 @@ export const food: Partial<Record<EntityName, EntityDefinition>> = {
       weight: 0.75,
     },
   },
+  [EntityName.ROAST_GAME]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [
+            { row: 44, start: 23, end: 24 },
+            { row: 45, start: 23, end: 24 },
+          ],
+        },
+        key: "roast_game_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Roast game",
+      description: "Roasted game with a sharp berry sauce.",
+      stackable: true,
+      icon: { spritesheet: "items", row: 45, col: 22 },
+      weight: 1.0,
+    },
+  },
+  [EntityName.MUSHROOM_ROAST]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [
+            { row: 44, start: 8, end: 9 },
+            { row: 45, start: 8, end: 9 },
+          ],
+        },
+        key: "mushroom_roast_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Mushroom roast",
+      description: "Bearded tooth fungus roasted with hazelnuts.",
+      stackable: true,
+      icon: { spritesheet: "items", row: 45, col: 7 },
+      weight: 1.0,
+    },
+  },
+  [EntityName.FRIED_FISH]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [
+            { row: 44, start: 5, end: 6 },
+            { row: 45, start: 5, end: 6 },
+          ],
+        },
+        key: "fried_fish_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Fried fish",
+      description: "Fish fillets dredged in flour and fried.",
+      stackable: true,
+      icon: { spritesheet: "items", row: 45, col: 4 },
+      weight: 1.0,
+    },
+  },
+  [EntityName.POTTAGE]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [
+            { row: 44, start: 17, end: 18 },
+            { row: 45, start: 17, end: 18 },
+          ],
+        },
+        key: "pottage_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Pottage",
+      description: "A thick stew of beans, cabbage and carrots.",
+      stackable: true,
+      icon: { spritesheet: "items", row: 45, col: 16 },
+      weight: 1.0,
+    },
+  },
+  [EntityName.BEEF_STEW]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [
+            { row: 19, start: 23, end: 24 },
+            { row: 20, start: 23, end: 24 },
+          ],
+        },
+        key: "beef_stew_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Beef stew",
+      description: "Beef and carrots braised until tender.",
+      stackable: true,
+      icon: { spritesheet: "items", row: 20, col: 22 },
+      weight: 1.5,
+    },
+  },
+  [EntityName.ROAST_CHICKEN]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [
+            { row: 44, start: 20, end: 21 },
+            { row: 45, start: 20, end: 21 },
+          ],
+        },
+        key: "roast_chicken_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Roast chicken",
+      description: "A whole chicken roasted on bread and carrots.",
+      stackable: true,
+      icon: { spritesheet: "items", row: 45, col: 19 },
+      weight: 1.5,
+    },
+  },
+  [EntityName.PORK_SAUERKRAUT]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [
+            { row: 44, start: 14, end: 15 },
+            { row: 45, start: 14, end: 15 },
+          ],
+        },
+        key: "pork_sauerkraut_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Pork and sauerkraut",
+      description: "Pork cooked on a bed of fermented cabbage.",
+      stackable: true,
+      icon: { spritesheet: "items", row: 45, col: 13 },
+      weight: 1.0,
+    },
+  },
+  [EntityName.PANCAKES]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [
+            { row: 44, start: 11, end: 12 },
+            { row: 45, start: 11, end: 12 },
+          ],
+        },
+        key: "pancakes_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Pancakes",
+      description: "A stack of pancakes with jam.",
+      stackable: true,
+      icon: { spritesheet: "items", row: 45, col: 10 },
+      weight: 0.5,
+    },
+  },
+  [EntityName.CHEESE_TART]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [
+            { row: 44, start: 2, end: 3 },
+            { row: 45, start: 2, end: 3 },
+          ],
+        },
+        key: "cheese_tart_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Cheese tart",
+      description: "A baked tart of eggs and cheese.",
+      stackable: true,
+      icon: { spritesheet: "items", row: 45, col: 1 },
+      weight: 0.5,
+    },
+  },
 };

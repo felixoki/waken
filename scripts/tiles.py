@@ -51,6 +51,7 @@ MAPS = {
     "farm.tmx": "farm",
     "windmill.tmx": "farm",
     "fishing_hut.tmx": "fishing_hut",
+    "kitchen.tmx": "kitchen",
     "glassblower.tmx": "glassblower",
     "herbalist.tmx": "herbalist",
     "home.tmx": "home",
@@ -59,7 +60,7 @@ MAPS = {
 }
 BUILDINGS = {
     "blacksmith", "blacksmith_forge", "farm", "farm_fireplace", "fishing_hut", "glassblower",
-    "glassblower_forge", "glassblower_master", "herbalist", "herbalist_boiler", "home", "market", "tavern",
+    "glassblower_forge", "glassblower_master", "herbalist", "herbalist_boiler", "home", "kitchen", "market", "tavern",
 }
 
 VILLAGE_GRASS = {

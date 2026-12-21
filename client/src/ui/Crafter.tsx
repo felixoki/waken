@@ -110,12 +110,27 @@ export function Crafter() {
     EventBus.emit(Event.CRAFTER_CRAFT, {
       crafter: data.entityName,
       output: recipe.output,
+      recipe: recipes.indexOf(recipe),
       entityId: data.entityId,
       count,
     });
   };
 
   const tabs = Array.from({ length: maxTier }, (_, i) => i + 1);
+
+  const listed = recipes.filter((r) => r.tier === activeTab);
+  const sections = recipes.some((r) => configs.meaty.has(r.output))
+    ? [
+        {
+          label: "Meat",
+          recipes: listed.filter((r) => configs.meaty.has(r.output)),
+        },
+        {
+          label: "Vegetarian",
+          recipes: listed.filter((r) => !configs.meaty.has(r.output)),
+        },
+      ].filter((section) => section.recipes.length)
+    : [{ label: null, recipes: listed }];
 
   const displayName =
     entityDef?.metadata?.displayName ?? data.entityName;
@@ -157,37 +172,47 @@ export function Crafter() {
         })}
       </div>
 
-      <ul className="flex flex-wrap gap-1">
-        {recipes
-          .filter((r) => r.tier === activeTab)
-          .map((recipe, i) => {
-            const locked = recipe.tier > tier;
-            const max = locked ? 0 : affordable(recipe.ingredients);
-            return (
-              <Item
-                key={i}
-                name={recipe.output}
-                quantity={recipe.quantity}
-                recipe={recipe.ingredients}
-                stock={store}
-                interactive={max > 0}
-                disabled={max < 1}
-                onClick={
-                  max > 0
-                    ? (e) => craft(recipe, e.shiftKey ? max : 1)
-                    : undefined
-                }
-                onContextMenu={(e) => {
-                  e.preventDefault();
-                  setPicking({ recipe, total: max, x: e.clientX, y: e.clientY });
-                }}
-              />
-            );
-          })}
-        {recipes.filter((r) => r.tier === activeTab).length === 0 && (
-          <p className="text-white/50 text-sm">No recipes at this tier</p>
-        )}
-      </ul>
+      {sections.map((section) => (
+        <div key={section.label ?? "all"} className="mb-2 last:mb-0">
+          {section.label && (
+            <p className="text-xs mb-1 text-white/50">{section.label}</p>
+          )}
+          <ul className="flex flex-wrap gap-1">
+            {section.recipes.map((recipe) => {
+              const locked = recipe.tier > tier;
+              const max = locked ? 0 : affordable(recipe.ingredients);
+              return (
+                <Item
+                  key={recipes.indexOf(recipe)}
+                  name={recipe.output}
+                  quantity={recipe.quantity}
+                  recipe={recipe.ingredients}
+                  stock={store}
+                  interactive={max > 0}
+                  disabled={max < 1}
+                  onClick={
+                    max > 0
+                      ? (e) => craft(recipe, e.shiftKey ? max : 1)
+                      : undefined
+                  }
+                  onContextMenu={(e) => {
+                    e.preventDefault();
+                    setPicking({
+                      recipe,
+                      total: max,
+                      x: e.clientX,
+                      y: e.clientY,
+                    });
+                  }}
+                />
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+      {listed.length === 0 && (
+        <p className="text-white/50 text-sm">No recipes at this tier</p>
+      )}
       {picking && (
         <Split
           name={picking.recipe.output}

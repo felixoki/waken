@@ -124,12 +124,20 @@ describe("lynha", () => {
 });
 
 describe("cravings", () => {
-  test("aurin complains when her carrots run out", () => {
+  test("aurin complains when her pottage runs out", () => {
     const node = conditions.pick(
       greeting(EntityName.GREENGROCER),
       context({ craving: true, mood: Mood.HUNGRY }),
     );
-    assert.match(String(node?.text), /carrot/);
+    assert.match(String(node?.text), /pottage/);
+  });
+
+  test("aunne complains when the pancakes run out", () => {
+    const node = conditions.pick(
+      greeting(EntityName.BAKER),
+      context({ craving: true, mood: Mood.HUNGRY }),
+    );
+    assert.match(String(node?.text), /pancake/);
   });
 
   test("garleas never says he slept well", () => {

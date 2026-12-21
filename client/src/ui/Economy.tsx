@@ -27,24 +27,35 @@ const moods: Record<Mood, string> = {
   [Mood.SLEEPLESS]: "Sleepless",
 };
 
+type Tab = "needs" | "resources";
+
+type Row = {
+  name: string;
+  items: Entry[];
+  stocked?: number;
+  needed?: number;
+};
+
+const needs: Record<NeedName, string> = {
+  [NeedName.FOOD]: "Foods",
+  [NeedName.DRINKS]: "Drinks",
+  [NeedName.WARMTH]: "Clothing",
+  [NeedName.REST]: "Comfort",
+  [NeedName.RESOURCES]: "Resources",
+};
+
 const groups: Record<GroupName, string> = {
-  [GroupName.FRUIT]: "Fruit",
-  [GroupName.PROTEIN]: "Protein",
-  [GroupName.VEGETABLES]: "Vegetables",
-  [GroupName.BAKED]: "Baked goods",
-  [GroupName.SWEETS]: "Sweets",
+  [GroupName.MEALS]: "Meals",
   [GroupName.MILK]: "Milk",
   [GroupName.ALCOHOL]: "Alcohol",
   [GroupName.CLOTHING]: "Clothing",
   [GroupName.LIGHT]: "Light",
   [GroupName.BEDDING]: "Bedding",
   [GroupName.MATERIALS]: "Materials",
+  [GroupName.INGREDIENTS]: "Ingredients",
   [GroupName.ANIMAL_PARTS]: "Animal parts",
+  [GroupName.PLANTS]: "Plants",
   [GroupName.RARE]: "Rare",
-  [GroupName.FLOWERS]: "Flowers",
-  [GroupName.HERBS]: "Herbs",
-  [GroupName.CROPS]: "Crops",
-  [GroupName.FUNGI]: "Fungi",
 };
 
 const crafters = (Object.keys(configs.entities) as EntityName[]).filter(
@@ -54,11 +65,16 @@ const crafters = (Object.keys(configs.entities) as EntityName[]).filter(
     ),
 );
 
+const ordered = (items: Entry[], tier: number): Entry[] =>
+  [...items].sort(
+    (a, b) => Number(a.tier > tier) - Number(b.tier > tier) || a.tier - b.tier,
+  );
+
 export function Economy() {
   const [snapshot, setSnapshot] = useState<EconomySnapshot | null>(null);
   const isOpen = usePanelsOpen();
   const isCovered = usePanelsCovered();
-  const [activeTab, setActiveTab] = useState<NeedName | null>(null);
+  const [tab, setTab] = useState<Tab>("needs");
 
   useEffect(() => {
     const handler = (data: EconomySnapshot) => setSnapshot(data);
@@ -82,15 +98,35 @@ export function Economy() {
 
   if (!isOpen || isCovered || !snapshot?.needs.length) return null;
 
-  const categories = snapshot.needs.map((need) => need.name);
-  const active =
-    activeTab && categories.includes(activeTab) ? activeTab : categories[0];
-  const need = snapshot.needs.find((need) => need.name === active);
+  const consumed = snapshot.needs.filter((need) => need.consumed);
   const isContent = snapshot.mood === Mood.HAPPY;
+
+  const rows: Row[] =
+    tab === "needs"
+      ? consumed.map((need) => {
+          const required = need.groups.filter((group) => group.required);
+          return {
+            name: needs[need.name],
+            items: ordered(
+              need.groups.flatMap((group) => group.items),
+              snapshot.tier,
+            ),
+            stocked: required.reduce((n, group) => n + group.stocked, 0),
+            needed: required.reduce((n, group) => n + group.needed, 0),
+          };
+        })
+      : snapshot.needs
+          .filter((need) => !need.consumed)
+          .flatMap((need) => need.groups)
+          .filter((group) => group.items.length)
+          .map((group) => ({
+            name: groups[group.name],
+            items: ordered(group.items, snapshot.tier),
+          }));
 
   const renderItem = (entry: Entry, i: number) => {
     const locked = entry.tier > snapshot.tier;
-    const hidden = locked && !!need?.consumed;
+    const hidden = locked && tab === "needs";
     const definition = configs.entities[entry.item];
     const soul = definition?.components.some(
       (component) => component.name === ComponentName.CAPTURABLE,
@@ -144,58 +180,57 @@ export function Economy() {
       </div>
 
       <div className="flex mb-3 bg-black/20 rounded-lg p-0.5 gap-0.5">
-        {snapshot.needs.map(({ name, met }) => (
+        {(["needs", "resources"] as const).map((name) => (
           <button
             key={name}
-            onClick={() => setActiveTab(name)}
+            onClick={() => setTab(name)}
             className={`flex-1 px-3 py-1.5 rounded-md text-sm capitalize transition-colors ${
-              name === active
+              name === tab
                 ? "bg-white/20 text-white"
                 : "text-white/40 hover:text-white/60"
             }`}
           >
             {name}
-            {!met && <span className="ml-1 text-amber-400">•</span>}
+            {name === "needs" && consumed.some((need) => !need.met) && (
+              <span className="ml-1 text-amber-400">•</span>
+            )}
           </button>
         ))}
       </div>
 
-      <div className="flex flex-col gap-2">
-        {need?.groups
-          .filter((group) => group.items.length)
-          .map((group) => (
-            <div key={group.name}>
-              <p className="flex justify-between text-xs mb-1 text-white/70">
-                <span>{groups[group.name]}</span>
-                {need.consumed && (
-                  <span
-                    className={
-                      !group.required
-                        ? "text-white/30"
-                        : group.met
-                          ? "text-green-400"
-                          : "text-amber-400"
-                    }
-                  >
-                    {!group.required
-                      ? "Not needed yet"
-                      : `${group.stocked} of ${group.needed}`}
-                  </span>
-                )}
-              </p>
-              <ul className="grid grid-cols-[repeat(9,max-content)] gap-1">
-                {group.items.map((entry, i) => renderItem(entry, i))}
-              </ul>
-            </div>
-          ))}
+      <div className="flex flex-col gap-2 max-h-[calc(100vh-14rem)] overflow-y-auto overflow-x-hidden [scrollbar-width:thin] [scrollbar-gutter:stable]">
+        {rows.map((row) => (
+          <div key={row.name}>
+            <p className="flex justify-between text-xs mb-1 text-white/70">
+              <span>{row.name}</span>
+              {row.needed !== undefined && (
+                <span
+                  className={
+                    !row.needed
+                      ? "text-white/30"
+                      : row.stocked === row.needed
+                        ? "text-green-400"
+                        : "text-amber-400"
+                  }
+                >
+                  {!row.needed
+                    ? "Not needed yet"
+                    : `${row.stocked} of ${row.needed}`}
+                </span>
+              )}
+            </p>
+            <ul className="grid grid-cols-[repeat(8,max-content)] gap-1">
+              {row.items.map((entry, i) => renderItem(entry, i))}
+            </ul>
+          </div>
+        ))}
       </div>
 
-      {need?.consumed && (
+      {tab === "needs" && (
         <p className="text-white/50 text-xs mt-2">
           These items are consumed by your villagers
         </p>
       )}
-
 
       {orders && (
         <div className="mt-4 flex items-start gap-3">

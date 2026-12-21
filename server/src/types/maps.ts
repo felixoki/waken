@@ -12,6 +12,7 @@ export enum MapName {
   FARM_HOUSE = "farm_house",
   WINDMILL = "windmill",
   FISHING_HUT = "fishing_hut",
+  KITCHEN = "kitchen",
   TAVERN = "tavern",
   HOME = "home",
   FOREST = "forest",

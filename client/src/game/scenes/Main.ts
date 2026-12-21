@@ -89,6 +89,7 @@ const STARTUP_MAPS = [
   MapName.TAVERN,
   MapName.GLASSBLOWER_HOUSE,
   MapName.FISHING_HUT,
+  MapName.KITCHEN,
   MapName.FARM_HOUSE,
   MapName.WINDMILL,
   MapName.ISLES,
@@ -1213,6 +1214,7 @@ export class MainScene extends Phaser.Scene {
       (data: {
         crafter: string;
         output: string;
+        recipe?: number;
         entityId?: string;
         count?: number;
       }) => {

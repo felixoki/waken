@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="11" height="9" tilewidth="16" tileheight="16" infinite="0" nextlayerid="3" nextobjectid="3">
+ <editorsettings>
+  <export target="../client/public/assets/maps/kitchen.json" format="json"/>
+ </editorsettings>
+ <tileset firstgid="1" name="kitchen" tilewidth="16" tileheight="16" tilecount="1" columns="1">
+  <image source="../client/public/assets/sprites/buildings/kitchen.png" width="16" height="16"/>
+ </tileset>
+ <layer id="1" name="floor" width="11" height="9">
+  <data encoding="csv">
+1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1
+</data>
+ </layer>
+ <objectgroup id="2" name="objects">
+  <object id="1" name="Kitchen_Exit" x="88" y="128" width="1" height="1"/>
+  <object id="2" name="Cook" x="88" y="48" width="1" height="1"/>
+ </objectgroup>
+</map>

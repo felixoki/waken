@@ -439,7 +439,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         "If you fall, your friends can bring you back. If you all fall, you wake up in your bed, safe and sound. But your pockets stay in the dream, dear. Whatever you carried is gone.",
       ),
       [CARA_NEEDS]: caraAnswer(
-        "Food, drink, something warm, a good night's rest. Bring what you find to Alya in the market house. She writes it all down, and once the village has enough, she can help it grow.",
+        "Food, drink, something warm, a good night's rest. Bring what you find to Alya in the market house. She writes it all down, and once the village has enough, she can help it grow. Nobody eats meat or berries raw, mind. The cook makes meals from what's in store, and the meals go back to Alya.",
       ),
       [CARA_SPELLS]: caraAnswer(
         "Out here you're just you. The powers belong to the dream.",
@@ -1492,7 +1492,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
       [NodeId.GREETING]: [
         { ref: NodeId.GREETING },
         {
-          text: "Not a carrot left in the village. And I'm not eating venison, before you ask.",
+          text: "Not a bowl of pottage left in the village. And I'm not eating venison, before you ask.",
           choices: [{ ref: ChoiceId.GOODBYE }],
           salience: 1,
           when: { craving: true },
@@ -1686,7 +1686,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
       [NodeId.GREETING]: [
         { ref: NodeId.GREETING },
         {
-          text: "The oven's cold. No bread for anyone tonight, me included.",
+          text: "Not a pancake left in the village. I bake all day and can't get anything sweet for myself.",
           choices: [{ ref: ChoiceId.GOODBYE }],
           salience: 1,
           when: { craving: true },
@@ -1715,6 +1715,149 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         "You've been good to this village. *takes a key from her apron* The windmill. Grind what you need, and bring me some of the flour.",
         "Mind the hopper lid. It sticks.",
       ),
+    },
+  },
+  [EntityName.COOK]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.HOVERABLE },
+      { name: ComponentName.INTERACTABLE },
+      {
+        name: ComponentName.CRAFTER,
+        config: {
+          recipes: [
+            {
+              tier: 1,
+              output: EntityName.ROAST_GAME,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.GAME_MEAT, quantity: 1 },
+                { item: EntityName.RASPBERRY, quantity: 2 },
+              ],
+            },
+            {
+              tier: 1,
+              output: EntityName.ROAST_GAME,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.GAME_MEAT, quantity: 1 },
+                { item: EntityName.STRAWBERRY, quantity: 2 },
+              ],
+            },
+            {
+              tier: 1,
+              output: EntityName.MUSHROOM_ROAST,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.BEARDED_TOOTH_FUNGUS, quantity: 1 },
+                { item: EntityName.HAZELNUT, quantity: 2 },
+              ],
+            },
+            {
+              tier: 2,
+              output: EntityName.BEEF_STEW,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.BEEF, quantity: 1 },
+                { item: EntityName.CARROT, quantity: 2 },
+              ],
+            },
+            {
+              tier: 2,
+              output: EntityName.FRIED_FISH,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.FISH_MEAT, quantity: 1 },
+                { item: EntityName.FLOUR, quantity: 1 },
+              ],
+            },
+            {
+              tier: 2,
+              output: EntityName.POTTAGE,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.BEANS, quantity: 2 },
+                { item: EntityName.CABBAGE, quantity: 1 },
+                { item: EntityName.CARROT, quantity: 1 },
+              ],
+            },
+            {
+              tier: 3,
+              output: EntityName.ROAST_CHICKEN,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.POULTRY, quantity: 1 },
+                { item: EntityName.BREAD, quantity: 1 },
+                { item: EntityName.CARROT, quantity: 1 },
+              ],
+            },
+            {
+              tier: 3,
+              output: EntityName.PANCAKES,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.FLOUR, quantity: 1 },
+                { item: EntityName.EGG, quantity: 2 },
+                { item: EntityName.MILK, quantity: 1 },
+                { item: EntityName.RASPBERRY_JAM, quantity: 1 },
+              ],
+            },
+            {
+              tier: 3,
+              output: EntityName.PANCAKES,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.FLOUR, quantity: 1 },
+                { item: EntityName.EGG, quantity: 2 },
+                { item: EntityName.MILK, quantity: 1 },
+                { item: EntityName.STRAWBERRY_JAM, quantity: 1 },
+              ],
+            },
+            {
+              tier: 4,
+              output: EntityName.PORK_SAUERKRAUT,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.PORK, quantity: 1 },
+                { item: EntityName.CABBAGE, quantity: 2 },
+              ],
+            },
+            {
+              tier: 4,
+              output: EntityName.CHEESE_TART,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.FLOUR, quantity: 1 },
+                { item: EntityName.EGG, quantity: 1 },
+                { item: EntityName.CHEESE, quantity: 1 },
+              ],
+            },
+          ] satisfies Recipe[],
+        },
+      },
+      { name: ComponentName.ANIMATION },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 8,
+          height: 12,
+          offsetX: 12,
+          offsetY: 16,
+          pushable: false,
+        },
+      },
+      { name: ComponentName.BEHAVIOR_QUEUE },
+    ],
+    states: [StateName.IDLE],
+    behaviors: [{ name: BehaviorName.STAY }],
+    metadata: {
+      displayName: "Cook",
+      description: "Cooks whatever the village has in store, to order.",
+    },
+    dialogue: {
+      [NodeId.GREETING]: [{ ref: NodeId.GREETING }],
     },
   },
   [EntityName.WEAVER]: {

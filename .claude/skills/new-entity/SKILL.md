@@ -42,9 +42,12 @@ Work through these in order. Paths are stable, line numbers are not.
    use a `variants` array of file basenames.
 7. **`server/src/configs/needs.ts`** — if the entity is an item a player can
    hold (anything pickable: a resource, drop, food, drink, plant, cloth), add it
-   to the `items` of the matching need. That list is what the economy tabs show,
-   so an item left out never appears there: ores, hides and other materials go
-   under `NeedName.RESOURCES`, flowers and herbs under `NeedName.PLANTS`. Always
+   to the `items` of the matching need. That list is what the economy panel shows,
+   so an item left out never appears there. Villagers eat only meals
+   (`NeedName.FOOD`, cooked by the cook); raw foods are `GroupName.INGREDIENTS`
+   under `NeedName.RESOURCES`, beside materials, animal parts, plants (flowers,
+   herbs, crops, fungi) and rare items. A new meal needs a cook recipe too, and
+   every tier keeps a meat and a vegetarian meal (`configs/meals.test.ts`). Always
    do this in the same change that creates the entity.
 8. **Sprites** into `client/public/assets/sprites/animals/`, `creatures/` or `people/`
    (see `references/assets.md`); the `maps.ts` `file` includes that folder.

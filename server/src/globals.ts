@@ -914,4 +914,5 @@ export const MEATS = [
   EntityName.BEEF,
   EntityName.POULTRY,
   EntityName.PORK,
+  EntityName.FISH_MEAT,
 ];

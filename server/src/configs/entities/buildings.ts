@@ -689,6 +689,50 @@ export const buildings: Partial<Record<EntityName, EntityDefinition>> = {
     states: [],
     behaviors: [],
   },
+  [EntityName.KITCHEN]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "buildings",
+          tileSize: 16,
+          tiles: [
+            { row: 207, start: 1, end: 4 },
+            { row: 208, start: 1, end: 4 },
+            { row: 209, start: 1, end: 4 },
+            { row: 210, start: 1, end: 4 },
+          ],
+        },
+        key: "kitchen_texture",
+      },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 64,
+          height: 28,
+          offsetX: 0,
+          offsetY: 20,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.TRANSITION,
+        config: {
+          to: MapName.KITCHEN,
+          x: 88,
+          y: 112,
+          width: 16,
+          height: 16,
+          offsetX: 0,
+          offsetY: 26,
+        },
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
   [EntityName.TENT1]: {
     facing: Direction.DOWN,
     moving: [],
