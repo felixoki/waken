@@ -9,6 +9,8 @@ sheets with ordinary `spritesheet` + `tiles` and `icon` values.
 tiles. Anything whose texture points elsewhere (a new entity drawn from any
 source sheet) is composed, given the house ground shadow if it has none, placed
 in free space in its group's rows, and its config is rewritten.
+Art on a sheet that no config points at is kept where it is, and new entities are
+placed around it. `build --prune` clears it instead.
 
     python3 scripts/sheets.py build      # place new entities, rewrite configs
     python3 scripts/sheets.py verify     # fails if an entity still needs placing
@@ -394,12 +396,24 @@ class Sheet:
         self.cells: dict[tuple[int, int], str] = {}
         self.bands: dict[str, list[list[int]]] = {}
         self.blocks: dict[str, tuple[int, int, int, int]] = {}
+        self.loose: dict[tuple[int, int], Image.Image] = {}
 
     def height(self) -> int:
-        return max((y + 1 for _, y in self.cells), default=0)
+        return max((y + 1 for _, y in (*self.cells, *self.loose)), default=0)
+
+    def keep(self) -> None:
+        """Hold on to the drawn cells no block owns."""
+        src = image(self.category)
+        for y in range(src.height // TILE):
+            for x in range(min(self.columns, src.width // TILE)):
+                if (x, y) in self.cells:
+                    continue
+                cell = src.crop((x * TILE, y * TILE, (x + 1) * TILE, (y + 1) * TILE))
+                if cell.getchannel("A").getbbox():
+                    self.loose[(x, y)] = cell
 
     def free(self, x: int, y: int, w: int, h: int) -> bool:
-        return all((x + i, y + j) not in self.cells for j in range(h) for i in range(w))
+        return all((x + i, y + j) not in self.cells and (x + i, y + j) not in self.loose for j in range(h) for i in range(w))
 
     def occupy(self, owner: str, group: str, x: int, y: int, w: int, h: int) -> None:
         for j in range(h):
@@ -440,7 +454,7 @@ def literal_refs() -> frozenset:
     return frozenset(found)
 
 
-def plan() -> tuple[dict, dict, dict]:
+def plan(prune: bool = False) -> tuple[dict, dict, dict]:
     """Placements per category, icon remaps, and config rewrites."""
     data = dump()
     entities = data["entities"]
@@ -518,6 +532,10 @@ def plan() -> tuple[dict, dict, dict]:
         else:
             moves.append((e, category, group, owner))
 
+    if not prune:
+        for sheet in sheets.values():
+            sheet.keep()
+
     for name, v, category, group, w, h, has_icon in sorted(pending, key=lambda p: (p[2], p[3], natural(p[0]))):
         tex, icon = block_of(v)
         x, y = sheets[category].place(name, group, w + (1 if has_icon else 0), h)
@@ -563,6 +581,8 @@ def render(sheets: dict, canvases: dict) -> dict[str, Image.Image]:
     out = {}
     for category, sheet in sheets.items():
         img = Image.new("RGBA", (sheet.columns * TILE, max(sheet.height(), 1) * TILE))
+        for (x, y), cell in sheet.loose.items():
+            img.paste(cell, (x * TILE, y * TILE))
         for name, (x, y, tex, icon) in canvases[category].items():
             if tex is None:
                 img.paste(icon, (x * TILE, y * TILE))
@@ -610,8 +630,8 @@ def rewrite_icons(text: str, icons: dict) -> str:
     return ICON_REF.sub(swap, text)
 
 
-def cmd_build(_args: list[str]) -> None:
-    layout, rewrites, icons = plan()
+def cmd_build(args: list[str]) -> None:
+    layout, rewrites, icons = plan("--prune" in args)
     images = render(layout["sheets"], layout["canvases"])
     for category, img in images.items():
         img.save(SPRITES / f"{category}.png", optimize=True)
@@ -641,7 +661,7 @@ def cmd_build(_args: list[str]) -> None:
             changed += 1
 
     for category, sheet in layout["sheets"].items():
-        print(f"{category}: {len(sheet.blocks)} blocks, {sheet.columns}x{sheet.height()} tiles")
+        print(f"{category}: {len(sheet.blocks)} blocks, {sheet.columns}x{sheet.height()} tiles, {len(sheet.loose)} unused cells kept")
     print(f"{len(rewrites)} textures and {len(extra_moves)} animation, growth and connection blocks moved, {len(icons)} icons remapped in {changed} config files")
 
 

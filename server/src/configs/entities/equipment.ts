@@ -330,7 +330,7 @@ export const equipment: Partial<Record<EntityName, EntityDefinition>> = {
         config: {
           spritesheet: "items",
           tileSize: 16,
-          tiles: [{ row: 42, start: 16, end: 16 }],
+          tiles: [{ row: 43, start: 17, end: 17 }],
         },
         key: "shears_texture",
       },
@@ -343,7 +343,7 @@ export const equipment: Partial<Record<EntityName, EntityDefinition>> = {
     metadata: {
       displayName: "Shears",
       description: "Spring-handled iron blades. Hold them to shear a tamed sheep for wool.",
-      icon: { spritesheet: "items", row: 42, col: 16 },
+      icon: { spritesheet: "items", row: 43, col: 16 },
       weight: 0.5,
     },
   },
