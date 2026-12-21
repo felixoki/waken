@@ -52,6 +52,16 @@ export const buildable: Partial<Record<EntityName, BuildableConfig>> = {
     category: BuildCategory.WALL,
     cost: [{ item: EntityName.WOOD, quantity: 1 }],
     maps: [MapName.VILLAGE],
-    replaces: [EntityName.REED1, EntityName.REED2, EntityName.REED3],
+    replaces: [
+      EntityName.REED1,
+      EntityName.REED2,
+      EntityName.REED3,
+      EntityName.REED7,
+      EntityName.REED8,
+      EntityName.REED9,
+      EntityName.REED13,
+      EntityName.REED14,
+      EntityName.REED15,
+    ],
   },
 };

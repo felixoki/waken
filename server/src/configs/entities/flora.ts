@@ -854,6 +854,240 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
     states: [],
     behaviors: [],
   },
+  [EntityName.REED7]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FIREFLIES] },
+      },
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          tiles: [
+            { row: 15, start: 24, end: 24 },
+          ],
+        },
+        key: "reed7_texture",
+      },
+      { name: ComponentName.WINDSWAY },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 16,
+          height: 16,
+          offsetX: 0,
+          offsetY: 0,
+          collides: false,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.BOUNCE,
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.REED8]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FIREFLIES] },
+      },
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          tiles: [
+            { row: 15, start: 25, end: 25 },
+          ],
+        },
+        key: "reed8_texture",
+      },
+      { name: ComponentName.WINDSWAY },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 16,
+          height: 16,
+          offsetX: 0,
+          offsetY: 0,
+          collides: false,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.BOUNCE,
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.REED9]: {
+    facing: Direction.DOWN,
+    moving: [],
+    offset: { y: -8 },
+    components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FIREFLIES] },
+      },
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          tiles: [
+            { row: 15, start: 26, end: 26 },
+            { row: 16, start: 26, end: 26 },
+          ],
+        },
+        key: "reed9_texture",
+      },
+      { name: ComponentName.WINDSWAY },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 16,
+          height: 24,
+          offsetX: 0,
+          offsetY: 8,
+          collides: false,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.BOUNCE,
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.REED13]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FIREFLIES] },
+      },
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          tiles: [
+            { row: 15, start: 30, end: 30 },
+          ],
+        },
+        key: "reed13_texture",
+      },
+      { name: ComponentName.WINDSWAY },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 16,
+          height: 16,
+          offsetX: 0,
+          offsetY: 0,
+          collides: false,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.BOUNCE,
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.REED14]: {
+    facing: Direction.DOWN,
+    moving: [],
+    offset: { y: -8 },
+    components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FIREFLIES] },
+      },
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          tiles: [
+            { row: 15, start: 31, end: 31 },
+            { row: 16, start: 31, end: 31 },
+          ],
+        },
+        key: "reed14_texture",
+      },
+      { name: ComponentName.WINDSWAY },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 16,
+          height: 24,
+          offsetX: 0,
+          offsetY: 8,
+          collides: false,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.BOUNCE,
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.REED15]: {
+    facing: Direction.DOWN,
+    moving: [],
+    offset: { y: -8 },
+    components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FIREFLIES] },
+      },
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          tiles: [
+            { row: 15, start: 32, end: 32 },
+            { row: 16, start: 32, end: 32 },
+          ],
+        },
+        key: "reed15_texture",
+      },
+      { name: ComponentName.WINDSWAY },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 16,
+          height: 24,
+          offsetX: 0,
+          offsetY: 8,
+          collides: false,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.BOUNCE,
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
   [EntityName.CATTAIL1]: {
     sinks: true,
     facing: Direction.DOWN,
@@ -2444,6 +2678,240 @@ export const flora: Partial<Record<EntityName, EntityDefinition>> = {
           ],
         },
         key: "reed6_texture",
+      },
+      { name: ComponentName.WINDSWAY },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 16,
+          height: 24,
+          offsetX: 0,
+          offsetY: 8,
+          collides: false,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.BOUNCE,
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.REED10]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FLIES, CritterName.FROG, CritterName.FIREFLIES] },
+      },
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          tiles: [
+            { row: 15, start: 27, end: 27 },
+          ],
+        },
+        key: "reed10_texture",
+      },
+      { name: ComponentName.WINDSWAY },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 16,
+          height: 16,
+          offsetX: 0,
+          offsetY: 0,
+          collides: false,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.BOUNCE,
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.REED11]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FLIES, CritterName.FROG, CritterName.FIREFLIES] },
+      },
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          tiles: [
+            { row: 15, start: 28, end: 28 },
+          ],
+        },
+        key: "reed11_texture",
+      },
+      { name: ComponentName.WINDSWAY },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 16,
+          height: 16,
+          offsetX: 0,
+          offsetY: 0,
+          collides: false,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.BOUNCE,
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.REED12]: {
+    facing: Direction.DOWN,
+    moving: [],
+    offset: { y: -8 },
+    components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FLIES, CritterName.FROG, CritterName.FIREFLIES] },
+      },
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          tiles: [
+            { row: 15, start: 29, end: 29 },
+            { row: 16, start: 29, end: 29 },
+          ],
+        },
+        key: "reed12_texture",
+      },
+      { name: ComponentName.WINDSWAY },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 16,
+          height: 24,
+          offsetX: 0,
+          offsetY: 8,
+          collides: false,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.BOUNCE,
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.REED16]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FLIES, CritterName.FROG, CritterName.FIREFLIES] },
+      },
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          tiles: [
+            { row: 16, start: 1, end: 1 },
+          ],
+        },
+        key: "reed16_texture",
+      },
+      { name: ComponentName.WINDSWAY },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 16,
+          height: 16,
+          offsetX: 0,
+          offsetY: 0,
+          collides: false,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.BOUNCE,
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.REED17]: {
+    facing: Direction.DOWN,
+    moving: [],
+    offset: { y: -8 },
+    components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FLIES, CritterName.FROG, CritterName.FIREFLIES] },
+      },
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          tiles: [
+            { row: 89, start: 1, end: 1 },
+            { row: 90, start: 1, end: 1 },
+          ],
+        },
+        key: "reed17_texture",
+      },
+      { name: ComponentName.WINDSWAY },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 16,
+          height: 24,
+          offsetX: 0,
+          offsetY: 8,
+          collides: false,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.BOUNCE,
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.REED18]: {
+    facing: Direction.DOWN,
+    moving: [],
+    offset: { y: -8 },
+    components: [
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.FLIES, CritterName.FROG, CritterName.FIREFLIES] },
+      },
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          tiles: [
+            { row: 89, start: 2, end: 2 },
+            { row: 90, start: 2, end: 2 },
+          ],
+        },
+        key: "reed18_texture",
       },
       { name: ComponentName.WINDSWAY },
       {
