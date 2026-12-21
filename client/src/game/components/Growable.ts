@@ -128,6 +128,10 @@ export class GrowableComponent extends Component {
     return this.stageIndex === this.config.stages.length - 1;
   }
 
+  public isBlooming(): boolean {
+    return this.stageIndex > 0 && !this.isHarvesting;
+  }
+
   public needsWater(): boolean {
     return !!this.config.needsWater && !this.watered && !this.isMature();
   }

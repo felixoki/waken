@@ -17,5 +17,7 @@ export const critters: CritterConfig = {
   },
   outdoors: {
     [CritterName.BIRDS]: 0.15,
+    [CritterName.BEES]: 0.02,
+    [CritterName.GNATS]: 0.02,
   },
 };

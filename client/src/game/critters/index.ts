@@ -1,6 +1,7 @@
-import { CritterName, MapName, TimePhase } from "@server/types";
+import { ComponentName, CritterName, MapName, TimePhase } from "@server/types";
 import { configs } from "@server/configs";
 import type { Entity } from "../Entity";
+import type { GrowableComponent } from "../components/Growable";
 import { location } from "../handlers/location";
 
 export interface Critter {
@@ -22,7 +23,12 @@ export interface CritterContext {
 
 const MARGIN = 32;
 
-const DIURNAL = new Set([CritterName.BIRDS, CritterName.BUTTERFLIES]);
+const DIURNAL = new Set([
+  CritterName.BIRDS,
+  CritterName.BUTTERFLIES,
+  CritterName.BEES,
+  CritterName.GNATS,
+]);
 const NOCTURNAL = new Set([CritterName.MOTHS, CritterName.FIREFLIES]);
 
 const SALTS: Record<CritterName, number> = {
@@ -32,6 +38,8 @@ const SALTS: Record<CritterName, number> = {
   [CritterName.BUTTERFLIES]: 6,
   [CritterName.MOTHS]: 7,
   [CritterName.FIREFLIES]: 8,
+  [CritterName.BEES]: 9,
+  [CritterName.GNATS]: 10,
 };
 
 export const critter = {
@@ -57,6 +65,9 @@ export const critter = {
   },
 
   active: (entity: Entity, kind: CritterName): boolean => {
+    const crop = entity.getComponent<GrowableComponent>(ComponentName.GROWABLE);
+    if (crop && !crop.isBlooming()) return false;
+
     const { daycycle, weather } = entity.scene.managers;
     const diurnal = DIURNAL.has(kind);
     if (!diurnal && !NOCTURNAL.has(kind)) return true;

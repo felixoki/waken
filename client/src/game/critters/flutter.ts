@@ -1,5 +1,6 @@
 import { CritterName } from "@server/types";
 import {
+  CRITTER_CROP_RADIUS,
   CRITTER_FADE,
   CRITTER_FLUTTER_FLEE,
   CRITTER_FLUTTER_RADIUS,
@@ -17,6 +18,15 @@ interface Kind {
   flap: number;
   rest: number;
   bob: number;
+  sway: number;
+  radius: number;
+  steer: number;
+  salt: number;
+  count?: number;
+  lift?: number;
+  front?: number;
+  tame?: boolean;
+  faces?: boolean;
 }
 
 const KINDS: Partial<Record<CritterName, Kind>> = {
@@ -28,6 +38,10 @@ const KINDS: Partial<Record<CritterName, Kind>> = {
     flap: 110,
     rest: 0.25,
     bob: 1.5,
+    sway: 180,
+    radius: CRITTER_FLUTTER_RADIUS,
+    steer: 2.5,
+    salt: 30,
   },
   [CritterName.MOTHS]: {
     texture: "moth",
@@ -37,6 +51,45 @@ const KINDS: Partial<Record<CritterName, Kind>> = {
     flap: 50,
     rest: 0,
     bob: 0.8,
+    sway: 180,
+    radius: CRITTER_FLUTTER_RADIUS,
+    steer: 2.5,
+    salt: 20,
+  },
+  [CritterName.BEES]: {
+    texture: "honeybee",
+    species: 1,
+    speed: 12,
+    turn: 3,
+    flap: 110,
+    rest: 0,
+    bob: 1,
+    sway: 260,
+    radius: CRITTER_CROP_RADIUS,
+    steer: 1.2,
+    salt: 40,
+    count: 2,
+    lift: 4,
+    front: 20,
+    tame: true,
+    faces: true,
+  },
+  [CritterName.GNATS]: {
+    texture: "fly",
+    species: 1,
+    speed: 16,
+    turn: 5,
+    flap: 0,
+    rest: 0,
+    bob: 1,
+    sway: 260,
+    radius: CRITTER_CROP_RADIUS,
+    steer: 1.2,
+    salt: 50,
+    count: 2,
+    lift: 4,
+    front: 20,
+    tame: true,
   },
 };
 
@@ -65,18 +118,18 @@ export const flutter = {
   create: (entity: Entity, name: CritterName): Critter => {
     const kind = KINDS[name]!;
     const scene = entity.scene;
-    const anchor = { x: entity.x, y: entity.y - entity.displayHeight * 0.1 };
-    const ground = entity.y + entity.displayHeight / 2 + 1;
-    const salt = name === CritterName.MOTHS ? 20 : 30;
-    const count = 1 + Math.floor(critter.roll(entity.id, salt) * 2);
+    const anchor = { x: entity.x, y: entity.y - (kind.lift ?? entity.displayHeight * 0.1) };
+    const ground = entity.y + (kind.front ?? entity.displayHeight / 2 + 1);
+    const { salt, radius } = kind;
+    const count = kind.count ?? 1 + Math.floor(critter.roll(entity.id, salt) * 2);
 
     let shown = false;
     let visible = false;
 
     const bugs: Bug[] = Array.from({ length: count }, (_, i) => {
       const species = Math.floor(critter.roll(entity.id, salt + 1 + i) * kind.species);
-      const x = anchor.x + (Math.random() - 0.5) * CRITTER_FLUTTER_RADIUS;
-      const y = anchor.y + (Math.random() - 0.5) * CRITTER_FLUTTER_RADIUS * 0.6;
+      const x = anchor.x + (Math.random() - 0.5) * radius;
+      const y = anchor.y + (Math.random() - 0.5) * radius * 0.6;
       return {
         sprite: scene.add
           .sprite(Math.round(x), Math.round(y), kind.texture, species * 2)
@@ -100,8 +153,8 @@ export const flutter = {
       for (const bug of bugs) {
         scene.tweens.killTweensOf(bug.sprite);
         if (on) {
-          bug.x = anchor.x + (Math.random() - 0.5) * CRITTER_FLUTTER_RADIUS;
-          bug.y = anchor.y + (Math.random() - 0.5) * CRITTER_FLUTTER_RADIUS * 0.6;
+          bug.x = anchor.x + (Math.random() - 0.5) * radius;
+          bug.y = anchor.y + (Math.random() - 0.5) * radius * 0.6;
           bug.mode = Mode.FLY;
           bug.sprite.setVisible(visible);
         }
@@ -132,15 +185,17 @@ export const flutter = {
       const dy = anchor.y - bug.y;
       const distance = Math.hypot(dx, dy);
 
-      if (bug.mode === Mode.FLY && distance > CRITTER_FLUTTER_RADIUS)
-        bug.heading += wrap(Math.atan2(dy, dx) - bug.heading) * Math.min(1, 2.5 * dt);
+      if (bug.mode === Mode.FLY && distance > radius)
+        bug.heading += wrap(Math.atan2(dy, dx) - bug.heading) * Math.min(1, kind.steer * dt);
+
+      if (kind.faces) bug.sprite.setFlipX(Math.cos(bug.heading) < 0);
 
       const speed = bug.mode === Mode.FLEE ? kind.speed * 2.2 : kind.speed;
       bug.x += Math.cos(bug.heading) * speed * dt;
       bug.y += Math.sin(bug.heading) * speed * dt * 0.8;
 
-      bug.flap -= delta;
-      if (bug.flap <= 0) {
+      if (kind.flap) bug.flap -= delta;
+      if (kind.flap && bug.flap <= 0) {
         bug.flap = kind.flap * (0.7 + Math.random() * 0.6);
         bug.open = !bug.open;
         bug.sprite.setFrame(bug.frame + (bug.open ? 1 : 0));
@@ -160,7 +215,7 @@ export const flutter = {
 
       bug.sprite.setPosition(
         Math.round(bug.x),
-        Math.round(bug.y + Math.sin(now / 180 + bug.phase) * kind.bob),
+        Math.round(bug.y + Math.sin(now / kind.sway + bug.phase) * kind.bob),
       );
     };
 
@@ -174,7 +229,7 @@ export const flutter = {
           for (const bug of bugs) bug.sprite.setVisible(visible && shown);
         }
 
-        if (!visible || !shown) return;
+        if (!visible || !shown || kind.tame) return;
 
         const now = scene.time.now;
         for (const bug of bugs) {

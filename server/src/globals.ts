@@ -577,6 +577,7 @@ export const CRITTER_FLUTTER_RADIUS = 26;
 export const CRITTER_FLUTTER_SCARE = 20;
 export const CRITTER_FLUTTER_FLEE = 1200;
 export const CRITTER_FLUTTER_REST: [number, number] = [2000, 5000];
+export const CRITTER_CROP_RADIUS = 30;
 export const CRITTER_FADE = 700;
 export const CRITTER_FIREFLY_SPEED = 9;
 export const CRITTER_FIREFLY_RADIUS = 90;

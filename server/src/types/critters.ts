@@ -7,6 +7,8 @@ export enum CritterName {
   BUTTERFLIES = "butterflies",
   MOTHS = "moths",
   FIREFLIES = "fireflies",
+  BEES = "bees",
+  GNATS = "gnats",
 }
 
 export type CritterChances = Partial<Record<CritterName, number>>;

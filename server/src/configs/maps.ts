@@ -189,6 +189,7 @@ const player: Spritesheet[] = [
 const entities: Spritesheet[] = [
   { key: "beehive", file: "effects/beehive.png", image: true },
   { key: "bee", file: "effects/bee.png", image: true },
+  { key: "honeybee", file: "effects/honeybee.png", frameWidth: 4, frameHeight: 3 },
   { key: "fly", file: "effects/fly.png", image: true },
   { key: "frog", file: "effects/frog.png", frameWidth: 16, frameHeight: 16 },
   { key: "bird", file: "effects/bird.png", frameWidth: 72, frameHeight: 32 },

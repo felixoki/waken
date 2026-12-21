@@ -1,5 +1,6 @@
 import {
   ComponentName,
+  CritterName,
   Direction,
   EntityDefinition,
   EntityName,
@@ -83,6 +84,10 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
           ],
         },
         key: "carrot_plant_texture",
+      },
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BEES, CritterName.GNATS] },
       },
       {
         name: ComponentName.BODY,
@@ -218,6 +223,10 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
         key: "tomato_plant_texture",
       },
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BEES, CritterName.GNATS] },
+      },
+      {
         name: ComponentName.BODY,
         config: {
           width: 17,
@@ -350,6 +359,10 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
           ],
         },
         key: "cabbage_plant_texture",
+      },
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BEES, CritterName.GNATS] },
       },
       {
         name: ComponentName.BODY,
@@ -488,6 +501,10 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
         key: "wheat_plant_texture",
       },
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BEES, CritterName.GNATS] },
+      },
+      {
         name: ComponentName.BODY,
         config: {
           width: 16,
@@ -623,6 +640,10 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
           ],
         },
         key: "grape_plant_texture",
+      },
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BEES, CritterName.GNATS] },
       },
       {
         name: ComponentName.BODY,
@@ -766,6 +787,10 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
         key: "hops_plant_texture",
       },
       {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BEES, CritterName.GNATS] },
+      },
+      {
         name: ComponentName.BODY,
         config: {
           width: 9,
@@ -905,6 +930,10 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
           ],
         },
         key: "bean_plant_texture",
+      },
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BEES, CritterName.GNATS] },
       },
       {
         name: ComponentName.BODY,
