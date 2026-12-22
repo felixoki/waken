@@ -19,6 +19,7 @@ import { DamageableComponent } from "../components/Damageable";
 import { DestructibleComponent } from "../components/Destructible";
 import { TransitionComponent } from "../components/Transition";
 import { InteractableComponent } from "../components/Interactable";
+import { ClockComponent } from "../components/Clock";
 import { BounceComponent } from "../components/Bounce";
 import { LightComponent } from "../components/Light";
 import { GlimmerComponent } from "../components/Glimmer";
@@ -103,6 +104,9 @@ export class ComponentFactory {
           break;
         case ComponentName.INTERACTABLE:
           comp = new InteractableComponent(entity);
+          break;
+        case ComponentName.CLOCK:
+          comp = new ClockComponent(entity);
           break;
         case ComponentName.BOUNCE:
           comp = new BounceComponent(entity, component.config);

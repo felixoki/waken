@@ -9,7 +9,13 @@ import {
 import { MainScene } from "../scenes/Main";
 import { configs } from "@server/configs";
 import { AmbiencePipeline } from "../pipelines/Ambience";
-import { DAY, PHASE_STARTS, PHASE_TRANSITION_DURATION } from "@server/globals";
+import {
+  DAWN_MINUTES,
+  DAY,
+  DAY_MINUTES,
+  PHASE_STARTS,
+  PHASE_TRANSITION_DURATION,
+} from "@server/globals";
 import { LightComponent } from "../components/Light";
 import { GlimmerComponent } from "../components/Glimmer";
 
@@ -36,6 +42,12 @@ export class DaycycleManager {
 
   get now(): number {
     return this.total;
+  }
+
+  get minutes(): number {
+    return (
+      Math.floor(DAWN_MINUTES + (this.clock / DAY) * DAY_MINUTES) % DAY_MINUTES
+    );
   }
 
   setClock(current: number, days: number) {

@@ -1782,6 +1782,49 @@ export const interior: Partial<Record<EntityName, EntityDefinition>> = {
       description: "A sturdy wooden chest used to store valuables.",
     },
   },
+  [EntityName.CLOCK]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 19,
+          height: 14,
+          offsetX: 6,
+          offsetY: 30,
+          static: true,
+          collides: true,
+        },
+      },
+      {
+        name: ComponentName.TEXTURE_ANIMATION,
+        config: {
+          spritesheet: "interior",
+          tileSize: 16,
+          tiles: [
+            { row: 88, start: 1, end: 2 },
+            { row: 89, start: 1, end: 2 },
+            { row: 90, start: 1, end: 2 },
+          ],
+          frames: 8,
+          direction: "vertical",
+          frameRate: 6,
+          repeat: -1,
+          autoplay: true,
+        },
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.HOVERABLE },
+      { name: ComponentName.CLOCK },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Clock",
+      description: "A tall pendulum clock that tells the time of day.",
+    },
+  },
   [EntityName.MILL_HOPPER]: {
     facing: Direction.DOWN,
     moving: [],

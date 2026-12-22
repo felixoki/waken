@@ -42,6 +42,8 @@ export const HEIGHT_FLYING = 32;
 
 /** Time */
 export const DAY = 30 * 60 * 1000;
+export const DAY_MINUTES = 24 * 60;
+export const DAWN_MINUTES = 6 * 60;
 export const TICK_RATE = 1000 / 60;
 export const MAX_TICK_DELTA = 250;
 export const INTERPOLATION_SPEED = 10;

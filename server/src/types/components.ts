@@ -44,6 +44,7 @@ export enum ComponentName {
   HOVERABLE = "hoverable",
   FOLLOW = "follow",
   INTERACTABLE = "interactable",
+  CLOCK = "clock",
   INVENTORY = "inventory",
   JUMPABLE = "jumpable",
   LEARNABLE = "learnable",
@@ -98,6 +99,7 @@ export type ComponentConfig =
   | { name: ComponentName.HOVERABLE }
   | { name: ComponentName.FOLLOW; config: FollowConfig }
   | { name: ComponentName.INTERACTABLE }
+  | { name: ComponentName.CLOCK }
   | { name: ComponentName.INVENTORY }
   | { name: ComponentName.JUMPABLE; config: JumpableConfig }
   | { name: ComponentName.LEARNABLE; config: LearnableConfig }

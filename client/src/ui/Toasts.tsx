@@ -6,6 +6,7 @@ import {
   type Icon as IconType,
   type Notice,
   NoticeKind,
+  TimePhase,
   Warning,
 } from "@server/types";
 import { configs } from "@server/configs";
@@ -20,6 +21,15 @@ interface Row {
   count: number;
   leaving: boolean;
 }
+
+const PHASES: Record<TimePhase, string> = {
+  [TimePhase.DAWN]: "Dawn",
+  [TimePhase.DAY]: "Day",
+  [TimePhase.DUSK]: "Dusk",
+  [TimePhase.NIGHT]: "Night",
+};
+
+const pad = (value: number) => String(value).padStart(2, "0");
 
 const warning = (notice: Extract<Notice, { kind: NoticeKind.WARN }>) => {
   switch (notice.warning) {
@@ -72,6 +82,8 @@ function mergeKey(notice: Notice): string | null {
       return `taken:${notice.name}`;
     case NoticeKind.LEDGER:
       return NoticeKind.LEDGER;
+    case NoticeKind.TIME:
+      return NoticeKind.TIME;
     case NoticeKind.WARN:
       if (notice.warning === Warning.NEEDS_TOOL) return `tool:${notice.entity}`;
       if (
@@ -221,6 +233,18 @@ function content(row: Row): {
         accent: "h-13 text-lg shadow-[inset_3px_0_0_var(--color-yellow-400)]",
       };
 
+    case NoticeKind.TIME:
+      return {
+        text: (
+          <>
+            <span className="tabular-nums">
+              {pad(Math.floor(notice.minutes / 60))}:{pad(notice.minutes % 60)}
+            </span>
+            <Dim> · {PHASES[notice.phase]}</Dim>
+          </>
+        ),
+      };
+
     case NoticeKind.WARN:
       return {
         text: warning(notice),
@@ -273,7 +297,7 @@ export function Toasts() {
       if (match) {
         live.current = live.current.map((entry) =>
           entry === match
-            ? { ...entry, count: entry.count + amount(notice) }
+            ? { ...entry, notice, count: entry.count + amount(notice) }
             : entry,
         );
         hold(match.id);

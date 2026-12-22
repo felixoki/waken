@@ -48,6 +48,15 @@ export const buildable: Partial<Record<EntityName, BuildableConfig>> = {
     ],
     maps: [MapName.HOME],
   },
+  [EntityName.CLOCK]: {
+    category: BuildCategory.FURNITURE,
+    cost: [
+      { item: EntityName.WOOD, quantity: 6 },
+      { item: EntityName.IRON1, quantity: 2 },
+      { item: EntityName.GLASS, quantity: 1 },
+    ],
+    maps: [MapName.HOME],
+  },
   [EntityName.FENCE]: {
     category: BuildCategory.WALL,
     cost: [{ item: EntityName.WOOD, quantity: 1 }],

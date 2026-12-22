@@ -1,6 +1,7 @@
 import { EntityName } from "./entities.js";
 import { ImprovementName } from "./improvements.js";
 import { SpellName } from "./spells.js";
+import { TimePhase } from "./time.js";
 
 export enum NoticeKind {
   ITEM = "item",
@@ -11,6 +12,7 @@ export enum NoticeKind {
   PARTY = "party",
   TIER = "tier",
   IMPROVEMENT = "improvement",
+  TIME = "time",
   WARN = "warn",
 }
 
@@ -46,6 +48,7 @@ export type Notice =
   | { kind: NoticeKind.PLAYER | NoticeKind.PARTY; id: string; joined: boolean }
   | { kind: NoticeKind.TIER; tier: number }
   | { kind: NoticeKind.IMPROVEMENT; name: ImprovementName }
+  | { kind: NoticeKind.TIME; phase: TimePhase; minutes: number }
   | {
       kind: NoticeKind.WARN;
       warning:
