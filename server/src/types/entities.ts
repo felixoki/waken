@@ -101,6 +101,8 @@ export interface EntityConfig {
   converting?: { at: number; amount: number };
   playing?: boolean;
   running?: boolean;
+  restless?: boolean;
+  dreamt?: number;
 }
 
 export interface SpawnerConfig {

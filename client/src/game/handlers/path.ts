@@ -831,6 +831,35 @@ export const path = {
     return null;
   },
 
+  straight: (
+    entity: Entity,
+    from: Waypoint,
+    dx: number,
+    dy: number,
+    max: number,
+  ): number => {
+    const space = handlers.path.space(entity);
+    if (!space) return 0;
+
+    const start = handlers.path.node(space, from.x, from.y, true);
+    if (start < 0) return 0;
+
+    const { data, width, height, step } = space;
+    const ci = start % width;
+    const cj = (start / width) | 0;
+    let count = 0;
+
+    while ((count + 1) * step <= max) {
+      const i = ci + dx * (count + 1);
+      const j = cj + dy * (count + 1);
+      if (i < 0 || j < 0 || i >= width || j >= height) break;
+      if (data[j * width + i]) break;
+      count++;
+    }
+
+    return count * step;
+  },
+
   isClear: (
     entity: Entity,
     dx: number,

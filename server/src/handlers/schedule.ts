@@ -1,6 +1,7 @@
 import { Server } from "socket.io";
 import { World } from "../World";
 import {
+  ANCHOR,
   Condition,
   EntityConfig,
   EntityName,
@@ -26,6 +27,7 @@ export const schedule = {
     const context = handlers.story.world(world);
     const passes = (when: Condition | undefined) =>
       conditions.passes(when, context);
+    const dreamer = schedule.dreamer(world);
     let pending = false;
 
     for (const entity of world.entities.all) {
@@ -37,7 +39,7 @@ export const schedule = {
         entry,
         clock,
         entity.name,
-        sleepless,
+        sleepless || entity.name === dreamer,
         passes,
       );
       const key = schedule.key(placement);
@@ -53,9 +55,41 @@ export const schedule = {
       schedule.move(entity, schedule.target(placement, entity, world), io, world);
     }
 
+    schedule.dreams(world, io, dreamer);
     schedule.crowd(world, io);
 
     return pending;
+  },
+
+  dreamer: (world: World): EntityName | null => {
+    const dreamer = handlers.village.dreamer(world);
+    const busy = world.entities.all.some(
+      (entity) =>
+        entity.restless && entity.isLocked && entity.name !== dreamer,
+    );
+
+    return busy ? null : dreamer;
+  },
+
+  dreams: (world: World, io: Server, dreamer: EntityName | null) => {
+    for (const entity of world.entities.all) {
+      if (!configs.schedules[entity.name] || !entity.anchor) continue;
+      if (entity.isLocked) continue;
+
+      const restless = entity.name === dreamer && entity.placement === ANCHOR;
+      if (!!entity.restless === restless) continue;
+
+      entity.restless = restless;
+      if (restless) entity.dreamt = world.getTime().days;
+      handlers.broadcast.entity(
+        io,
+        world,
+        Event.ENTITY_RESTLESS,
+        { id: entity.id, restless },
+        entity.map,
+        world.chunks.getChunkByEntity(entity.id),
+      );
+    }
   },
 
   crowd: (world: World, io: Server) => {
@@ -90,7 +124,7 @@ export const schedule = {
   },
 
   key: (placement: Placement): string =>
-    "spot" in placement ? placement.spot : "away" in placement ? "away" : "anchor",
+    "spot" in placement ? placement.spot : "away" in placement ? "away" : ANCHOR,
 
   target: (
     placement: Placement,

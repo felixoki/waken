@@ -7,11 +7,15 @@ import { DefendBehavior } from "../behavior/Defend";
 import { SearchBehavior } from "../behavior/Search";
 import { FollowBehavior } from "../behavior/Follow";
 import { handlers } from "./index";
+import { AnimationComponent } from "../components/Animation";
+import { configs } from "@server/configs";
+import { PACE_CADENCE, PACE_SPEED, SPEED_DEFAULT } from "@server/globals";
 
 export const behavior: {
   react: (entity: Entity, targetId: string, provoked: boolean) => void;
   search: (entity: Entity, position: Waypoint | null) => void;
   follow: (entity: Entity) => void;
+  unsettle: (entity: Entity, restless: boolean) => void;
   lookAround: (entity: Entity, attack: AttackBehavior) => Partial<Input>;
   retarget: (entity: Entity, attack: AttackBehavior) => boolean;
 } = {
@@ -58,6 +62,22 @@ export const behavior: {
 
     queue.get<FollowBehavior>(BehaviorName.FOLLOW)?.reset();
     queue.shiftTo(BehaviorName.FOLLOW);
+  },
+
+  unsettle: (entity: Entity, restless: boolean) => {
+    const queue = entity.getComponent<BehaviorQueue>(
+      ComponentName.BEHAVIOR_QUEUE,
+    );
+    if (!queue?.get(BehaviorName.PACE)) return;
+
+    const speed = configs.entities[entity.name]?.speed ?? SPEED_DEFAULT;
+
+    entity.restless = restless;
+    entity.speed = restless ? speed * PACE_SPEED : speed;
+    entity
+      .getComponent<AnimationComponent>(ComponentName.ANIMATION)
+      ?.setSpeed(restless ? speed * PACE_CADENCE : speed);
+    queue.shiftTo(restless ? BehaviorName.PACE : BehaviorName.AMBLE);
   },
 
   search: (entity: Entity, position: Waypoint | null) => {

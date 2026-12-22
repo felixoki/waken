@@ -82,7 +82,7 @@ export const story = {
         [FactName.MEATLESS]: world.story.meatless,
         [FactName.RESTED]: world.story.rested,
       },
-      mood: world.economy.getMood(villager),
+      mood: handlers.village.mood(world, villager),
       craving: !!villager && world.economy.craves(villager),
       leaning:
         !!villager && village.leaning(world.story.leanOf(villager)),

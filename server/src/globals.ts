@@ -716,6 +716,14 @@ export const LOOP_DETUNE = 25;
 export const WATER_SOUND_EASE = 400;
 export const CROWD_MIN = 5;
 
+/** Nightmares */
+export const NIGHTMARE_CHANCE = 0.65;
+export const NIGHTMARE_CHANCE_RESTED = 0.3;
+export const NIGHTMARE_START = 0.62;
+export const NIGHTMARE_SHARE = 0.75;
+export const PACE_SPEED = 1.25;
+export const PACE_CADENCE = 1.8;
+
 /** Stats */
 export const MAX_HEALTH = 100;
 export const MAX_MANA = 100;

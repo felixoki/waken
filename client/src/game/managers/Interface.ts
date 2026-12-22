@@ -83,6 +83,8 @@ export class InterfaceManager {
 
       const item = news?.[entity.name];
       if (item && entity.active) this._note(entity, item, player, now);
+      else if (entity.restless && entity.active && !entity.isLocked)
+        this._mark(entity);
 
       if (!entity.hasComponent(ComponentName.DAMAGEABLE)) return;
 
@@ -141,6 +143,11 @@ export class InterfaceManager {
       marked: item.marked && !barking,
       bark: barking ? item.bark : undefined,
     });
+  }
+
+  private _mark(entity: Entity): void {
+    this.noted.push(entity);
+    this.listed.push({ id: entity.id, marked: true });
   }
 
   private _barked(): Set<EntityName> {

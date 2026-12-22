@@ -8,6 +8,7 @@ import {
   SpellName,
   StateName,
   TameState,
+  Waypoint,
 } from "@server/types";
 import { State } from "./state/State";
 import { Component } from "./components/Component";
@@ -56,6 +57,8 @@ export class Entity extends Phaser.GameObjects.Sprite {
   public bed?: string;
   public driftX: number = 0;
   public driftY: number = 0;
+  public anchor?: Waypoint;
+  public restless: boolean = false;
 
   protected lastInput: Partial<Input> | null = null;
   protected lastSentAt: number = 0;

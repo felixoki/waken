@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { conditions, StoryContext } from "./conditions";
 import { configs } from "../configs";
 import { topics } from "./topics";
+import { BOND_FRIEND } from "../globals";
 import {
   ANCHOR,
   DialogueChoice,
@@ -421,5 +422,64 @@ describe("planned stories", () => {
     const line = "I don't want to know where they gathered their bread.";
     assert.ok(texts(EntityName.BAKER, context({ tier: 2, mood: Mood.COLD })).has(line));
     assert.ok(!texts(EntityName.BAKER, context({ tier: 1, mood: Mood.COLD })).has(line));
+  });
+});
+
+describe("nightmares are told to friends", () => {
+  const text = (
+    name: EntityName,
+    bond: number,
+    options: Parameters<typeof context>[0] = {},
+  ) =>
+    String(
+      conditions.pick(
+        greeting(name),
+        context({ mood: Mood.SLEEPLESS, bond: { [name]: bond }, ...options }),
+      )?.text,
+    );
+
+  test("emy tells a friend her dream and keeps it from others", () => {
+    const name = EntityName.CITIZEN1;
+    const flags = [StoryFlag.SOULS_CAUGHT];
+
+    assert.match(text(name, BOND_FRIEND), /behind Grandmother/);
+    assert.match(text(name, BOND_FRIEND - 1), /lie down/);
+    assert.match(text(name, BOND_FRIEND, { flags }), /lie down/);
+    assert.doesNotMatch(
+      text(name, BOND_FRIEND, { mood: Mood.HAPPY }),
+      /behind Grandmother|lie down/,
+    );
+  });
+
+  test("faire can only be asked about her nights by a friend", () => {
+    const name = EntityName.CITIZEN2;
+    const asks = (mood: Mood, bond: number) =>
+      (greeting(name)[0].choices ?? []).some(
+        (choice) =>
+          "next" in choice &&
+          choice.next === NodeId.STORY &&
+          typeof choice.text === "object" &&
+          mood in choice.text &&
+          conditions.passes(choice.when, context({ mood, bond: { [name]: bond } })),
+      );
+
+    for (const mood of [Mood.SLEEPLESS, Mood.HUNGRY]) {
+      assert.ok(asks(mood, BOND_FRIEND));
+      assert.ok(!asks(mood, BOND_FRIEND - 1));
+    }
+    for (const mood of [Mood.HAPPY, Mood.COLD, Mood.THIRSTY])
+      assert.ok(asks(mood, 0));
+  });
+
+  test("tellis tells a friend his dream and keeps it from others", () => {
+    const name = EntityName.CITIZEN13;
+    const flags = [StoryFlag.TELLIS_GIVEN];
+
+    assert.match(text(name, BOND_FRIEND, { flags }), /swung at him/);
+    assert.match(text(name, BOND_FRIEND - 1, { flags }), /keeping watch/);
+    assert.match(
+      text(name, BOND_FRIEND, { carrying: [EntityName.SILVER_SWORD] }),
+      /Silver Sword of Inrah/,
+    );
   });
 });

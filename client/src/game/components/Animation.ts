@@ -46,6 +46,10 @@ export class AnimationComponent extends Component {
 
   update(): void {}
 
+  setSpeed(speed: number): void {
+    this.speed = speed;
+  }
+
   get base(): string {
     if (this.skin) return this.skin;
     if (this.outfit) return this.outfit.skin;

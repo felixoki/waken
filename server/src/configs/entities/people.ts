@@ -2383,6 +2383,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         name: BehaviorName.AMBLE,
         config: { radius: 20, idle: { range: [6000, 12000] } },
       },
+      { name: BehaviorName.PACE },
     ],
     metadata: { name: "Emy" },
     topics: emyTopics,
@@ -2397,6 +2398,22 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
             },
             { ref: ChoiceId.GOODBYE },
           ],
+        },
+        {
+          text: "Don't tell me to lie down. It's all still there when I close my eyes.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 0.7,
+          when: { mood: Mood.SLEEPLESS },
+        },
+        {
+          text: "I was walking behind Grandmother. I kept calling, but she only walked faster.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 0.8,
+          when: {
+            mood: Mood.SLEEPLESS,
+            bond: { [EntityName.CITIZEN1]: BOND_FRIEND },
+            unflags: [StoryFlag.SOULS_CAUGHT],
+          },
         },
         {
           text: "I put her frame on the sill. She always liked the morning light.",
@@ -2557,6 +2574,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         name: BehaviorName.AMBLE,
         config: { radius: 20, idle: { range: [6000, 12000] } },
       },
+      { name: BehaviorName.PACE },
     ],
     metadata: { name: "Faire" },
     dialogue: {
@@ -2586,12 +2604,18 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
             {
               text: {
                 [Mood.HAPPY]: "Long may it last.",
-                [Mood.HUNGRY]: "Is it just the hunger, or something more?",
                 [Mood.COLD]: "You should sit by a fire for a while.",
                 [Mood.THIRSTY]: "I'll see what I can find.",
+              },
+              next: NodeId.STORY,
+            },
+            {
+              text: {
+                [Mood.HUNGRY]: "Is it just the hunger, or something more?",
                 [Mood.SLEEPLESS]: "What kept you up?",
               },
               next: NodeId.STORY,
+              when: { bond: { [EntityName.CITIZEN2]: BOND_FRIEND } },
             },
             {
               ref: ChoiceId.GOODBYE,
@@ -2912,6 +2936,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         name: BehaviorName.AMBLE,
         config: { radius: 20, idle: { range: [6000, 12000] } },
       },
+      { name: BehaviorName.PACE },
     ],
     metadata: { name: "Esken" },
     dialogue: {
@@ -3418,6 +3443,7 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
         name: BehaviorName.AMBLE,
         config: { radius: 20, idle: { range: [6000, 12000] } },
       },
+      { name: BehaviorName.PACE },
     ],
     metadata: { name: "Tellis" },
     dialogue: {
@@ -3433,6 +3459,21 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
               ref: ChoiceId.GOODBYE,
             },
           ],
+        },
+        {
+          text: "I'm not tired. I'm keeping watch. *rubs his eyes*",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 1.5,
+          when: { mood: Mood.SLEEPLESS },
+        },
+        {
+          text: "I had the sword in my hand. I swung at him, and he never even turned around.",
+          choices: [{ ref: ChoiceId.GOODBYE }],
+          salience: 1.6,
+          when: {
+            mood: Mood.SLEEPLESS,
+            bond: { [EntityName.CITIZEN13]: BOND_FRIEND },
+          },
         },
         {
           text: "*stares* Is that... the Silver Sword of Inrah?",

@@ -9,9 +9,10 @@ import {
   Event,
   FactName,
   MapName,
+  Mood,
   TimePhase,
 } from "../types";
-import { CROWD_MIN, PHASE_STARTS } from "../globals";
+import { CROWD_MIN, DAY, PHASE_STARTS } from "../globals";
 import { configs } from "../configs";
 import { MapLoader } from "../loaders/Map";
 import { timetable } from "../story/schedule";
@@ -132,5 +133,126 @@ describe("village crowd", () => {
         assert.ok(count(tier, raining, 0.3) >= CROWD_MIN, `tier ${tier} midday`);
         assert.ok(count(tier, raining, 0.8) < CROWD_MIN, `tier ${tier} night`);
       }
+  });
+});
+
+describe("nightmares", () => {
+  const PACERS = [
+    EntityName.CITIZEN1,
+    EntityName.CITIZEN2,
+    EntityName.CITIZEN7,
+    EntityName.CITIZEN13,
+  ];
+
+  const night = (days = 0, rested = 0) => {
+    const time = { current: 0, days, phase: TimePhase.DAWN };
+    const entities = [...PACERS, EntityName.CITIZEN3].map(
+      (name) =>
+        ({
+          id: name,
+          name,
+          map: MapName.VILLAGE,
+          anchor: { map: MapName.VILLAGE, x: 0, y: 0 },
+        }) as EntityConfig,
+    );
+    const world = {
+      entities: { all: entities },
+      chunks: {
+        getChunkByEntity: () => undefined,
+        removeEntity: () => {},
+        registerEntity: () => {},
+        toChunkKey: () => "",
+      },
+      spots: new Map(),
+      items: { get: () => 0 },
+      isRaining: () => false,
+      story: { rested, has: () => false },
+      economy: { getMood: () => Mood.HAPPY, getTier: () => 1 },
+      getTime: () => ({ ...time }),
+    } as unknown as World;
+
+    const step = (progress: number) => {
+      time.current = progress * DAY;
+      time.phase = PHASE_STARTS.filter((p) => progress >= p.start).at(-1)!.phase;
+
+      const broadcast = handlers.broadcast.entity;
+      handlers.broadcast.entity = (() => {}) as typeof broadcast;
+      handlers.schedule.apply(world, {} as Server);
+      handlers.broadcast.entity = broadcast;
+
+      return entities.filter((entity) => entity.restless);
+    };
+
+    return { time, entities, world, step };
+  };
+
+  const STEPS = Array.from({ length: 200 }, (_, i) => i / 200);
+
+  test("only one villager paces at a time, outside and at night", () => {
+    const seen = new Set<EntityName>();
+    let shared = 0;
+
+    for (let day = 0; day < 40; day++) {
+      const { step, entities } = night(day);
+      const tonight = new Set<EntityName>();
+
+      for (const progress of STEPS) {
+        const pacing = step(progress);
+        assert.ok(pacing.length <= 1);
+
+        for (const entity of pacing) {
+          assert.ok(progress >= 0.6);
+          assert.ok(!entity.away);
+          tonight.add(entity.name);
+          seen.add(entity.name);
+        }
+      }
+
+      assert.ok(!entities.at(-1)!.restless);
+      if (tonight.size > 1) shared++;
+    }
+
+    assert.deepEqual([...seen].sort(), [...PACERS].sort());
+    assert.ok(shared > 0);
+  });
+
+  test("the next one waits while the last is still being talked to", () => {
+    const { step } = night(1);
+    let held: EntityConfig | undefined;
+
+    for (const progress of STEPS) {
+      const pacing = step(progress);
+      if (!held && pacing.length) {
+        held = pacing[0];
+        held.isLocked = true;
+      }
+      if (held) assert.deepEqual(pacing, [held]);
+    }
+
+    assert.ok(held);
+    held.isLocked = false;
+    assert.ok(!step(0.1).length);
+  });
+
+  test("a nightmare shows in what they say until the next day is over", () => {
+    const { step, time, world } = night(1);
+    const { mood } = handlers.village;
+    const pacer = STEPS.map(step).find((pacing) => pacing.length)![0];
+
+    assert.equal(mood(world, pacer.name), Mood.SLEEPLESS);
+    time.days = 2;
+    assert.equal(mood(world, pacer.name), Mood.SLEEPLESS);
+    time.days = 3;
+    assert.equal(mood(world, pacer.name), Mood.HAPPY);
+  });
+
+  test("bedding makes nightmares rarer", () => {
+    const count = (rested: number) =>
+      Array.from({ length: 300 }, (_, day) =>
+        handlers.village.nightmare(night(day, rested).world, PACERS[0]),
+      ).filter(Boolean).length;
+
+    assert.ok(count(1) > 0);
+    assert.ok(count(1) < count(0));
   });
 });

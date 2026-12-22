@@ -150,6 +150,14 @@ export class EntityManager {
       ?.setRunning(running);
   }
 
+  unsettle(id: string, restless: boolean): void {
+    const queued = this.queue.find((config) => config.id === id);
+    if (queued) queued.restless = restless;
+
+    const entity = this.entities.get(id);
+    if (entity) handlers.behavior.unsettle(entity, restless);
+  }
+
   animate(id: string, playing: boolean): void {
     const queued = this.queue.find((config) => config.id === id);
     if (queued) queued.playing = playing;
@@ -290,6 +298,8 @@ export class EntityManager {
       entity
         .getComponent<AmbientSoundComponent>(ComponentName.AMBIENT_SOUND)
         ?.setRunning(true);
+
+    if (config.restless) handlers.behavior.unsettle(entity, true);
 
     if (config.playing)
       entity

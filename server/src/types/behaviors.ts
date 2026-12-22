@@ -12,6 +12,7 @@ export enum BehaviorName {
   SEARCH = "search",
   FOLLOW = "follow",
   AMBUSH = "ambush",
+  PACE = "pace",
 }
 
 export interface AmbushBehaviorConfig {
@@ -32,6 +33,11 @@ export interface AmbleBehaviorConfig {
   radius?: number;
   idle?: { range: [number, number] };
   repeat?: boolean;
+}
+
+export interface PaceBehaviorConfig {
+  radius?: number;
+  pause?: [number, number];
 }
 
 export interface WanderBehaviorConfig {
@@ -81,6 +87,7 @@ export type BehaviorConfig =
   | { name: BehaviorName.DEFEND; config?: DefendBehaviorConfig }
   | { name: BehaviorName.STAY; config?: StayBehaviorConfig }
   | { name: BehaviorName.AMBLE; config?: AmbleBehaviorConfig }
+  | { name: BehaviorName.PACE; config?: PaceBehaviorConfig }
   | { name: BehaviorName.WANDER; config?: WanderBehaviorConfig }
   | { name: BehaviorName.FLEE; config?: FleeBehaviorConfig }
   | { name: BehaviorName.SEARCH }

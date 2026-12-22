@@ -25,7 +25,7 @@ import {
 export const dialogue = {
   getMood: (context: DialogueContext): Mood => {
     const entity = context.world.entities.get(context.entityId);
-    return context.world.economy.getMood(entity?.name);
+    return handlers.village.mood(context.world, entity?.name);
   },
 
   resolve: {

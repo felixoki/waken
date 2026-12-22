@@ -576,6 +576,13 @@ export class MainScene extends Phaser.Scene {
       },
     );
 
+    this.managers.socket.on(
+      Event.ENTITY_RESTLESS,
+      (data: { id: string; restless: boolean }) => {
+        this.managers.entities.unsettle(data.id, data.restless);
+      },
+    );
+
     this.managers.socket.on(Event.ENTITY_LEAVE, (data: string) => {
       this.managers.entities.leave(data);
     });
