@@ -1,4 +1,5 @@
 import {
+  ANCHOR,
   BehaviorName,
   ChoiceId,
   ComponentName,
@@ -2719,7 +2720,13 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
       },
     ],
     metadata: { name: "Ennor" },
-    topics: [{ text: "Listen", next: LISTEN }],
+    topics: [
+      {
+        text: "Listen",
+        next: LISTEN,
+        when: { at: { [EntityName.CITIZEN4]: ANCHOR } },
+      },
+    ],
     dialogue: {
       [NodeId.GREETING]: [
         {
@@ -3000,7 +3007,13 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
       },
     ],
     metadata: { name: "Ellin" },
-    topics: [{ text: "Listen", next: LISTEN }],
+    topics: [
+      {
+        text: "Listen",
+        next: LISTEN,
+        when: { at: { [EntityName.CITIZEN8]: ANCHOR } },
+      },
+    ],
     dialogue: {
       [NodeId.GREETING]: [
         {

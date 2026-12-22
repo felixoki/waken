@@ -201,6 +201,49 @@ describe("schedules", () => {
   });
 });
 
+describe("the bathhouse", () => {
+  const spot = (name: EntityName, progress: number, day: number) => {
+    const placement = timetable.place(
+      schedules[name],
+      at(TimePhase.DAY, progress, day),
+      name,
+      false,
+    );
+    return "spot" in placement ? placement.spot : null;
+  };
+
+  test("the band takes turns, so one of them always plays", () => {
+    let ennor = 0;
+    let ellin = 0;
+    for (let day = 0; day < 300; day++) {
+      const first = spot(EntityName.CITIZEN4, 0.25, day);
+      const second = spot(EntityName.CITIZEN8, 0.25, day);
+      assert.ok(!first || !second);
+      if (first) ennor++;
+      if (second) ellin++;
+    }
+    for (const days of [ennor, ellin]) assert.ok(days > 70 && days < 130);
+  });
+
+  test("aurin goes some late afternoons", () => {
+    let days = 0;
+    for (let day = 0; day < 300; day++)
+      if (spot(EntityName.GREENGROCER, 0.45, day)) days++;
+    assert.ok(days > 45 && days < 105);
+  });
+
+  test("nobody bathes outside those hours", () => {
+    for (const name of [
+      EntityName.CITIZEN4,
+      EntityName.CITIZEN8,
+      EntityName.GREENGROCER,
+    ])
+      for (let day = 0; day < 30; day++)
+        for (const progress of [0, 0.15, 0.35, 0.55, 0.95])
+          assert.equal(spot(name, progress, day), null);
+  });
+});
+
 describe("the ed tar come up to the village", () => {
   const tier = (min: number) => (when: Condition | undefined) =>
     (when?.tier ?? 0) <= min;

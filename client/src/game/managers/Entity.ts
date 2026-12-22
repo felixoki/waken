@@ -427,7 +427,8 @@ export class EntityManager {
   }
 
   remove(id: string): void {
-    this.queued.delete(id);
+    if (this.queued.delete(id))
+      this.queue = this.queue.filter((config) => config.id !== id);
     this.fresh.delete(id);
     this.arriving.delete(id);
 

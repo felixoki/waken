@@ -49,8 +49,8 @@ export const schedule = {
         continue;
       }
 
-      schedule.move(entity, schedule.target(placement, entity, world), io, world);
       entity.placement = key;
+      schedule.move(entity, schedule.target(placement, entity, world), io, world);
     }
 
     schedule.crowd(world, io);

@@ -1,4 +1,5 @@
 import {
+  ANCHOR,
   Condition,
   EntityName,
   ErrandState,
@@ -24,7 +25,7 @@ export interface StoryContext {
   present: (name: EntityName) => number;
   tamed: (name: EntityName) => number;
   raining: boolean;
-  at: (name: EntityName, spot: SpotName) => boolean;
+  at: (name: EntityName, spot: SpotName | typeof ANCHOR) => boolean;
   errand: ErrandState;
   record: (fish: FishName) => number;
 }
@@ -136,7 +137,7 @@ export const conditions = {
 
     for (const [name, spot] of Object.entries(when.at ?? {}) as [
       EntityName,
-      SpotName,
+      SpotName | typeof ANCHOR,
     ][])
       if (!context.at(name, spot)) failures.push(`${name} not at ${spot}`);
 

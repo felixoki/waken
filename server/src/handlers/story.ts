@@ -1,6 +1,7 @@
 import { Server, Socket } from "socket.io";
 import { World } from "../World";
 import {
+  ANCHOR,
   EntityConfig,
   EntityName,
   ErrandConfig,
@@ -99,7 +100,7 @@ export const story = {
       stock: (name: EntityName) => world.items.get(name),
       present: (name: EntityName) => story.present(world, name),
       tamed: (name: EntityName) => story.tamed(world, name),
-      at: (name: EntityName, spot: SpotName) => story.at(world, name, spot),
+      at: (name: EntityName, spot: SpotName | typeof ANCHOR) => story.at(world, name, spot),
       raining: world.isRaining(),
       bond: (name: EntityName) => player.story.bond[name] ?? 0,
       since: (flag: StoryFlag) => {
@@ -131,7 +132,7 @@ export const story = {
     stock: (name: EntityName) => world.items.get(name),
     present: (name: EntityName) => story.present(world, name),
     tamed: (name: EntityName) => story.tamed(world, name),
-    at: (name: EntityName, spot: SpotName) => story.at(world, name, spot),
+    at: (name: EntityName, spot: SpotName | typeof ANCHOR) => story.at(world, name, spot),
     raining: world.isRaining(),
   }),
 
@@ -163,7 +164,11 @@ export const story = {
         !!entity.tame?.isTamed,
     ).length,
 
-  at: (world: World, name: EntityName, spot: SpotName): boolean =>
+  at: (
+    world: World,
+    name: EntityName,
+    spot: SpotName | typeof ANCHOR,
+  ): boolean =>
     world.entities.all.some(
       (entity) =>
         entity.name === name && entity.placement === spot && !entity.away,

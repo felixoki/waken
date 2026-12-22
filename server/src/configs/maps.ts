@@ -1552,6 +1552,25 @@ export const maps: Record<MapName, MapConfig> = {
     spritesheets: [
       ...player,
       ...entities,
+      ...citizens,
+      {
+        key: "citizen4-bathing-idle",
+        file: "people/citizen4_bathing_idle.png",
+        frameWidth: 32,
+        frameHeight: 36,
+      },
+      {
+        key: "citizen8-bathing-idle",
+        file: "people/citizen8_bathing_idle.png",
+        frameWidth: 48,
+        frameHeight: 28,
+      },
+      {
+        key: "greengrocer-bathing-idle",
+        file: "people/greengrocer_bathing_idle.png",
+        frameWidth: 32,
+        frameHeight: 40,
+      },
       {
         key: "bathhouse",
         file: "buildings/bathhouse.png",

@@ -10,6 +10,9 @@ export enum SpotName {
   TAVERN_GLIMBLID = "tavern.glimblid",
   TAVERN_FAIRE = "tavern.faire",
   TAVERN_EMY = "tavern.emy",
+  BATHHOUSE_ENNOR = "bathhouse.ennor",
+  BATHHOUSE_ELLIN = "bathhouse.ellin",
+  BATHHOUSE_AURIN = "bathhouse.aurin",
   LAKE_GLIMBLID = "lake.glimblid",
   ISLES_ENCOUNTER = "isles.encounter",
   ED_TAR_STALL = "edTar.stall",
@@ -33,11 +36,18 @@ export interface Clock {
   day: number;
 }
 
+export interface Draw {
+  name: string;
+  from: number;
+  until: number;
+}
+
 export interface ScheduleRule {
   phases?: TimePhase[];
   from?: Moment;
   until?: Moment;
   chance?: number;
+  draw?: Draw;
   when?: Condition;
   target: SpotName | typeof AWAY | typeof ANCHOR;
 }

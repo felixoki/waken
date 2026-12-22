@@ -4,14 +4,17 @@ import {
   ComponentName,
   EntityConfig,
   EntityDefinition,
+  SpotName,
   StateName,
 } from "@server/types";
 import { Entity } from "../Entity";
 import { Scene } from "../scenes/Scene";
 import { StateFactory } from "./State";
 import { ComponentFactory } from "./Component";
+import { AnimationComponent } from "../components/Animation";
 import { BehaviorQueue } from "../components/BehaviorQueue";
 import { BehaviorFactory } from "./Behavior";
+import { configs } from "@server/configs";
 import { SPEED_DEFAULT } from "@server/globals";
 
 export class Factory {
@@ -51,6 +54,12 @@ export class Factory {
     );
 
     for (const [_, component] of components) entity.addComponent(component);
+
+    const outfit = configs.outfits[definition.placement as SpotName];
+    if (outfit)
+      entity
+        .getComponent<AnimationComponent>(ComponentName.ANIMATION)
+        ?.setOutfit(outfit);
 
     const hasTexture = definition.components.some(
       (c) => c.name === ComponentName.TEXTURE,

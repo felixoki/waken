@@ -9,6 +9,7 @@ import { fish, waterFish } from "./fish.js";
 import { improvements } from "./improvements.js";
 import { maps } from "./maps.js";
 import { needs } from "./needs.js";
+import { outfits } from "./outfits.js";
 import { preferences } from "./preferences.js";
 import { schedules } from "./schedules.js";
 import { sounds } from "./sounds.js";
@@ -89,6 +90,7 @@ export const configs = {
   meaty,
   needs,
   preferences,
+  outfits,
   schedules,
   sounds,
   spells,

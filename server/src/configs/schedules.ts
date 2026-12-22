@@ -21,6 +21,13 @@ const tavern = (spot: SpotName, chance: number): ScheduleRule => ({
   target: spot,
 });
 
+const bath = (spot: SpotName, from: number, until: number): ScheduleRule => ({
+  from: [0.18, 0.22],
+  until: [0.28, 0.32],
+  draw: { name: "bath", from, until },
+  target: spot,
+});
+
 const cult: Schedule = [{ when: { tier: 2 }, target: ANCHOR }, { target: AWAY }];
 
 const visit = (spot: SpotName): Schedule => [
@@ -47,10 +54,13 @@ export const schedules: Partial<Record<EntityName, Schedule>> = {
   [EntityName.CITIZEN1]: [tavern(SpotName.TAVERN_EMY, 0.3), night],
   [EntityName.CITIZEN2]: [tavern(SpotName.TAVERN_FAIRE, 0.3), night],
   [EntityName.CITIZEN3]: [tavern(SpotName.TAVERN_DUNEAS, 0.6), night],
-  [EntityName.CITIZEN4]: [closing],
+  [EntityName.CITIZEN4]: [bath(SpotName.BATHHOUSE_ENNOR, 0, 1 / 3), closing],
   [EntityName.CITIZEN5]: [closing],
   [EntityName.CITIZEN6]: [closing],
-  [EntityName.CITIZEN8]: [closing],
+  [EntityName.CITIZEN8]: [
+    bath(SpotName.BATHHOUSE_ELLIN, 1 / 3, 2 / 3),
+    closing,
+  ],
   [EntityName.CITIZEN9]: [night],
   [EntityName.CITIZEN10]: [
     {
@@ -64,4 +74,12 @@ export const schedules: Partial<Record<EntityName, Schedule>> = {
   [EntityName.CITIZEN11]: [night],
   [EntityName.CITIZEN12]: [night],
   [EntityName.CITIZEN13]: [tavern(SpotName.TAVERN_TELLIS, 0.4), night],
+  [EntityName.GREENGROCER]: [
+    {
+      from: [0.4, 0.43],
+      until: [0.47, 0.5],
+      chance: 0.25,
+      target: SpotName.BATHHOUSE_AURIN,
+    },
+  ],
 };

@@ -1,6 +1,6 @@
 import { EntityName, FishName } from "./entities";
 import { Mood } from "./dialogue";
-import type { SpotName } from "./schedule";
+import type { ANCHOR, SpotName } from "./schedule";
 
 export enum StoryFlag {
   ENNA_BIG_HAND_IN = "enna.bigHandIn",
@@ -135,7 +135,7 @@ export interface Condition {
   absent?: EntityName[];
   tamed?: Partial<Record<EntityName, number>>;
   raining?: boolean;
-  at?: Partial<Record<EntityName, SpotName>>;
+  at?: Partial<Record<EntityName, SpotName | typeof ANCHOR>>;
 }
 
 export enum StoryScope {

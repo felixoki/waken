@@ -3,6 +3,7 @@ import {
   ComponentName,
   Direction,
   EntityName,
+  Outfit,
   StateName,
 } from "@server/types";
 import { Entity } from "../Entity";
@@ -16,6 +17,7 @@ export class AnimationComponent extends Component {
   private config: Partial<Record<StateName, AnimationConfig>>;
   private variant: string | null = null;
   private skin: string | null = null;
+  private outfit: Outfit | null = null;
   private robe: string | null = null;
   private wanted: string | null = null;
   private speed: number;
@@ -46,6 +48,7 @@ export class AnimationComponent extends Component {
 
   get base(): string {
     if (this.skin) return this.skin;
+    if (this.outfit) return this.outfit.skin;
 
     return this.robe
       ? handlers.robe.base(this.entity.name, this.robe)
@@ -53,6 +56,8 @@ export class AnimationComponent extends Component {
   }
 
   private get activeConfig(): Partial<Record<StateName, AnimationConfig>> {
+    if (this.outfit) return this.outfit.animations;
+
     return this.skin
       ? (configs.animations[this.skin as EntityName] ?? this.config)
       : this.config;
@@ -82,6 +87,12 @@ export class AnimationComponent extends Component {
     this._createAnims();
     if (this.variant) this._createVariantAnims(this.variant);
     this.play(this.entity.state, this.entity.facing);
+  }
+
+  setOutfit(outfit: Outfit): void {
+    this.outfit = outfit;
+    this.last = null;
+    this._createAnims();
   }
 
   setSkin(skin: string | null): void {
@@ -185,7 +196,7 @@ export class AnimationComponent extends Component {
   }
 
   private _base(state: StateName): string {
-    if (this.skin || !this.robe) return this.base;
+    if (this.skin || this.outfit || !this.robe) return this.base;
 
     return this.entity.scene.textures.exists(`${this.base}-${state}`)
       ? this.base

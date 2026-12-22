@@ -4,6 +4,7 @@ import { conditions, StoryContext } from "./conditions";
 import { configs } from "../configs";
 import { topics } from "./topics";
 import {
+  ANCHOR,
   DialogueChoice,
   DialogueNode,
   EntityName,
@@ -60,7 +61,7 @@ const context = (options: {
   present: (name) => options.present?.[name] ?? 0,
   tamed: (name) => options.tamed?.[name] ?? 0,
   raining: false,
-  at: (name, spot) => options.at?.[name] === spot,
+  at: (name, spot) => (options.at?.[name] ?? ANCHOR) === spot,
 });
 
 describe("ila's tips", () => {
@@ -289,6 +290,21 @@ describe("replies belong to the line, topics to the villager", () => {
 
     return { text: String(node.text), choices };
   };
+
+  test("the band can't be asked to play in the bath", () => {
+    const baths = {
+      [EntityName.CITIZEN4]: SpotName.BATHHOUSE_ENNOR,
+      [EntityName.CITIZEN8]: SpotName.BATHHOUSE_ELLIN,
+    };
+    for (const name of [EntityName.CITIZEN4, EntityName.CITIZEN8] as const) {
+      assert.ok(offered(name, context({})).choices.includes("Listen"));
+      assert.ok(
+        !offered(name, context({ at: { [name]: baths[name] } })).choices.includes(
+          "Listen",
+        ),
+      );
+    }
+  });
 
   test("malie only asks after her father when she talks about him", () => {
     const base = offered(EntityName.CITIZEN11, context({}));

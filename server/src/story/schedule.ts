@@ -3,6 +3,7 @@ import {
   AWAY,
   Clock,
   Condition,
+  Draw,
   Moment,
   Placement,
   Schedule,
@@ -30,6 +31,11 @@ export const timetable = {
       ? moment
       : moment[0] + (moment[1] - moment[0]) * timetable.roll(name, day, salt),
 
+  drawn: ({ name, from, until }: Draw, day: number): boolean => {
+    const roll = timetable.roll(name, day, "draw");
+    return roll >= from && roll < until;
+  },
+
   matches: (rule: ScheduleRule, clock: Clock, name: string, index: number) => {
     if (rule.phases && !rule.phases.includes(clock.phase)) return false;
 
@@ -43,6 +49,7 @@ export const timetable = {
         : timetable.moment(rule.until, name, clock.day, `${index}:until`);
 
     if (clock.progress < from || clock.progress >= until) return false;
+    if (rule.draw && !timetable.drawn(rule.draw, clock.day)) return false;
 
     return (
       rule.chance === undefined ||
