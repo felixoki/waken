@@ -909,6 +909,8 @@
 
 - Add craftable candles from bear fat
 - Freeze everything during scene transitions
+- Add music for swamp and mountains
+- Add character vocalizations
 
 ### Bugs
 
@@ -933,8 +935,6 @@
   - Production compose
   - Route worlds through the lobby port on /world/<id>/socket.io, worlds listen on 127.0.0.1
   - Close 3001–3016 on the VPS firewall
-- Uses for bear fat, glowshroom and wolf fang (S3.24)
-- Waterproof otter robe from otter pelts (robe slot)
 - Local worlds (S7.3)
   - Set productName (S7.7), move server out of asar (S7.10)
   - Electron starts the lobby on localhost, kills it on quit
@@ -947,9 +947,8 @@
 - Boss voices (S2.13)
   - Dragon roar as Dragon form cast sound, replacing SLASH
   - Idle growl every 6–14 s in dragon form
-  - Pick from previews/audit/S2.13/listen.html (Fantasy Sound Library growls have no licence file)
-  - Villain voice: nothing in the library yet
 - Ideas
   - Remove collisions between players
   - Animal behaviour, e.g. fox hunting rabbit
   - Villager paintings of the villain (client/public/assets/images/painting_hooded_figure.png)
+  - Waterproof otter robe from otter pelts
