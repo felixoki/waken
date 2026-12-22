@@ -1439,6 +1439,18 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
               ingredients: [{ item: EntityName.BEANS, quantity: 1 }],
             },
             {
+              tier: 2,
+              output: EntityName.POTATO_SEED,
+              quantity: 5,
+              ingredients: [{ item: EntityName.POTATO, quantity: 1 }],
+            },
+            {
+              tier: 2,
+              output: EntityName.ONION_SEED,
+              quantity: 5,
+              ingredients: [{ item: EntityName.ONION, quantity: 1 }],
+            },
+            {
               tier: 4,
               output: EntityName.CHEESE,
               quantity: 1,
@@ -1784,6 +1796,38 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
               ],
             },
             {
+              tier: 2,
+              output: EntityName.FISH_SOUP,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.FISH_MEAT, quantity: 1 },
+                { item: EntityName.POTATO, quantity: 1 },
+                { item: EntityName.ONION, quantity: 1 },
+              ],
+            },
+            {
+              tier: 2,
+              output: EntityName.BERRY_PORRIDGE,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.FLOUR, quantity: 1 },
+                { item: EntityName.MILK, quantity: 1 },
+                { item: EntityName.RASPBERRY, quantity: 1 },
+                { item: EntityName.HAZELNUT, quantity: 1 },
+              ],
+            },
+            {
+              tier: 2,
+              output: EntityName.BERRY_PORRIDGE,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.FLOUR, quantity: 1 },
+                { item: EntityName.MILK, quantity: 1 },
+                { item: EntityName.STRAWBERRY, quantity: 1 },
+                { item: EntityName.HAZELNUT, quantity: 1 },
+              ],
+            },
+            {
               tier: 3,
               output: EntityName.ROAST_CHICKEN,
               quantity: 1,
@@ -1816,6 +1860,38 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
               ],
             },
             {
+              tier: 3,
+              output: EntityName.FISH_AND_CHIPS,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.FISH_MEAT, quantity: 1 },
+                { item: EntityName.POTATO, quantity: 2 },
+                { item: EntityName.FLOUR, quantity: 1 },
+                { item: EntityName.BEER, quantity: 1 },
+              ],
+            },
+            {
+              tier: 3,
+              output: EntityName.BEER_BRAISED_BEEF,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.BEEF, quantity: 1 },
+                { item: EntityName.ONION, quantity: 2 },
+                { item: EntityName.BEER, quantity: 1 },
+              ],
+            },
+            {
+              tier: 3,
+              output: EntityName.VEGETABLE_HOTPOT,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.POTATO, quantity: 1 },
+                { item: EntityName.ONION, quantity: 1 },
+                { item: EntityName.CARROT, quantity: 1 },
+                { item: EntityName.TOMATO, quantity: 1 },
+              ],
+            },
+            {
               tier: 4,
               output: EntityName.PORK_SAUERKRAUT,
               quantity: 1,
@@ -1831,6 +1907,35 @@ export const people: Partial<Record<EntityName, EntityDefinition>> = {
               ingredients: [
                 { item: EntityName.FLOUR, quantity: 1 },
                 { item: EntityName.EGG, quantity: 1 },
+                { item: EntityName.CHEESE, quantity: 1 },
+              ],
+            },
+            {
+              tier: 4,
+              output: EntityName.HONEY_HAM,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.PORK, quantity: 1 },
+                { item: EntityName.HONEY, quantity: 1 },
+              ],
+            },
+            {
+              tier: 4,
+              output: EntityName.SMOKED_SAUSAGE,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.PORK, quantity: 1 },
+                { item: EntityName.ONION, quantity: 1 },
+                { item: EntityName.WOOD, quantity: 1 },
+              ],
+            },
+            {
+              tier: 4,
+              output: EntityName.POTATO_GRATIN,
+              quantity: 1,
+              ingredients: [
+                { item: EntityName.POTATO, quantity: 2 },
+                { item: EntityName.MILK, quantity: 1 },
                 { item: EntityName.CHEESE, quantity: 1 },
               ],
             },

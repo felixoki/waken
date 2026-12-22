@@ -1028,4 +1028,287 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
       weight: 0.05,
     },
   },
+  [EntityName.POTATO_SEED]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [
+            { row: 46, start: 5, end: 6 },
+            { row: 47, start: 5, end: 6 },
+          ],
+        },
+        key: "potato_seed_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Seed potato",
+      description: "A sprouting potato, ready to go back into the ground.",
+      stackable: true,
+      icon: { spritesheet: "items", row: 47, col: 4 },
+      weight: 0.05,
+    },
+  },
+  [EntityName.POTATO_PLANT]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          tiles: [
+            { row: 33, start: 14, end: 14 },
+            { row: 34, start: 14, end: 14 },
+          ],
+        },
+        key: "potato_plant_texture",
+      },
+      { name: ComponentName.WINDSWAY },
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BEES, CritterName.GNATS] },
+      },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 10,
+          height: 11,
+          offsetX: 3,
+          offsetY: 16,
+          collides: false,
+          static: false,
+        },
+      },
+      {
+        name: ComponentName.GROWABLE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          stages: [
+            {
+              stage: GrowthStage.SEED,
+              at: 0.0,
+              tiles: [
+                { row: 33, start: 18, end: 18 },
+                { row: 34, start: 18, end: 18 },
+              ],
+              offsetY: -8,
+            },
+            {
+              stage: GrowthStage.SPROUT,
+              at: 0.5,
+              tiles: [
+                { row: 33, start: 19, end: 19 },
+                { row: 34, start: 19, end: 19 },
+              ],
+              offsetY: -8,
+            },
+            {
+              stage: GrowthStage.MATURE,
+              at: 1.0,
+              tiles: [
+                { row: 33, start: 20, end: 20 },
+                { row: 34, start: 20, end: 20 },
+              ],
+              offsetY: -8,
+            },
+          ],
+          duration: 2 * DAY,
+          yield: [{ name: EntityName.POTATO, quantity: 1, stackable: true }],
+          regrows: false,
+          needsWater: true,
+        },
+      },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Potato",
+      description: "A starchy tuber that keeps through the winter.",
+    },
+  },
+  [EntityName.POTATO]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [
+            { row: 46, start: 2, end: 3 },
+            { row: 47, start: 2, end: 3 },
+          ],
+        },
+        key: "potato_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      phrase: { one: "a potato", many: "{n} potatoes" },
+      displayName: "Potato",
+      description: "A starchy tuber that keeps through the winter.",
+      stackable: true,
+      icon: { spritesheet: "items", row: 47, col: 1 },
+      weight: 0.15,
+    },
+  },
+  [EntityName.ONION_SEED]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [
+            { row: 5, start: 23, end: 24 },
+            { row: 6, start: 23, end: 24 },
+          ],
+        },
+        key: "onion_seed_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Onion Seed",
+      description: "A small black seed that swells into an onion.",
+      stackable: true,
+      icon: { spritesheet: "items", row: 6, col: 22 },
+      weight: 0.01,
+    },
+  },
+  [EntityName.ONION_PLANT]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          tiles: [
+            { row: 33, start: 13, end: 13 },
+            { row: 34, start: 13, end: 13 },
+          ],
+        },
+        key: "onion_plant_texture",
+      },
+      { name: ComponentName.WINDSWAY },
+      {
+        name: ComponentName.CRITTERS,
+        config: { hosts: [CritterName.BEES, CritterName.GNATS] },
+      },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 10,
+          height: 11,
+          offsetX: 3,
+          offsetY: 16,
+          collides: false,
+          static: false,
+        },
+      },
+      {
+        name: ComponentName.GROWABLE,
+        config: {
+          spritesheet: "nature",
+          tileSize: 16,
+          stages: [
+            {
+              stage: GrowthStage.SEED,
+              at: 0.0,
+              tiles: [
+                { row: 33, start: 15, end: 15 },
+                { row: 34, start: 15, end: 15 },
+              ],
+              offsetY: -8,
+            },
+            {
+              stage: GrowthStage.SPROUT,
+              at: 0.5,
+              tiles: [
+                { row: 33, start: 16, end: 16 },
+                { row: 34, start: 16, end: 16 },
+              ],
+              offsetY: -8,
+            },
+            {
+              stage: GrowthStage.MATURE,
+              at: 1.0,
+              tiles: [
+                { row: 33, start: 17, end: 17 },
+                { row: 34, start: 17, end: 17 },
+              ],
+              offsetY: -8,
+            },
+          ],
+          duration: 2 * DAY,
+          yield: [{ name: EntityName.ONION, quantity: 1, stackable: true }],
+          regrows: false,
+          needsWater: true,
+        },
+      },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Onion",
+      description: "A pungent bulb wrapped in papery skin.",
+    },
+  },
+  [EntityName.ONION]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "items",
+          tileSize: 16,
+          tiles: [
+            { row: 5, start: 20, end: 21 },
+            { row: 6, start: 20, end: 21 },
+          ],
+        },
+        key: "onion_texture",
+      },
+      { name: ComponentName.POINTABLE },
+      { name: ComponentName.PICKABLE },
+      { name: ComponentName.HOVERABLE },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Onion",
+      description: "A pungent bulb wrapped in papery skin.",
+      stackable: true,
+      icon: { spritesheet: "items", row: 6, col: 19 },
+      weight: 0.1,
+    },
+  },
 };

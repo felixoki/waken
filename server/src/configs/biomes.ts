@@ -54,6 +54,8 @@ export const CHEST_LOOT: (Item & { chance: number })[] = [
 
   { name: EntityName.CARROT_SEED, quantity: 3, stackable: true, chance: 0.2 },
   { name: EntityName.CABBAGE_SEED, quantity: 3, stackable: true, chance: 0.2 },
+  { name: EntityName.POTATO_SEED, quantity: 3, stackable: true, chance: 0.2 },
+  { name: EntityName.ONION_SEED, quantity: 3, stackable: true, chance: 0.2 },
   { name: EntityName.TOMATO_SEED, quantity: 2, stackable: true, chance: 0.12 },
   { name: EntityName.WHEAT_SEED, quantity: 4, stackable: true, chance: 0.2 },
   { name: EntityName.BEAN_SEED, quantity: 3, stackable: true, chance: 0.12 },
