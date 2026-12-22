@@ -1,5 +1,11 @@
 {
  "#sources": {
+  "bathhouse_doors": "collection/bathhouse_doors.png",
+  "bathhouse_interior": "collection/bathhouse_interior.png",
+  "bathhouse_steam": "collection/bathhouse_steam.png",
+  "bathhouse_stove": "collection/bathhouse_stove.png",
+  "bathhouse_walls": "collection/bathhouse_walls.png",
+  "bathhouse_water": "collection/bathhouse_water.png",
   "blacksmith_forge": "collection/blacksmith_forge.png",
   "blacksmith_interior": "collection/blacksmith_interior.png",
   "blacksmith_walls_floor": "collection/blacksmith_walls_floor.png",
@@ -56,6 +62,2127 @@
   "water_details": "collection/water_details.png",
   "water_lilies": "collection/water_lilies.png",
   "waterfalls": "collection/waterfalls.png"
+ },
+ "bathhouse": {
+  "aliases": {
+   "bathhouse_interior:103": "21,9",
+   "bathhouse_interior:143": "21,9",
+   "bathhouse_interior:146": "21,9",
+   "bathhouse_interior:41": "21,9",
+   "bathhouse_interior:66": "21,9",
+   "bathhouse_interior:67": "21,9"
+  },
+  "cells": {
+   "0,0": [
+    "bathhouse_interior",
+    0
+   ],
+   "0,1": [
+    "bathhouse_interior",
+    26
+   ],
+   "0,13": [
+    "bathhouse_walls",
+    117
+   ],
+   "0,14": [
+    "bathhouse_walls",
+    130
+   ],
+   "0,2": [
+    "bathhouse_interior",
+    52
+   ],
+   "0,3": [
+    "bathhouse_interior",
+    78
+   ],
+   "0,4": [
+    "bathhouse_interior",
+    104
+   ],
+   "0,5": [
+    "bathhouse_interior",
+    130
+   ],
+   "0,6": [
+    "bathhouse_interior",
+    156
+   ],
+   "0,9": [
+    "bathhouse_interior",
+    169
+   ],
+   "1,0": [
+    "bathhouse_interior",
+    1
+   ],
+   "1,1": [
+    "bathhouse_interior",
+    27
+   ],
+   "1,13": [
+    "bathhouse_walls",
+    118
+   ],
+   "1,14": [
+    "bathhouse_walls",
+    131
+   ],
+   "1,15": [
+    "bathhouse_walls",
+    144
+   ],
+   "1,2": [
+    "bathhouse_interior",
+    53
+   ],
+   "1,3": [
+    "bathhouse_interior",
+    79
+   ],
+   "1,4": [
+    "bathhouse_interior",
+    105
+   ],
+   "1,5": [
+    "bathhouse_interior",
+    131
+   ],
+   "1,6": [
+    "bathhouse_interior",
+    157
+   ],
+   "1,8": [
+    "bathhouse_interior",
+    144
+   ],
+   "1,9": [
+    "bathhouse_interior",
+    170
+   ],
+   "10,12": [
+    "bathhouse_walls",
+    114
+   ],
+   "10,13": [
+    "bathhouse_walls",
+    127
+   ],
+   "10,14": [
+    "bathhouse_walls",
+    140
+   ],
+   "11,0": [
+    "bathhouse_interior",
+    20
+   ],
+   "11,1": [
+    "bathhouse_interior",
+    46
+   ],
+   "11,14": [
+    "bathhouse_walls",
+    141
+   ],
+   "11,3": [
+    "bathhouse_interior",
+    98
+   ],
+   "11,5": [
+    "bathhouse_walls",
+    10
+   ],
+   "11,6": [
+    "bathhouse_walls",
+    23
+   ],
+   "11,7": [
+    "bathhouse_walls",
+    36
+   ],
+   "11,8": [
+    "bathhouse_walls",
+    49
+   ],
+   "12,0": [
+    "bathhouse_interior",
+    21
+   ],
+   "12,1": [
+    "bathhouse_interior",
+    47
+   ],
+   "12,14": [
+    "bathhouse_walls",
+    142
+   ],
+   "12,3": [
+    "bathhouse_interior",
+    99
+   ],
+   "13,0": [
+    "bathhouse_interior",
+    22
+   ],
+   "13,1": [
+    "bathhouse_interior",
+    48
+   ],
+   "13,10": [
+    "bathhouse_walls",
+    65
+   ],
+   "13,3": [
+    "bathhouse_interior",
+    100
+   ],
+   "13,7": [
+    "bathhouse_walls",
+    26
+   ],
+   "13,8": [
+    "bathhouse_walls",
+    39
+   ],
+   "13,9": [
+    "bathhouse_walls",
+    52
+   ],
+   "14,0": [
+    "bathhouse_interior",
+    23
+   ],
+   "14,1": [
+    "bathhouse_interior",
+    49
+   ],
+   "14,10": [
+    "bathhouse_walls",
+    66
+   ],
+   "14,2": [
+    "bathhouse_interior",
+    75
+   ],
+   "14,3": [
+    "bathhouse_interior",
+    101
+   ],
+   "14,4": [
+    "bathhouse_interior",
+    127
+   ],
+   "14,5": [
+    "bathhouse_interior",
+    153
+   ],
+   "14,8": [
+    "bathhouse_walls",
+    40
+   ],
+   "14,9": [
+    "bathhouse_walls",
+    53
+   ],
+   "15,0": [
+    "bathhouse_interior",
+    24
+   ],
+   "15,1": [
+    "bathhouse_interior",
+    50
+   ],
+   "15,10": [
+    "bathhouse_walls",
+    67
+   ],
+   "15,2": [
+    "bathhouse_interior",
+    76
+   ],
+   "15,3": [
+    "bathhouse_interior",
+    102
+   ],
+   "15,4": [
+    "bathhouse_interior",
+    128
+   ],
+   "15,5": [
+    "bathhouse_interior",
+    154
+   ],
+   "15,8": [
+    "bathhouse_walls",
+    41
+   ],
+   "15,9": [
+    "bathhouse_walls",
+    54
+   ],
+   "16,4": [
+    "bathhouse_interior",
+    129
+   ],
+   "16,5": [
+    "bathhouse_interior",
+    155
+   ],
+   "17,0": [
+    "bathhouse_walls",
+    12
+   ],
+   "17,1": [
+    "bathhouse_walls",
+    25
+   ],
+   "17,7": [
+    "bathhouse_interior",
+    12
+   ],
+   "17,8": [
+    "bathhouse_interior",
+    38
+   ],
+   "17,9": [
+    "bathhouse_interior",
+    64
+   ],
+   "18,3": [
+    "bathhouse_walls",
+    43
+   ],
+   "18,4": [
+    "bathhouse_walls",
+    56
+   ],
+   "18,5": [
+    "bathhouse_walls",
+    69
+   ],
+   "18,7": [
+    "bathhouse_interior",
+    13
+   ],
+   "18,8": [
+    "bathhouse_interior",
+    39
+   ],
+   "18,9": [
+    "bathhouse_interior",
+    65
+   ],
+   "19,3": [
+    "bathhouse_walls",
+    44
+   ],
+   "19,4": [
+    "bathhouse_walls",
+    57
+   ],
+   "19,5": [
+    "bathhouse_walls",
+    70
+   ],
+   "19,7": [
+    "bathhouse_interior",
+    14
+   ],
+   "19,8": [
+    "bathhouse_interior",
+    40
+   ],
+   "2,0": [
+    "bathhouse_interior",
+    2
+   ],
+   "2,1": [
+    "bathhouse_interior",
+    28
+   ],
+   "2,13": [
+    "bathhouse_walls",
+    119
+   ],
+   "2,14": [
+    "bathhouse_walls",
+    132
+   ],
+   "2,4": [
+    "bathhouse_interior",
+    106
+   ],
+   "2,5": [
+    "bathhouse_interior",
+    132
+   ],
+   "2,6": [
+    "bathhouse_interior",
+    158
+   ],
+   "2,8": [
+    "bathhouse_interior",
+    145
+   ],
+   "2,9": [
+    "bathhouse_interior",
+    171
+   ],
+   "20,0": [
+    "bathhouse_walls",
+    6
+   ],
+   "20,2": [
+    "bathhouse_walls",
+    32
+   ],
+   "20,3": [
+    "bathhouse_walls",
+    45
+   ],
+   "20,4": [
+    "bathhouse_walls",
+    58
+   ],
+   "20,5": [
+    "bathhouse_walls",
+    71
+   ],
+   "20,7": [
+    "bathhouse_interior",
+    15
+   ],
+   "21,0": [
+    "bathhouse_walls",
+    7
+   ],
+   "21,1": [
+    "bathhouse_walls",
+    20
+   ],
+   "21,2": [
+    "bathhouse_walls",
+    33
+   ],
+   "21,3": [
+    "bathhouse_walls",
+    46
+   ],
+   "21,9": [
+    "bathhouse_interior",
+    25
+   ],
+   "22,0": [
+    "bathhouse_walls",
+    8
+   ],
+   "22,1": [
+    "bathhouse_walls",
+    21
+   ],
+   "22,2": [
+    "bathhouse_walls",
+    34
+   ],
+   "22,3": [
+    "bathhouse_walls",
+    47
+   ],
+   "22,5": [
+    "bathhouse_doors",
+    199
+   ],
+   "22,6": [
+    "bathhouse_doors",
+    220
+   ],
+   "22,7": [
+    "bathhouse_doors",
+    241
+   ],
+   "23,5": [
+    "bathhouse_doors",
+    200
+   ],
+   "23,6": [
+    "bathhouse_doors",
+    221
+   ],
+   "23,7": [
+    "bathhouse_doors",
+    242
+   ],
+   "3,0": [
+    "bathhouse_interior",
+    3
+   ],
+   "3,1": [
+    "bathhouse_interior",
+    29
+   ],
+   "3,13": [
+    "bathhouse_walls",
+    120
+   ],
+   "3,14": [
+    "bathhouse_walls",
+    133
+   ],
+   "3,4": [
+    "bathhouse_interior",
+    107
+   ],
+   "3,5": [
+    "bathhouse_interior",
+    133
+   ],
+   "3,6": [
+    "bathhouse_interior",
+    159
+   ],
+   "3,9": [
+    "bathhouse_interior",
+    172
+   ],
+   "4,0": [
+    "bathhouse_interior",
+    4
+   ],
+   "4,1": [
+    "bathhouse_interior",
+    30
+   ],
+   "4,13": [
+    "bathhouse_walls",
+    121
+   ],
+   "4,14": [
+    "bathhouse_walls",
+    134
+   ],
+   "4,2": [
+    "bathhouse_interior",
+    56
+   ],
+   "4,3": [
+    "bathhouse_interior",
+    82
+   ],
+   "4,4": [
+    "bathhouse_interior",
+    108
+   ],
+   "4,5": [
+    "bathhouse_interior",
+    134
+   ],
+   "4,6": [
+    "bathhouse_interior",
+    160
+   ],
+   "5,0": [
+    "bathhouse_interior",
+    5
+   ],
+   "5,1": [
+    "bathhouse_interior",
+    31
+   ],
+   "5,13": [
+    "bathhouse_walls",
+    122
+   ],
+   "5,14": [
+    "bathhouse_walls",
+    135
+   ],
+   "5,15": [
+    "bathhouse_walls",
+    148
+   ],
+   "5,2": [
+    "bathhouse_interior",
+    57
+   ],
+   "5,3": [
+    "bathhouse_interior",
+    83
+   ],
+   "5,4": [
+    "bathhouse_interior",
+    109
+   ],
+   "5,5": [
+    "bathhouse_interior",
+    135
+   ],
+   "5,6": [
+    "bathhouse_interior",
+    161
+   ],
+   "5,8": [
+    "bathhouse_walls",
+    0
+   ],
+   "6,13": [
+    "bathhouse_walls",
+    123
+   ],
+   "6,14": [
+    "bathhouse_walls",
+    136
+   ],
+   "6,15": [
+    "bathhouse_walls",
+    149
+   ],
+   "6,4": [
+    "bathhouse_interior",
+    110
+   ],
+   "6,5": [
+    "bathhouse_interior",
+    136
+   ],
+   "6,6": [
+    "bathhouse_interior",
+    162
+   ],
+   "6,8": [
+    "bathhouse_walls",
+    1
+   ],
+   "7,0": [
+    "bathhouse_doors",
+    139
+   ],
+   "7,1": [
+    "bathhouse_doors",
+    160
+   ],
+   "7,13": [
+    "bathhouse_walls",
+    124
+   ],
+   "7,14": [
+    "bathhouse_walls",
+    137
+   ],
+   "7,15": [
+    "bathhouse_walls",
+    150
+   ],
+   "7,2": [
+    "bathhouse_doors",
+    181
+   ],
+   "7,4": [
+    "bathhouse_interior",
+    111
+   ],
+   "7,5": [
+    "bathhouse_interior",
+    137
+   ],
+   "7,6": [
+    "bathhouse_interior",
+    163
+   ],
+   "7,8": [
+    "bathhouse_walls",
+    2
+   ],
+   "7,9": [
+    "bathhouse_walls",
+    15
+   ],
+   "8,0": [
+    "bathhouse_doors",
+    140
+   ],
+   "8,1": [
+    "bathhouse_doors",
+    161
+   ],
+   "8,12": [
+    "bathhouse_walls",
+    112
+   ],
+   "8,13": [
+    "bathhouse_walls",
+    125
+   ],
+   "8,14": [
+    "bathhouse_walls",
+    138
+   ],
+   "8,2": [
+    "bathhouse_doors",
+    182
+   ],
+   "8,4": [
+    "bathhouse_interior",
+    112
+   ],
+   "8,5": [
+    "bathhouse_interior",
+    138
+   ],
+   "8,6": [
+    "bathhouse_interior",
+    164
+   ],
+   "8,8": [
+    "bathhouse_walls",
+    3
+   ],
+   "9,12": [
+    "bathhouse_walls",
+    113
+   ],
+   "9,14": [
+    "bathhouse_walls",
+    139
+   ],
+   "9,4": [
+    "bathhouse_interior",
+    113
+   ],
+   "9,5": [
+    "bathhouse_interior",
+    139
+   ],
+   "9,6": [
+    "bathhouse_interior",
+    165
+   ],
+   "9,8": [
+    "bathhouse_walls",
+    4
+   ]
+  },
+  "columns": 24
+ },
+ "bathhouse_steam": {
+  "aliases": {
+   "bathhouse_steam:102": "0,4",
+   "bathhouse_steam:103": "0,4",
+   "bathhouse_steam:105": "0,4",
+   "bathhouse_steam:12": "0,4",
+   "bathhouse_steam:13": "0,4",
+   "bathhouse_steam:18": "0,4",
+   "bathhouse_steam:187": "0,4",
+   "bathhouse_steam:19": "0,4",
+   "bathhouse_steam:199": "0,4",
+   "bathhouse_steam:205": "0,4",
+   "bathhouse_steam:211": "0,4",
+   "bathhouse_steam:235": "0,4",
+   "bathhouse_steam:238": "0,4",
+   "bathhouse_steam:239": "0,4",
+   "bathhouse_steam:241": "0,4",
+   "bathhouse_steam:273": "0,4",
+   "bathhouse_steam:279": "0,4",
+   "bathhouse_steam:285": "0,4",
+   "bathhouse_steam:297": "0,4",
+   "bathhouse_steam:303": "0,4",
+   "bathhouse_steam:309": "0,4",
+   "bathhouse_steam:315": "0,4",
+   "bathhouse_steam:32": "0,4",
+   "bathhouse_steam:321": "0,4",
+   "bathhouse_steam:35": "0,4",
+   "bathhouse_steam:7": "0,4",
+   "bathhouse_steam:78": "0,4",
+   "bathhouse_steam:8": "0,4",
+   "bathhouse_steam:81": "0,4",
+   "bathhouse_steam:84": "0,4",
+   "bathhouse_steam:87": "0,4",
+   "bathhouse_steam:88": "0,4",
+   "bathhouse_steam:90": "0,4",
+   "bathhouse_steam:91": "0,4",
+   "bathhouse_steam:93": "0,4",
+   "bathhouse_steam:96": "0,4",
+   "bathhouse_steam:97": "0,4",
+   "bathhouse_steam:98": "0,4",
+   "bathhouse_steam:99": "0,4"
+  },
+  "cells": {
+   "0,0": [
+    "bathhouse_steam",
+    0
+   ],
+   "0,1": [
+    "bathhouse_steam",
+    36
+   ],
+   "0,2": [
+    "bathhouse_steam",
+    72
+   ],
+   "0,4": [
+    "bathhouse_steam",
+    6
+   ],
+   "0,6": [
+    "bathhouse_steam",
+    202
+   ],
+   "0,8": [
+    "bathhouse_steam",
+    284
+   ],
+   "0,9": [
+    "bathhouse_steam",
+    320
+   ],
+   "1,0": [
+    "bathhouse_steam",
+    1
+   ],
+   "1,1": [
+    "bathhouse_steam",
+    37
+   ],
+   "1,2": [
+    "bathhouse_steam",
+    73
+   ],
+   "1,6": [
+    "bathhouse_steam",
+    203
+   ],
+   "10,0": [
+    "bathhouse_steam",
+    10
+   ],
+   "10,1": [
+    "bathhouse_steam",
+    46
+   ],
+   "10,2": [
+    "bathhouse_steam",
+    82
+   ],
+   "10,6": [
+    "bathhouse_steam",
+    193
+   ],
+   "10,7": [
+    "bathhouse_steam",
+    229
+   ],
+   "11,0": [
+    "bathhouse_steam",
+    11
+   ],
+   "11,1": [
+    "bathhouse_steam",
+    47
+   ],
+   "11,2": [
+    "bathhouse_steam",
+    83
+   ],
+   "11,3": [
+    "bathhouse_steam",
+    119
+   ],
+   "12,1": [
+    "bathhouse_steam",
+    48
+   ],
+   "12,6": [
+    "bathhouse_steam",
+    254
+   ],
+   "12,7": [
+    "bathhouse_steam",
+    290
+   ],
+   "13,1": [
+    "bathhouse_steam",
+    49
+   ],
+   "13,2": [
+    "bathhouse_steam",
+    85
+   ],
+   "13,6": [
+    "bathhouse_steam",
+    255
+   ],
+   "13,7": [
+    "bathhouse_steam",
+    291
+   ],
+   "14,0": [
+    "bathhouse_steam",
+    14
+   ],
+   "14,1": [
+    "bathhouse_steam",
+    50
+   ],
+   "14,2": [
+    "bathhouse_steam",
+    86
+   ],
+   "14,3": [
+    "bathhouse_steam",
+    122
+   ],
+   "14,4": [
+    "bathhouse_steam",
+    158
+   ],
+   "15,0": [
+    "bathhouse_steam",
+    15
+   ],
+   "15,1": [
+    "bathhouse_steam",
+    51
+   ],
+   "15,8": [
+    "bathhouse_steam",
+    266
+   ],
+   "15,9": [
+    "bathhouse_steam",
+    302
+   ],
+   "16,0": [
+    "bathhouse_steam",
+    16
+   ],
+   "16,1": [
+    "bathhouse_steam",
+    52
+   ],
+   "16,5": [
+    "bathhouse_steam",
+    196
+   ],
+   "16,6": [
+    "bathhouse_steam",
+    232
+   ],
+   "16,8": [
+    "bathhouse_steam",
+    267
+   ],
+   "17,0": [
+    "bathhouse_steam",
+    17
+   ],
+   "17,1": [
+    "bathhouse_steam",
+    53
+   ],
+   "17,2": [
+    "bathhouse_steam",
+    89
+   ],
+   "17,3": [
+    "bathhouse_steam",
+    125
+   ],
+   "17,5": [
+    "bathhouse_steam",
+    197
+   ],
+   "17,6": [
+    "bathhouse_steam",
+    233
+   ],
+   "18,1": [
+    "bathhouse_steam",
+    54
+   ],
+   "18,5": [
+    "bathhouse_steam",
+    198
+   ],
+   "18,6": [
+    "bathhouse_steam",
+    234
+   ],
+   "19,1": [
+    "bathhouse_steam",
+    55
+   ],
+   "2,0": [
+    "bathhouse_steam",
+    2
+   ],
+   "2,1": [
+    "bathhouse_steam",
+    38
+   ],
+   "2,2": [
+    "bathhouse_steam",
+    74
+   ],
+   "2,3": [
+    "bathhouse_steam",
+    110
+   ],
+   "2,4": [
+    "bathhouse_steam",
+    146
+   ],
+   "2,6": [
+    "bathhouse_steam",
+    204
+   ],
+   "2,7": [
+    "bathhouse_steam",
+    240
+   ],
+   "20,0": [
+    "bathhouse_steam",
+    20
+   ],
+   "20,1": [
+    "bathhouse_steam",
+    56
+   ],
+   "20,2": [
+    "bathhouse_steam",
+    92
+   ],
+   "20,3": [
+    "bathhouse_steam",
+    128
+   ],
+   "20,4": [
+    "bathhouse_steam",
+    164
+   ],
+   "20,6": [
+    "bathhouse_steam",
+    208
+   ],
+   "20,7": [
+    "bathhouse_steam",
+    244
+   ],
+   "21,0": [
+    "bathhouse_steam",
+    21
+   ],
+   "21,1": [
+    "bathhouse_steam",
+    57
+   ],
+   "21,6": [
+    "bathhouse_steam",
+    209
+   ],
+   "21,7": [
+    "bathhouse_steam",
+    245
+   ],
+   "22,0": [
+    "bathhouse_steam",
+    22
+   ],
+   "22,1": [
+    "bathhouse_steam",
+    58
+   ],
+   "22,2": [
+    "bathhouse_steam",
+    94
+   ],
+   "22,6": [
+    "bathhouse_steam",
+    210
+   ],
+   "22,7": [
+    "bathhouse_steam",
+    246
+   ],
+   "23,0": [
+    "bathhouse_steam",
+    23
+   ],
+   "23,1": [
+    "bathhouse_steam",
+    59
+   ],
+   "23,2": [
+    "bathhouse_steam",
+    95
+   ],
+   "23,3": [
+    "bathhouse_steam",
+    131
+   ],
+   "23,7": [
+    "bathhouse_steam",
+    247
+   ],
+   "24,0": [
+    "bathhouse_steam",
+    24
+   ],
+   "24,1": [
+    "bathhouse_steam",
+    60
+   ],
+   "25,0": [
+    "bathhouse_steam",
+    25
+   ],
+   "25,1": [
+    "bathhouse_steam",
+    61
+   ],
+   "25,3": [
+    "bathhouse_steam",
+    134
+   ],
+   "25,4": [
+    "bathhouse_steam",
+    170
+   ],
+   "25,6": [
+    "bathhouse_steam",
+    272
+   ],
+   "25,7": [
+    "bathhouse_steam",
+    308
+   ],
+   "26,0": [
+    "bathhouse_steam",
+    26
+   ],
+   "26,1": [
+    "bathhouse_steam",
+    62
+   ],
+   "27,0": [
+    "bathhouse_steam",
+    27
+   ],
+   "27,1": [
+    "bathhouse_steam",
+    63
+   ],
+   "27,5": [
+    "bathhouse_steam",
+    184
+   ],
+   "27,6": [
+    "bathhouse_steam",
+    220
+   ],
+   "28,0": [
+    "bathhouse_steam",
+    28
+   ],
+   "28,1": [
+    "bathhouse_steam",
+    64
+   ],
+   "28,2": [
+    "bathhouse_steam",
+    100
+   ],
+   "28,5": [
+    "bathhouse_steam",
+    185
+   ],
+   "28,6": [
+    "bathhouse_steam",
+    221
+   ],
+   "29,0": [
+    "bathhouse_steam",
+    29
+   ],
+   "29,1": [
+    "bathhouse_steam",
+    65
+   ],
+   "29,2": [
+    "bathhouse_steam",
+    101
+   ],
+   "29,3": [
+    "bathhouse_steam",
+    137
+   ],
+   "29,5": [
+    "bathhouse_steam",
+    186
+   ],
+   "29,6": [
+    "bathhouse_steam",
+    222
+   ],
+   "3,0": [
+    "bathhouse_steam",
+    3
+   ],
+   "3,1": [
+    "bathhouse_steam",
+    39
+   ],
+   "3,2": [
+    "bathhouse_steam",
+    75
+   ],
+   "30,0": [
+    "bathhouse_steam",
+    30
+   ],
+   "30,1": [
+    "bathhouse_steam",
+    66
+   ],
+   "30,6": [
+    "bathhouse_steam",
+    223
+   ],
+   "31,0": [
+    "bathhouse_steam",
+    31
+   ],
+   "31,1": [
+    "bathhouse_steam",
+    67
+   ],
+   "32,1": [
+    "bathhouse_steam",
+    68
+   ],
+   "32,2": [
+    "bathhouse_steam",
+    104
+   ],
+   "32,3": [
+    "bathhouse_steam",
+    140
+   ],
+   "32,4": [
+    "bathhouse_steam",
+    176
+   ],
+   "32,6": [
+    "bathhouse_steam",
+    278
+   ],
+   "32,7": [
+    "bathhouse_steam",
+    314
+   ],
+   "33,0": [
+    "bathhouse_steam",
+    33
+   ],
+   "33,1": [
+    "bathhouse_steam",
+    69
+   ],
+   "34,0": [
+    "bathhouse_steam",
+    34
+   ],
+   "34,1": [
+    "bathhouse_steam",
+    70
+   ],
+   "34,2": [
+    "bathhouse_steam",
+    106
+   ],
+   "34,5": [
+    "bathhouse_steam",
+    214
+   ],
+   "34,6": [
+    "bathhouse_steam",
+    250
+   ],
+   "35,1": [
+    "bathhouse_steam",
+    71
+   ],
+   "35,2": [
+    "bathhouse_steam",
+    107
+   ],
+   "35,3": [
+    "bathhouse_steam",
+    143
+   ],
+   "35,5": [
+    "bathhouse_steam",
+    215
+   ],
+   "35,6": [
+    "bathhouse_steam",
+    251
+   ],
+   "4,0": [
+    "bathhouse_steam",
+    4
+   ],
+   "4,1": [
+    "bathhouse_steam",
+    40
+   ],
+   "4,2": [
+    "bathhouse_steam",
+    76
+   ],
+   "4,5": [
+    "bathhouse_steam",
+    180
+   ],
+   "4,6": [
+    "bathhouse_steam",
+    216
+   ],
+   "4,8": [
+    "bathhouse_steam",
+    260
+   ],
+   "4,9": [
+    "bathhouse_steam",
+    296
+   ],
+   "5,0": [
+    "bathhouse_steam",
+    5
+   ],
+   "5,1": [
+    "bathhouse_steam",
+    41
+   ],
+   "5,2": [
+    "bathhouse_steam",
+    77
+   ],
+   "5,3": [
+    "bathhouse_steam",
+    113
+   ],
+   "5,5": [
+    "bathhouse_steam",
+    181
+   ],
+   "5,6": [
+    "bathhouse_steam",
+    217
+   ],
+   "5,8": [
+    "bathhouse_steam",
+    261
+   ],
+   "6,1": [
+    "bathhouse_steam",
+    42
+   ],
+   "7,1": [
+    "bathhouse_steam",
+    43
+   ],
+   "7,2": [
+    "bathhouse_steam",
+    79
+   ],
+   "7,6": [
+    "bathhouse_steam",
+    190
+   ],
+   "7,7": [
+    "bathhouse_steam",
+    226
+   ],
+   "8,1": [
+    "bathhouse_steam",
+    44
+   ],
+   "8,2": [
+    "bathhouse_steam",
+    80
+   ],
+   "8,3": [
+    "bathhouse_steam",
+    116
+   ],
+   "8,4": [
+    "bathhouse_steam",
+    152
+   ],
+   "8,6": [
+    "bathhouse_steam",
+    191
+   ],
+   "8,7": [
+    "bathhouse_steam",
+    227
+   ],
+   "9,0": [
+    "bathhouse_steam",
+    9
+   ],
+   "9,1": [
+    "bathhouse_steam",
+    45
+   ],
+   "9,6": [
+    "bathhouse_steam",
+    192
+   ],
+   "9,7": [
+    "bathhouse_steam",
+    228
+   ]
+  },
+  "columns": 36
+ },
+ "bathhouse_stove": {
+  "aliases": {
+   "bathhouse_stove:11": "0,5",
+   "bathhouse_stove:12": "0,5",
+   "bathhouse_stove:14": "0,5",
+   "bathhouse_stove:15": "0,5",
+   "bathhouse_stove:17": "0,5",
+   "bathhouse_stove:2": "0,5",
+   "bathhouse_stove:3": "0,5",
+   "bathhouse_stove:5": "0,5",
+   "bathhouse_stove:6": "0,5",
+   "bathhouse_stove:8": "0,5",
+   "bathhouse_stove:9": "0,5"
+  },
+  "cells": {
+   "0,1": [
+    "bathhouse_stove",
+    18
+   ],
+   "0,2": [
+    "bathhouse_stove",
+    36
+   ],
+   "0,3": [
+    "bathhouse_stove",
+    54
+   ],
+   "0,5": [
+    "bathhouse_stove",
+    0
+   ],
+   "1,0": [
+    "bathhouse_stove",
+    1
+   ],
+   "1,1": [
+    "bathhouse_stove",
+    19
+   ],
+   "1,2": [
+    "bathhouse_stove",
+    37
+   ],
+   "1,3": [
+    "bathhouse_stove",
+    55
+   ],
+   "10,0": [
+    "bathhouse_stove",
+    10
+   ],
+   "10,1": [
+    "bathhouse_stove",
+    28
+   ],
+   "10,2": [
+    "bathhouse_stove",
+    46
+   ],
+   "10,3": [
+    "bathhouse_stove",
+    64
+   ],
+   "11,1": [
+    "bathhouse_stove",
+    29
+   ],
+   "11,2": [
+    "bathhouse_stove",
+    47
+   ],
+   "11,3": [
+    "bathhouse_stove",
+    65
+   ],
+   "12,1": [
+    "bathhouse_stove",
+    30
+   ],
+   "12,2": [
+    "bathhouse_stove",
+    48
+   ],
+   "12,3": [
+    "bathhouse_stove",
+    66
+   ],
+   "13,0": [
+    "bathhouse_stove",
+    13
+   ],
+   "13,1": [
+    "bathhouse_stove",
+    31
+   ],
+   "13,2": [
+    "bathhouse_stove",
+    49
+   ],
+   "13,3": [
+    "bathhouse_stove",
+    67
+   ],
+   "14,1": [
+    "bathhouse_stove",
+    32
+   ],
+   "14,2": [
+    "bathhouse_stove",
+    50
+   ],
+   "14,3": [
+    "bathhouse_stove",
+    68
+   ],
+   "15,1": [
+    "bathhouse_stove",
+    33
+   ],
+   "15,2": [
+    "bathhouse_stove",
+    51
+   ],
+   "15,3": [
+    "bathhouse_stove",
+    69
+   ],
+   "16,0": [
+    "bathhouse_stove",
+    16
+   ],
+   "16,1": [
+    "bathhouse_stove",
+    34
+   ],
+   "16,2": [
+    "bathhouse_stove",
+    52
+   ],
+   "16,3": [
+    "bathhouse_stove",
+    70
+   ],
+   "17,1": [
+    "bathhouse_stove",
+    35
+   ],
+   "17,2": [
+    "bathhouse_stove",
+    53
+   ],
+   "17,3": [
+    "bathhouse_stove",
+    71
+   ],
+   "2,1": [
+    "bathhouse_stove",
+    20
+   ],
+   "2,2": [
+    "bathhouse_stove",
+    38
+   ],
+   "2,3": [
+    "bathhouse_stove",
+    56
+   ],
+   "3,1": [
+    "bathhouse_stove",
+    21
+   ],
+   "3,2": [
+    "bathhouse_stove",
+    39
+   ],
+   "3,3": [
+    "bathhouse_stove",
+    57
+   ],
+   "4,0": [
+    "bathhouse_stove",
+    4
+   ],
+   "4,1": [
+    "bathhouse_stove",
+    22
+   ],
+   "4,2": [
+    "bathhouse_stove",
+    40
+   ],
+   "4,3": [
+    "bathhouse_stove",
+    58
+   ],
+   "5,1": [
+    "bathhouse_stove",
+    23
+   ],
+   "5,2": [
+    "bathhouse_stove",
+    41
+   ],
+   "5,3": [
+    "bathhouse_stove",
+    59
+   ],
+   "6,1": [
+    "bathhouse_stove",
+    24
+   ],
+   "6,2": [
+    "bathhouse_stove",
+    42
+   ],
+   "6,3": [
+    "bathhouse_stove",
+    60
+   ],
+   "7,0": [
+    "bathhouse_stove",
+    7
+   ],
+   "7,1": [
+    "bathhouse_stove",
+    25
+   ],
+   "7,2": [
+    "bathhouse_stove",
+    43
+   ],
+   "7,3": [
+    "bathhouse_stove",
+    61
+   ],
+   "8,1": [
+    "bathhouse_stove",
+    26
+   ],
+   "8,2": [
+    "bathhouse_stove",
+    44
+   ],
+   "8,3": [
+    "bathhouse_stove",
+    62
+   ],
+   "9,1": [
+    "bathhouse_stove",
+    27
+   ],
+   "9,2": [
+    "bathhouse_stove",
+    45
+   ],
+   "9,3": [
+    "bathhouse_stove",
+    63
+   ]
+  },
+  "columns": 18
+ },
+ "bathhouse_water": {
+  "aliases": {
+   "bathhouse_water:126": "6,13",
+   "bathhouse_water:170": "6,13",
+   "bathhouse_water:214": "6,13",
+   "bathhouse_water:258": "6,13",
+   "bathhouse_water:82": "6,13"
+  },
+  "cells": {
+   "0,0": [
+    "bathhouse_water",
+    6
+   ],
+   "0,1": [
+    "bathhouse_water",
+    17
+   ],
+   "0,10": [
+    "bathhouse_water",
+    116
+   ],
+   "0,11": [
+    "bathhouse_water",
+    127
+   ],
+   "0,12": [
+    "bathhouse_water",
+    138
+   ],
+   "0,13": [
+    "bathhouse_water",
+    149
+   ],
+   "0,14": [
+    "bathhouse_water",
+    160
+   ],
+   "0,15": [
+    "bathhouse_water",
+    171
+   ],
+   "0,16": [
+    "bathhouse_water",
+    182
+   ],
+   "0,17": [
+    "bathhouse_water",
+    193
+   ],
+   "0,18": [
+    "bathhouse_water",
+    204
+   ],
+   "0,19": [
+    "bathhouse_water",
+    215
+   ],
+   "0,2": [
+    "bathhouse_water",
+    28
+   ],
+   "0,20": [
+    "bathhouse_water",
+    226
+   ],
+   "0,21": [
+    "bathhouse_water",
+    237
+   ],
+   "0,22": [
+    "bathhouse_water",
+    248
+   ],
+   "0,23": [
+    "bathhouse_water",
+    259
+   ],
+   "0,3": [
+    "bathhouse_water",
+    39
+   ],
+   "0,4": [
+    "bathhouse_water",
+    50
+   ],
+   "0,5": [
+    "bathhouse_water",
+    61
+   ],
+   "0,6": [
+    "bathhouse_water",
+    72
+   ],
+   "0,7": [
+    "bathhouse_water",
+    83
+   ],
+   "0,8": [
+    "bathhouse_water",
+    94
+   ],
+   "0,9": [
+    "bathhouse_water",
+    105
+   ],
+   "1,0": [
+    "bathhouse_water",
+    7
+   ],
+   "1,1": [
+    "bathhouse_water",
+    18
+   ],
+   "1,10": [
+    "bathhouse_water",
+    117
+   ],
+   "1,12": [
+    "bathhouse_water",
+    139
+   ],
+   "1,13": [
+    "bathhouse_water",
+    150
+   ],
+   "1,14": [
+    "bathhouse_water",
+    161
+   ],
+   "1,16": [
+    "bathhouse_water",
+    183
+   ],
+   "1,17": [
+    "bathhouse_water",
+    194
+   ],
+   "1,18": [
+    "bathhouse_water",
+    205
+   ],
+   "1,2": [
+    "bathhouse_water",
+    29
+   ],
+   "1,20": [
+    "bathhouse_water",
+    227
+   ],
+   "1,21": [
+    "bathhouse_water",
+    238
+   ],
+   "1,22": [
+    "bathhouse_water",
+    249
+   ],
+   "1,4": [
+    "bathhouse_water",
+    51
+   ],
+   "1,5": [
+    "bathhouse_water",
+    62
+   ],
+   "1,6": [
+    "bathhouse_water",
+    73
+   ],
+   "1,8": [
+    "bathhouse_water",
+    95
+   ],
+   "1,9": [
+    "bathhouse_water",
+    106
+   ],
+   "10,0": [
+    "bathhouse_water",
+    169
+   ],
+   "10,1": [
+    "bathhouse_water",
+    180
+   ],
+   "10,11": [
+    "bathhouse_water",
+    231
+   ],
+   "10,2": [
+    "bathhouse_water",
+    191
+   ],
+   "10,4": [
+    "bathhouse_water",
+    199
+   ],
+   "10,5": [
+    "bathhouse_water",
+    210
+   ],
+   "10,7": [
+    "bathhouse_water",
+    55
+   ],
+   "10,9": [
+    "bathhouse_water",
+    143
+   ],
+   "12,0": [
+    "bathhouse_water",
+    213
+   ],
+   "12,1": [
+    "bathhouse_water",
+    224
+   ],
+   "12,11": [
+    "bathhouse_water",
+    233
+   ],
+   "12,2": [
+    "bathhouse_water",
+    235
+   ],
+   "12,4": [
+    "bathhouse_water",
+    243
+   ],
+   "12,5": [
+    "bathhouse_water",
+    254
+   ],
+   "12,7": [
+    "bathhouse_water",
+    57
+   ],
+   "12,9": [
+    "bathhouse_water",
+    145
+   ],
+   "14,0": [
+    "bathhouse_water",
+    4
+   ],
+   "14,1": [
+    "bathhouse_water",
+    15
+   ],
+   "14,10": [
+    "bathhouse_water",
+    175
+   ],
+   "14,12": [
+    "bathhouse_water",
+    257
+   ],
+   "14,3": [
+    "bathhouse_water",
+    23
+   ],
+   "14,4": [
+    "bathhouse_water",
+    34
+   ],
+   "14,6": [
+    "bathhouse_water",
+    1
+   ],
+   "14,8": [
+    "bathhouse_water",
+    87
+   ],
+   "2,0": [
+    "bathhouse_water",
+    8
+   ],
+   "2,1": [
+    "bathhouse_water",
+    19
+   ],
+   "2,10": [
+    "bathhouse_water",
+    118
+   ],
+   "2,11": [
+    "bathhouse_water",
+    129
+   ],
+   "2,12": [
+    "bathhouse_water",
+    140
+   ],
+   "2,13": [
+    "bathhouse_water",
+    151
+   ],
+   "2,14": [
+    "bathhouse_water",
+    162
+   ],
+   "2,15": [
+    "bathhouse_water",
+    173
+   ],
+   "2,16": [
+    "bathhouse_water",
+    184
+   ],
+   "2,17": [
+    "bathhouse_water",
+    195
+   ],
+   "2,18": [
+    "bathhouse_water",
+    206
+   ],
+   "2,19": [
+    "bathhouse_water",
+    217
+   ],
+   "2,2": [
+    "bathhouse_water",
+    30
+   ],
+   "2,20": [
+    "bathhouse_water",
+    228
+   ],
+   "2,21": [
+    "bathhouse_water",
+    239
+   ],
+   "2,22": [
+    "bathhouse_water",
+    250
+   ],
+   "2,23": [
+    "bathhouse_water",
+    261
+   ],
+   "2,3": [
+    "bathhouse_water",
+    41
+   ],
+   "2,4": [
+    "bathhouse_water",
+    52
+   ],
+   "2,5": [
+    "bathhouse_water",
+    63
+   ],
+   "2,6": [
+    "bathhouse_water",
+    74
+   ],
+   "2,7": [
+    "bathhouse_water",
+    85
+   ],
+   "2,8": [
+    "bathhouse_water",
+    96
+   ],
+   "2,9": [
+    "bathhouse_water",
+    107
+   ],
+   "4,0": [
+    "bathhouse_water",
+    37
+   ],
+   "4,1": [
+    "bathhouse_water",
+    48
+   ],
+   "4,11": [
+    "bathhouse_water",
+    187
+   ],
+   "4,13": [
+    "bathhouse_water",
+    263
+   ],
+   "4,2": [
+    "bathhouse_water",
+    59
+   ],
+   "4,4": [
+    "bathhouse_water",
+    67
+   ],
+   "4,5": [
+    "bathhouse_water",
+    78
+   ],
+   "4,7": [
+    "bathhouse_water",
+    11
+   ],
+   "4,9": [
+    "bathhouse_water",
+    99
+   ],
+   "6,0": [
+    "bathhouse_water",
+    81
+   ],
+   "6,1": [
+    "bathhouse_water",
+    92
+   ],
+   "6,11": [
+    "bathhouse_water",
+    189
+   ],
+   "6,13": [
+    "bathhouse_water",
+    38
+   ],
+   "6,2": [
+    "bathhouse_water",
+    103
+   ],
+   "6,4": [
+    "bathhouse_water",
+    111
+   ],
+   "6,5": [
+    "bathhouse_water",
+    122
+   ],
+   "6,7": [
+    "bathhouse_water",
+    13
+   ],
+   "6,9": [
+    "bathhouse_water",
+    101
+   ],
+   "8,0": [
+    "bathhouse_water",
+    125
+   ],
+   "8,1": [
+    "bathhouse_water",
+    136
+   ],
+   "8,11": [
+    "bathhouse_water",
+    219
+   ],
+   "8,2": [
+    "bathhouse_water",
+    147
+   ],
+   "8,4": [
+    "bathhouse_water",
+    155
+   ],
+   "8,5": [
+    "bathhouse_water",
+    166
+   ],
+   "8,7": [
+    "bathhouse_water",
+    43
+   ],
+   "8,9": [
+    "bathhouse_water",
+    131
+   ]
+  },
+  "columns": 16
  },
  "benches": {
   "aliases": {
@@ -2319,6 +4446,10 @@
     "fishing_dock",
     255
    ],
+   "10,12": [
+    "fishing_dock",
+    339
+   ],
    "10,3": [
     "fishing_dock",
     257
@@ -2370,6 +4501,10 @@
    "13,1": [
     "fishing_dock",
     144
+   ],
+   "13,10": [
+    "fishing_dock",
+    17
    ],
    "13,3": [
     "fishing_dock",
@@ -2547,6 +4682,10 @@
     "fishing_dock",
     49
    ],
+   "7,12": [
+    "fishing_dock",
+    336
+   ],
    "7,2": [
     "fishing_dock",
     170
@@ -2562,6 +4701,10 @@
    "7,6": [
     "fishing_dock",
     151
+   ],
+   "8,12": [
+    "fishing_dock",
+    337
    ],
    "8,2": [
     "fishing_dock",
@@ -2582,6 +4725,10 @@
    "9,10": [
     "fishing_dock",
     254
+   ],
+   "9,12": [
+    "fishing_dock",
+    338
    ],
    "9,5": [
     "fishing_dock",

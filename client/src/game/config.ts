@@ -56,6 +56,7 @@ export const config: Phaser.Types.Core.GameConfig = {
     new MapScene(MapName.KITCHEN),
     new MapScene(MapName.FARM_HOUSE),
     new MapScene(MapName.WINDMILL),
+    new MapScene(MapName.BATHHOUSE),
     new SublevelScene(MapName.DUNGEON),
     new SublevelScene(MapName.TEMPLE),
     new SublevelScene(MapName.CAVE),

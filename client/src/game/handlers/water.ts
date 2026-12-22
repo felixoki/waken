@@ -540,6 +540,7 @@ export const water = {
     decks: Phaser.Tilemaps.TilemapLayer[] = [],
     overhangs: Phaser.Tilemaps.TilemapLayer[] = [],
     blend?: MeadowBlend,
+    plunge = 0,
   ) => {
     const { width: columns, height: rows, tileWidth } = layer.layer;
     const distance = water.distances(layer, overhangs);
@@ -551,7 +552,8 @@ export const water = {
       (l?.layer.data[Math.floor(i / columns)]?.[i % columns]?.index ?? -1) > 0;
     const reach = Float32Array.from(distance, (d, i) => {
       if (decks.some((deck) => covered(deck, i))) return 0;
-      return covered(beach, i) && d > 0 ? Math.max(0.01, d - BEACH_INSET) : d;
+      if (d <= 0) return d;
+      return covered(beach, i) ? Math.max(0.01, d - BEACH_INSET) : d + plunge;
     });
     if (!depth || !field || !flow) return;
 

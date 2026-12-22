@@ -55,7 +55,9 @@ export class MapFactory {
     let pits: Phaser.Tilemaps.TilemapLayer | undefined;
     let faces: Phaser.Tilemaps.TilemapLayer | undefined;
     const drawn: Phaser.Tilemaps.TilemapLayer[] = [];
-    let waters: { layer: Phaser.Tilemaps.TilemapLayer; palette?: WaterPalette } | undefined;
+    let waters:
+      | { layer: Phaser.Tilemaps.TilemapLayer; palette?: WaterPalette; plunge?: number }
+      | undefined;
 
     const thresholds: Threshold[] = [];
     const colliders: Phaser.GameObjects.Rectangle[] = [];
@@ -128,6 +130,9 @@ export class MapFactory {
             layer,
             palette: properties?.find((p) => p.name === "waterPalette")
               ?.value as WaterPalette | undefined,
+            plunge: properties?.find((p) => p.name === "plunge")?.value as
+              | number
+              | undefined,
           };
         if (
           properties?.some(
@@ -224,6 +229,7 @@ export class MapFactory {
         decks,
         overhangs,
         blend,
+        waters.plunge,
       );
     handlers.water.falls(scene, falls);
     if (pits && faces)

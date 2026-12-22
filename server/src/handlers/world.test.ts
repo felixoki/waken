@@ -116,7 +116,7 @@ describe("world persistence", () => {
     assert.ok(added.has("v"));
     assert.deepEqual(
       lights.map((e) => e.map).sort(),
-      [MapName.BLACKSMITH_HOUSE, MapName.GLASSBLOWER_HOUSE, MapName.HERBALIST_HOUSE, MapName.VILLAGE].sort(),
+      [MapName.BATHHOUSE, MapName.BLACKSMITH_HOUSE, MapName.GLASSBLOWER_HOUSE, MapName.HERBALIST_HOUSE, MapName.VILLAGE].sort(),
     );
   });
 

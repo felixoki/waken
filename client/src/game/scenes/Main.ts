@@ -92,6 +92,7 @@ const STARTUP_MAPS = [
   MapName.KITCHEN,
   MapName.FARM_HOUSE,
   MapName.WINDMILL,
+  MapName.BATHHOUSE,
   MapName.ISLES,
   MapName.NETHER,
 ];

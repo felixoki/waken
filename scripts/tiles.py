@@ -43,7 +43,7 @@ sys.path.insert(0, str(ROOT / ".claude/skills/tiled/scripts"))
 from tmx import Map  # noqa: E402
 
 MAPS = {
-    "village.tmx": None,
+    "village-new.tmx": None,
     "isles.tmx": None,
     "water.tmx": None,
     "nether.tmx": None,
@@ -57,8 +57,10 @@ MAPS = {
     "home.tmx": "home",
     "market-house.tmx": "market",
     "tavern.tmx": "tavern",
+    "bathhouse.tmx": "bathhouse",
 }
 BUILDINGS = {
+    "bathhouse", "bathhouse_steam", "bathhouse_stove", "bathhouse_water",
     "blacksmith", "blacksmith_forge", "farm", "farm_fireplace", "fishing_hut", "glassblower",
     "glassblower_forge", "glassblower_master", "herbalist", "herbalist_boiler", "home", "kitchen", "market", "tavern",
 }
@@ -116,6 +118,9 @@ RULES = {
     "glassblower_master": lambda i: "glassblower_master",
     "herbalist_boiler": lambda i: "herbalist_boiler",
     "fireplace": lambda i: "farm_fireplace",
+    "bathhouse_steam": lambda i: "bathhouse_steam",
+    "bathhouse_stove": lambda i: "bathhouse_stove",
+    "bathhouse_water": lambda i: "bathhouse_water",
 }
 
 

@@ -41,7 +41,7 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 434,
+          x: 818,
           y: 608,
           width: 32,
           height: 32,
@@ -83,7 +83,7 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 434,
+          x: 818,
           y: 608,
           width: 32,
           height: 24,
@@ -104,7 +104,7 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 432,
+          x: 816,
           y: 608,
           width: 32,
           height: 16,
@@ -124,7 +124,7 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 208,
+          x: 592,
           y: 176,
           width: 32,
           height: 16,
@@ -167,7 +167,7 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 432,
+          x: 816,
           y: 632,
           width: 24,
           height: 24,
@@ -203,7 +203,7 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 432,
+          x: 816,
           y: 632,
           width: 16,
           height: 16,
@@ -458,7 +458,7 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 434,
+          x: 818,
           y: 608,
           width: 16,
           height: 16,
@@ -479,7 +479,7 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 120,
+          x: 504,
           y: 1412,
           width: 32,
           height: 16,
@@ -499,7 +499,7 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 592,
+          x: 976,
           y: 1420,
           width: 32,
           height: 16,
@@ -519,7 +519,7 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 160,
+          x: 544,
           y: 1240,
           width: 32,
           height: 16,
@@ -539,7 +539,7 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 376,
+          x: 760,
           y: 1407,
           width: 32,
           height: 16,
@@ -559,7 +559,7 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 944,
+          x: 1328,
           y: 142,
           width: 32,
           height: 16,
@@ -579,7 +579,7 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 560,
+          x: 944,
           y: 176,
           width: 32,
           height: 16,
@@ -599,7 +599,7 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 576,
+          x: 960,
           y: 560,
           width: 32,
           height: 16,
@@ -619,12 +619,112 @@ export const transitions: Partial<Record<EntityName, EntityDefinition>> = {
         name: ComponentName.TRANSITION,
         config: {
           to: MapName.VILLAGE,
-          x: 856,
+          x: 1240,
           y: 1396,
           width: 32,
           height: 16,
           offsetX: 0,
           offsetY: 16,
+        },
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.BATHHOUSE_EXIT]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TRANSITION,
+        config: {
+          to: MapName.VILLAGE,
+          x: 88,
+          y: 1084,
+          width: 56,
+          height: 6,
+          offsetX: 0,
+          offsetY: 0,
+        },
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.CHANGING_ROOM_DOOR]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TRANSITION,
+        config: {
+          to: MapName.BATHHOUSE,
+          x: 86,
+          y: 112,
+          width: 12,
+          height: 8,
+          offsetX: 0,
+          offsetY: 0,
+        },
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.CHANGING_ROOM_EXIT]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TRANSITION,
+        config: {
+          to: MapName.BATHHOUSE,
+          x: 86,
+          y: 180,
+          width: 16,
+          height: 6,
+          offsetX: 0,
+          offsetY: 0,
+        },
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.SAUNA_DOOR]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TRANSITION,
+        config: {
+          to: MapName.BATHHOUSE,
+          x: 294,
+          y: 110,
+          width: 12,
+          height: 8,
+          offsetX: 0,
+          offsetY: 0,
+        },
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+  [EntityName.SAUNA_EXIT]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TRANSITION,
+        config: {
+          to: MapName.BATHHOUSE,
+          x: 294,
+          y: 180,
+          width: 16,
+          height: 6,
+          offsetX: 0,
+          offsetY: 0,
         },
       },
     ],

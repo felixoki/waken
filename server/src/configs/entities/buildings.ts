@@ -104,6 +104,98 @@ export const buildings: Partial<Record<EntityName, EntityDefinition>> = {
     states: [],
     behaviors: [],
   },
+  [EntityName.BATHHOUSE]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "buildings",
+          tileSize: 16,
+          tiles: [
+            { row: 211, start: 1, end: 9 },
+            { row: 212, start: 1, end: 9 },
+            { row: 213, start: 1, end: 9 },
+            { row: 214, start: 1, end: 9 },
+            { row: 215, start: 1, end: 9 },
+            { row: 216, start: 1, end: 9 },
+            { row: 217, start: 1, end: 9 },
+            { row: 218, start: 1, end: 9 },
+          ],
+        },
+        key: "bathhouse_texture",
+      },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 126,
+          height: 48,
+          offsetX: 10,
+          offsetY: 72,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.TRANSITION,
+        config: {
+          to: MapName.BATHHOUSE,
+          x: 160,
+          y: 187,
+          width: 16,
+          height: 16,
+          offsetX: 0,
+          offsetY: 52,
+        },
+      },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Bathhouse",
+    },
+  },
+  [EntityName.CABIN]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "buildings",
+          tileSize: 16,
+          tiles: [
+            { row: 219, start: 1, end: 10 },
+            { row: 220, start: 1, end: 10 },
+            { row: 221, start: 1, end: 10 },
+            { row: 222, start: 1, end: 10 },
+            { row: 223, start: 1, end: 10 },
+            { row: 224, start: 1, end: 10 },
+            { row: 225, start: 1, end: 10 },
+            { row: 226, start: 1, end: 10 },
+            { row: 227, start: 1, end: 10 },
+            { row: 228, start: 1, end: 10 },
+          ],
+        },
+        key: "cabin_texture",
+      },
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 136,
+          height: 52,
+          offsetX: 18,
+          offsetY: 96,
+          static: true,
+        },
+      },
+    ],
+    states: [],
+    behaviors: [],
+    metadata: {
+      displayName: "Cabin",
+    },
+  },
   [EntityName.FARM_HOUSE]: {
     facing: Direction.DOWN,
     moving: [],
