@@ -2062,6 +2062,38 @@ export const interior: Partial<Record<EntityName, EntityDefinition>> = {
     behaviors: [],
   },
 
+  [EntityName.BOOKSHELF]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 22,
+          height: 12,
+          offsetX: 5,
+          offsetY: 31,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "interior",
+          tileSize: 16,
+          tiles: [
+            { row: 112, start: 1, end: 2 },
+            { row: 113, start: 1, end: 2 },
+            { row: 114, start: 1, end: 2 },
+          ],
+        },
+        key: "bookshelf_texture",
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+
   [EntityName.CUPBOARD1]: {
     facing: Direction.DOWN,
     moving: [],
@@ -2664,6 +2696,39 @@ export const interior: Partial<Record<EntityName, EntityDefinition>> = {
           ],
         },
         key: "banquet_table_texture",
+      },
+    ],
+    states: [],
+    behaviors: [],
+  },
+
+  [EntityName.DINING_TABLE]: {
+    facing: Direction.DOWN,
+    moving: [],
+    components: [
+      {
+        name: ComponentName.BODY,
+        config: {
+          width: 60,
+          height: 26,
+          offsetX: 10,
+          offsetY: 20,
+          static: true,
+        },
+      },
+      {
+        name: ComponentName.TEXTURE,
+        config: {
+          spritesheet: "interior",
+          tileSize: 16,
+          tiles: [
+            { row: 115, start: 1, end: 5 },
+            { row: 116, start: 1, end: 5 },
+            { row: 117, start: 1, end: 5 },
+            { row: 118, start: 1, end: 5 },
+          ],
+        },
+        key: "dining_table_texture",
       },
     ],
     states: [],
