@@ -229,7 +229,8 @@ folders and design files `robe1` to `robe5`. Item slots 0 to 4 are taken. Robe1 
 mask on the back of the hood, crescents), Robe2 "Scales and feathers" (blue-black troll-scale
 pattern, blinking blue dots), Robe3 "Moth-eaten" (plain dark torn cloth), Robe4 "Noble garb"
 (warm red with stars and moons), Robe5 "Bellan's fleece" (leather under a pelt hood and a ragged
-mantle, fleece round the face; tier 3, crafted from Bellan's pelt). Every other built robe was deleted after the user tried
+mantle, fleece round the face; tier 3, crafted from Bellan's pelt). Robe6 is a plain scarlet recolour (`BASE` only) built for the trailer's second player;
+it has no item, slot or recipe. Every other built robe was deleted after the user tried
 it in game; name new ones `robeN` the same way.
 
 `sheet` is the quickest way to show many drafts: idle frame 0, four directions each. In
