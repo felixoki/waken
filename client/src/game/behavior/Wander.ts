@@ -114,6 +114,19 @@ export class WanderBehavior extends Behavior {
     return { facing: entity.facing, moving: [], isRunning: false };
   }
 
+  hold(ms: number): void {
+    this.path = [];
+    this.target = null;
+    this.idle.time = ms;
+  }
+
+  aim(target: Waypoint): void {
+    this.path = [target];
+    this.target = target;
+    this.idle.time = 0;
+    this.stuck.lastPosition = { x: Infinity, y: Infinity };
+  }
+
   reset(): void {
     this.path = [];
     this.target = null;

@@ -9,6 +9,7 @@ import {
   StoryFlag,
   StoryScope,
   TimePhase,
+  WeatherName,
 } from "@server/types";
 import EventBus from "../game/EventBus";
 
@@ -37,6 +38,7 @@ const ARGS: Record<string, readonly (readonly string[])[]> = {
   [DevCommand.GO]: [maps],
   [DevCommand.RESEED]: [maps],
   [DevCommand.PHASE]: [Object.values(TimePhase)],
+  [DevCommand.WEATHER]: [Object.values(WeatherName)],
   [DevCommand.EFFECT]: [Object.values(EffectName).sort()],
   [DevCommand.IMPROVE]: [Object.values(ImprovementName).sort()],
   [DevCommand.FLAG]: [

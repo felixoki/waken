@@ -224,7 +224,7 @@ export const meadow = {
     const view = camera.worldView;
     const player = scene.managers.players.player;
 
-    if (player) meadow.add(state, player, view);
+    if (player && !player.isGhost) meadow.add(state, player, view);
     for (const other of scene.managers.players.others.values())
       meadow.add(state, other, view);
     for (const entity of scene.managers.entities.entities.values())

@@ -38,7 +38,7 @@ export class PlayerManager {
 
   get all(): Player[] {
     const players = [...this.others.values()];
-    if (this.player) players.push(this.player);
+    if (this.player && !this.player.isUnseen) players.push(this.player);
     return players;
   }
 

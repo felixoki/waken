@@ -382,6 +382,7 @@ export const combat = {
       !target ||
       !config ||
       (player && player.isDead) ||
+      (player && world.staged.has(player.id)) ||
       attacker.health <= 0 ||
       configs.maps[target.map]?.isSacred
     )

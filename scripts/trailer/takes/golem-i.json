@@ -1,0 +1,259 @@
+{
+  "scenario": "golem",
+  "seed": "golem-1797416951793",
+  "arena": {
+    "x": 1111,
+    "y": 321
+  },
+  "script": {
+    "map": "temple",
+    "space": 100,
+    "indoor": true,
+    "stage": {
+      "prop": "altar",
+      "offset": {
+        "x": 0,
+        "y": 120
+      }
+    },
+    "phase": "day",
+    "weather": "cloudy",
+    "duo": true,
+    "filler": {
+      "spell": "slash",
+      "near": "golem|bloodgeist1"
+    },
+    "settle": 1500,
+    "cast": [
+      {
+        "name": "golem",
+        "at": {
+          "x": 140,
+          "y": 0
+        }
+      },
+      {
+        "name": "bloodgeist1",
+        "at": {
+          "x": -40,
+          "y": 55
+        }
+      },
+      {
+        "name": "bloodgeist1",
+        "at": {
+          "x": 195,
+          "y": -15
+        }
+      },
+      {
+        "name": "bloodgeist1",
+        "at": {
+          "x": 185,
+          "y": 40
+        },
+        "health": 300
+      }
+    ],
+    "lead": [
+      {
+        "act": "wait",
+        "ms": 200
+      },
+      {
+        "act": "cue",
+        "name": "momentum",
+        "ms": 2500
+      },
+      {
+        "act": "run",
+        "to": {
+          "near": "golem"
+        },
+        "within": 30,
+        "ms": 1500
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "golem"
+        },
+        "clicks": 4,
+        "gap": 230
+      },
+      {
+        "act": "await",
+        "near": "bloodgeist1",
+        "count": 2,
+        "within": 130,
+        "ms": 1800
+      },
+      {
+        "act": "signal",
+        "name": "blink"
+      },
+      {
+        "act": "wait",
+        "ms": 667,
+        "still": true
+      },
+      {
+        "act": "health",
+        "name": "golem",
+        "hp": 40
+      },
+      {
+        "act": "health",
+        "name": "bloodgeist1",
+        "hp": 30
+      },
+      {
+        "act": "cast",
+        "spell": "hypnic_jerk",
+        "at": {
+          "near": "golem|bloodgeist1"
+        },
+        "after": 60
+      },
+      {
+        "act": "punch"
+      },
+      {
+        "act": "wait",
+        "ms": 350,
+        "still": true
+      },
+      {
+        "act": "signal",
+        "name": "rush"
+      },
+      {
+        "act": "run",
+        "to": {
+          "near": "bloodgeist1"
+        },
+        "within": 40,
+        "ms": 2200
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "bloodgeist1"
+        },
+        "clicks": 4,
+        "gap": 230,
+        "after": 0
+      },
+      {
+        "act": "wait",
+        "ms": 1500
+      }
+    ],
+    "partner": [
+      {
+        "act": "cast",
+        "spell": "gain_momentum",
+        "at": {
+          "x": 0,
+          "y": 0
+        },
+        "after": 250
+      },
+      {
+        "act": "signal",
+        "name": "momentum"
+      },
+      {
+        "act": "cast",
+        "spell": "shield",
+        "at": {
+          "x": 0,
+          "y": 0
+        },
+        "after": 300
+      },
+      {
+        "act": "wait",
+        "ms": 500
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "bloodgeist1"
+        },
+        "clicks": 2,
+        "gap": 230,
+        "after": 200
+      },
+      {
+        "act": "wait",
+        "ms": 250
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "bloodgeist1"
+        },
+        "clicks": 2,
+        "gap": 230,
+        "after": 0
+      },
+      {
+        "act": "cue",
+        "name": "blink",
+        "ms": 9000
+      },
+      {
+        "act": "cue",
+        "name": "rush",
+        "ms": 9000,
+        "still": true
+      },
+      {
+        "act": "run",
+        "to": {
+          "x": 70,
+          "y": -30
+        },
+        "within": 14,
+        "ms": 900
+      },
+      {
+        "act": "run",
+        "to": {
+          "near": "bloodgeist1"
+        },
+        "within": 28,
+        "ms": 2200
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "bloodgeist1"
+        },
+        "clicks": 2,
+        "gap": 230,
+        "after": 0
+      },
+      {
+        "act": "wait",
+        "ms": 350
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "bloodgeist1"
+        },
+        "clicks": 2,
+        "gap": 230,
+        "after": 0
+      }
+    ]
+  }
+}

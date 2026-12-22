@@ -40,6 +40,10 @@ export class Player extends Entity {
   public isControllable: boolean;
   public isTransitioning: boolean = false;
   public isFreecast: boolean = false;
+  public isGhost: boolean = false;
+  public isUnseen: boolean = false;
+  public isStaged: boolean = false;
+  public puppet: ((input: Input) => Partial<Input>) | null = null;
   public falling: Promise<void> | null = null;
   public inputManager?: InputManager;
   public robe: Item | null = null;
@@ -295,7 +299,7 @@ export class Player extends Entity {
         ...handlers.cutscene.walk(this, this.cutscene),
       };
 
-    return {
+    const input: Input = {
       id: this.id,
       x: this.x,
       y: this.y,
@@ -317,6 +321,8 @@ export class Player extends Entity {
       active: hotbar?.getActive() ?? 0,
       speed: this.speed,
     };
+
+    return this.puppet ? { ...input, ...this.puppet(input) } : input;
   }
 
   protected _changed(input: Input): boolean {

@@ -1,0 +1,404 @@
+{
+  "scenario": "golem",
+  "seed": "golem-1797416951793",
+  "arena": {
+    "x": 1111,
+    "y": 321
+  },
+  "script": {
+    "map": "temple",
+    "space": 100,
+    "indoor": true,
+    "stage": {
+      "prop": "altar",
+      "offset": {
+        "x": 0,
+        "y": 120
+      }
+    },
+    "phase": "day",
+    "weather": "cloudy",
+    "duo": true,
+    "filler": {
+      "spell": "slash",
+      "near": "golem|bloodgeist1"
+    },
+    "settle": 1500,
+    "cast": [
+      {
+        "name": "golem",
+        "at": {
+          "x": 140,
+          "y": 0
+        },
+        "health": 900
+      },
+      {
+        "name": "bloodgeist1",
+        "at": {
+          "x": -40,
+          "y": 55
+        }
+      },
+      {
+        "name": "bloodgeist1",
+        "at": {
+          "x": 195,
+          "y": -15
+        },
+        "health": 900
+      },
+      {
+        "name": "bloodgeist1",
+        "at": {
+          "x": 185,
+          "y": 40
+        },
+        "health": 900
+      }
+    ],
+    "lead": [
+      {
+        "act": "wait",
+        "ms": 200
+      },
+      {
+        "act": "cue",
+        "name": "momentum",
+        "ms": 2500
+      },
+      {
+        "act": "run",
+        "to": {
+          "near": "golem"
+        },
+        "within": 30,
+        "ms": 1500
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "golem"
+        },
+        "clicks": 4,
+        "gap": 230
+      },
+      {
+        "act": "await",
+        "near": "bloodgeist1",
+        "count": 2,
+        "within": 130,
+        "ms": 1800
+      },
+      {
+        "act": "wait",
+        "ms": 667
+      },
+      {
+        "act": "signal",
+        "name": "blink"
+      },
+      {
+        "act": "health",
+        "name": "golem",
+        "hp": 40
+      },
+      {
+        "act": "health",
+        "name": "bloodgeist1",
+        "hp": 30
+      },
+      {
+        "act": "cast",
+        "spell": "hypnic_jerk",
+        "at": {
+          "near": "golem|bloodgeist1"
+        },
+        "after": 60
+      },
+      {
+        "act": "punch"
+      },
+      {
+        "act": "health",
+        "name": "bloodgeist1",
+        "hp": 150
+      },
+      {
+        "act": "run",
+        "to": {
+          "near": "bloodgeist1"
+        },
+        "within": 40,
+        "ms": 1200
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "bloodgeist1"
+        },
+        "clicks": 4,
+        "gap": 230,
+        "after": 0
+      },
+      {
+        "act": "wait",
+        "ms": 1500
+      }
+    ],
+    "partner": [
+      {
+        "act": "cast",
+        "spell": "gain_momentum",
+        "at": {
+          "x": 0,
+          "y": 0
+        },
+        "after": 250
+      },
+      {
+        "act": "signal",
+        "name": "momentum"
+      },
+      {
+        "act": "cast",
+        "spell": "shield",
+        "at": {
+          "x": 0,
+          "y": 0
+        },
+        "after": 300
+      },
+      {
+        "act": "wait",
+        "ms": 500
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "bloodgeist1"
+        },
+        "clicks": 2,
+        "gap": 230,
+        "after": 200
+      },
+      {
+        "act": "cue",
+        "name": "blink",
+        "ms": 9000
+      },
+      {
+        "act": "run",
+        "to": {
+          "near": "bloodgeist1"
+        },
+        "within": 40,
+        "ms": 1200
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "bloodgeist1"
+        },
+        "clicks": 2,
+        "gap": 230,
+        "after": 0
+      }
+    ]
+  },
+  "steps": {
+    "lead": [
+      {
+        "act": "wait",
+        "start": 0,
+        "end": 200,
+        "from": {
+          "x": 1111,
+          "y": 319
+        }
+      },
+      {
+        "act": "cue",
+        "start": 200,
+        "end": 383,
+        "from": {
+          "x": 1118,
+          "y": 319
+        }
+      },
+      {
+        "act": "run",
+        "start": 383,
+        "end": 400,
+        "from": {
+          "x": 1118,
+          "y": 319
+        },
+        "to": {
+          "x": 1144,
+          "y": 319
+        }
+      },
+      {
+        "act": "cast",
+        "start": 400,
+        "end": 1717,
+        "from": {
+          "x": 1118,
+          "y": 319
+        },
+        "to": {
+          "x": 1142,
+          "y": 319
+        }
+      },
+      {
+        "act": "await",
+        "start": 1717,
+        "end": 1733,
+        "from": {
+          "x": 1116,
+          "y": 303
+        }
+      },
+      {
+        "act": "cast",
+        "start": 1733,
+        "end": 2400,
+        "from": {
+          "x": 1116,
+          "y": 301
+        },
+        "to": {
+          "x": 1191,
+          "y": 351
+        }
+      },
+      {
+        "act": "signal",
+        "start": 2400,
+        "end": 2417,
+        "from": {
+          "x": 1116,
+          "y": 301
+        }
+      },
+      {
+        "act": "cast",
+        "start": 2417,
+        "end": 2800,
+        "from": {
+          "x": 1116,
+          "y": 301
+        },
+        "to": {
+          "x": 1147,
+          "y": 322
+        }
+      },
+      {
+        "act": "punch",
+        "start": 2800,
+        "end": 2817,
+        "from": {
+          "x": 1116,
+          "y": 301
+        }
+      },
+      {
+        "act": "wait",
+        "start": 2817,
+        "end": 5417,
+        "from": {
+          "x": 1116,
+          "y": 301
+        }
+      }
+    ],
+    "partner": [
+      {
+        "act": "cast",
+        "start": 0,
+        "end": 350,
+        "from": {
+          "x": 1026,
+          "y": 344
+        },
+        "to": {
+          "x": 1111,
+          "y": 319
+        }
+      },
+      {
+        "act": "signal",
+        "start": 350,
+        "end": 367,
+        "from": {
+          "x": 1026,
+          "y": 344
+        }
+      },
+      {
+        "act": "cast",
+        "start": 367,
+        "end": 817,
+        "from": {
+          "x": 1026,
+          "y": 344
+        },
+        "to": {
+          "x": 1111,
+          "y": 319
+        }
+      },
+      {
+        "act": "wait",
+        "start": 817,
+        "end": 1333,
+        "from": {
+          "x": 1026,
+          "y": 344
+        }
+      },
+      {
+        "act": "cast",
+        "start": 1333,
+        "end": 1883,
+        "from": {
+          "x": 1045,
+          "y": 347
+        },
+        "to": {
+          "x": 1111,
+          "y": 319
+        }
+      },
+      {
+        "act": "cue",
+        "start": 1883,
+        "end": 2433,
+        "from": {
+          "x": 1045,
+          "y": 347
+        }
+      },
+      {
+        "act": "cast",
+        "start": 2433,
+        "end": 5350,
+        "from": {
+          "x": 1049,
+          "y": 351
+        },
+        "to": {
+          "x": 1147,
+          "y": 322
+        }
+      }
+    ]
+  }
+}

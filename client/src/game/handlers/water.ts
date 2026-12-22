@@ -672,7 +672,7 @@ export const water = {
     for (const wading of state.sinks.values()) wading.seen = false;
 
     const player = scene.managers.players.player;
-    if (player) water.track(state, scene, player, delta);
+    if (player && !player.isGhost) water.track(state, scene, player, delta);
     for (const other of scene.managers.players.others.values())
       water.track(state, scene, other, delta);
     for (const entity of scene.managers.entities.entities.values())

@@ -1,0 +1,143 @@
+{
+  "scenario": "golem",
+  "seed": "golem-1797416951793",
+  "arena": {
+    "x": 1111,
+    "y": 321
+  },
+  "script": {
+    "map": "temple",
+    "space": 100,
+    "indoor": true,
+    "stage": {
+      "prop": "altar",
+      "offset": {
+        "x": 0,
+        "y": 120
+      }
+    },
+    "phase": "day",
+    "weather": "cloudy",
+    "duo": true,
+    "filler": {
+      "spell": "slash",
+      "near": "golem|bloodgeist1"
+    },
+    "settle": 1500,
+    "cast": [
+      {
+        "name": "golem",
+        "at": {
+          "x": 140,
+          "y": 0
+        }
+      },
+      {
+        "name": "bloodgeist1",
+        "at": {
+          "x": -40,
+          "y": 55
+        }
+      }
+    ],
+    "lead": [
+      {
+        "act": "wait",
+        "ms": 200
+      },
+      {
+        "act": "cue",
+        "name": "momentum",
+        "ms": 2500
+      },
+      {
+        "act": "run",
+        "to": {
+          "near": "golem"
+        },
+        "within": 30,
+        "ms": 1500
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "golem"
+        },
+        "clicks": 4,
+        "gap": 230
+      },
+      {
+        "act": "cast",
+        "spell": "blink",
+        "at": {
+          "through": "golem|bloodgeist1",
+          "by": 30,
+          "within": 220
+        },
+        "after": 120
+      },
+      {
+        "act": "signal",
+        "name": "blink"
+      },
+      {
+        "act": "cast",
+        "spell": "hypnic_jerk",
+        "at": {
+          "near": "golem|bloodgeist1"
+        },
+        "after": 60
+      },
+      {
+        "act": "punch"
+      },
+      {
+        "act": "wait",
+        "ms": 2600
+      }
+    ],
+    "partner": [
+      {
+        "act": "cast",
+        "spell": "gain_momentum",
+        "at": {
+          "x": 0,
+          "y": 0
+        },
+        "after": 250
+      },
+      {
+        "act": "signal",
+        "name": "momentum"
+      },
+      {
+        "act": "cast",
+        "spell": "shield",
+        "at": {
+          "x": 0,
+          "y": 0
+        },
+        "after": 300
+      },
+      {
+        "act": "wait",
+        "ms": 500
+      },
+      {
+        "act": "cast",
+        "spell": "heal_party",
+        "at": {
+          "x": 0,
+          "y": 0
+        },
+        "after": 300
+      },
+      {
+        "act": "cue",
+        "name": "blink",
+        "ms": 9000
+      }
+    ]
+  }
+}

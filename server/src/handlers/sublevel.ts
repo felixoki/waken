@@ -42,15 +42,17 @@ export const sublevel = {
     const isNew = !pending;
 
     if (!pending) {
+      const entrance = world.entities.get(entranceId);
+      const seed = world.seed && entrance ? `${world.seed}-${Math.round(entrance.x)}-${Math.round(entrance.y)}` : entranceId;
       pending = handlers.generation.start(
         [
           {
             biome: config.biome,
             spawn: true,
-            origin: world.entities.get(entranceId)?.origin,
+            origin: entrance?.origin,
           },
         ],
-        entranceId,
+        seed,
       );
       world.sublevels.setInstance(entranceId, pending, map);
     }

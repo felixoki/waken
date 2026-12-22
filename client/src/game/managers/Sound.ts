@@ -118,6 +118,15 @@ export class SoundManager {
     this.manager.setVolume(this.volume.master);
   }
 
+  mix(): { bus: number; dim: number; cutoff: number; master: number } {
+    return {
+      bus: this.bus.gain.value,
+      dim: this.dim.gain.value,
+      cutoff: this.filter.frequency.value,
+      master: this.manager.volume,
+    };
+  }
+
   fade = {
     in: () => this._ramp(this.bus.gain, 1, CROSSFADE_DURATION),
     out: () => this._ramp(this.bus.gain, 0, MASTER_FADE_OUT),

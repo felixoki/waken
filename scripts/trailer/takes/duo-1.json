@@ -1,0 +1,412 @@
+{
+  "scenario": "duo",
+  "seed": "duo-1797419631311",
+  "arena": {
+    "x": 1240,
+    "y": 7856
+  },
+  "script": {
+    "map": "forest",
+    "biome": "swamp",
+    "margin": 48,
+    "grid": 120,
+    "edge": 400,
+    "phase": "day",
+    "weather": "cloudy",
+    "duo": true,
+    "filler": {
+      "spell": "slash",
+      "near": "goblin1|goblin2"
+    },
+    "cast": [
+      {
+        "name": "goblin1",
+        "at": {
+          "x": 195,
+          "y": -40
+        },
+        "health": 300
+      },
+      {
+        "name": "goblin2",
+        "at": {
+          "x": 211,
+          "y": -62
+        },
+        "health": 300
+      },
+      {
+        "name": "goblin1",
+        "at": {
+          "x": 181,
+          "y": -16
+        },
+        "health": 300
+      },
+      {
+        "name": "goblin2",
+        "at": {
+          "x": 223,
+          "y": -22
+        },
+        "health": 300
+      },
+      {
+        "name": "goblin1",
+        "at": {
+          "x": 210,
+          "y": 55
+        },
+        "health": 300
+      },
+      {
+        "name": "goblin2",
+        "at": {
+          "x": 226,
+          "y": 33
+        },
+        "health": 300
+      },
+      {
+        "name": "goblin1",
+        "at": {
+          "x": 196,
+          "y": 79
+        },
+        "health": 300
+      },
+      {
+        "name": "goblin2",
+        "at": {
+          "x": 238,
+          "y": 73
+        },
+        "health": 300
+      }
+    ],
+    "lead": [
+      {
+        "act": "wait",
+        "ms": 300
+      },
+      {
+        "act": "await",
+        "near": "goblin1|goblin2",
+        "count": 4,
+        "within": 100,
+        "ms": 6000
+      },
+      {
+        "act": "cast",
+        "spell": "hypnic_jerk",
+        "at": {
+          "near": "goblin1|goblin2"
+        },
+        "after": 60
+      },
+      {
+        "act": "punch"
+      },
+      {
+        "act": "signal",
+        "name": "jerk"
+      },
+      {
+        "act": "roll",
+        "toward": {
+          "x": -40,
+          "y": 60
+        }
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "goblin1|goblin2"
+        },
+        "clicks": 3,
+        "gap": 230,
+        "after": 150
+      },
+      {
+        "act": "roll",
+        "toward": {
+          "x": 60,
+          "y": -40
+        }
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "goblin1|goblin2"
+        },
+        "clicks": 3,
+        "gap": 230
+      }
+    ],
+    "partner": [
+      {
+        "act": "run",
+        "to": {
+          "x": -30,
+          "y": 30
+        },
+        "within": 12,
+        "ms": 1200
+      },
+      {
+        "act": "cue",
+        "name": "jerk",
+        "ms": 9000
+      },
+      {
+        "act": "wait",
+        "ms": 250
+      },
+      {
+        "act": "cast",
+        "spell": "lightning_strike",
+        "at": {
+          "near": "goblin1|goblin2"
+        },
+        "after": 400
+      },
+      {
+        "act": "roll",
+        "toward": {
+          "x": 20,
+          "y": -50
+        }
+      },
+      {
+        "act": "cast",
+        "spell": "lightning_strike",
+        "at": {
+          "near": "goblin1|goblin2"
+        },
+        "after": 400
+      },
+      {
+        "act": "run",
+        "to": {
+          "near": "goblin1|goblin2"
+        },
+        "within": 34,
+        "ms": 1200
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "goblin1|goblin2"
+        },
+        "clicks": 3,
+        "gap": 230
+      }
+    ]
+  },
+  "steps": {
+    "lead": [
+      {
+        "act": "wait",
+        "start": 0,
+        "end": 317,
+        "from": {
+          "x": 1240,
+          "y": 7854
+        }
+      },
+      {
+        "act": "await",
+        "start": 317,
+        "end": 533,
+        "from": {
+          "x": 1276,
+          "y": 7854
+        }
+      },
+      {
+        "act": "cast",
+        "start": 533,
+        "end": 1217,
+        "from": {
+          "x": 1288,
+          "y": 7846
+        },
+        "to": {
+          "x": 1325,
+          "y": 7838
+        }
+      },
+      {
+        "act": "punch",
+        "start": 1217,
+        "end": 1233,
+        "from": {
+          "x": 1288,
+          "y": 7846
+        }
+      },
+      {
+        "act": "signal",
+        "start": 1233,
+        "end": 1250,
+        "from": {
+          "x": 1288,
+          "y": 7846
+        }
+      },
+      {
+        "act": "roll",
+        "start": 1250,
+        "end": 1317,
+        "from": {
+          "x": 1288,
+          "y": 7846
+        },
+        "to": {
+          "x": 1200,
+          "y": 7914
+        }
+      },
+      {
+        "act": "cast",
+        "start": 1317,
+        "end": 2150,
+        "from": {
+          "x": 1288,
+          "y": 7846
+        },
+        "to": {
+          "x": 1333,
+          "y": 7844
+        }
+      },
+      {
+        "act": "roll",
+        "start": 2150,
+        "end": 2783,
+        "from": {
+          "x": 1293,
+          "y": 7841
+        },
+        "to": {
+          "x": 1300,
+          "y": 7814
+        }
+      },
+      {
+        "act": "cast",
+        "start": 2783,
+        "end": 3917,
+        "from": {
+          "x": 1294,
+          "y": 7768
+        },
+        "to": {
+          "x": 1291,
+          "y": 7818
+        }
+      }
+    ],
+    "partner": [
+      {
+        "act": "run",
+        "start": 0,
+        "end": 400,
+        "from": {
+          "x": 1155,
+          "y": 7879
+        },
+        "to": {
+          "x": 1210,
+          "y": 7884
+        }
+      },
+      {
+        "act": "cue",
+        "start": 400,
+        "end": 1267,
+        "from": {
+          "x": 1200,
+          "y": 7880
+        }
+      },
+      {
+        "act": "wait",
+        "start": 1267,
+        "end": 1533,
+        "from": {
+          "x": 1246,
+          "y": 7873
+        }
+      },
+      {
+        "act": "cast",
+        "start": 1533,
+        "end": 2150,
+        "from": {
+          "x": 1250,
+          "y": 7892
+        },
+        "to": {
+          "x": 1421,
+          "y": 7838
+        }
+      },
+      {
+        "act": "roll",
+        "start": 2150,
+        "end": 2783,
+        "from": {
+          "x": 1261,
+          "y": 7883
+        },
+        "to": {
+          "x": 1260,
+          "y": 7804
+        }
+      },
+      {
+        "act": "cast",
+        "start": 2783,
+        "end": 3400,
+        "from": {
+          "x": 1262,
+          "y": 7810
+        },
+        "to": {
+          "x": 1291,
+          "y": 7829
+        }
+      },
+      {
+        "act": "run",
+        "start": 3400,
+        "end": 3417,
+        "from": {
+          "x": 1272,
+          "y": 7799
+        },
+        "to": {
+          "x": 1291,
+          "y": 7818
+        }
+      },
+      {
+        "act": "cast",
+        "start": 3417,
+        "end": 4550,
+        "from": {
+          "x": 1273,
+          "y": 7798
+        },
+        "to": {
+          "x": 1299,
+          "y": 7831
+        }
+      }
+    ]
+  }
+}

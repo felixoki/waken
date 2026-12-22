@@ -129,7 +129,7 @@ export const shadows = {
 
     const strength = SHADOW_ALPHA * darkness;
 
-    if (players.player)
+    if (players.player && !players.player.isGhost)
       shadows.cast(state, scene, players.player, strength, delta);
 
     for (const other of players.others.values())

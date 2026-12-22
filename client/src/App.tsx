@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { config } from "./game/config";
+import { director } from "./game/director";
 import Phaser from "phaser";
 
 import { Inventory } from "./ui/Inventory";
@@ -39,7 +40,8 @@ function App() {
     if (game.current || !inGame) return;
 
     game.current = new Phaser.Game(config);
-    if (import.meta.env.DEV) Object.assign(window, { game: game.current });
+    if (import.meta.env.DEV)
+      Object.assign(window, { director: director(game.current) });
 
     return () => {
       game.current?.destroy(true);

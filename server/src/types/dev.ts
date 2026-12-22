@@ -15,4 +15,12 @@ export enum DevCommand {
   RESEED = "reseed",
   HIVE = "hive",
   SPAWN = "spawn",
+  WEATHER = "weather",
+  STAGE = "stage",
+  CLEAR = "clear",
+  SEED = "seed",
+  REMOVE = "remove",
+  FIELD = "field",
+  STOCK = "stock",
+  HEALTH = "health",
 }

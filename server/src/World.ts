@@ -43,6 +43,7 @@ export class World {
     waded: 0,
   };
   public climate: ClimateState = { chilled: 0 };
+  public seed?: string;
 
   public readonly players: PlayerStore;
   public readonly entities: EntityStore;
@@ -59,6 +60,7 @@ export class World {
   public readonly dropped: Set<string> = new Set();
   public readonly chilled: Set<string> = new Set();
   public readonly freecast: Set<string> = new Set();
+  public readonly staged: Set<string> = new Set();
   public readonly spots: Map<SpotName, Position> = new Map();
   public readonly encounters: Map<string, Encounter> = new Map();
   private scheduling = true;

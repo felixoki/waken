@@ -20,6 +20,10 @@ export class TransitionComponent extends Component {
     this.config = config;
   }
 
+  get destination(): TransitionConfig {
+    return this.config;
+  }
+
   attach(): void {
     const scene = this.entity.scene;
     const { width, height, offsetX, offsetY } = this.config;
@@ -89,8 +93,8 @@ export class TransitionComponent extends Component {
   private _enter(_zone: Collidable, player: Collidable): void {
     if (this.fired || !this.armed) return;
 
-    const local = player as Entity;
-    if (local !== this.entity.scene.managers.players.player) return;
+    const local = this.entity.scene.managers.players.player;
+    if (player !== local || local.isStaged) return;
 
     this.fired = true;
 

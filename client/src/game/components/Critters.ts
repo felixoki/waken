@@ -68,6 +68,19 @@ export class CrittersComponent extends Component {
     if (this.critters.length) CrittersComponent.all.add(this);
   }
 
+  static startle(kind: CritterName, chance: number): void {
+    for (const critters of CrittersComponent.all) {
+      if (!critters.visible) continue;
+      const view = critters.entity.scene.cameras.main.worldView;
+      for (const c of critters.critters) {
+        if (c.kind !== kind || Math.random() >= chance) continue;
+        const angle = Math.random() * Math.PI * 2;
+        const nearest = (x: number, y: number) => ({ x: x + Math.cos(angle), y: y + Math.sin(angle), distance: 0 });
+        c.tick({ view, visible: true, active: true, nearest });
+      }
+    }
+  }
+
   flush(): void {
     for (const c of this.critters) if (c.ready?.()) c.flush?.();
   }

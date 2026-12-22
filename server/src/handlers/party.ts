@@ -277,7 +277,7 @@ export const party = {
     let landmarks: Landmark[] = [];
 
     if (level.biomes) {
-      const seed = `${data.id}-${data.depth}-${Date.now()}`;
+      const seed = world.seed ? `${world.seed}-${data.depth}` : `${data.id}-${data.depth}-${Date.now()}`;
 
       const { data: biome, error } = await tryCatch(
         handlers.generation.start(

@@ -1,0 +1,373 @@
+{
+  "scenario": "storm",
+  "seed": "storm-1797430645582",
+  "arena": {
+    "x": 2960,
+    "y": 2920
+  },
+  "script": {
+    "map": "forest",
+    "biome": "forest",
+    "phase": "day",
+    "weather": "rain",
+    "duo": true,
+    "cast": [
+      {
+        "name": "orc1",
+        "at": {
+          "x": 190,
+          "y": 0
+        },
+        "health": 100
+      },
+      {
+        "name": "orc1",
+        "at": {
+          "x": 206,
+          "y": -22
+        },
+        "health": 100
+      },
+      {
+        "name": "orc1",
+        "at": {
+          "x": 176,
+          "y": 24
+        },
+        "health": 100
+      },
+      {
+        "name": "orc1",
+        "at": {
+          "x": 218,
+          "y": 18
+        },
+        "health": 100
+      }
+    ],
+    "lead": [
+      {
+        "act": "run",
+        "to": {
+          "near": "orc1"
+        },
+        "within": 110,
+        "ms": 900
+      },
+      {
+        "act": "await",
+        "near": "orc1",
+        "count": 3,
+        "within": 95,
+        "ms": 2500
+      },
+      {
+        "act": "cast",
+        "spell": "delta_wave",
+        "at": {
+          "near": "orc1"
+        },
+        "after": 60
+      },
+      {
+        "act": "punch",
+        "zoom": 1.06
+      },
+      {
+        "act": "signal",
+        "name": "soak"
+      },
+      {
+        "act": "roll",
+        "toward": {
+          "x": -40,
+          "y": 50
+        }
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "orc1"
+        },
+        "clicks": 3,
+        "gap": 230,
+        "after": 200
+      },
+      {
+        "act": "roll",
+        "toward": {
+          "x": -80,
+          "y": -20
+        }
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "orc1"
+        },
+        "clicks": 3,
+        "gap": 230
+      }
+    ],
+    "partner": [
+      {
+        "act": "run",
+        "to": {
+          "x": -100,
+          "y": 30
+        },
+        "within": 12,
+        "ms": 900
+      },
+      {
+        "act": "cast",
+        "spell": "shard",
+        "at": {
+          "near": "orc1",
+          "within": 360
+        },
+        "hold": 1150,
+        "after": 200
+      },
+      {
+        "act": "cue",
+        "name": "soak",
+        "ms": 9000
+      },
+      {
+        "act": "roll",
+        "toward": {
+          "x": 0,
+          "y": -40
+        }
+      },
+      {
+        "act": "cast",
+        "spell": "lightning_strike",
+        "at": {
+          "through": "orc1",
+          "by": 0,
+          "within": 320
+        },
+        "after": 300
+      },
+      {
+        "act": "run",
+        "to": {
+          "near": "orc1"
+        },
+        "within": 34,
+        "ms": 1200
+      },
+      {
+        "act": "cast",
+        "spell": "slash",
+        "at": {
+          "near": "orc1"
+        },
+        "clicks": 4,
+        "gap": 230
+      }
+    ]
+  },
+  "steps": {
+    "lead": [
+      {
+        "act": "run",
+        "start": 0,
+        "end": 250,
+        "from": {
+          "x": 2960,
+          "y": 2918
+        },
+        "to": {
+          "x": 3092,
+          "y": 2942
+        }
+      },
+      {
+        "act": "await",
+        "start": 250,
+        "end": 617,
+        "from": {
+          "x": 2988,
+          "y": 2918
+        }
+      },
+      {
+        "act": "cast",
+        "start": 617,
+        "end": 1017,
+        "from": {
+          "x": 3008,
+          "y": 2898
+        },
+        "to": {
+          "x": 3036,
+          "y": 2935
+        }
+      },
+      {
+        "act": "punch",
+        "start": 1017,
+        "end": 1033,
+        "from": {
+          "x": 3015,
+          "y": 2891
+        }
+      },
+      {
+        "act": "signal",
+        "start": 1033,
+        "end": 1050,
+        "from": {
+          "x": 3015,
+          "y": 2891
+        }
+      },
+      {
+        "act": "roll",
+        "start": 1050,
+        "end": 1117,
+        "from": {
+          "x": 3015,
+          "y": 2891
+        },
+        "to": {
+          "x": 2920,
+          "y": 2968
+        }
+      },
+      {
+        "act": "cast",
+        "start": 1117,
+        "end": 2000,
+        "from": {
+          "x": 3015,
+          "y": 2891
+        },
+        "to": {
+          "x": 3002,
+          "y": 2943
+        }
+      },
+      {
+        "act": "roll",
+        "start": 2000,
+        "end": 2067,
+        "from": {
+          "x": 3022,
+          "y": 2890
+        },
+        "to": {
+          "x": 2880,
+          "y": 2898
+        }
+      },
+      {
+        "act": "cast",
+        "start": 2067,
+        "end": 3200,
+        "from": {
+          "x": 3022,
+          "y": 2890
+        },
+        "to": {
+          "x": 3093,
+          "y": 2833
+        }
+      }
+    ],
+    "partner": [
+      {
+        "act": "run",
+        "start": 0,
+        "end": 67,
+        "from": {
+          "x": 2875,
+          "y": 2943
+        },
+        "to": {
+          "x": 2860,
+          "y": 2948
+        }
+      },
+      {
+        "act": "cast",
+        "start": 67,
+        "end": 1567,
+        "from": {
+          "x": 2870,
+          "y": 2944
+        },
+        "to": {
+          "x": 3099,
+          "y": 2942
+        }
+      },
+      {
+        "act": "cue",
+        "start": 1567,
+        "end": 1583,
+        "from": {
+          "x": 2879,
+          "y": 2944
+        }
+      },
+      {
+        "act": "roll",
+        "start": 1583,
+        "end": 1650,
+        "from": {
+          "x": 2879,
+          "y": 2944
+        },
+        "to": {
+          "x": 2960,
+          "y": 2878
+        }
+      },
+      {
+        "act": "cast",
+        "start": 1650,
+        "end": 2167,
+        "from": {
+          "x": 2879,
+          "y": 2944
+        },
+        "to": {
+          "x": 2989,
+          "y": 2920
+        }
+      },
+      {
+        "act": "run",
+        "start": 2167,
+        "end": 2183,
+        "from": {
+          "x": 2879,
+          "y": 2944
+        },
+        "to": {
+          "x": 2907,
+          "y": 2938
+        }
+      },
+      {
+        "act": "cast",
+        "start": 2183,
+        "end": 3550,
+        "from": {
+          "x": 2879,
+          "y": 2944
+        },
+        "to": {
+          "x": 3046,
+          "y": 2833
+        }
+      }
+    ]
+  }
+}
