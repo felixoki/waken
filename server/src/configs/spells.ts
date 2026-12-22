@@ -340,7 +340,7 @@ export const spells: Record<SpellName, SpellConfig> = {
   },
   [SpellName.LIGHTNING_STRIKE]: {
     name: SpellName.LIGHTNING_STRIKE,
-    sounds: { cast: SoundName.LIGHTNING_STRIKE },
+    sounds: {},
     damage: { type: DamageType.PHYSICAL, amount: 150 },
     knockback: 120,
     mana: 90,

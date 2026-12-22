@@ -900,6 +900,9 @@ export class MainScene extends Phaser.Scene {
 
     this.game.events.on(Event.ENTITY_PLANT, (data: PlantData) => {
       this.managers.socket.emit(Event.ENTITY_PLANT, data);
+      this.managers.sound.play.sfx(SoundName.PICKUP, {
+        rate: 0.6 * (0.95 + Math.random() * 0.1),
+      });
     });
 
     this.game.events.on(Event.ENTITY_HARVEST, (data: HarvestData) => {

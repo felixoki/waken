@@ -428,6 +428,7 @@ export const sounds = {
     [SoundName.LIGHTNING_STRIKE]: {
       volume: 0.7,
       folder: "spells",
+      voices: 8,
     },
     [SoundName.THUNDER]: {
       volume: 0.4,

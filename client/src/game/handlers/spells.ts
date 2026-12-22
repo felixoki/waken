@@ -39,6 +39,8 @@ const STORM_GAP = 110;
 const STORM_SCALES = [1, 0.55, 0.85, 0.5, 1.1, 0.65, 0.9];
 const STORM_CHAIN_LIFT = 150;
 const STORM_CHAIN_SCALE = 0.5;
+const STORM_VOLUME = 0.4;
+const STORM_CRACK = 0.2;
 
 const visible = (scene: Phaser.Scene, x: number, y: number) =>
   scene.cameras.main.worldView.contains(x, y);
@@ -455,6 +457,12 @@ export const spells: Record<SpellName, SpellHandler> = {
 
       vfx.quads.storm(scene, x, y, config.radius! * scale, lift, () => {
         if (!scene.sys) return;
+
+        scene.managers.sound.play.sfx(SoundName.LIGHTNING_STRIKE, {
+          position: { x, y },
+          volume: STORM_VOLUME * Math.min(scale, 1),
+          seek: STORM_CRACK,
+        });
 
         new Hitbox(
           scene,

@@ -85,6 +85,7 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
         },
         key: "carrot_plant_texture",
       },
+      { name: ComponentName.WINDSWAY },
       {
         name: ComponentName.CRITTERS,
         config: { hosts: [CritterName.BEES, CritterName.GNATS] },
@@ -222,6 +223,7 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
         },
         key: "tomato_plant_texture",
       },
+      { name: ComponentName.WINDSWAY },
       {
         name: ComponentName.CRITTERS,
         config: { hosts: [CritterName.BEES, CritterName.GNATS] },
@@ -360,6 +362,7 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
         },
         key: "cabbage_plant_texture",
       },
+      { name: ComponentName.WINDSWAY },
       {
         name: ComponentName.CRITTERS,
         config: { hosts: [CritterName.BEES, CritterName.GNATS] },
@@ -500,6 +503,7 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
         },
         key: "wheat_plant_texture",
       },
+      { name: ComponentName.WINDSWAY },
       {
         name: ComponentName.CRITTERS,
         config: { hosts: [CritterName.BEES, CritterName.GNATS] },
@@ -641,6 +645,7 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
         },
         key: "grape_plant_texture",
       },
+      { name: ComponentName.WINDSWAY },
       {
         name: ComponentName.CRITTERS,
         config: { hosts: [CritterName.BEES, CritterName.GNATS] },
@@ -786,6 +791,7 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
         },
         key: "hops_plant_texture",
       },
+      { name: ComponentName.WINDSWAY },
       {
         name: ComponentName.CRITTERS,
         config: { hosts: [CritterName.BEES, CritterName.GNATS] },
@@ -931,6 +937,7 @@ export const crops: Partial<Record<EntityName, EntityDefinition>> = {
         },
         key: "bean_plant_texture",
       },
+      { name: ComponentName.WINDSWAY },
       {
         name: ComponentName.CRITTERS,
         config: { hosts: [CritterName.BEES, CritterName.GNATS] },
