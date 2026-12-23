@@ -213,6 +213,10 @@
     "bathhouse_interior",
     47
    ],
+   "12,13": [
+    "bathhouse_doorway",
+    3
+   ],
    "12,14": [
     "bathhouse_walls",
     142
@@ -260,6 +264,10 @@
    "14,10": [
     "bathhouse_walls",
     66
+   ],
+   "14,13": [
+    "bathhouse_doorway",
+    4
    ],
    "14,2": [
     "bathhouse_interior",
@@ -320,6 +328,14 @@
    "15,9": [
     "bathhouse_walls",
     54
+   ],
+   "16,1": [
+    "bathhouse_interior",
+    51
+   ],
+   "16,2": [
+    "bathhouse_interior",
+    77
    ],
    "16,4": [
     "bathhouse_interior",
@@ -433,6 +449,10 @@
     "bathhouse_walls",
     6
    ],
+   "20,15": [
+    "bathhouse_walls",
+    150
+   ],
    "20,2": [
     "bathhouse_walls",
     32
@@ -490,16 +510,16 @@
     47
    ],
    "22,5": [
-    "bathhouse_doors",
-    199
+    "bathhouse_doorway",
+    0
    ],
    "22,6": [
-    "bathhouse_doors",
-    220
+    "bathhouse_doorway",
+    1
    ],
    "22,7": [
-    "bathhouse_doors",
-    241
+    "bathhouse_doorway",
+    2
    ],
    "23,5": [
     "bathhouse_doors",
@@ -668,10 +688,6 @@
    "7,14": [
     "bathhouse_walls",
     137
-   ],
-   "7,15": [
-    "bathhouse_walls",
-    150
    ],
    "7,2": [
     "bathhouse_doors",

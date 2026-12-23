@@ -38,6 +38,7 @@ TILED_APP = "/Applications/Tiled.app/Contents/MacOS/Tiled"
 TILE = 16
 FLAGS = 0xE0000000
 GAP = 1
+EXTRUDED = {("bathhouse_walls", 150)}
 
 sys.path.insert(0, str(ROOT / ".claude/skills/tiled/scripts"))
 from tmx import Map  # noqa: E402
@@ -391,7 +392,10 @@ def render_sheet(sheet: str, manifest: dict, sources: dict) -> Image.Image:
     img = Image.new("RGBA", (m["columns"] * TILE, rows * TILE))
     for cell, (s, t) in m["cells"].items():
         x, y = map(int, cell.split(","))
-        img.paste(sources[s].tile(t), (x * TILE, y * TILE))
+        tile = sources[s].tile(t)
+        if (s, t) in EXTRUDED:
+            img.paste(tile.resize((TILE + 2, TILE + 2), Image.NEAREST), (x * TILE - 1, y * TILE - 1))
+        img.paste(tile, (x * TILE, y * TILE))
     return img
 
 

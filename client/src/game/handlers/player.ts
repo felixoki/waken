@@ -131,13 +131,11 @@ export const player = {
     EventBus.emit(Event.PLAYER_MANA, updated.mana);
     EventBus.emit(Event.PLAYER_MAP, data.map);
 
-    if (prev.map !== data.map) {
-      main.managers.entities.removeByMap(prev.map as MapName);
+    main.managers.entities.removeByMap(prev.map as MapName);
 
-      main.managers.players.others.forEach((other) => {
-        if (other.map === prev.map) main.managers.players.remove(other.id);
-      });
-    }
+    main.managers.players.others.forEach((other) => {
+      if (other.map === prev.map) main.managers.players.remove(other.id);
+    });
 
     const enteringSublevel =
       configs.maps[data.map].isInstanced &&

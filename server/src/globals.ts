@@ -449,6 +449,7 @@ export const SINK_START = 0.5;
 export const SINK_RATIO = 0.2;
 export const SINK_MAX = 6;
 export const SINK_EASE = 6;
+export const SINK_RISE = 20;
 export const SINK_BOB = 1;
 export const SINK_BOB_SPEED = 2.5;
 export const SINK_BAND = 2;

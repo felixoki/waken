@@ -21,6 +21,7 @@ import {
   SINK_BOB,
   SINK_BOB_SPEED,
   SINK_EASE,
+  SINK_RISE,
   SINK_MAX,
   SINK_RATIO,
   SINK_START,
@@ -550,10 +551,17 @@ export const water = {
     const flow = water.flows(scene, water.flow(distance, columns, rows), columns, rows);
     const covered = (l: Phaser.Tilemaps.TilemapLayer | undefined, i: number) =>
       (l?.layer.data[Math.floor(i / columns)]?.[i % columns]?.index ?? -1) > 0;
+    const decked = (i: number) => decks.some((deck) => covered(deck, i));
+    const steep = (i: number) =>
+      [i - 1, i + 1, i - columns, i + columns].every(
+        (n) => distance[n] > 0 && !decked(n),
+      );
     const reach = Float32Array.from(distance, (d, i) => {
-      if (decks.some((deck) => covered(deck, i))) return 0;
+      if (decked(i)) return 0;
       if (d <= 0) return d;
-      return covered(beach, i) ? Math.max(0.01, d - BEACH_INSET) : d + plunge;
+      if (covered(beach, i)) return Math.max(0.01, d - BEACH_INSET);
+      if (!plunge) return d;
+      return steep(i) ? d + plunge : 1;
     });
     if (!depth || !field || !flow) return;
 
@@ -846,7 +854,8 @@ export const water = {
       ? Math.round(wading.feet + ry - AMBUSH_SHOW)
       : shallow * amount + (deep - shallow) * swim + bob;
 
-    wading.depth += (target - wading.depth) * Math.min(1, (SINK_EASE * delta) / 1000);
+    const ease = target < wading.depth ? SINK_RISE : SINK_EASE;
+    wading.depth += (target - wading.depth) * Math.min(1, (ease * delta) / 1000);
     wading.x = body.center.x;
     wading.y = body.bottom;
     wading.rx = rx;
